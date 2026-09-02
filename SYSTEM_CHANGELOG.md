@@ -4,14 +4,14 @@
 
 Canonical truth remains `.aios/vision.md`, `.aios/architecture.md`, and `.aios/repo_truth.md`.
 
-## 2026-09-02 — Final AIOS engineering workflow integration
+## 2026-09-02 — Final AIOS engineering and design workflow integration
 
-- What changed: Integrated the final workflow layer by adding real Agent Skills packages under `skills/`, preserving the AIOS governance/control plane, and making `python3 -m aios_control init` install the workflow skill bundle alongside the canonical truth files. The implementation keeps the original hierarchy of truth, governance, contracts, and executor boundaries while adopting the useful JSMastery phases and Agent Skills standard.
-- Architectural significance: MY-WORKFLOW remains itself: a governance and control system with an engineering capability layer, not a fork of JSMastery. The skill layer is portable capability packaging; authority stays in AIOS governance and the canonical truth artifacts.
-- Validation result: `python3 -m unittest discover -v`, `bash scripts/validate_aios_v2.sh`, and `git diff --check` all pass. A real consumer bootstrap check confirms the `skills/` bundle is installed as part of initialization.
-- Remote publication: ready for the canonical `aios/main` publication once the working tree is committed and pushed.
-- Decisions: The final workflow uses `scope`, `audit`, `architect`, `develop`, `check`, `test`, `debug`, `document`, and `sync` as executable capability packages, with new AIOS-native governance and audit skills layered above them.
-- Notable risks: None. The system remains adaptive and does not force every task through every phase.
+- What changed: Completed the final repository pass by adding the missing design capability package under `skills/design/`, making `python3 -m aios_control init` install the design skill alongside the engineering bundle, and making the real workflow contract explicit for UI work through `DESIGN.md`. The repository now carries the AIOS governance layer, the real JSM-style engineering skills, a design workflow, and executor-neutral routing without elevating upstream packages into competing authority.
+- Architectural significance: MY-WORKFLOW remains a governance + control system with a portable engineering capability layer and real design support, not a fork of JSMastery. AIOS truth remains authoritative; design guidance and workflow skills are subordinate operational capability layers.
+- Validation result: `python3 -m unittest discover -v`, `bash scripts/validate_aios_v2.sh`, and `git diff --check` all pass. A fresh consumer bootstrap proof confirms real installation of the workflow bundle, including the design skill.
+- Remote publication: final integration is ready for canonical publication once the working tree is committed and pushed.
+- Decisions: The completed workflow supports `idea → scope → audit → architect → design → develop → check verify → test → check review → document → sync`, with `debug` available whenever defects appear. UI work is gated by `DESIGN.md` or a research-driven design direction before material implementation.
+- Notable risks: None. The system remains adaptive and only invokes design ceremony for material UI work.
 
 ## 2026-09-02 — Working-Tree Truth Integrity and Portability (Checkpoint 5)
 

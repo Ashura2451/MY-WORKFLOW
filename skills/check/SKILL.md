@@ -8,7 +8,9 @@ description: "Confirm a change before merge. `/check verify` drives the real app
 ## Output style (plain words, no dashes, no hyphens)
 
 <!-- OUTPUT-STYLE:START -->
+
 Write everything this skill produces, files and messages alike, in plain simple language. Talk to the reader as `you`, warm and direct like a colleague, and present every step as a recommendation they may run or skip, never an order. Keep technical terms that carry real meaning; explain each in plain words. Never use a dash or a hyphen as punctuation: no em dash, no en dash, and no hyphenated compounds. Write `read only`, not `read-only`. Say it in simple words, or reword the sentence. Code, file paths, command flags, and values other skills match on keep their hyphens. Use short sentences, commas, or parentheses. Clear beats clever.
+
 <!-- OUTPUT-STYLE:END -->
 
 ## What this skill does
@@ -17,6 +19,8 @@ Write everything this skill produces, files and messages alike, in plain simple 
 
 - **`verify`** (runtime proof): run the real app and watch the change behave. Proves it works and conforms to the spec (every acceptance criterion met, every specced surface built), which green tests never reveal. Read only on code, no durable files, main thread. Typically after `/develop`.
 - **`review`** (fresh model code review): a senior read of the diff on a **different model than wrote the code** (a model reviewing its own output shares its blind spots). Writes findings ranked by severity to `docs/reviews/`. Read only. Typically before a PR.
+
+For substantial UI work, `verify` and `review` must also check the actual runtime appearance against `DESIGN.md` and the project's design direction. A green test suite is not enough for material visual work.
 
 Neither mode edits code. `verify` points failures at `/debug` or `/develop`; `review` reports findings to fix.
 

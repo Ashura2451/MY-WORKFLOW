@@ -47,6 +47,7 @@ BUSINESS OBJECTIVE
   -> SCOPE
   -> AUDIT / CONTEXT
   -> ARCHITECT
+  -> DESIGN (when UI is materially in scope)
   -> DEVELOP
   -> CHECK / VERIFY
   -> TEST
@@ -58,7 +59,7 @@ BUSINESS OBJECTIVE
   -> NEXT OBJECTIVE
 ```
 
-`DEBUG` is routable whenever a defect or implementation failure is discovered.
+`DEBUG` is routable whenever a defect or implementation failure is discovered. UI-touched work requires a read of the existing `DESIGN.md` or a research-driven design direction before implementation.
 
 ## Skills
 
@@ -67,6 +68,7 @@ The portable skill directory is under `skills/` and contains real Agent Skills s
 - `scope`
 - `audit`
 - `architect`
+- `design`
 - `develop`
 - `check`
 - `test`
@@ -80,6 +82,10 @@ The portable skill directory is under `skills/` and contains real Agent Skills s
 - `aios-remediation`
 
 Each skill uses the Agent Skills format and progressive disclosure and is designed to be portable across supported executor environments.
+
+## Design workflow
+
+For substantial UI work, the workflow requires a design check before implementation. If a valid `DESIGN.md` already exists, the executor inherits it. If not, the executor researches suitable references, creates a design direction, records it in `DESIGN.md`, and only then implements the UI. Visual completion remains a design review, not just a passing test suite.
 
 ## Executor independence
 

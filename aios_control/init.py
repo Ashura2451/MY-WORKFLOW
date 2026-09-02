@@ -16,6 +16,7 @@ CORE_SKILLS = (
     "debug",
     "document",
     "sync",
+    "design",
     "aios-governance",
     "aios-audit",
     "aios-convergence",

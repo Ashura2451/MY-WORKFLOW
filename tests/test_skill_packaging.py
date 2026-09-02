@@ -24,6 +24,7 @@ class TestSkillPackaging(unittest.TestCase):
             "debug",
             "document",
             "sync",
+            "design",
             "aios-governance",
             "aios-audit",
             "aios-convergence",
@@ -33,7 +34,7 @@ class TestSkillPackaging(unittest.TestCase):
             self._read_skill(name)
 
     def test_skill_metadata_requires_valid_frontmatter(self):
-        for name in ["scope", "develop", "debug"]:
+        for name in ["scope", "develop", "debug", "design"]:
             frontmatter, _ = self._read_skill(name)
             self.assertIn("name: " + name, frontmatter)
             self.assertIn("description:", frontmatter)
@@ -49,6 +50,7 @@ class TestSkillPackaging(unittest.TestCase):
             "debug": ["SKILL.md"],
             "document": ["SKILL.md", "templates/pr.md", "templates/changelog.md"],
             "sync": ["SKILL.md"],
+            "design": ["SKILL.md", "guides/research.md", "templates/design-template.md"],
         }
         for name, paths in required.items():
             base = Path(__file__).resolve().parents[1] / "skills" / name

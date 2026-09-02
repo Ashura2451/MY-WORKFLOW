@@ -8,9 +8,9 @@ MY-WORKFLOW is a portable AI engineering governance and workflow package. It kee
 
 Use the workflow in the order required by the objective:
 
-`scope -> audit -> architect -> develop -> check -> test -> debug -> document -> sync`
+`idea -> scope -> audit -> architect -> design -> develop -> check verify -> test -> check review -> document -> sync`
 
-The workflow remains adaptive; not every task requires every step.
+The workflow remains adaptive; not every task requires every step. UI work requires a design pass when the task materially affects presentation, layout, or screen behavior.
 
 ## Governing rules
 
@@ -29,3 +29,5 @@ The workflow remains adaptive; not every task requires every step.
 ## Current state
 
 This repo currently contains the AIOS control plane, canonical truth artifacts, governance docs, and real Agent Skills under `skills/`.
+
+- Design system: build all UI to `DESIGN.md` (art direction and the product build mandate); token values live in the project styling system.

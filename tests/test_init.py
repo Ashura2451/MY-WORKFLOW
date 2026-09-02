@@ -70,6 +70,7 @@ class TestInit(unittest.TestCase):
             self.assertTrue((repo / "skills" / "scope" / "modes" / "plan.md").exists())
             self.assertTrue((repo / "skills" / "develop" / "flow" / "build.md").exists())
             self.assertTrue((repo / "skills" / "check" / "modes" / "verify.md").exists())
+            self.assertTrue((repo / "skills" / "design" / "SKILL.md").exists())
             self.assertTrue(any(path.startswith("skills/") for path in created))
 
 
