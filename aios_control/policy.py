@@ -57,7 +57,9 @@ def assess_truth(snapshot: TruthSnapshot) -> str:
     layout_match = recorded_layout == snapshot.layout_signature
     if commit_match and layout_match:
         return "Fresh"
-    if layout_match and not commit_match:
+    if layout_match:
+        if snapshot.is_pure_sync:
+            return "Fresh"
         return "Slightly Stale"
     return "Stale"
 

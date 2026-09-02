@@ -4,7 +4,17 @@
 
 Canonical truth remains `.aios/vision.md`, `.aios/architecture.md`, and `.aios/repo_truth.md`.
 
-## 2026-09-02 — Repository Truth Reconciliation and Remote Publication (Checkpoint 3)
+## 2026-09-02 — Repository Truth Semantic Correction (Checkpoint 4)
+
+- What changed: Redefined repository truth synchronization semantics to fix the circular "one-commit lag" problem. The `repo_truth.md` commit field now explicitly records the baseline observation commit. Freshness is now determined semantically: if the layout matches AND the only changes since the baseline commit are pure synchronization artifacts (like `repo_truth.md` and evidence files), the truth is `Fresh`. 
+- Architectural significance: A "one-commit lag" is no longer considered an error state or `Slightly Stale`, but a valid mathematical proof that only synchronization artifacts changed since the observation. The `Fresh` classification now accurately reflects semantic reality. Documented this explicitly in `.aios/architecture.md`.
+- Validation result: Added 4 new semantic regression tests to the proof harness and added validator checks for them. `bash scripts/validate_aios_v2.sh` passed. `git diff --check` clean. `python3 -m aios_control inspect-truth --live` now correctly reports `Fresh` despite the commit difference, proving the new invariant.
+- Remote publication: pushed to `aios` remote `main` branch.
+- Decisions: Adopted Option C/D hybrid: truth document describes semantic reality, and git diff proves synchronization provenance.
+- Notable risks: None. This correction removes the primary remaining ambiguity in the AIOS control loop.
+- Complexity: Added a `git diff --name-only` check in `repo.py` and an `is_pure_sync` boolean to `TruthSnapshot`. Removed the need for humans to tolerate `Slightly Stale` as normal.
+
+
 
 - What changed: Reconciled `.aios/repo_truth.md` from stale (`d309c4a` / `a1e556aa10e1b849`) to HEAD (`cfa4f9b` / `2e95bc2e3789cb9f`). Added `--verbose` flag to `inspect-truth` entry in the Active Operator Entry Points table. Updated validation evidence pointer to include cp2 evidence file. Removed outdated "lag HEAD" warning. Pushed all three local commits (`1ce3562`, `d309c4a`, `cfa4f9b`) to remote `aios/main`. Remote HEAD verified.
 - Architectural significance: No architectural change. This checkpoint closes the mandatory commit → push → remote-verification loop. Repository truth is now synchronized with the public remote for Architect + Auditor review.

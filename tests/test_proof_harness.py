@@ -234,6 +234,54 @@ class ProofHarnessTest(unittest.TestCase):
             ).task.validation_requirements),
         )
 
+    def test_truth_semantics_pure_sync_is_fresh(self):
+        from aios_control.policy import assess_truth
+
+        snapshot = TruthSnapshot(
+            commit="new",
+            layout_signature="same",
+            recorded_commit="old",
+            recorded_layout_signature="same",
+            is_pure_sync=True,
+        )
+        self.assertEqual(assess_truth(snapshot), "Fresh")
+
+    def test_truth_semantics_reality_change_is_slightly_stale(self):
+        from aios_control.policy import assess_truth
+
+        snapshot = TruthSnapshot(
+            commit="new",
+            layout_signature="same",
+            recorded_commit="old",
+            recorded_layout_signature="same",
+            is_pure_sync=False,
+        )
+        self.assertEqual(assess_truth(snapshot), "Slightly Stale")
+
+    def test_truth_semantics_layout_mismatch_is_stale(self):
+        from aios_control.policy import assess_truth
+
+        snapshot = TruthSnapshot(
+            commit="new",
+            layout_signature="new-layout",
+            recorded_commit="old",
+            recorded_layout_signature="old-layout",
+            is_pure_sync=False,
+        )
+        self.assertEqual(assess_truth(snapshot), "Stale")
+
+    def test_truth_semantics_missing_artifacts_is_unknown(self):
+        from aios_control.policy import assess_truth
+
+        snapshot = TruthSnapshot(
+            commit="new",
+            layout_signature="same",
+            recorded_commit="old",
+            recorded_layout_signature="same",
+            vision_present=False,
+        )
+        self.assertEqual(assess_truth(snapshot), "Unknown")
+
     def test_slightly_stale_truth_does_not_block_low_risk(self):
         objective = _low_risk_doc("fresh-enough")
         truth = TruthSnapshot(

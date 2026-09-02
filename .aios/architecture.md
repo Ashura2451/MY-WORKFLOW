@@ -34,6 +34,16 @@ Other files may hold state, governance, contracts, evidence, prompts, decisions,
 
 Optional project context files such as `AGENTS.md`, build plans, progress trackers, library notes, UI tokens, UI rules, UI registries, and executor-specific pointers may guide execution. They are context, work state, evidence, or adapter metadata, not canonical truth.
 
+### Repository Truth Synchronization Semantics
+
+The observed repository reality is recorded in `.aios/repo_truth.md`. It tracks the structural layout signature and the baseline observation commit.
+
+- **Fresh**: The structural layout matches AND the only changes since the baseline observation commit are pure synchronization artifacts (like `repo_truth.md` itself, changelogs, and evidence files).
+- **Slightly Stale**: The layout matches, but reality files (code, architecture) have changed.
+- **Stale**: The structural layout no longer matches.
+
+A completed checkpoint is perfectly `Fresh` because updating the truth and evidence files does not alter the underlying semantic reality of the codebase. A "one-commit lag" is therefore not an error state, but the exact mechanism proving that only synchronization artifacts changed since the observation.
+
 ## Information Classes
 
 - Truth: authoritative business, architecture, and repository reality facts.

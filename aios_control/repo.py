@@ -20,6 +20,10 @@ def observe_repository(root: str | Path | None = None) -> TruthSnapshot:
     commit = _git_commit(repo)
     layout = _layout_signature(repo)
     recorded_commit, recorded_layout = _recorded_truth(repo / ".aios" / "repo_truth.md")
+    is_pure_sync = False
+    if recorded_commit and commit and recorded_commit != commit:
+        is_pure_sync = _is_pure_sync(repo, recorded_commit, commit)
+
     return TruthSnapshot(
         commit=commit,
         layout_signature=layout,
@@ -28,6 +32,7 @@ def observe_repository(root: str | Path | None = None) -> TruthSnapshot:
         vision_present=(repo / ".aios" / "vision.md").is_file(),
         architecture_present=(repo / ".aios" / "architecture.md").is_file(),
         repo_truth_present=(repo / ".aios" / "repo_truth.md").is_file(),
+        is_pure_sync=is_pure_sync,
     )
 
 
@@ -45,6 +50,34 @@ def _git_commit(repo: Path) -> str | None:
     if completed.returncode != 0:
         return None
     return completed.stdout.strip() or None
+
+
+def _is_pure_sync(repo: Path, recorded: str, current: str) -> bool:
+    try:
+        completed = subprocess.run(
+            ["git", "diff", "--name-only", recorded, current],
+            cwd=repo,
+            check=False,
+            capture_output=True,
+            text=True,
+        )
+    except OSError:
+        return False
+    if completed.returncode != 0:
+        return False
+
+    files = completed.stdout.strip().splitlines()
+    if not files:
+        return False
+
+    for f in files:
+        if (
+            f not in {".aios/repo_truth.md", "SYSTEM_CHANGELOG.md"}
+            and not f.startswith(".aios/evidence/")
+            and not f.startswith(".aios/state/")
+        ):
+            return False
+    return True
 
 
 def _layout_signature(repo: Path) -> str:

@@ -124,6 +124,7 @@ class TruthSnapshot:
     vision_present: bool = True
     architecture_present: bool = True
     repo_truth_present: bool = True
+    is_pure_sync: bool = False
 
 
 @dataclass

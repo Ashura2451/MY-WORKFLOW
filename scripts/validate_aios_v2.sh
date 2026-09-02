@@ -84,6 +84,8 @@ grep -q 'test_scenario_d_repeated_remediation_escalates_at_three' tests/test_pro
 grep -q 'test_scenario_e_stale_repository_truth' tests/test_proof_harness.py || fail "proof harness missing scenario E"
 grep -q 'test_scenario_f_architectural_drift' tests/test_proof_harness.py || fail "proof harness missing scenario F"
 grep -q 'test_scenario_g_risk_based_validation_depth' tests/test_proof_harness.py || fail "proof harness missing scenario G"
+grep -q 'test_truth_semantics_pure_sync_is_fresh' tests/test_proof_harness.py || fail "proof harness missing truth semantics (pure sync)"
+grep -q 'test_truth_semantics_reality_change_is_slightly_stale' tests/test_proof_harness.py || fail "proof harness missing truth semantics (reality change)"
 
 # Core control plane must not branch on vendor identity.
 if grep -RInE 'if[[:space:]]+(copilot|codex|claude|gemini|cursor)\b' aios_control; then
