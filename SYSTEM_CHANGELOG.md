@@ -33,3 +33,11 @@ Canonical truth remains `.aios/vision.md`, `.aios/architecture.md`, and `.aios/r
 - Validation result: Control-plane tests pass; real executor performed a code change in the consumer repo, consumer tests passed, AIOS audit outcome: PASS.
 - Remote publication: CP7-R1 artifact added to this repository.
 - Decisions: No changes to AIOS core; a small real executor adapter was added under `aios_control/executors/real_executor.py` for this proof.
+
+## 2026-09-02 — Init Command (my-workflow init)
+
+- What changed: Added a minimal initialization command `python3 -m aios_control init` which scaffolds a minimal `.aios/` governance structure (`vision.md`, `architecture.md`, `repo_truth.md`, `decisions/`, `evidence/`). It seeds `repo_truth.md` using the repository observation model when possible.
+- Architectural significance: Low — scaffolding only. Does not create canonical truth or make architectural decisions.
+- Validation result: Tests added for initialization behavior; proof run against a temporary consumer repository.
+- Remote publication: commit added to `aios/main`.
+- Decisions: No AIOS architectural decisions made by init.

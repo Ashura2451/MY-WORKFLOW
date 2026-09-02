@@ -17,6 +17,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="AIOS control plane")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("prove", help="run the deterministic proof harness")
+    sub.add_parser("init", help="initialize minimal .aios structure")
     inspect = sub.add_parser("inspect-truth", help="classify a truth snapshot")
     inspect.add_argument("--commit")
     inspect.add_argument("--recorded-commit")
@@ -32,6 +33,22 @@ def main(argv: list[str] | None = None) -> int:
         suite = unittest.defaultTestLoader.discover("tests", pattern="test_*.py")
         result = unittest.TextTestRunner(verbosity=2).run(suite)
         return 0 if result.wasSuccessful() else 1
+
+    if args.command == "init":
+        from .init import init_aios
+
+        created, skipped = init_aios()
+        print("MY-WORKFLOW initialized.\n")
+        if created:
+            print("Created:")
+            for c in created:
+                print("  ", c)
+        if skipped:
+            print("\nSkipped:")
+            for s in skipped:
+                print("  ", s)
+        print("\nNext:\n  Define project vision and architecture, then begin the first objective.")
+        return 0
 
     if args.command == "inspect-truth":
         from .contracts import TruthSnapshot
