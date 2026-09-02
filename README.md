@@ -1,19 +1,100 @@
-# AIOS — my-workflow
+# MY-WORKFLOW
 
-Initialize a consumer repository for the MY-WORKFLOW control plane:
+MY-WORKFLOW is a project-agnostic AI engineering workflow that combines AIOS governance, engineering capability routing, Agent Skills portability, and executor independence.
 
-Run:
+## What it solves
 
-```
+It gives an AI-assisted engineering loop a stable structure for turning an objective into a bounded task, deciding architecture only when needed, validating the result, documenting it, and synchronizing the repo without letting any one executor or skill become the authority over business truth.
+
+## How it differs from JSMastery
+
+JSMastery contributes useful workflow capabilities and the practical engineering phases: scope, audit, architect, develop, check, test, debug, document, and sync. MY-WORKFLOW keeps those ideas but adds AIOS governance, canonical truth enforcement, risk/autonomy gates, executor-neutral routing, and a clear separation between project context and authoritative architecture.
+
+In short:
+
+- JSMastery = engineering workflow capability reference
+- MY-WORKFLOW = governance + control + engineering workflow
+- Agent Skills = portable capability format
+- Executor = runtime implementation environment
+
+## Initialize a project
+
+Run from the repository root:
+
+```bash
 python3 -m aios_control init
 ```
 
-This creates a minimal `.aios/` governance structure containing:
+This creates the minimum consumer structure:
 
 - `.aios/vision.md`
 - `.aios/architecture.md`
 - `.aios/repo_truth.md`
-- `.aios/decisions/` (directory)
-- `.aios/evidence/` (directory)
+- `.aios/decisions/`
+- `.aios/evidence/`
+- `skills/` with the portable workflow package
 
-Run the command from your repository root. The command is idempotent and will preserve existing files under `.aios/`.
+The init command is idempotent, preserves existing files, and does not silently make architectural decisions.
+
+## Workflow
+
+The workflow is adaptive but conceptually follows:
+
+```text
+BUSINESS OBJECTIVE
+  -> AIOS GOVERNANCE
+  -> TRUTH ESTABLISHMENT
+  -> SCOPE
+  -> AUDIT / CONTEXT
+  -> ARCHITECT
+  -> DEVELOP
+  -> CHECK / VERIFY
+  -> TEST
+  -> CHECK / REVIEW
+  -> DOCUMENT
+  -> SYNC
+  -> AIOS AUDIT
+  -> PASS / REMEDIATE / ESCALATE
+  -> NEXT OBJECTIVE
+```
+
+`DEBUG` is routable whenever a defect or implementation failure is discovered.
+
+## Skills
+
+The portable skill directory is under `skills/` and contains real Agent Skills such as:
+
+- `scope`
+- `audit`
+- `architect`
+- `develop`
+- `check`
+- `test`
+- `debug`
+- `document`
+- `sync`
+- `aios-governance`
+- `aios-audit`
+- `aios-convergence`
+- `aios-handoff`
+- `aios-remediation`
+
+Each skill uses the Agent Skills format and progressive disclosure and is designed to be portable across supported executor environments.
+
+## Executor independence
+
+The workflow boundary stays provider-neutral. The control plane routes objective work through contracts, risk policy, and capability selection without hardcoding Copilot, Codex, Claude Code, Cursor, or Gemini. Adapters remain thin and optional.
+
+## Project context
+
+Useful repository context like `AGENTS.md`, build notes, coding standards, and work-state files are supported, but they are subordinate to the canonical truth artifacts. They help execution without becoming a second source of architecture or business truth.
+
+## Maintenance
+
+The canonical truth remains exactly:
+
+- `.aios/vision.md`
+- `.aios/architecture.md`
+- `.aios/repo_truth.md`
+
+Everything else is state, contracts, evidence, governance, executor metadata, or skill packaging.

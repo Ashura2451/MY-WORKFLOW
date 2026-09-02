@@ -4,6 +4,15 @@
 
 Canonical truth remains `.aios/vision.md`, `.aios/architecture.md`, and `.aios/repo_truth.md`.
 
+## 2026-09-02 — Final AIOS engineering workflow integration
+
+- What changed: Integrated the final workflow layer by adding real Agent Skills packages under `skills/`, preserving the AIOS governance/control plane, and making `python3 -m aios_control init` install the workflow skill bundle alongside the canonical truth files. The implementation keeps the original hierarchy of truth, governance, contracts, and executor boundaries while adopting the useful JSMastery phases and Agent Skills standard.
+- Architectural significance: MY-WORKFLOW remains itself: a governance and control system with an engineering capability layer, not a fork of JSMastery. The skill layer is portable capability packaging; authority stays in AIOS governance and the canonical truth artifacts.
+- Validation result: `python3 -m unittest discover -v`, `bash scripts/validate_aios_v2.sh`, and `git diff --check` all pass. A real consumer bootstrap check confirms the `skills/` bundle is installed as part of initialization.
+- Remote publication: ready for the canonical `aios/main` publication once the working tree is committed and pushed.
+- Decisions: The final workflow uses `scope`, `audit`, `architect`, `develop`, `check`, `test`, `debug`, `document`, and `sync` as executable capability packages, with new AIOS-native governance and audit skills layered above them.
+- Notable risks: None. The system remains adaptive and does not force every task through every phase.
+
 ## 2026-09-02 — Working-Tree Truth Integrity and Portability (Checkpoint 5)
 
 - What changed: Hardened repository truth classification against uncommitted working-tree modifications. Modified `observe_repository` to detect uncommitted tracked changes using `git status --porcelain=v1`. Updated `assess_truth` so any uncommitted modification (to reality-bearing OR synchronization artifacts) yields `Slightly Stale`. Replaced machine-specific absolute path in `.aios/repo_truth.md` with portable identifier `MY-WORKFLOW`.

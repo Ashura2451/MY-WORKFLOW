@@ -19,6 +19,7 @@ class TestInit(unittest.TestCase):
             self.assertTrue((repo / ".aios" / "repo_truth.md").is_file())
             self.assertTrue((repo / ".aios" / "decisions").is_dir())
             self.assertTrue((repo / ".aios" / "evidence").is_dir())
+            self.assertTrue((repo / "skills" / "scope" / "SKILL.md").is_file())
 
     def test_existing_files_preserved(self):
         with tempfile.TemporaryDirectory() as td:
