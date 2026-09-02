@@ -17,9 +17,17 @@ In short:
 - Agent Skills = portable capability format
 - Executor = runtime implementation environment
 
-## Initialize a project
+## Install and initialize a project
 
-Run from the repository root:
+Install MY-WORKFLOW as a tool, then run the CLI from the consumer project root:
+
+```bash
+python3 -m pip install my-workflow
+cd /path/to/your-project
+my-workflow init
+```
+
+The equivalent module entrypoint remains available:
 
 ```bash
 python3 -m aios_control init
@@ -81,7 +89,7 @@ The portable skill directory in this repository is under `skills/` and contains 
 - `aios-handoff`
 - `aios-remediation`
 
-Each skill uses the Agent Skills format and progressive disclosure and is designed to be portable across supported executor environments. Discovery depends on the consuming Agent Skills client: some clients can read a project `skills/` directory directly, while others require installation or symlinking into their configured skills directory. `python3 -m aios_control init` installs the bundled workflow skills into the consuming repository without assuming that every client auto-discovers that location.
+Each skill uses the Agent Skills format and progressive disclosure and is designed to be portable across supported executor environments. Discovery depends on the consuming Agent Skills client: some clients can read a project `skills/` directory directly, while others require installation or symlinking into their configured skills directory. `my-workflow init` installs the bundled workflow skills into the consuming repository without assuming that every client auto-discovers that location.
 
 ## Design workflow
 
