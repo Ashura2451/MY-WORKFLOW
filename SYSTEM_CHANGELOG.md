@@ -9,7 +9,7 @@ Canonical truth remains `.aios/vision.md`, `.aios/architecture.md`, and `.aios/r
 - What changed: Hardened repository truth classification against uncommitted working-tree modifications. Modified `observe_repository` to detect uncommitted tracked changes using `git status --porcelain=v1`. Updated `assess_truth` so any uncommitted modification (to reality-bearing OR synchronization artifacts) yields `Slightly Stale`. Replaced machine-specific absolute path in `.aios/repo_truth.md` with portable identifier `MY-WORKFLOW`.
 - Architectural significance: "Fresh" now guarantees the working tree is clean (no uncommitted tracked modifications) and any committed changes since the baseline observation are pure synchronization artifacts.
 - Validation result: Added 9 comprehensive Git-backed tests in `tests/test_proof_harness.py` simulating real working-tree states (Clean, Uncommitted Reality, Uncommitted Sync, Staged, Committed Sync, Committed Reality, Untracked Structural Change, Deleted Structural Change, Missing Truth). Validator updated to require these checks and enforce path portability.
-- Remote publication: pending commit and push from this checkpoint session.
+- Remote publication: implementation commit created; this entry is finalized by the synchronization commit and published to `aios/main`.
 - Decisions: Uncommitted modifications to synchronization artifacts are `Slightly Stale` rather than `Fresh` to force a strict distinction between an uncommitted working tree and a committed synchronization reconciliation.
 - Notable risks: None.
 - Complexity: Added a porcelain-status parser, explicit working-tree change markers, and `WorkingTreeTruthTest` coverage using Python `tempfile`.
