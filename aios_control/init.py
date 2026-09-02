@@ -102,21 +102,6 @@ def init_aios(root: Path | str | None = None, templates_root: Path | None = None
             created.append(str(destination_dir.relative_to(repo)))
             continue
 
-        # Fallback for partial installs or nonstandard bundles.
-        skill_file = destination_dir / "SKILL.md"
-        if skill_file.exists():
-            skipped.append(str(skill_file.relative_to(repo)))
-            continue
-        destination_dir.mkdir(parents=True, exist_ok=True)
-        default_skill = (
-            "---\n"
-            f"name: {skill_name}\n"
-            f"description: AIOS workflow capability for {skill_name}. Use when this capability is required for the current objective.\n"
-            "---\n\n"
-            f"# {skill_name}\n\n"
-            "This skill is part of the portable MY-WORKFLOW capability bundle.\n"
-        )
-        skill_file.write_text(default_skill, encoding="utf-8")
-        created.append(str(skill_file.relative_to(repo)))
+        raise FileNotFoundError(f"bundled workflow skill is missing: {source_dir}")
 
     return created, skipped

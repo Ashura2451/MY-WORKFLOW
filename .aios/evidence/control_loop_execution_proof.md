@@ -5,7 +5,7 @@
 ## Metadata
 
 - Task ID: `control-loop-execution-proof`
-- Repository: `/Users/blac_goody/Desktop/AIOS`
+- Repository: `MY-WORKFLOW repository root`
 - Implementation date: 2026-09-02
 - Executor: generic Executor (Cursor session); control plane remains vendor-agnostic
 - Branch: `main`

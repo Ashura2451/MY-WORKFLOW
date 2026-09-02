@@ -63,7 +63,7 @@ BUSINESS OBJECTIVE
 
 ## Skills
 
-The portable skill directory is under `skills/` and contains real Agent Skills such as:
+The portable skill directory in this repository is under `skills/` and contains real Agent Skills such as:
 
 - `scope`
 - `audit`
@@ -81,7 +81,7 @@ The portable skill directory is under `skills/` and contains real Agent Skills s
 - `aios-handoff`
 - `aios-remediation`
 
-Each skill uses the Agent Skills format and progressive disclosure and is designed to be portable across supported executor environments.
+Each skill uses the Agent Skills format and progressive disclosure and is designed to be portable across supported executor environments. Discovery depends on the consuming Agent Skills client: some clients can read a project `skills/` directory directly, while others require installation or symlinking into their configured skills directory. `python3 -m aios_control init` installs the bundled workflow skills into the consuming repository without assuming that every client auto-discovers that location.
 
 ## Design workflow
 

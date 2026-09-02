@@ -17,7 +17,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="AIOS control plane")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("prove", help="run the deterministic proof harness")
-    sub.add_parser("init", help="initialize minimal .aios structure")
+    sub.add_parser("init", help="initialize minimal .aios structure and bundled portable skills")
     inspect = sub.add_parser("inspect-truth", help="classify a truth snapshot")
     inspect.add_argument("--commit")
     inspect.add_argument("--recorded-commit")
@@ -47,7 +47,12 @@ def main(argv: list[str] | None = None) -> int:
             print("\nSkipped:")
             for s in skipped:
                 print("  ", s)
-        print("\nNext:\n  Define project vision and architecture, then begin the first objective.")
+        print(
+            "\nNext:\n"
+            "  Define project vision and architecture, then begin the first objective.\n"
+            "  Skills were installed under ./skills; point your Agent Skills client at that path or install them into its configured skills directory.\n"
+            "  Create DESIGN.md only when project UI context exists or material UI work requires it."
+        )
         return 0
 
     if args.command == "inspect-truth":

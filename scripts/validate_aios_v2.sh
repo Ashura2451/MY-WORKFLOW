@@ -105,6 +105,7 @@ if grep -RInE '\bif[[:space:]]+.*\b(github copilot|claude code)\b' aios_control;
 fi
 
 python3 -m unittest tests.test_proof_harness -v
+python3 scripts/validate_skill_references.py
 
 git diff --check
 

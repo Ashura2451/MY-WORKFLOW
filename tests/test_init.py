@@ -73,6 +73,13 @@ class TestInit(unittest.TestCase):
             self.assertTrue((repo / "skills" / "design" / "SKILL.md").exists())
             self.assertTrue(any(path.startswith("skills/") for path in created))
 
+    def test_init_does_not_create_generic_design_contract(self):
+        with tempfile.TemporaryDirectory() as td:
+            repo = Path(td) / "repo7"
+            repo.mkdir()
+            init_aios(root=repo)
+            self.assertFalse((repo / "DESIGN.md").exists())
+
 
 if __name__ == "__main__":
     unittest.main()

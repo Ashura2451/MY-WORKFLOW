@@ -3,7 +3,7 @@
 ## Metadata
 
 - Task ID: `repository-truth-synchronization-cp4`
-- Repository: `/Users/blac_goody/Desktop/AIOS`
+- Repository: `MY-WORKFLOW repository root`
 - Implementation Date: 2026-09-02
 - Executor: Generic Executor (Antigravity/Gemini session)
 - Branch: `main`

@@ -5,7 +5,7 @@
 ## Metadata
 
 - Task ID: `control-loop-execution-proof-cp2`
-- Repository: `/Users/blac_goody/Desktop/AIOS`
+- Repository: `MY-WORKFLOW repository root`
 - Implementation Date: 2026-09-02
 - Executor: Generic Executor (Antigravity/Gemini session); control plane remains vendor-agnostic.
 - Branch: `main`

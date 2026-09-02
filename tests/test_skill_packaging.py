@@ -1,4 +1,5 @@
 import re
+import subprocess
 import unittest
 from pathlib import Path
 
@@ -50,12 +51,16 @@ class TestSkillPackaging(unittest.TestCase):
             "debug": ["SKILL.md"],
             "document": ["SKILL.md", "templates/pr.md", "templates/changelog.md"],
             "sync": ["SKILL.md"],
-            "design": ["SKILL.md", "guides/research.md", "templates/design-template.md"],
+            "design": ["SKILL.md", "guides/research.md", "guides/review.md", "templates/design-template.md"],
         }
         for name, paths in required.items():
             base = Path(__file__).resolve().parents[1] / "skills" / name
             for relative in paths:
                 self.assertTrue((base / relative).exists(), f"missing workflow support file for {name}: {relative}")
+
+    def test_workflow_references_resolve(self):
+        root = Path(__file__).resolve().parents[1]
+        subprocess.run(["python3", "scripts/validate_skill_references.py"], cwd=root, check=True)
 
 
 if __name__ == "__main__":

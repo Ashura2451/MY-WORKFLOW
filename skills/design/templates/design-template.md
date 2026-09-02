@@ -2,15 +2,25 @@
 
 ## Summary
 
-Describe the product intent, target audience, and overall design character.
+Describe the product intent, product type, target users, platform, brand constraints, UX requirements, and overall design character.
 
 ## Design references
 
-List the sources used to establish direction. Include the project context if one exists.
+List the project evidence and external references used to establish direction. For each reference, record:
+
+- Reference
+- What was learned
+- What was adopted
+- What was rejected
+- Why it fits the product
 
 ## Visual direction
 
 Summarize the brand feel, tone, and product personality.
+
+## Layout and grid
+
+Describe page structure, grid behavior, alignment, composition, density, and navigation patterns.
 
 ## Color system
 
@@ -26,17 +36,25 @@ Summarize the brand feel, tone, and product personality.
 
 ## Layout and spacing
 
-- Grid and density rules
-- Spacing scale
-- Alignment and composition rules
+- Spacing scale and rhythm
+- Alignment, grouping, and composition rules
+- Density expectations by surface type
+
+## Radius, borders, and elevation
+
+Describe corner treatment, border usage, shadow/elevation rules, and surface layering.
 
 ## Components
 
-Describe recurring patterns such as cards, forms, tables, modals, nav, buttons, and empty states.
+Describe recurring patterns such as buttons, cards, forms, tables, modals, navigation, filters, search, command surfaces, empty states, loading states, and error states.
 
 ## Interaction and motion
 
 Document hover, focus, pressed, disabled, loading, error, and motion behavior.
+
+## Iconography and imagery
+
+Describe icon style, image treatment, illustration/photo guidance, and asset constraints.
 
 ## Responsive behavior
 
@@ -55,3 +73,4 @@ List concrete design rules that implementation must follow.
 - Keep token values in the project styling system
 - Use semantic tokens instead of hard-coded color decisions
 - Review runtime UI against this document before declaring completion
+- Use a browser, screenshot, simulator, preview, or runtime inspection when the environment supports it
