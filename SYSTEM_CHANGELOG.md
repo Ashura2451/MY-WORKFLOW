@@ -14,12 +14,10 @@ Canonical truth remains `.aios/vision.md`, `.aios/architecture.md`, and `.aios/r
 - Notable risks: None.
 - Complexity: Added a porcelain-status parser, explicit working-tree change markers, and `WorkingTreeTruthTest` coverage using Python `tempfile`.
 
-
-
-- What changed: Redefined repository truth synchronization semantics to fix the circular "one-commit lag" problem. The `repo_truth.md` commit field now explicitly records the baseline observation commit. Freshness is now determined semantically: if the layout matches AND the only changes since the baseline commit are pure synchronization artifacts (like `repo_truth.md` and evidence files), the truth is `Fresh`. 
+- What changed: Redefined repository truth synchronization semantics to fix the circular "one-commit lag" problem. The `repo_truth.md` commit field now explicitly records the baseline observation commit. Freshness is now determined semantically: if the layout matches AND the only changes since the baseline commit are pure synchronization artifacts (like `repo_truth.md` and evidence files), the truth is `Fresh`.
 - Architectural significance: A "one-commit lag" is no longer considered an error state or `Slightly Stale`, but a valid mathematical proof that only synchronization artifacts changed since the observation. The `Fresh` classification now accurately reflects semantic reality. Documented this explicitly in `.aios/architecture.md`.
 - Validation result: Added 4 new semantic regression tests to the proof harness and added validator
- 
+
 ## 2026-09-02 — CP6 Revalidation (Checkpoint 6, CP6-R1)
 
 - What changed: Revalidation checkpoint executed against a fresh consumer repository demonstrating a genuine architecture gate, recorded decision, resumed execution, validation, and audit evidence. Added CP6-R1 report describing remote identity verification and consumer proof artifacts.
@@ -27,3 +25,11 @@ Canonical truth remains `.aios/vision.md`, `.aios/architecture.md`, and `.aios/r
 - Validation result: Control-plane unit tests pass; consumer proof harness executed (consumer-local evidence saved separately).
 - Remote publication: CP6-R1 artifact created and committed to this repository.
 - Decisions: No change to AIOS architecture; consumer recorded an explicit decision in its `.aios/decisions`.
+
+## 2026-09-02 — CP7 Real Executor Proof (Checkpoint 7, CP7-R1)
+
+- What changed: Performed a live executor proof against an external consumer repository demonstrating AIOS governance with a real coding executor. Added CP7-R1 evidence describing the flow, executor, and artifacts.
+- Architectural significance: Validated that AIOS can issue a real Task Contract to a real executor which performs source edits, runs consumer tests, and produces a verifiable Result Contract and audit.
+- Validation result: Control-plane tests pass; real executor performed a code change in the consumer repo, consumer tests passed, AIOS audit outcome: PASS.
+- Remote publication: CP7-R1 artifact added to this repository.
+- Decisions: No changes to AIOS core; a small real executor adapter was added under `aios_control/executors/real_executor.py` for this proof.
