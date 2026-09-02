@@ -86,6 +86,15 @@ grep -q 'test_scenario_f_architectural_drift' tests/test_proof_harness.py || fai
 grep -q 'test_scenario_g_risk_based_validation_depth' tests/test_proof_harness.py || fail "proof harness missing scenario G"
 grep -q 'test_truth_semantics_pure_sync_is_fresh' tests/test_proof_harness.py || fail "proof harness missing truth semantics (pure sync)"
 grep -q 'test_truth_semantics_reality_change_is_slightly_stale' tests/test_proof_harness.py || fail "proof harness missing truth semantics (reality change)"
+grep -q 'has_uncommitted_sync_changes' aios_control/contracts.py || fail "truth snapshot missing sync working-tree marker"
+grep -q 'has_uncommitted_reality_changes' aios_control/contracts.py || fail "truth snapshot missing reality working-tree marker"
+grep -q 'has_uncommitted_structural_changes' aios_control/contracts.py || fail "truth snapshot missing structural working-tree marker"
+grep -q 'test_state_b_uncommitted_reality_change' tests/test_proof_harness.py || fail "proof harness missing working tree test"
+grep -q 'test_state_c2_staged_reality_change' tests/test_proof_harness.py || fail "proof harness missing staged working-tree test"
+grep -q 'test_state_f2_deleted_file_structural_change' tests/test_proof_harness.py || fail "proof harness missing deleted-file structural test"
+grep -q 'test_state_d_committed_sync_reconciliation' tests/test_proof_harness.py || fail "proof harness missing committed sync reconciliation test"
+grep -q 'test_state_e_committed_reality_change' tests/test_proof_harness.py || fail "proof harness missing committed reality change test"
+grep -qE '(/Users/|/home/|/workspace/)' .aios/repo_truth.md && fail "repo_truth.md must not contain machine-specific absolute paths"
 
 # Core control plane must not branch on vendor identity.
 if grep -RInE 'if[[:space:]]+(copilot|codex|claude|gemini|cursor)\b' aios_control; then

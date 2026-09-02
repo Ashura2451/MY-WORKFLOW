@@ -60,6 +60,11 @@ def main(argv: list[str] | None = None) -> int:
                 "vision_present": snapshot.vision_present,
                 "architecture_present": snapshot.architecture_present,
                 "repo_truth_present": snapshot.repo_truth_present,
+                "is_pure_sync": snapshot.is_pure_sync,
+                "has_uncommitted_changes": snapshot.has_uncommitted_changes,
+                "has_uncommitted_sync_changes": snapshot.has_uncommitted_sync_changes,
+                "has_uncommitted_reality_changes": snapshot.has_uncommitted_reality_changes,
+                "has_uncommitted_structural_changes": snapshot.has_uncommitted_structural_changes,
             }
             print(json.dumps(detail, indent=2))
         else:

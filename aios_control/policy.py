@@ -53,15 +53,24 @@ def assess_truth(snapshot: TruthSnapshot) -> str:
         return "Unknown"
     commit_match = _commit_match(recorded_commit, snapshot.commit)
     if recorded_layout is None:
+        if snapshot.has_uncommitted_changes:
+            return "Slightly Stale"
         return "Fresh" if commit_match else "Slightly Stale"
+
     layout_match = recorded_layout == snapshot.layout_signature
-    if commit_match and layout_match:
-        return "Fresh"
-    if layout_match:
-        if snapshot.is_pure_sync:
-            return "Fresh"
+    if not layout_match:
+        return "Stale"
+
+    if snapshot.has_uncommitted_changes:
         return "Slightly Stale"
-    return "Stale"
+
+    if commit_match:
+        return "Fresh"
+
+    if snapshot.is_pure_sync:
+        return "Fresh"
+
+    return "Slightly Stale"
 
 
 def classify(objective: Objective) -> str:

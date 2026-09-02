@@ -125,6 +125,10 @@ class TruthSnapshot:
     architecture_present: bool = True
     repo_truth_present: bool = True
     is_pure_sync: bool = False
+    has_uncommitted_changes: bool = False
+    has_uncommitted_sync_changes: bool = False
+    has_uncommitted_reality_changes: bool = False
+    has_uncommitted_structural_changes: bool = False
 
 
 @dataclass

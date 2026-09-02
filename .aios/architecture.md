@@ -36,11 +36,13 @@ Optional project context files such as `AGENTS.md`, build plans, progress tracke
 
 ### Repository Truth Synchronization Semantics
 
-The observed repository reality is recorded in `.aios/repo_truth.md`. It tracks the structural layout signature and the baseline observation commit.
+The observed repository reality is recorded in `.aios/repo_truth.md`. It tracks the structural layout signature and the baseline observation commit. It uses a portable repository identifier (e.g., `MY-WORKFLOW`) rather than a machine-specific absolute path to remain valid across environments.
 
-- **Fresh**: The structural layout matches AND the only changes since the baseline observation commit are pure synchronization artifacts (like `repo_truth.md` itself, changelogs, and evidence files).
-- **Slightly Stale**: The layout matches, but reality files (code, architecture) have changed.
-- **Stale**: The structural layout no longer matches.
+Truth freshness incorporates both committed changes and uncommitted working-tree state:
+
+- **Fresh**: The structural layout matches, the working tree has no uncommitted changes affecting repository truth, and any committed changes since the baseline observation are authorized synchronization artifacts (`.aios/repo_truth.md`, `SYSTEM_CHANGELOG.md`, `.aios/evidence/`, and `.aios/state/`).
+- **Slightly Stale**: The layout matches, but reality-bearing files have been modified since the baseline commit, or tracked synchronization/reality files are modified or staged in the working tree. An uncommitted synchronization-only edit is still not `Fresh`; it becomes `Fresh` only after an authorized synchronization commit.
+- **Stale**: The structural layout no longer matches (e.g., untracked repository files or deleted files).
 
 A completed checkpoint is perfectly `Fresh` because updating the truth and evidence files does not alter the underlying semantic reality of the codebase. A "one-commit lag" is therefore not an error state, but the exact mechanism proving that only synchronization artifacts changed since the observation.
 

@@ -12,7 +12,9 @@ from pathlib import Path
 
 from .contracts import TruthSnapshot
 
-IGNORE_DIR_NAMES = {".git", ".history", "__pycache__", ".pytest_cache"}
+IGNORE_DIR_NAMES = {".git", ".history", "__pycache__", ".pytest_cache", ".idea"}
+SYNC_ARTIFACT_FILES = {".aios/repo_truth.md", "SYSTEM_CHANGELOG.md"}
+SYNC_ARTIFACT_DIRS = (".aios/evidence/", ".aios/state/")
 
 
 def observe_repository(root: str | Path | None = None) -> TruthSnapshot:
@@ -24,6 +26,8 @@ def observe_repository(root: str | Path | None = None) -> TruthSnapshot:
     if recorded_commit and commit and recorded_commit != commit:
         is_pure_sync = _is_pure_sync(repo, recorded_commit, commit)
 
+    working_tree = _working_tree_status(repo)
+
     return TruthSnapshot(
         commit=commit,
         layout_signature=layout,
@@ -33,6 +37,10 @@ def observe_repository(root: str | Path | None = None) -> TruthSnapshot:
         architecture_present=(repo / ".aios" / "architecture.md").is_file(),
         repo_truth_present=(repo / ".aios" / "repo_truth.md").is_file(),
         is_pure_sync=is_pure_sync,
+        has_uncommitted_changes=working_tree.has_changes,
+        has_uncommitted_sync_changes=working_tree.has_sync_changes,
+        has_uncommitted_reality_changes=working_tree.has_reality_changes,
+        has_uncommitted_structural_changes=working_tree.has_structural_changes,
     )
 
 
@@ -71,13 +79,63 @@ def _is_pure_sync(repo: Path, recorded: str, current: str) -> bool:
         return False
 
     for f in files:
-        if (
-            f not in {".aios/repo_truth.md", "SYSTEM_CHANGELOG.md"}
-            and not f.startswith(".aios/evidence/")
-            and not f.startswith(".aios/state/")
-        ):
+        if not _is_sync_artifact(f):
             return False
     return True
+
+
+class _WorkingTreeStatus:
+    def __init__(self) -> None:
+        self.has_changes = False
+        self.has_sync_changes = False
+        self.has_reality_changes = False
+        self.has_structural_changes = False
+
+
+def _working_tree_status(repo: Path) -> _WorkingTreeStatus:
+    status = _WorkingTreeStatus()
+    try:
+        completed = subprocess.run(
+            ["git", "status", "--porcelain=v1", "--untracked-files=all"],
+            cwd=repo,
+            check=False,
+            capture_output=True,
+            text=True,
+        )
+    except OSError:
+        return status
+    if completed.returncode != 0:
+        return status
+
+    for line in completed.stdout.splitlines():
+        if not line:
+            continue
+        code = line[:2]
+        path = line[3:]
+        if " -> " in path:
+            path = path.split(" -> ", 1)[1]
+        path = path.replace("\\", "/")
+        if _is_ignored_local_path(path):
+            continue
+
+        status.has_changes = True
+        if code == "??" or "D" in code:
+            status.has_structural_changes = True
+        elif _is_sync_artifact(path):
+            status.has_sync_changes = True
+        else:
+            status.has_reality_changes = True
+    return status
+
+
+def _is_sync_artifact(path: str) -> bool:
+    normalized = path.replace("\\", "/")
+    return normalized in SYNC_ARTIFACT_FILES or normalized.startswith(SYNC_ARTIFACT_DIRS)
+
+
+def _is_ignored_local_path(path: str) -> bool:
+    normalized = path.replace("\\", "/")
+    return normalized == ".idea" or normalized.startswith(".idea/")
 
 
 def _layout_signature(repo: Path) -> str:

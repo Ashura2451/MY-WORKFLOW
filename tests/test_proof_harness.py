@@ -2,13 +2,17 @@
 
 from __future__ import annotations
 
+import subprocess
+import tempfile
 import unittest
+from pathlib import Path
 
 from aios_control.audit import expected_validation_depth
 from aios_control.contracts import Objective, TruthSnapshot
 from aios_control.executor import ReferenceExecutor, successful_result
 from aios_control.loop import MAX_REMEDIATION_ATTEMPTS, fresh_truth, run_control_loop
-from aios_control.policy import assess_risk, route_capabilities, validation_for_risk
+from aios_control.policy import assess_risk, assess_truth, route_capabilities, validation_for_risk
+from aios_control.repo import observe_repository
 
 
 def _low_risk_doc(task_id: str = "A") -> Objective:
@@ -313,6 +317,119 @@ class ProofHarnessTest(unittest.TestCase):
         self.assertEqual(executor.status(handle), "started")
         executor.cancel(handle)
         self.assertEqual(executor.status(handle), "cancelled")
+
+
+class WorkingTreeTruthTest(unittest.TestCase):
+    def setUp(self):
+        self.temp_dir = tempfile.TemporaryDirectory()
+        self.repo = Path(self.temp_dir.name)
+        subprocess.run(["git", "init"], cwd=self.repo, check=True, capture_output=True)
+        subprocess.run(["git", "config", "user.name", "Test"], cwd=self.repo, check=True, capture_output=True)
+        subprocess.run(["git", "config", "user.email", "test@test.com"], cwd=self.repo, check=True, capture_output=True)
+
+        (self.repo / ".aios").mkdir()
+        (self.repo / ".aios" / "evidence").mkdir()
+        (self.repo / ".aios" / "state").mkdir()
+        (self.repo / ".aios" / "vision.md").write_text("vision\n", encoding="utf-8")
+        (self.repo / ".aios" / "architecture.md").write_text("arch\n", encoding="utf-8")
+        (self.repo / ".aios" / "repo_truth.md").write_text("truth\n", encoding="utf-8")
+        (self.repo / "reality.py").write_text("reality\n", encoding="utf-8")
+        (self.repo / "SYSTEM_CHANGELOG.md").write_text("changelog\n", encoding="utf-8")
+
+        subprocess.run(["git", "add", "."], cwd=self.repo, check=True, capture_output=True)
+        subprocess.run(["git", "commit", "-m", "init"], cwd=self.repo, check=True, capture_output=True)
+
+    def tearDown(self):
+        self.temp_dir.cleanup()
+
+    def _setup_baseline(self):
+        baseline_commit = self._git(["rev-parse", "--short", "HEAD"])
+        snapshot = observe_repository(self.repo)
+        truth_content = (
+            "- Repository: MY-WORKFLOW-test\n"
+            f"- Commit: `{baseline_commit}`\n"
+            f"- Layout signature: `{snapshot.layout_signature}`\n"
+        )
+        (self.repo / ".aios" / "repo_truth.md").write_text(
+            truth_content,
+            encoding="utf-8",
+        )
+        subprocess.run(["git", "add", ".aios/repo_truth.md"], cwd=self.repo, check=True, capture_output=True)
+        subprocess.run(["git", "commit", "-m", "sync truth"], cwd=self.repo, check=True, capture_output=True)
+
+    def _git(self, args: list[str]) -> str:
+        completed = subprocess.run(
+            ["git", *args],
+            cwd=self.repo,
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        return completed.stdout.strip()
+
+    def test_state_a_clean_baseline(self):
+        self._setup_baseline()
+        snapshot = observe_repository(self.repo)
+        self.assertEqual(assess_truth(snapshot), "Fresh")
+
+    def test_state_b_uncommitted_reality_change(self):
+        self._setup_baseline()
+        (self.repo / "reality.py").write_text("modified\n", encoding="utf-8")
+        snapshot = observe_repository(self.repo)
+        self.assertTrue(snapshot.has_uncommitted_reality_changes)
+        self.assertEqual(assess_truth(snapshot), "Slightly Stale")
+
+    def test_state_c_uncommitted_sync_change(self):
+        self._setup_baseline()
+        (self.repo / "SYSTEM_CHANGELOG.md").write_text("updated log\n", encoding="utf-8")
+        snapshot = observe_repository(self.repo)
+        self.assertTrue(snapshot.has_uncommitted_sync_changes)
+        self.assertFalse(snapshot.has_uncommitted_reality_changes)
+        self.assertEqual(assess_truth(snapshot), "Slightly Stale")
+
+    def test_state_c2_staged_reality_change(self):
+        self._setup_baseline()
+        (self.repo / "reality.py").write_text("modified\n", encoding="utf-8")
+        subprocess.run(["git", "add", "reality.py"], cwd=self.repo, check=True, capture_output=True)
+        snapshot = observe_repository(self.repo)
+        self.assertTrue(snapshot.has_uncommitted_reality_changes)
+        self.assertEqual(assess_truth(snapshot), "Slightly Stale")
+
+    def test_state_d_committed_sync_reconciliation(self):
+        self._setup_baseline()
+        (self.repo / "SYSTEM_CHANGELOG.md").write_text("another update\n", encoding="utf-8")
+        subprocess.run(["git", "add", "SYSTEM_CHANGELOG.md"], cwd=self.repo, check=True, capture_output=True)
+        subprocess.run(["git", "commit", "-m", "another sync"], cwd=self.repo, check=True, capture_output=True)
+        snapshot = observe_repository(self.repo)
+        self.assertEqual(assess_truth(snapshot), "Fresh")
+
+    def test_state_e_committed_reality_change(self):
+        self._setup_baseline()
+        (self.repo / "reality.py").write_text("modified\n", encoding="utf-8")
+        subprocess.run(["git", "add", "reality.py"], cwd=self.repo, check=True, capture_output=True)
+        subprocess.run(["git", "commit", "-m", "modify reality"], cwd=self.repo, check=True, capture_output=True)
+        snapshot = observe_repository(self.repo)
+        self.assertEqual(assess_truth(snapshot), "Slightly Stale")
+
+    def test_state_f_structural_change(self):
+        self._setup_baseline()
+        (self.repo / "new_file.py").write_text("new\n", encoding="utf-8")
+        snapshot = observe_repository(self.repo)
+        self.assertTrue(snapshot.has_uncommitted_structural_changes)
+        self.assertEqual(assess_truth(snapshot), "Stale")
+
+    def test_state_f2_deleted_file_structural_change(self):
+        self._setup_baseline()
+        (self.repo / "reality.py").unlink()
+        snapshot = observe_repository(self.repo)
+        self.assertTrue(snapshot.has_uncommitted_structural_changes)
+        self.assertEqual(assess_truth(snapshot), "Stale")
+
+    def test_state_g_missing_truth(self):
+        self._setup_baseline()
+        (self.repo / ".aios" / "repo_truth.md").unlink()
+        snapshot = observe_repository(self.repo)
+        self.assertEqual(assess_truth(snapshot), "Unknown")
 
 
 if __name__ == "__main__":
