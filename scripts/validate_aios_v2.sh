@@ -35,12 +35,14 @@ for file in \
   .aios/capabilities/agent_skills_compatibility.md \
   .aios/evidence/upstream_jsm_inspection.md \
   .aios/executors/adapters.md \
+  aios_control/__init__.py \
   aios_control/loop.py \
   aios_control/policy.py \
   aios_control/audit.py \
   aios_control/executor.py \
   aios_control/contracts.py \
   aios_control/repo.py \
+  tests/__init__.py \
   tests/test_proof_harness.py
 do
   [ -f "$file" ] || fail "missing v2 support artifact: $file"
@@ -74,6 +76,7 @@ grep -q 'def start' aios_control/executor.py || fail "adapter missing start"
 grep -q 'def status' aios_control/executor.py || fail "adapter missing status"
 grep -q 'def result' aios_control/executor.py || fail "adapter missing result"
 grep -q 'def cancel' aios_control/executor.py || fail "adapter missing cancel"
+grep -q 'observe_repository' aios_control/__init__.py || fail "__init__.py must export observe_repository"
 grep -q 'test_scenario_a_normal_low_risk_pass' tests/test_proof_harness.py || fail "proof harness missing scenario A"
 grep -q 'test_scenario_b_architecture_decision_required' tests/test_proof_harness.py || fail "proof harness missing scenario B"
 grep -q 'test_scenario_c_validation_failure_remediates' tests/test_proof_harness.py || fail "proof harness missing scenario C"

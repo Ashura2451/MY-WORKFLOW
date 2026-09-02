@@ -23,6 +23,7 @@ def main(argv: list[str] | None = None) -> int:
     inspect.add_argument("--layout")
     inspect.add_argument("--recorded-layout")
     inspect.add_argument("--live", action="store_true", help="observe the current repository")
+    inspect.add_argument("--verbose", action="store_true", help="show full snapshot details")
     demo = sub.add_parser("demo", help="run a local low-risk reference loop")
     demo.add_argument("--objective", default="Update a documentation note")
     args = parser.parse_args(argv)
@@ -48,7 +49,21 @@ def main(argv: list[str] | None = None) -> int:
                 recorded_commit=args.recorded_commit,
                 recorded_layout_signature=args.recorded_layout,
             )
-        print(assess_truth(snapshot))
+        status = assess_truth(snapshot)
+        if getattr(args, "verbose", False):
+            detail = {
+                "status": status,
+                "observed_commit": snapshot.commit,
+                "recorded_commit": snapshot.recorded_commit,
+                "observed_layout": snapshot.layout_signature,
+                "recorded_layout": snapshot.recorded_layout_signature,
+                "vision_present": snapshot.vision_present,
+                "architecture_present": snapshot.architecture_present,
+                "repo_truth_present": snapshot.repo_truth_present,
+            }
+            print(json.dumps(detail, indent=2))
+        else:
+            print(status)
         return 0
 
     objective = Objective(

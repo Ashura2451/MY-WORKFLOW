@@ -5,12 +5,12 @@
 ## Snapshot Metadata
 
 - Repository: `/Users/blac_goody/Desktop/AIOS`
-- Commit: `36c2c1f`
-- Layout signature: `8a454bf0d3e683b4`
+- Commit: `d309c4a`
+- Layout signature: `a1e556aa10e1b849`
 - Inspection Date: 2026-09-02
 - Inspector: Executor (repository inspector role)
 - Inspection Scope: top-level files, `.aios/`, `aios_control/`, `tests/`, `scripts/`, templates, git state/history, validation tooling.
-- Confidence Summary: High for current repository structure and executable control-plane presence.
+- Confidence Summary: High for current repository structure and executable control-plane presence. `python3 -m aios_control inspect-truth --live` reports `Fresh` at HEAD `d309c4a`.
 
 ## Repository Shape
 
@@ -84,8 +84,9 @@
 ## Highest-Leverage Opportunities
 
 - Exercise the control plane on a real consuming-repository objective before adding skills or vendor adapters.
-- Refresh `.aios/repo_truth.md` after the checkpoint commit (commit metadata will lag HEAD).
+- After the next commit this snapshot's commit field will lag HEAD; a follow-up refresh is expected.
 
 ## Unknowns
 
 - Whether future users want Agent Skills directories or the catalog plus control-plane routing as the primary capability representation.
+- Whether a consuming product repository will prefer inline Task Contract JSON or Markdown prompt rendering as the primary executor interface.

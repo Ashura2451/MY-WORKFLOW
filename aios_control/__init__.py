@@ -5,5 +5,6 @@ Operational mechanism, not canonical truth. Canonical truth remains:
 """
 
 from .loop import MAX_REMEDIATION_ATTEMPTS, run_control_loop
+from .repo import observe_repository
 
-__all__ = ["MAX_REMEDIATION_ATTEMPTS", "run_control_loop"]
+__all__ = ["MAX_REMEDIATION_ATTEMPTS", "observe_repository", "run_control_loop"]
