@@ -62,6 +62,16 @@ class TestInit(unittest.TestCase):
             created2, skipped2 = init_aios(root=repo)
             self.assertEqual(created2, [])
 
+    def test_init_installs_real_bundled_workflow_skills(self):
+        with tempfile.TemporaryDirectory() as td:
+            repo = Path(td) / "repo6"
+            repo.mkdir()
+            created, skipped = init_aios(root=repo)
+            self.assertTrue((repo / "skills" / "scope" / "modes" / "plan.md").exists())
+            self.assertTrue((repo / "skills" / "develop" / "flow" / "build.md").exists())
+            self.assertTrue((repo / "skills" / "check" / "modes" / "verify.md").exists())
+            self.assertTrue(any(path.startswith("skills/") for path in created))
+
 
 if __name__ == "__main__":
     unittest.main()

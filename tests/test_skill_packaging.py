@@ -38,6 +38,23 @@ class TestSkillPackaging(unittest.TestCase):
             self.assertIn("name: " + name, frontmatter)
             self.assertIn("description:", frontmatter)
 
+    def test_workflow_skills_have_supporting_files(self):
+        required = {
+            "scope": ["SKILL.md", "modes/plan.md", "scope-template.md"],
+            "audit": ["SKILL.md", "modes/greenfield.md", "patterns/clean-architecture.md"],
+            "architect": ["SKILL.md", "agent-modes/feature.md", "spec-template.md"],
+            "develop": ["SKILL.md", "flow/build.md", "ui-guide.md"],
+            "check": ["SKILL.md", "modes/verify.md", "review-guide.md"],
+            "test": ["SKILL.md", "modes/setup.md", "writing-guide.md"],
+            "debug": ["SKILL.md"],
+            "document": ["SKILL.md", "templates/pr.md", "templates/changelog.md"],
+            "sync": ["SKILL.md"],
+        }
+        for name, paths in required.items():
+            base = Path(__file__).resolve().parents[1] / "skills" / name
+            for relative in paths:
+                self.assertTrue((base / relative).exists(), f"missing workflow support file for {name}: {relative}")
+
 
 if __name__ == "__main__":
     unittest.main()

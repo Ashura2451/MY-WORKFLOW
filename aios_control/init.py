@@ -24,8 +24,13 @@ CORE_SKILLS = (
 )
 
 
+def _bundle_skill_root() -> Path:
+    """Return the local repository root that ships the real bundled skills."""
+    return Path(__file__).resolve().parents[1] / "skills"
+
+
 def init_aios(root: Path | str | None = None, templates_root: Path | None = None) -> Tuple[list[str], list[str]]:
-    """Initialize minimal .aios structure and the portable skill bundle in a repository.
+    """Initialize minimal .aios structure and the real portable skill bundle in a repository.
 
     Returns a tuple (created, skipped) listing created and skipped paths.
     """
@@ -84,13 +89,24 @@ def init_aios(root: Path | str | None = None, templates_root: Path | None = None
     else:
         skipped.append("skills")
 
+    bundled_skill_root = _bundle_skill_root()
     for skill_name in CORE_SKILLS:
-        skill_dir = skills_root / skill_name
-        skill_file = skill_dir / "SKILL.md"
+        source_dir = bundled_skill_root / skill_name
+        destination_dir = skills_root / skill_name
+        if source_dir.is_dir():
+            if destination_dir.exists():
+                skipped.append(str(destination_dir.relative_to(repo)))
+                continue
+            shutil.copytree(source_dir, destination_dir)
+            created.append(str(destination_dir.relative_to(repo)))
+            continue
+
+        # Fallback for partial installs or nonstandard bundles.
+        skill_file = destination_dir / "SKILL.md"
         if skill_file.exists():
             skipped.append(str(skill_file.relative_to(repo)))
             continue
-        skill_dir.mkdir(parents=True, exist_ok=True)
+        destination_dir.mkdir(parents=True, exist_ok=True)
         default_skill = (
             "---\n"
             f"name: {skill_name}\n"
