@@ -1,0 +1,271 @@
+"""Deterministic proof harness for the AIOS control loop."""
+
+from __future__ import annotations
+
+import unittest
+
+from aios_control.audit import expected_validation_depth
+from aios_control.contracts import Objective, TruthSnapshot
+from aios_control.executor import ReferenceExecutor, successful_result
+from aios_control.loop import MAX_REMEDIATION_ATTEMPTS, fresh_truth, run_control_loop
+from aios_control.policy import assess_risk, route_capabilities, validation_for_risk
+
+
+def _low_risk_doc(task_id: str = "A") -> Objective:
+    return Objective(
+        id=task_id,
+        statement="Update a documentation note",
+        kind="documentation",
+        rationale="Keep operator notes accurate",
+        expected_outcome="Note updated and checked",
+        included_scope=["docs/note.md"],
+        excluded_scope=[".aios/architecture.md"],
+        functional_acceptance_criteria=["note exists"],
+        impact="low",
+        blast_radius="isolated",
+        uncertainty="low",
+        irreversibility="reversible",
+        architectural_decision_state="Decided",
+        load_bearing=False,
+    )
+
+
+class ProofHarnessTest(unittest.TestCase):
+    def test_scenario_a_normal_low_risk_pass(self):
+        objective = _low_risk_doc("A")
+        executor = ReferenceExecutor(
+            [
+                successful_result(
+                    "A",
+                    files_changed=["docs/note.md"],
+                    validation_commands=["check: scripts/validate_aios_v2.sh"],
+                )
+            ]
+        )
+        outcome = run_control_loop(objective, fresh_truth(), executor)
+        self.assertEqual(outcome.status, "COMPLETE")
+        self.assertEqual(outcome.audit_outcome, "PASS")
+        self.assertEqual(outcome.attempts, 1)
+        self.assertIsNotNone(outcome.task)
+        self.assertEqual(outcome.task.risk, "Low")
+        self.assertIn(outcome.task.autonomy_level, {"A2", "A3"})
+        self.assertEqual(outcome.task.validation_requirements, ["check"])
+        self.assertTrue(any(stage.name == "Synchronization" for stage in outcome.stages))
+        self.assertEqual(len(executor.started_tasks), 1)
+
+    def test_scenario_b_architecture_decision_required(self):
+        objective = Objective(
+            id="B",
+            statement="Introduce a new persistence boundary",
+            kind="implementation",
+            load_bearing=True,
+            architectural_decision_state="Unknown",
+            impact="high",
+            blast_radius="wide",
+            uncertainty="high",
+            irreversibility="reversible",
+            included_scope=["aios_control/store.py"],
+        )
+        executor = ReferenceExecutor(
+            [successful_result("B", ["aios_control/store.py"], ["check", "test", "verify", "review"])]
+        )
+        outcome = run_control_loop(objective, fresh_truth(), executor)
+        self.assertEqual(outcome.status, "BLOCKED")
+        self.assertEqual(outcome.gate, "architecture-required")
+        self.assertIn("ROUTE TO ARCHITECTURE", outcome.message)
+        self.assertEqual(executor.started_tasks, [])
+        self.assertIsNotNone(outcome.task)
+        self.assertIn("architect", outcome.task.required_capabilities)
+
+    def test_scenario_c_validation_failure_remediates(self):
+        objective = _low_risk_doc("C")
+        executor = ReferenceExecutor(
+            [
+                successful_result(
+                    "C",
+                    files_changed=["docs/note.md"],
+                    validation_commands=["check: scripts/validate_aios_v2.sh"],
+                    validation_passed=False,
+                    failures=["check failed"],
+                ),
+                successful_result(
+                    "C",
+                    files_changed=["docs/note.md"],
+                    validation_commands=["check: scripts/validate_aios_v2.sh"],
+                ),
+            ]
+        )
+        outcome = run_control_loop(objective, fresh_truth(), executor)
+        self.assertEqual(outcome.status, "COMPLETE")
+        self.assertEqual(outcome.audit_outcome, "PASS")
+        self.assertEqual(outcome.attempts, 2)
+        remediations = [stage for stage in outcome.stages if stage.name == "Remediation"]
+        self.assertEqual(len(remediations), 1)
+        self.assertEqual(len(executor.started_tasks), 2)
+
+    def test_scenario_d_repeated_remediation_escalates_at_three(self):
+        self.assertEqual(MAX_REMEDIATION_ATTEMPTS, 3)
+        objective = _low_risk_doc("D")
+        failed = successful_result(
+            "D",
+            files_changed=["docs/note.md"],
+            validation_commands=["check: scripts/validate_aios_v2.sh"],
+            validation_passed=False,
+            failures=["check failed"],
+        )
+        executor = ReferenceExecutor([failed, failed, failed, failed])
+        outcome = run_control_loop(objective, fresh_truth(), executor)
+        self.assertEqual(outcome.status, "ESCALATED")
+        self.assertEqual(outcome.audit_outcome, "ESCALATE")
+        self.assertEqual(outcome.attempts, 3)
+        self.assertEqual(len(executor.started_tasks), 3)
+        self.assertIn("budget exhausted", outcome.message)
+        self.assertTrue(any(stage.name == "Escalation" for stage in outcome.stages))
+
+    def test_scenario_e_stale_repository_truth(self):
+        objective = _low_risk_doc("E")
+        truth = TruthSnapshot(
+            commit="observed-2",
+            layout_signature="layout-changed",
+            recorded_commit="recorded-1",
+            recorded_layout_signature="layout-original",
+        )
+        executor = ReferenceExecutor(
+            [successful_result("E", ["docs/note.md"], ["check: scripts/validate_aios_v2.sh"])]
+        )
+        outcome = run_control_loop(objective, truth, executor)
+        self.assertEqual(outcome.status, "BLOCKED")
+        self.assertEqual(outcome.gate, "stale-truth")
+        self.assertIn("refresh", outcome.message.lower())
+        self.assertEqual(executor.started_tasks, [])
+        self.assertTrue(any(stage.outcome == "Stale" for stage in outcome.stages))
+
+    def test_scenario_f_architectural_drift(self):
+        objective = Objective(
+            id="F",
+            statement="Adjust documentation only",
+            kind="documentation",
+            included_scope=["docs/note.md"],
+            excluded_scope=[".aios/architecture.md", "Unrelated architectural redesign"],
+            impact="low",
+            blast_radius="isolated",
+            uncertainty="low",
+            irreversibility="reversible",
+            architectural_decision_state="Decided",
+        )
+        executor = ReferenceExecutor(
+            [
+                successful_result(
+                    "F",
+                    files_changed=["docs/note.md", ".aios/architecture.md"],
+                    validation_commands=["check: scripts/validate_aios_v2.sh"],
+                    architecture_changed=True,
+                    drift="Control plane ownership moved into a fourth truth file",
+                    extra_files=[],
+                )
+            ]
+        )
+        outcome = run_control_loop(objective, fresh_truth(), executor)
+        self.assertEqual(outcome.status, "ESCALATED")
+        self.assertEqual(outcome.audit_outcome, "ESCALATE")
+        self.assertIsNotNone(outcome.audit)
+        self.assertNotEqual(outcome.audit.architectural_drift, "NONE")
+        self.assertFalse(outcome.audit.architecture_respected)
+        self.assertEqual(len(executor.started_tasks), 1)
+
+    def test_scenario_g_risk_based_validation_depth(self):
+        low = _low_risk_doc("G-low")
+        high = Objective(
+            id="G-high",
+            statement="Change authorization checks",
+            kind="implementation",
+            impact="high",
+            blast_radius="wide",
+            uncertainty="medium",
+            irreversibility="reversible",
+            architectural_decision_state="Decided",
+            load_bearing=False,
+            included_scope=["auth.py"],
+        )
+        low_risk = assess_risk(low)
+        high_risk = assess_risk(high)
+        self.assertEqual(low_risk, "Low")
+        self.assertEqual(high_risk, "High")
+        low_validation = validation_for_risk(low_risk)
+        high_validation = validation_for_risk(high_risk)
+        self.assertEqual(low_validation, ["check"])
+        self.assertIn("check", high_validation)
+        self.assertIn("test", high_validation)
+        self.assertIn("review", high_validation)
+        self.assertGreater(len(high_validation), len(low_validation))
+        self.assertEqual(expected_validation_depth(low_risk), low_validation)
+        low_caps = route_capabilities(low, "documentation", low_risk, "Fresh")
+        high_caps = route_capabilities(high, "implementation", high_risk, "Fresh")
+        self.assertIn("document", low_caps)
+        self.assertNotIn("review", low_caps)
+        self.assertIn("develop", high_caps)
+        self.assertIn("review", high_caps)
+
+        high_executor = ReferenceExecutor(
+            [
+                successful_result(
+                    "G-high",
+                    files_changed=["auth.py"],
+                    validation_commands=["check", "test", "verify", "review"],
+                )
+            ]
+        )
+        high_outcome = run_control_loop(high, fresh_truth(), high_executor)
+        self.assertEqual(high_outcome.status, "COMPLETE")
+        self.assertGreater(
+            len(high_outcome.task.validation_requirements),
+            len(run_control_loop(
+                low,
+                fresh_truth(),
+                ReferenceExecutor(
+                    [
+                        successful_result(
+                            "G-low",
+                            ["docs/note.md"],
+                            ["check: scripts/validate_aios_v2.sh"],
+                        )
+                    ]
+                ),
+            ).task.validation_requirements),
+        )
+
+    def test_slightly_stale_truth_does_not_block_low_risk(self):
+        objective = _low_risk_doc("fresh-enough")
+        truth = TruthSnapshot(
+            commit="new",
+            layout_signature="same-layout",
+            recorded_commit="old",
+            recorded_layout_signature="same-layout",
+        )
+        executor = ReferenceExecutor(
+            [
+                successful_result(
+                    "fresh-enough",
+                    ["docs/note.md"],
+                    ["check: scripts/validate_aios_v2.sh"],
+                )
+            ]
+        )
+        outcome = run_control_loop(objective, truth, executor)
+        self.assertEqual(outcome.status, "COMPLETE")
+        self.assertTrue(any(stage.outcome == "Slightly Stale" for stage in outcome.stages))
+
+    def test_reference_adapter_cancel(self):
+        from aios_control.policy import form_task_contract
+
+        objective = _low_risk_doc("Z")
+        task = form_task_contract(objective, "documentation", "Fresh", "Low", "A3", ["document", "check"])
+        executor = ReferenceExecutor([successful_result("Z", ["docs/note.md"], ["check"])])
+        handle = executor.start(task)
+        self.assertEqual(executor.status(handle), "started")
+        executor.cancel(handle)
+        self.assertEqual(executor.status(handle), "cancelled")
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,156 @@
+# MY-WORKFLOW v2 Architecture
+
+> Canonical truth artifact: intended system architecture.
+
+MY-WORKFLOW v2 is an executor-agnostic AI engineering operating system. Its architecture preserves authority boundaries, converts objectives into explicit work contracts, routes work through risk-aware capabilities, records implementation evidence, audits results, and synchronizes truth when authorized.
+
+## Conceptual Flow
+
+```text
+BUSINESS OWNER
+  -> AIOS GOVERNANCE
+  -> AIOS BRAIN
+  -> CONTROL PLANE
+  -> TASK CONTRACT
+  -> ENGINEERING CAPABILITY LAYER
+  -> EXECUTOR ADAPTER
+  -> EXECUTOR
+  -> REPOSITORY
+  -> RESULT CONTRACT
+  -> AIOS AUDIT
+  -> PASS / REMEDIATE / ESCALATE
+  -> CONVERGENCE
+```
+
+## Canonical Truth Model
+
+There are exactly three canonical truth artifacts:
+
+- `.aios/vision.md`: business intent.
+- `.aios/architecture.md`: intended architecture.
+- `.aios/repo_truth.md`: observed repository reality.
+
+Other files may hold state, governance, contracts, evidence, prompts, decisions, or adapter instructions. They must not redefine canonical truth.
+
+Optional project context files such as `AGENTS.md`, build plans, progress trackers, library notes, UI tokens, UI rules, UI registries, and executor-specific pointers may guide execution. They are context, work state, evidence, or adapter metadata, not canonical truth.
+
+## Information Classes
+
+- Truth: authoritative business, architecture, and repository reality facts.
+- Work State: current objective, scope, stage, pending decisions, and handoff state.
+- Evidence: validation results, diffs, reviews, audit findings, and result reports.
+- Governance: authority, risk, autonomy, protected operations, approval gates, and escalation rules.
+
+## Authority Boundaries
+
+- Business Owner owns vision, priorities, product direction, commercial decisions, and business tradeoffs.
+- Architect + Auditor owns architecture, technical strategy, technical tradeoffs, system boundaries, sequencing, technical risk, and technical audit.
+- Executor owns repository inspection, implementation, commands, tests, validation, cleanup, and implementation reporting.
+
+Executor output informs architecture but does not silently become architecture.
+
+## Core Domains
+
+### Governance
+
+Defines authority boundaries, approval gates, risk model, autonomy model, protected operations, and escalation conditions.
+
+### AIOS Brain
+
+Interprets truth artifacts, evaluates convergence, selects workflow routes, and keeps decision quality grounded in evidence.
+
+### Control Plane
+
+Turns objectives into Task Contracts, selects required capabilities, determines autonomy, and coordinates execution, audit, remediation, and synchronization.
+
+The executable control plane is the `aios_control` package. It is an operational mechanism, not a canonical truth artifact and not a fourth authority. Proof coverage lives in `tests/test_proof_harness.py`. Operator commands are documented in `.aios/governance/control_loop.md`.
+
+### Contracts
+
+Defines the Task Contract, Result Contract, and Architectural Decision Contract. Contracts are the protocol; prompts are executor-specific renderings.
+
+Task Contracts may reference optional scope, build plan, workflow depth, delivery strategy, and project context artifacts, but those artifacts do not replace the contract.
+
+### Engineering Capability Layer
+
+Provides reusable workflow capabilities: scope, audit, architect, develop, check, test, debug, document, sync, governance, AIOS audit, handoff, convergence, and bounded remediation.
+
+### Executor Adapters
+
+Translate Task Contracts into executor-specific instructions and translate executor output back into Result Contracts. Adapters remain thin and must not duplicate governance, workflow logic, or canonical truth.
+
+The generic adapter operations are `start`, `status`, `result`, and `cancel`. Core AIOS must not branch on vendor identity. A reference adapter exists for deterministic proof; vendor adapters are optional and isolated.
+
+Agent Skills are a supported packaging format for capabilities when reuse or portability justifies them. A skill's `SKILL.md`, scripts, references, assets, and adapter metadata are packaging and instructions, not AIOS protocol.
+
+### Evidence and Audit
+
+Collects validation results, implementation reports, drift findings, and review outcomes. Evidence supports audit decisions: pass, remediate, replan, block, or escalate.
+
+## Control Loop
+
+1. Receive objective.
+2. Establish truth.
+3. Classify work.
+4. Assess risk.
+5. Determine autonomy.
+6. Select required capabilities.
+7. Create Task Contract.
+8. Execute.
+9. Collect Result Contract.
+10. Audit.
+11. Complete, remediate, replan, block, or escalate.
+12. Synchronize truth.
+13. Select next objective.
+
+The loop is executable. Audit outcomes are PASS, REMEDIATE, or ESCALATE. Default remediation budget is three attempts.
+
+## Risk Model
+
+Risk is categorized from impact, blast radius, uncertainty, and irreversibility.
+
+- Low: documentation, isolated tests, formatting, safe cleanup.
+- Medium: UI changes, API changes, dependency changes, moderate refactors.
+- High: authentication, authorization, tenant isolation, schema changes, migrations, financial logic, infrastructure.
+- Critical: destructive production operations, irreversible data operations, security boundary changes, major business policy changes.
+
+Categorical classification is preferred unless repository policy requires scoring. The executable classifier is `aios_control.policy.assess_risk`.
+
+## Autonomy Model
+
+- A0 Manual: human approval required before action.
+- A1 Assisted: executor proposes; human or architect approves meaningful steps.
+- A2 Closed Loop: executor may inspect, implement, validate, and report within a bounded scope.
+- A3 Conditional Autonomy: executor may proceed through bounded remediation when risk, scope, and escalation conditions are explicit.
+
+Autonomy is risk-aware. Critical work requires explicit approval gates.
+
+## Bounded Remediation
+
+Default remediation budget is three attempts:
+
+```text
+Execute -> Validate -> Diagnose -> Remediate -> Validate
+```
+
+When the retry budget is exhausted, the workflow blocks or escalates. Uncontrolled autonomous retry loops are prohibited.
+
+## Adaptive Workflow
+
+Low-risk work may use a minimal route. Normal work may use scope, audit, architect, develop, verify, test, and sync. High-risk work adds stronger gates and independent review. Independent review is required only when risk or blast radius justifies it.
+
+Workflow depth may be recorded as Prototype, Alpha, Beta, or GA to suggest the post-development verification tail. Delivery strategy may be recorded as Tracer Bullet, Skateboard, Facade, or Journey to shape task order. Both are routing aids subordinate to risk, autonomy, and authority policy.
+
+Implementation must pass an input coverage gate before building: every value the work must produce, compute, persist, or display needs a named source in the Task Contract, project context, or architectural decision. If the source is missing and the choice is load bearing, the workflow routes to architecture or records an explicit Assumed decision when authorized.
+
+Runtime verification is distinct from static checks and tests. Static checks verify structure, runtime verification proves the real system behavior against acceptance criteria, and tests preserve selected behavior over time.
+
+Consent-based discovery is required before searching for external tools, Agent Skills, MCP servers, or current web facts unless the user explicitly requested the search. Discovery results are evidence and may inform contracts or decisions.
+
+Skill and instruction size matter. Capability instructions should stay lean, use progressive disclosure, and move rare long guidance into references loaded only when needed.
+
+## Portability
+
+MY-WORKFLOW may learn from JS Mastery workflow patterns such as scope, audit, architect, develop, check, test, debug, document, and sync, but the architecture remains AIOS-native. No executor adapter may own governance, contracts, risk policy, autonomy policy, or truth.
+
+The upstream inspection evidence and capability matrix live in `.aios/evidence/upstream_jsm_inspection.md`.

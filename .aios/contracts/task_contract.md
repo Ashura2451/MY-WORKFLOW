@@ -1,0 +1,66 @@
+# Task Contract
+
+> Protocol for meaningful implementation work. Natural-language prompts are executor-specific renderings of this contract.
+
+## Required Fields
+
+- Task ID
+- Parent Objective
+- Objective
+- Rationale
+- Expected Outcome
+- Current Vision
+- Current Architecture
+- Repository Reality
+- Architectural Decision
+- Architectural Decision State
+- Decision Rationale
+- Confidence
+- Assumptions
+- Included Scope
+- Excluded Scope
+- Functional Acceptance Criteria
+- Architectural Acceptance Criteria
+- Operational Acceptance Criteria
+- Constraints
+- Risk
+- Impact
+- Blast Radius
+- Uncertainty
+- Irreversibility
+- Autonomy Level
+- Required Capabilities
+- Validation Requirements
+- Escalation Conditions
+- Expected Result
+
+## Architectural Decision State
+
+Where architectural uncertainty matters, the Task Contract records one of:
+
+- `Decided`: a ratified architectural decision exists, or no load-bearing decision is required.
+- `Assumed`: progress is permitted on an explicit Assumed decision.
+- `Unknown`: a load-bearing decision is missing.
+- `Conflicted`: competing or rejected decisions block implementation.
+
+These states map to `.aios/contracts/architectural_decision_contract.md`:
+
+| Task Contract state | Decision Contract status |
+|---|---|
+| Decided | Ratified, or no decision required |
+| Assumed | Assumed |
+| Unknown | Proposed, Superseded, or missing |
+| Conflicted | Rejected, or contradictory decisions |
+
+Load-bearing `Unknown` or `Conflicted` states must stop implementation and route to architecture.
+
+The executable Task Contract lives in `aios_control/contracts.py`. It is a protocol instance, not a second contract system.
+
+## Rules
+
+- A Task Contract must distinguish facts from assumptions.
+- Scope must be bounded enough to implement, validate, audit, and reverse.
+- Risk determines autonomy and validation strength.
+- Executor adapters may format this contract for a compatible executor.
+- Executor-specific prompts must not redefine business or architectural authority.
+

@@ -1,0 +1,40 @@
+# Project Context Policy
+
+> Governance and executor-facing context policy, not canonical truth.
+
+AIOS distinguishes canonical truth from project context.
+
+## Canonical Truth
+
+Only these files are canonical truth:
+
+- `.aios/vision.md`
+- `.aios/architecture.md`
+- `.aios/repo_truth.md`
+
+## Optional Project Context
+
+Project context may include:
+
+- `AGENTS.md` files for tool-agnostic repository instructions.
+- Thin executor pointers such as `CLAUDE.md`, `.cursorrules`, or equivalent adapter files.
+- Scope files, build plans, progress trackers, test preferences, design notes, UI tokens, UI rules, UI registries, and library usage notes.
+
+These files may guide execution, but they do not override canonical truth, governance, contracts, or architectural decisions.
+
+## Context Ownership
+
+- Root project context should stay global and short.
+- Nested context is allowed when a subtree has distinct conventions.
+- Executor-specific files should point to canonical or tool-agnostic context instead of duplicating it.
+- Synchronization should make surgical edits to owned lines and flag conflicts instead of rewriting curated prose.
+
+## Context Classification
+
+- `project-overview.md`: optional project context; may summarize vision but must not replace `.aios/vision.md`.
+- `architecture.md` outside `.aios/`: optional project context unless explicitly mapped; must not compete with `.aios/architecture.md`.
+- `build-plan.md` and scope files: work state.
+- `progress-tracker.md`: work state.
+- `code-standards.md`, `library-docs.md`, `ui-tokens.md`, `ui-rules.md`, `ui-registry.md`: executor-facing project context.
+- Review findings, verification notes, test output, PR text, release notes, postmortems: evidence.
+

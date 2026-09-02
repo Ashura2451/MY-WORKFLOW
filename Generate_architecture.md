@@ -1,59 +1,16 @@
-You are working inside the repository with full workspace access.
+# Generate `.aios/architecture.md`
 
-Task:
+You are working inside a repository with workspace access.
 
-Generate the first draft of `.aios/architecture.md` using the AIOS Architecture template.
+Task: generate or refresh `.aios/architecture.md` using the MY-WORKFLOW v2 architecture model.
 
-Your responsibility is to discover the repository's intended architecture rather than simply describing folder structure.
+`.aios/architecture.md` is canonical architectural truth. It defines intended domains, ownership, runtime boundaries, dependency rules, governance relationship, contracts, executor abstraction, and evolution strategy.
 
-Inspect:
-
-- imports
-- runtime paths
-- entrypoints
-- dependency relationships
-- domain ownership
-- package organization
-- service boundaries
-- APIs
-- background jobs
-- scheduled tasks
-- tests
-- configuration
-- dependency injection
-- startup flow
-
-Determine:
-
-- canonical domains
-- likely ownership
-- dependency rules
-- runtime boundaries
-- architectural constraints
-- active runtime paths
-- legacy areas
-- duplicate ownership
-- architectural risks
-
-Distinguish between:
-
-Repository Reality
-
-and
-
-Intended Architecture.
-
-If architecture appears inconsistent, document the inconsistency rather than attempting to resolve it.
-
-Never invent architecture.
-
-Whenever ownership is uncertain, state uncertainty.
-
-Populate every section of the template.
+Inspect repository reality before writing. Distinguish intended architecture from observed repository reality. If architecture is inconsistent or uncertain, document the uncertainty instead of resolving it silently.
 
 Return:
 
-1. completed architecture.md
+1. completed `.aios/architecture.md`
 2. architectural uncertainties
 3. suspected technical debt
 4. confidence level

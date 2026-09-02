@@ -1,0 +1,290 @@
+"""Truth freshness, classification, risk, autonomy, routing, and gates."""
+
+from __future__ import annotations
+
+from .contracts import Objective, TaskContract, TruthSnapshot
+
+FACTOR_RANK = {
+    "low": 0,
+    "isolated": 0,
+    "reversible": 0,
+    "narrow": 0,
+    "medium": 1,
+    "moderate": 1,
+    "module": 1,
+    "high": 2,
+    "wide": 2,
+    "irreversible": 2,
+    "cross-cutting": 2,
+    "critical": 3,
+    "system": 3,
+    "production": 3,
+}
+
+WORK_KINDS = (
+    "documentation",
+    "inspection",
+    "architecture",
+    "implementation",
+    "validation",
+    "governance",
+    "mixed",
+)
+
+
+def _commit_match(recorded: str | None, observed: str | None) -> bool:
+    if not recorded or not observed:
+        return False
+    recorded_id = recorded.split()[0]
+    observed_id = observed.split()[0]
+    return recorded_id == observed_id or recorded_id.startswith(observed_id) or observed_id.startswith(recorded_id)
+
+
+def assess_truth(snapshot: TruthSnapshot) -> str:
+    if not (
+        snapshot.vision_present
+        and snapshot.architecture_present
+        and snapshot.repo_truth_present
+    ):
+        return "Unknown"
+    recorded_commit = snapshot.recorded_commit
+    recorded_layout = snapshot.recorded_layout_signature
+    if recorded_commit is None:
+        return "Unknown"
+    commit_match = _commit_match(recorded_commit, snapshot.commit)
+    if recorded_layout is None:
+        return "Fresh" if commit_match else "Slightly Stale"
+    layout_match = recorded_layout == snapshot.layout_signature
+    if commit_match and layout_match:
+        return "Fresh"
+    if layout_match and not commit_match:
+        return "Slightly Stale"
+    return "Stale"
+
+
+def classify(objective: Objective) -> str:
+    if objective.kind in WORK_KINDS:
+        return objective.kind
+    text = objective.statement.lower()
+    if any(token in text for token in ("inspect", "repository truth", "freshness")):
+        return "inspection"
+    if any(token in text for token in ("architect", "decision", "adr")):
+        return "architecture"
+    if any(token in text for token in ("document", "docs", "readme")):
+        return "documentation"
+    if any(token in text for token in ("test", "validate", "verify")):
+        return "validation"
+    return "implementation"
+
+
+def _rank(value: str) -> int:
+    return FACTOR_RANK.get(value.lower().strip(), 1)
+
+
+def assess_risk(objective: Objective) -> str:
+    ranks = [
+        _rank(objective.impact),
+        _rank(objective.blast_radius),
+        _rank(objective.uncertainty),
+        _rank(objective.irreversibility),
+    ]
+    if 3 in ranks:
+        return "Critical"
+    if 2 in ranks:
+        return "High"
+    if 1 in ranks:
+        return "Medium"
+    return "Low"
+
+
+def select_autonomy(risk: str, objective: Objective) -> str:
+    if risk == "Critical":
+        return "A0"
+    if risk == "High":
+        return "A1"
+    if risk == "Medium":
+        if _rank(objective.blast_radius) >= 2:
+            return "A1"
+        return "A2"
+    if objective.allow_remediation and _rank(objective.uncertainty) == 0:
+        return "A3"
+    return "A2"
+
+
+def validation_for_risk(risk: str) -> list[str]:
+    if risk == "Low":
+        return ["check"]
+    if risk == "Medium":
+        return ["check", "test"]
+    if risk == "High":
+        return ["check", "test", "verify", "review"]
+    return ["check", "test", "verify", "review", "independent-review"]
+
+
+def route_capabilities(
+    objective: Objective,
+    classification: str,
+    risk: str,
+    truth_status: str,
+) -> list[str]:
+    capabilities: list[str] = ["governance"]
+    if truth_status in {"Stale", "Unknown"}:
+        capabilities.append("inspection")
+        return _unique(capabilities)
+    if classification == "architecture" or (
+        objective.load_bearing
+        and objective.architectural_decision_state in {"Unknown", "Conflicted"}
+    ):
+        capabilities.append("architect")
+        return _unique(capabilities)
+    if classification == "inspection":
+        capabilities.append("inspection")
+        return _unique(capabilities)
+    if classification == "documentation":
+        capabilities.extend(["document", "check"])
+    elif classification == "validation":
+        capabilities.extend(["check", "test"])
+    else:
+        capabilities.extend(["scope", "develop"])
+        capabilities.extend(validation_for_risk(risk))
+        if risk in {"High", "Critical"}:
+            capabilities.append("audit")
+    capabilities.append("AIOS audit")
+    if risk != "Low":
+        capabilities.append("sync")
+    return _unique(capabilities)
+
+
+def _unique(items: list[str]) -> list[str]:
+    seen: list[str] = []
+    for item in items:
+        if item not in seen:
+            seen.append(item)
+    return seen
+
+
+def evaluate_gates(
+    objective: Objective,
+    truth_status: str,
+    risk: str,
+    autonomy: str,
+    capabilities: list[str],
+) -> tuple[str, str] | None:
+    """Return (gate_id, message) when implementation must stop."""
+    if truth_status in {"Stale", "Unknown"}:
+        return (
+            "stale-truth",
+            "STOP: inspect and refresh `.aios/repo_truth.md` before implementation.",
+        )
+    if objective.load_bearing and objective.architectural_decision_state in {
+        "Unknown",
+        "Conflicted",
+    }:
+        return (
+            "architecture-required",
+            "STOP / ROUTE TO ARCHITECTURE: load-bearing decision is unresolved.",
+        )
+    if not objective.input_coverage_complete and objective.load_bearing:
+        return (
+            "input-coverage",
+            "STOP / ROUTE TO ARCHITECTURE: required inputs lack a named source.",
+        )
+    if risk == "Critical" and autonomy == "A0":
+        return (
+            "critical-approval",
+            "STOP: critical risk requires explicit approval before execution.",
+        )
+    if objective.required_capability and objective.required_capability in (
+        objective.unavailable_capabilities or []
+    ):
+        return (
+            "capability-unavailable",
+            f"STOP: required capability `{objective.required_capability}` is unavailable.",
+        )
+    if (
+        objective.functional_acceptance_criteria
+        and not validation_for_risk(risk)
+        and "check" not in capabilities
+    ):
+        return (
+            "unprovable-acceptance",
+            "STOP: acceptance criteria cannot be proven with available validation.",
+        )
+    if "security" in objective.statement.lower() and objective.uncertainty == "high":
+        return (
+            "security-uncertainty",
+            "STOP: security-sensitive uncertainty requires architect review.",
+        )
+    return None
+
+
+def default_escalation_conditions(risk: str) -> list[str]:
+    return [
+        "architectural decision unresolved",
+        "repository truth stale",
+        "ownership conflict",
+        "critical risk without sufficient validation",
+        "acceptance criteria impossible to prove",
+        "executor reports architectural drift",
+        "required capability unavailable",
+        "security-sensitive uncertainty",
+        "repeated remediation failure",
+        f"risk is {risk} and autonomy bounds are exceeded",
+    ]
+
+
+def form_task_contract(
+    objective: Objective,
+    classification: str,
+    truth_status: str,
+    risk: str,
+    autonomy: str,
+    capabilities: list[str],
+) -> TaskContract:
+    confidence = {
+        "Decided": "high",
+        "Assumed": "medium",
+        "Unknown": "low",
+        "Conflicted": "low",
+    }.get(objective.architectural_decision_state, "low")
+    assumptions = list(objective.assumptions)
+    if objective.architectural_decision_state == "Assumed":
+        assumptions.append("Architectural decision is Assumed, not Ratified.")
+    return TaskContract(
+        task_id=objective.id,
+        parent_objective=objective.parent_objective or objective.id,
+        objective=objective.statement,
+        rationale=objective.rationale or "Advance the stated objective within AIOS bounds.",
+        expected_outcome=objective.expected_outcome or "Validated result with audit outcome.",
+        current_vision=".aios/vision.md",
+        current_architecture=".aios/architecture.md",
+        repository_reality=".aios/repo_truth.md",
+        architectural_decision=objective.architectural_decision or "None required",
+        architectural_decision_state=objective.architectural_decision_state,
+        decision_rationale=objective.decision_rationale or "See architectural decision state.",
+        confidence=confidence,
+        assumptions=assumptions or ["None beyond recorded decision state."],
+        included_scope=objective.included_scope or [objective.statement],
+        excluded_scope=objective.excluded_scope or ["Unrelated architectural redesign"],
+        functional_acceptance_criteria=objective.functional_acceptance_criteria
+        or ["Result Contract returned", "Audit outcome recorded"],
+        architectural_acceptance_criteria=objective.architectural_acceptance_criteria
+        or ["No unauthorized architectural drift"],
+        operational_acceptance_criteria=objective.operational_acceptance_criteria
+        or ["Validation evidence lists executed commands only"],
+        constraints=objective.constraints
+        or ["Do not introduce a fourth canonical truth artifact"],
+        risk=risk,
+        impact=objective.impact,
+        blast_radius=objective.blast_radius,
+        uncertainty=objective.uncertainty,
+        irreversibility=objective.irreversibility,
+        autonomy_level=autonomy,
+        required_capabilities=capabilities,
+        validation_requirements=validation_for_risk(risk),
+        escalation_conditions=default_escalation_conditions(risk),
+        expected_result="Result Contract suitable for AIOS audit.",
+        classification=classification,
+        truth_status=truth_status,
+        work_kind=classification,
+    )

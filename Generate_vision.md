@@ -1,60 +1,15 @@
-You are working inside the repository with full workspace access.
+# Generate `.aios/vision.md`
 
-Task:
-Generate the first draft of `.aios/vision.md` using the AIOS Vision template.
+You are working inside a repository with workspace access.
 
-This repository may have little or no documentation.
+Task: generate or refresh `.aios/vision.md` using the MY-WORKFLOW v2 vision model.
 
-Your job is to infer the project's likely business purpose from evidence in the repository.
+`.aios/vision.md` is canonical business truth. It must describe why the project exists, who benefits, what success means, and which principles are non-negotiable.
 
-Evidence may include:
-
-- README
-- package metadata
-- project structure
-- application entrypoints
-- APIs
-- UI
-- naming
-- tests
-- documentation
-- configuration
-- deployment files
-- CI/CD
-- Makefile
-- scripts
-- comments
-
-Do NOT guess beyond repository evidence.
-
-Whenever uncertainty exists:
-
-- explicitly state it
-- explain why
-- recommend Business Owner review
-
-The generated vision should represent the repository's apparent business intent rather than implementation details.
-
-Populate every section of the template.
-
-For sections with insufficient evidence, clearly mark:
-
-"Business Owner Review Required"
-
-Do not invent objectives.
-
-Do not invent commercial goals.
-
-Do not invent users.
-
-Distinguish clearly between:
-
-- repository evidence
-- inferred intent
-- assumptions requiring confirmation
+Do not invent business goals. Infer only from repository evidence. When evidence is insufficient, write `Business Owner Review Required`.
 
 Return:
 
-1. completed vision.md
-2. assumptions requiring review
+1. completed `.aios/vision.md`
+2. assumptions requiring Business Owner review
 3. confidence level

@@ -1,0 +1,78 @@
+"""CLI for the AIOS control plane."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import unittest
+
+from .contracts import Objective
+from .executor import ReferenceExecutor, successful_result
+from .loop import fresh_truth, run_control_loop
+from .policy import assess_risk, assess_truth, classify, select_autonomy, validation_for_risk
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="AIOS control plane")
+    sub = parser.add_subparsers(dest="command", required=True)
+    sub.add_parser("prove", help="run the deterministic proof harness")
+    inspect = sub.add_parser("inspect-truth", help="classify a truth snapshot")
+    inspect.add_argument("--commit")
+    inspect.add_argument("--recorded-commit")
+    inspect.add_argument("--layout")
+    inspect.add_argument("--recorded-layout")
+    inspect.add_argument("--live", action="store_true", help="observe the current repository")
+    demo = sub.add_parser("demo", help="run a local low-risk reference loop")
+    demo.add_argument("--objective", default="Update a documentation note")
+    args = parser.parse_args(argv)
+
+    if args.command == "prove":
+        suite = unittest.defaultTestLoader.discover("tests", pattern="test_*.py")
+        result = unittest.TextTestRunner(verbosity=2).run(suite)
+        return 0 if result.wasSuccessful() else 1
+
+    if args.command == "inspect-truth":
+        from .contracts import TruthSnapshot
+        from .repo import observe_repository
+
+        if args.live:
+            snapshot = observe_repository()
+        else:
+            if not all([args.commit, args.recorded_commit, args.layout, args.recorded_layout]):
+                print("inspect-truth requires --live or commit/layout arguments", file=sys.stderr)
+                return 2
+            snapshot = TruthSnapshot(
+                commit=args.commit,
+                layout_signature=args.layout,
+                recorded_commit=args.recorded_commit,
+                recorded_layout_signature=args.recorded_layout,
+            )
+        print(assess_truth(snapshot))
+        return 0
+
+    objective = Objective(
+        id="demo-1",
+        statement=args.objective,
+        kind="documentation",
+        included_scope=["docs/note.md"],
+        functional_acceptance_criteria=["note updated"],
+    )
+    executor = ReferenceExecutor(
+        [successful_result("demo-1", ["docs/note.md"], ["scripts/validate_aios_v2.sh"])]
+    )
+    outcome = run_control_loop(objective, fresh_truth(), executor)
+    print(json.dumps(outcome.to_dict(), indent=2))
+    print(
+        "classification={0} risk={1} autonomy={2} validation={3}".format(
+            classify(objective),
+            assess_risk(objective),
+            select_autonomy(assess_risk(objective), objective),
+            ",".join(validation_for_risk(assess_risk(objective))),
+        )
+    )
+    return 0 if outcome.status == "COMPLETE" else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

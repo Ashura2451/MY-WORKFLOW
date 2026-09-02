@@ -1,21 +1,33 @@
 # Repository Truth
 
-## Repository Snapshot
+> Canonical truth artifact: observed repository reality.
 
-## Active Entry Points
+## Snapshot Metadata
+
+## Repository Shape
+
+## Active Operator Entry Points
 
 ## Runtime Truth
 
 ## Domain Ownership
 
-## Active Authorities
+## Dependency Analysis
 
 ## Duplicate Surfaces
 
-## Legacy / Delete Candidates
+## Legacy Inventory
 
-## Validation Status
+## Active Authority Inventory
+
+## Validation Truth
+
+## Upstream / External References
 
 ## Architectural Risks
 
-## Highest-Leverage Next Improvements
+## Repository Maturity
+
+## Highest-Leverage Opportunities
+
+## Unknowns

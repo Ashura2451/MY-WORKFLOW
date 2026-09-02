@@ -1,561 +1,93 @@
 # Architecture
 
-> This document defines the intended architecture of the project.
+> Canonical truth artifact: intended architecture.
 
-It is the canonical architectural reference for both human engineers and AI systems.
+This document defines how the system is intended to work. It is technology-aware but implementation-independent.
 
-Unlike `vision.md`, which explains **why** the project exists, this document explains **how the system is intended to work**.
+## Conceptual Flow
 
-Unlike `repo_truth.md`, which records the repository as it actually exists today, this document describes the intended end-state architecture.
+```text
+BUSINESS OWNER
+  -> AIOS GOVERNANCE
+  -> AIOS BRAIN
+  -> CONTROL PLANE
+  -> TASK CONTRACT
+  -> ENGINEERING CAPABILITY LAYER
+  -> EXECUTOR ADAPTER
+  -> EXECUTOR
+  -> REPOSITORY
+  -> RESULT CONTRACT
+  -> AIOS AUDIT
+  -> PASS / REMEDIATE / ESCALATE
+  -> CONVERGENCE
+```
 
-It is technology-aware but implementation-independent.
+## Canonical Truth Model
 
-The Architect (ChatGPT) reasons primarily from this document.
+List the three canonical truth artifacts and their authority.
 
-The Repository Inspector (GitHub Copilot) compares repository reality against this document.
+## Information Classes
 
----
+Distinguish truth, work state, evidence, and governance.
 
-# Purpose
+Classify optional project context such as `AGENTS.md`, build plans, progress trackers, library docs, UI tokens, UI rules, and UI registries. Do not let these become competing truth artifacts.
 
-Every software system naturally accumulates complexity.
+## Authority Boundaries
 
-Without architectural guidance, complexity eventually exceeds understanding.
+Define Business Owner, Architect + Auditor, and Executor authority.
 
-This document exists to preserve architectural clarity over the lifetime of the project.
+## Core Domains
 
-It defines:
+For each domain include purpose, responsibilities, inputs, outputs, dependencies, and non-responsibilities.
 
-• system boundaries
+## Task Contract
 
-• domain ownership
+Reference the canonical Task Contract and describe how objectives become bounded implementation work.
 
-• dependency rules
+## Result Contract
 
-• runtime model
+Reference the canonical Result Contract and describe how implementation evidence returns for audit.
 
-• integration philosophy
+## Architectural Decision Contract
 
-• extension strategy
+Describe how persistent technical decisions are recorded, assumed, ratified, superseded, rejected, or escalated.
 
-• architectural constraints
+## Risk Model
 
-Everything else should emerge naturally from these principles.
+Describe risk using impact, blast radius, uncertainty, and irreversibility.
 
----
+## Autonomy Model
 
-# Architectural Philosophy
+Describe A0 Manual, A1 Assisted, A2 Closed Loop, and A3 Conditional Autonomy.
 
-The architecture follows several core beliefs.
+## Engineering Capability Layer
 
-## Architecture Exists To Reduce Complexity
+List required capabilities and how workflow selection adapts to objective risk.
 
-Architecture is not documentation.
+Include runtime verification, independent review, capability discovery, and bounded remediation when the objective warrants them.
 
-Architecture is not abstraction.
+## Workflow Depth and Delivery Strategy
 
-Architecture is not design patterns.
+Describe any Prototype, Alpha, Beta, or GA routing guidance. Describe any Tracer Bullet, Skateboard, Facade, or Journey delivery strategy if it shapes implementation order. These are routing aids, not authority.
 
-Architecture exists to make change easier.
+## Executor Adapter Strategy
 
-Every architectural decision should reduce long-term engineering effort.
+Describe how executor-specific prompts remain thin views of the Task Contract.
 
-If an architectural change increases complexity without increasing capability, reconsider it.
+If capabilities are packaged as Agent Skills, follow the Agent Skills compatibility policy and keep AIOS contracts as the protocol.
 
----
+## Validation and Evidence
 
-## Canonical Ownership
+Describe how validation is selected, recorded, and audited.
 
-Every responsibility has one owner.
+## Bounded Remediation
 
-Examples include:
+Describe retry limits, escalation, and block behavior.
 
-Authentication
+## Synchronization
 
-Authorization
+Describe when truth, work state, evidence, and governance may be updated.
 
-Runtime
+## Evolution Rules
 
-Execution
-
-Persistence
-
-Messaging
-
-Caching
-
-Configuration
-
-Scheduling
-
-Notifications
-
-Reporting
-
-Billing
-
-Search
-
-Background Jobs
-
-Observability
-
-Analytics
-
-AI
-
-Infrastructure
-
-Ownership should be obvious.
-
-If multiple owners appear, the repository should evolve toward one canonical implementation.
-
----
-
-## Boundaries Before Layers
-
-Think in domains.
-
-Not folders.
-
-Folders change.
-
-Domains remain.
-
-A good architecture survives refactoring because responsibilities remain clear.
-
----
-
-## Repository Honesty
-
-The repository should accurately communicate reality.
-
-Production-looking code should not hide incomplete implementations.
-
-Temporary work should be explicitly temporary.
-
-Experimental work should remain visibly experimental.
-
-Architecture should improve trust rather than appearance.
-
----
-
-## Evolution Over Reinvention
-
-Architecture is expected to evolve.
-
-It should evolve through simplification.
-
-Not replacement.
-
-The preferred order is:
-
-Delete
-
-Merge
-
-Simplify
-
-Improve
-
-Expand
-
-Growth is the final option.
-
----
-
-# System Context
-
-Describe the system from a business perspective.
-
-Examples:
-
-Operator
-
-↓
-
-Application
-
-↓
-
-Core Domains
-
-↓
-
-Infrastructure
-
-↓
-
-External Services
-
-↓
-
-Persistence
-
-↓
-
-Reporting
-
-The objective is understanding.
-
-Not implementation detail.
-
----
-
-# Domain Model
-
-Identify the major domains.
-
-Every project should define its own domains.
-
-Each domain should contain:
-
-Purpose
-
-Responsibilities
-
-Inputs
-
-Outputs
-
-Dependencies
-
-Explicit Non-Responsibilities
-
-Example:
-
-## Runtime
-
-Purpose
-
-Coordinates application execution.
-
-Responsibilities
-
-Lifecycle.
-
-Startup.
-
-Shutdown.
-
-State transitions.
-
-Scheduling.
-
-Health.
-
-Depends On
-
-Configuration.
-
-Execution.
-
-Infrastructure.
-
-Must Not Own
-
-Business logic.
-
-Persistence.
-
-Broker implementations.
-
-Reporting.
-
-Repeat for every major domain.
-
----
-
-# Domain Communication
-
-Describe how domains interact.
-
-Communication should be intentional.
-
-Questions to answer:
-
-Can this domain call that domain?
-
-Should communication be synchronous?
-
-Should events be used?
-
-Should commands be used?
-
-Should state be shared?
-
-Should ownership be transferred?
-
-Hidden coupling should be avoided.
-
----
-
-# Runtime Architecture
-
-Describe the intended runtime.
-
-Document:
-
-Entry point.
-
-Initialization.
-
-Configuration loading.
-
-Dependency creation.
-
-Lifecycle.
-
-Background workers.
-
-Graceful shutdown.
-
-Health monitoring.
-
-Recovery.
-
-Avoid implementation details.
-
-Focus on architecture.
-
----
-
-# Data Architecture
-
-Describe:
-
-Sources of truth.
-
-Persistence strategy.
-
-Caching strategy.
-
-Consistency expectations.
-
-Migration philosophy.
-
-Backup strategy.
-
-Retention philosophy.
-
-Data ownership.
-
-Avoid schema details.
-
-Those belong elsewhere.
-
----
-
-# Dependency Rules
-
-Dependencies should always point toward stable abstractions.
-
-Rules should answer questions like:
-
-Can Runtime depend on Execution?
-
-Can Execution depend on Reporting?
-
-Can Infrastructure depend on Business Logic?
-
-Can UI depend directly on Persistence?
-
-Document these rules explicitly.
-
-They become architectural guardrails.
-
----
-
-# Integration Philosophy
-
-External systems should be isolated behind clear boundaries.
-
-Examples include:
-
-Databases.
-
-Payment providers.
-
-Broker APIs.
-
-Authentication providers.
-
-Email.
-
-Storage.
-
-Message queues.
-
-AI providers.
-
-Every integration should have one canonical owner.
-
----
-
-# Extension Strategy
-
-The architecture should encourage controlled evolution.
-
-When new capability is required:
-
-First determine whether an existing domain should own it.
-
-Only introduce a new domain when ownership genuinely cannot fit within the current model.
-
-New domains should reduce complexity.
-
-Not relocate it.
-
----
-
-# Error Philosophy
-
-Errors are part of architecture.
-
-Document:
-
-Propagation.
-
-Recovery.
-
-Retry strategy.
-
-Observability.
-
-Logging.
-
-User visibility.
-
-Fail-safe behaviour.
-
-Architecture should assume failure rather than perfect execution.
-
----
-
-# Security Philosophy
-
-Security should be architectural rather than reactive.
-
-Examples:
-
-Least privilege.
-
-Secure defaults.
-
-Explicit trust boundaries.
-
-Input validation.
-
-Secrets management.
-
-Auditability.
-
-Sensitive operations.
-
-Never rely on individual developers remembering security.
-
-The architecture should naturally encourage secure behaviour.
-
----
-
-# Performance Philosophy
-
-Performance should be intentional.
-
-Optimize only when:
-
-Measured.
-
-Observable.
-
-Business relevant.
-
-Avoid speculative optimization.
-
-Clarity is generally more valuable than micro-optimization.
-
----
-
-# Testing Philosophy
-
-Testing should mirror architectural boundaries.
-
-Prefer testing behaviour over implementation.
-
-Critical paths should receive the highest confidence.
-
-Fast feedback is preferable to exhaustive feedback during development.
-
-Validation should scale with risk.
-
----
-
-# Evolution Strategy
-
-Architecture should improve continuously.
-
-The preferred improvement order is:
-
-Reduce ambiguity.
-
-Clarify ownership.
-
-Remove duplication.
-
-Strengthen validation.
-
-Improve observability.
-
-Simplify dependencies.
-
-Expand capability.
-
-This ordering prevents uncontrolled architectural growth.
-
----
-
-# Architectural Constraints
-
-Unless explicitly approved:
-
-Do not introduce new architectural layers.
-
-Do not introduce duplicate ownership.
-
-Do not introduce speculative abstractions.
-
-Do not create compatibility layers without an exit strategy.
-
-Do not fragment runtime ownership.
-
-Do not hide production truth.
-
-These constraints apply to every implementation.
-
----
-
-# Relationship To Repository Truth
-
-This document describes the intended architecture.
-
-`repo_truth.md` describes observed reality.
-
-Differences between the two represent architectural drift.
-
-Architectural drift is expected.
-
-Ignoring architectural drift is not.
-
-The Architect is responsible for deciding when drift should be corrected.
-
----
-
-# Final Principle
-
-Architecture is successful when engineers can understand, modify, validate, and extend the system with confidence.
-
-If understanding requires tribal knowledge, the architecture has failed.
-
-The best architecture is not the most sophisticated.
-
-It is the one that makes the correct engineering decision the easiest decision.
+Describe how the architecture remains simple, portable, and independent of any specific executor.
