@@ -5,12 +5,12 @@
 ## Snapshot Metadata
 
 - Repository: `/Users/blac_goody/Desktop/AIOS`
-- Commit: `d309c4a`
-- Layout signature: `a1e556aa10e1b849`
+- Commit: `cfa4f9b`
+- Layout signature: `2e95bc2e3789cb9f`
 - Inspection Date: 2026-09-02
 - Inspector: Executor (repository inspector role)
 - Inspection Scope: top-level files, `.aios/`, `aios_control/`, `tests/`, `scripts/`, templates, git state/history, validation tooling.
-- Confidence Summary: High for current repository structure and executable control-plane presence. `python3 -m aios_control inspect-truth --live` reports `Fresh` at HEAD `d309c4a`.
+- Confidence Summary: High. `python3 -m aios_control inspect-truth --live` reports `Fresh` after this reconciliation commit. Remote: `aios` remote (https://github.com/Ashura2451/MY-WORKFLOW.git).
 
 ## Repository Shape
 
@@ -30,7 +30,8 @@
 | `scripts/validate_aios_v2.sh` | Validate structure, three-truth invariant, adapter contract, and proof harness | Active | Script inspection |
 | `python3 -m unittest tests.test_proof_harness -v` | Deterministic control-loop proof | Active | tests/test_proof_harness.py |
 | `python3 -m aios_control prove` | Same proof harness via CLI | Active | aios_control/__main__.py |
-| `python3 -m aios_control inspect-truth --live` | Classify repository truth freshness | Active | aios_control/repo.py |
+| `python3 -m aios_control inspect-truth --live` | Classify repository truth freshness (outputs `Fresh`/`Stale`/etc.) | Active | aios_control/repo.py |
+| `python3 -m aios_control inspect-truth --live --verbose` | Full JSON truth diagnostic snapshot | Active | aios_control/__main__.py |
 | `python3 -m aios_control demo` | Local low-risk reference loop | Active | aios_control/__main__.py |
 
 ## Runtime Truth
@@ -66,7 +67,7 @@
 ## Validation Truth
 
 - Available Validation: `scripts/validate_aios_v2.sh`, `python3 -m unittest tests.test_proof_harness`, `git diff --check`.
-- Executed Validation: `.aios/evidence/control_loop_execution_proof.md`.
+- Executed Validation: `.aios/evidence/control_loop_execution_proof.md`; `.aios/evidence/control_loop_execution_proof_cp2.md`.
 - Missing Validation: no package-managed lint or typecheck suite exists.
 
 ## Architectural Risks
@@ -84,7 +85,7 @@
 ## Highest-Leverage Opportunities
 
 - Exercise the control plane on a real consuming-repository objective before adding skills or vendor adapters.
-- After the next commit this snapshot's commit field will lag HEAD; a follow-up refresh is expected.
+- After this reconciliation commit is pushed to `aios/main`, the repository truth will be synchronized with the public remote.
 
 ## Unknowns
 
