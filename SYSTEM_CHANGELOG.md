@@ -19,3 +19,11 @@ Canonical truth remains `.aios/vision.md`, `.aios/architecture.md`, and `.aios/r
 - What changed: Redefined repository truth synchronization semantics to fix the circular "one-commit lag" problem. The `repo_truth.md` commit field now explicitly records the baseline observation commit. Freshness is now determined semantically: if the layout matches AND the only changes since the baseline commit are pure synchronization artifacts (like `repo_truth.md` and evidence files), the truth is `Fresh`. 
 - Architectural significance: A "one-commit lag" is no longer considered an error state or `Slightly Stale`, but a valid mathematical proof that only synchronization artifacts changed since the observation. The `Fresh` classification now accurately reflects semantic reality. Documented this explicitly in `.aios/architecture.md`.
 - Validation result: Added 4 new semantic regression tests to the proof harness and added validator
+ 
+## 2026-09-02 — CP6 Revalidation (Checkpoint 6, CP6-R1)
+
+- What changed: Revalidation checkpoint executed against a fresh consumer repository demonstrating a genuine architecture gate, recorded decision, resumed execution, validation, and audit evidence. Added CP6-R1 report describing remote identity verification and consumer proof artifacts.
+- Architectural significance: Demonstrated that an unresolved load-bearing architectural decision blocks implementation and that recording a clear decision allows the AIOS control loop to resume and complete with audit PASS.
+- Validation result: Control-plane unit tests pass; consumer proof harness executed (consumer-local evidence saved separately).
+- Remote publication: CP6-R1 artifact created and committed to this repository.
+- Decisions: No change to AIOS architecture; consumer recorded an explicit decision in its `.aios/decisions`.
