@@ -5,20 +5,20 @@
 ## Snapshot Metadata
 
 - Repository: ORCHESTRA
-- Current HEAD: inspect with `git rev-parse HEAD` (live).
-- Observed HEAD: `7f745609e307d23253553fe2d0a6548a6cd00fac`
-- Recorded baseline: `7f745609e307d23253553fe2d0a6548a6cd00fac`
-- Commit: `7f745609e307d23253553fe2d0a6548a6cd00fac`
-- Layout signature: `fef5a0be1fcb82e3`
-- Inspection Date: 2026-09-02
+- Current HEAD: `3891a7ef54f87eec59d09a0d223d387b882cbbb9`
+- Observed HEAD: `3891a7ef54f87eec59d09a0d223d387b882cbbb9`
+- Recorded baseline: `3891a7ef54f87eec59d09a0d223d387b882cbbb9`
+- Commit: `3891a7ef54f87eec59d09a0d223d387b882cbbb9`
+- Layout signature: `741739950944f5a7`
+- Inspection Date: 2026-09-03
 - Inspector: Executor (repository inspector role)
 - Inspection Scope: top-level files, `.aios/`, `aios_control/`, `tests/`, `scripts/`, templates, git state/history, validation tooling.
-- Confidence Summary: High. This snapshot explicitly separates the observed HEAD from the recorded baseline. Live freshness is determined by `python3 -m aios_control inspect-truth --live`; a later implementation commit makes this snapshot stale until truth is synchronized.
+- Confidence Summary: High. This snapshot reflects the locally verified hardening commit for the execution boundary, validation evidence, and truth synchronization semantics. The live repository state remains subject to later authorized synchronization and remote publication.
 
 ## Truth Freshness
 
-- Snapshot status: Fresh at the observed HEAD above.
-- Live status: run `python3 -m aios_control inspect-truth --live`.
+- Snapshot status: Fresh at the observed HEAD above for the local verified implementation state.
+- Live status: `python3 -m aios_control inspect-truth --live`.
 
 ## Repository Shape
 
