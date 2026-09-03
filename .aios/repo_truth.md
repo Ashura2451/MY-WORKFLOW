@@ -6,10 +6,10 @@
 
 - Repository: MY-WORKFLOW
 - Current HEAD: inspect with `git rev-parse HEAD` (live).
-- Observed HEAD: `1744739`
-- Recorded baseline: `1744739`
-- Commit: `1744739`
-- Layout signature: `700178dc755ac192`
+- Observed HEAD: `3625363`
+- Recorded baseline: `3625363`
+- Commit: `3625363`
+- Layout signature: `fef5a0be1fcb82e3`
 - Inspection Date: 2026-09-02
 - Inspector: Executor (repository inspector role)
 - Inspection Scope: top-level files, `.aios/`, `aios_control/`, `tests/`, `scripts/`, templates, git state/history, validation tooling.
