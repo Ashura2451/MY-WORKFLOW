@@ -28,11 +28,19 @@ CORE_SKILLS = (
 
 
 def _bundle_skill_root() -> Path:
-    """Return the source checkout skill root when running from this repository."""
+    """Return the canonical checkout skills or installed package resources."""
     source_root = Path(__file__).resolve().parents[1] / "skills"
     if source_root.is_dir():
         return source_root
-    raise FileNotFoundError("source checkout skill bundle is unavailable")
+    return Path(resources.files("aios_control").joinpath("resources", "skills"))
+
+
+def _bundle_template_root() -> Path:
+    """Return the canonical checkout templates or installed package resources."""
+    source_root = Path(__file__).resolve().parents[1] / "templates"
+    if source_root.is_dir():
+        return source_root
+    return Path(resources.files("aios_control").joinpath("resources", "templates"))
 
 
 def _copy_resource_tree(source: Path, destination: Path) -> None:
@@ -53,18 +61,12 @@ def init_aios(root: Path | str | None = None, templates_root: Path | None = None
         if templates_root:
             templates = Path(templates_root)
         else:
-            source_templates = repo.parent / "templates"
-            if source_templates.is_dir():
-                templates = source_templates
-            else:
-                templates_resource = resources.files("aios_control").joinpath("resources", "templates")
-                templates = Path(stack.enter_context(resources.as_file(templates_resource)))
+            templates = _bundle_template_root()
 
         try:
             bundled_skill_root = _bundle_skill_root()
         except FileNotFoundError:
-            skills_resource = resources.files("aios_control").joinpath("resources", "skills")
-            bundled_skill_root = Path(stack.enter_context(resources.as_file(skills_resource)))
+            bundled_skill_root = _bundle_skill_root()
 
         aios = repo / ".aios"
         aios.mkdir(parents=True, exist_ok=True)
@@ -84,10 +86,9 @@ def init_aios(root: Path | str | None = None, templates_root: Path | None = None
                 skipped.append(str(dest.relative_to(repo)))
                 return
             src = templates / name
-            if src.exists():
-                shutil.copyfile(src, dest)
-            else:
-                dest.write_text(f"# {name}\n\n", encoding="utf-8")
+            if not src.is_file():
+                raise FileNotFoundError(f"bundled canonical template is missing: {src}")
+            shutil.copyfile(src, dest)
             created.append(str(dest.relative_to(repo)))
 
         for fname in ("vision.md", "architecture.md"):
@@ -99,10 +100,9 @@ def init_aios(root: Path | str | None = None, templates_root: Path | None = None
         else:
             snapshot = observe_repository(repo)
             tpl = templates / "repo_truth.md"
-            if tpl.exists():
-                content = tpl.read_text(encoding="utf-8")
-            else:
-                content = "# Repository Truth\n\n"
+            if not tpl.is_file():
+                raise FileNotFoundError(f"bundled canonical template is missing: {tpl}")
+            content = tpl.read_text(encoding="utf-8")
             commit = snapshot.commit or "unknown"
             layout = snapshot.layout_signature or "unknown"
             content = content.rstrip() + "\n\n- Commit: `" + commit + "`\n- Layout signature: `" + layout + "`\n"

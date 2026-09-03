@@ -1,0 +1,4 @@
+recursive-include skills *
+recursive-include templates *
+include LICENSE.md
+include THIRD_PARTY_NOTICES.md

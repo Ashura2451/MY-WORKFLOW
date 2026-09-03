@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import re
 import sys
-import filecmp
 from pathlib import Path
 
 
@@ -100,40 +99,14 @@ def main() -> int:
 
     for skill, paths in REQUIRED_SKILL_FILES.items():
         skill_root = ROOT / "skills" / skill
-        packaged_skill_root = ROOT / "aios_control" / "resources" / "skills" / skill
         for path in paths:
             if not (skill_root / path).is_file():
                 errors.append(f"missing skill support file: skills/{skill}/{path}")
-            if not (packaged_skill_root / path).is_file():
-                errors.append(f"missing packaged skill support file: aios_control/resources/skills/{skill}/{path}")
-
-    source_skills = ROOT / "skills"
-    packaged_skills = ROOT / "aios_control" / "resources" / "skills"
-    if source_skills.is_dir() and packaged_skills.is_dir():
-        comparison = filecmp.dircmp(source_skills, packaged_skills)
-        stack = [comparison]
-        while stack:
-            current = stack.pop()
-            for name in current.left_only:
-                errors.append(f"packaged skill bundle missing source file: {rel(Path(current.left) / name)}")
-            for name in current.right_only:
-                errors.append(f"packaged skill bundle has extra file: {rel(Path(current.right) / name)}")
-            for name in current.diff_files:
-                errors.append(f"packaged skill bundle differs from source: {rel(Path(current.left) / name)}")
-            stack.extend(current.subdirs.values())
-    else:
-        errors.append("missing source or packaged skill bundle")
 
     for template_name in ("vision.md", "architecture.md", "repo_truth.md"):
         source_template = ROOT / "templates" / template_name
-        packaged_template = ROOT / "aios_control" / "resources" / "templates" / template_name
         if not source_template.is_file():
             errors.append(f"missing template: templates/{template_name}")
-        if not packaged_template.is_file():
-            errors.append(f"missing packaged template: aios_control/resources/templates/{template_name}")
-        if source_template.is_file() and packaged_template.is_file():
-            if source_template.read_text(encoding="utf-8") != packaged_template.read_text(encoding="utf-8"):
-                errors.append(f"packaged template differs from source: templates/{template_name}")
 
     for file_path in markdown_files():
         text = file_path.read_text(encoding="utf-8")

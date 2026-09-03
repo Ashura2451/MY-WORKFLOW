@@ -80,6 +80,17 @@ class TestInit(unittest.TestCase):
             init_aios(root=repo)
             self.assertFalse((repo / "DESIGN.md").exists())
 
+    def test_missing_canonical_template_fails_without_placeholder(self):
+        with tempfile.TemporaryDirectory() as td:
+            repo = Path(td) / "repo8"
+            templates = Path(td) / "templates"
+            repo.mkdir()
+            templates.mkdir()
+            (templates / "vision.md").write_text("vision")
+            with self.assertRaisesRegex(FileNotFoundError, "canonical template"):
+                init_aios(root=repo, templates_root=templates)
+            self.assertFalse((repo / ".aios" / "architecture.md").exists())
+
 
 if __name__ == "__main__":
     unittest.main()
