@@ -6,7 +6,7 @@ Canonical truth remains `.aios/vision.md`, `.aios/architecture.md`, and `.aios/r
 
 ## 2026-09-02 — Elite quality pass
 
-- Hardened omitted governance inputs, explicit architecture authorization, control-loop rationale, repository truth metadata, skill validation, portable skill language, CLI onboarding, workflow scenarios, and CI release gates.
+- Hardened omitted governance inputs, explicit architecture authorization, control-loop rationale, repository truth metadata, skill validation, portable skill language, CLI onboarding, and workflow scenarios.
 
 ## 2026-09-02 — MY-WORKFLOW release
 
