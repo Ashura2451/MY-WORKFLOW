@@ -5,19 +5,19 @@
 ## Snapshot Metadata
 
 - Repository: ORCHESTRA
-- Current HEAD: `3891a7ef54f87eec59d09a0d223d387b882cbbb9`
-- Observed HEAD: `3891a7ef54f87eec59d09a0d223d387b882cbbb9`
-- Recorded baseline: `3891a7ef54f87eec59d09a0d223d387b882cbbb9`
-- Commit: `3891a7ef54f87eec59d09a0d223d387b882cbbb9`
+- Current HEAD: `79a751f243b5036c6924becea509af0b94eb9929`
+- Observed HEAD: `79a751f243b5036c6924becea509af0b94eb9929`
+- Recorded baseline: `79a751f243b5036c6924becea509af0b94eb9929`
+- Commit: `79a751f243b5036c6924becea509af0b94eb9929`
 - Layout signature: `741739950944f5a7`
 - Inspection Date: 2026-09-03
 - Inspector: Executor (repository inspector role)
 - Inspection Scope: top-level files, `.aios/`, `aios_control/`, `tests/`, `scripts/`, templates, git state/history, validation tooling.
-- Confidence Summary: High. This snapshot reflects the locally verified hardening commit for the execution boundary, validation evidence, and truth synchronization semantics. The live repository state remains subject to later authorized synchronization and remote publication.
+- Confidence Summary: High. This snapshot reflects the authoritative hardening commit and its synchronized publication.
 
 ## Truth Freshness
 
-- Snapshot status: Fresh at the observed HEAD above for the local verified implementation state.
+- Snapshot status: Fresh at the observed HEAD above for the authoritative hardening state.
 - Live status: `python3 -m aios_control inspect-truth --live`.
 
 ## Repository Shape
