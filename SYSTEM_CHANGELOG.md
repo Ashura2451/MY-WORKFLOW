@@ -4,6 +4,12 @@
 
 Canonical truth remains `.aios/vision.md`, `.aios/architecture.md`, and `.aios/repo_truth.md`.
 
+## 2026-09-03 — Planner, Executor, and Session refinement
+
+- Consolidated the full Planner operating model into `PLANNER.md`, added the repository-capable Executor operating guidance in `EXECUTOR.md`, and added `HANDOFF.md` for the ephemeral ORCHESTRA Session transport format.
+- Simplified `ORCHESTRA-GUIDE.md` to three novice actions with copyable Planner Starter, Executor Handoff, Planner Audit Return, Evidence Request, and Evidence Response blocks.
+- Preserved the private framework boundary: `orchestra init` creates project-owned `.aios` context only, while `orchestra skills-path` exposes the ORCHESTRA-controlled capability location for compatible clients.
+
 ## 2026-09-03 — ORCHESTRA product identity
 
 - Renamed the current public product identity, distribution, and primary CLI to ORCHESTRA, described as the operating system for AI-assisted software engineering.

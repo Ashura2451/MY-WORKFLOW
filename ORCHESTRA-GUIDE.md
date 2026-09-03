@@ -1,253 +1,164 @@
 # ORCHESTRA Guide
 
-## 1. What is ORCHESTRA?
-
-ORCHESTRA helps one person work with two AI roles:
-
-1. A **Planner / Expert model** for understanding the goal, researching unfamiliar domains, making product and technical decisions, and preparing a plan.
-2. A **Coding Agent** for inspecting the real repository, implementing the approved work, validating it, and reporting what actually happened.
-
-The Planner and Coding Agent can be different products. For example, the Planner could be ChatGPT, Claude, DeepSeek, or Gemini, while the Coding Agent could be Copilot, Claude Code, Codex, Cursor, or Gemini. These are examples, not requirements.
-
-ORCHESTRA provides both roles a shared system for project truth, planning, execution, validation, and handoff. You remain the business decision-maker.
+ORCHESTRA is the operating system for AI-assisted software engineering. It
+connects your goal to a Planner / Expert model and a repository-capable Coding
+Agent while keeping project truth, validation, and handoff clear.
 
 ```text
 BUSINESS OWNER
-      |
-      v
-PLANNER / EXPERT MODEL
-      |
-      v
-EXECUTION BRIEF
-      |
-      v
-CODING AGENT
-      |
-      v
-RESULT
-      |
-      v
-PLANNER / AUDITOR
+  -> PLANNER / EXPERT MODEL
+  -> ORCHESTRA
+  -> CODING AGENT
+  -> PROJECT REPOSITORY
+  -> RESULT
+  -> PLANNER / AUDITOR
 ```
 
-## 2. What do I need?
+You choose the AI products. ChatGPT, Claude, DeepSeek, and Gemini are examples
+of Planners. Copilot, Claude Code, Codex, Cursor, and Gemini are examples of
+Coding Agents. None is required. The Planner may not have repository access;
+the Coding Agent does.
 
-You need:
+## 1. START WITH YOUR PLANNER
 
-- A project repository.
-- ORCHESTRA installed once as a command-line tool.
-- A Planner / Expert model.
-- A repository-capable Coding Agent.
-
-From the project root, initialize the project:
+Install ORCHESTRA and initialize your project:
 
 ```bash
 python3 -m pip install orchestra
 orchestra init
 ```
 
-Initialization creates the minimum project-owned `.aios/` context, evidence,
-and decision directories. It does not copy ORCHESTRA's proprietary skills or
-this guide into the consumer repository. Use `orchestra skills-path` when a
-Coding Agent supports a private user/global skill directory.
-
-## 3. What does the Planner do?
-
-You tell the Planner what you want to achieve. The Planner:
-
-- understands the goal and product scope;
-- researches an unfamiliar domain when needed;
-- separates facts, inferences, assumptions, business decisions, technical decisions, and open questions;
-- decides objectively determinable technical matters;
-- identifies architecture changes and risks;
-- chooses the workflow and validation needed; and
-- prepares an executor-ready Task Contract and its copyable **Execution Brief**.
-
-You do not need to understand AIOS terminology or already be a domain expert. State what you want in ordinary language. The Planner should identify questions that need your business decision or qualified domain review.
-
-## 4. What does the Coding Agent do?
-
-The Coding Agent works inside the actual repository. It reads repository reality, compares it with the Planner's context, identifies contradictions or missing information, implements only the approved scope, runs validation, and reports actual results.
-
-The Planner may not have repository access. Do not tell the Planner to open or inspect the repository unless that specific Planner environment genuinely has access. The Coding Agent is the role that can inspect the repository.
-
-## 5. What do I give the Planner?
-
-Give the Planner the project context files and your objective. For a newly initialized project, the minimum durable context is:
+Give your Planner:
 
 - `.aios/vision.md`
 - `.aios/architecture.md`
 - `.aios/repo_truth.md`
-- your objective, in ordinary language
+- `USER OBJECTIVE`: what you want to achieve
 
-For a UI task, also provide `DESIGN.md` when it exists. Add selected repository evidence, screenshots, or a prior Executor Result when relevant. You do not need to copy the whole repository.
+For a UI task, add `DESIGN.md`. Add screenshots, specific repository evidence,
+or a previous Result only when relevant.
 
-### PLANNER START
+### PLANNER STARTER
 
-Copy this prompt and the project context files, then give them to the Planner:
+Copy this short prompt with the three `.aios` files and your objective:
 
 ```text
-PLANNER START
-
-You are the Planner, Architect, Expert, and Auditor for a project using
-ORCHESTRA.
-
-You may not have direct repository access.
-
-Use the project context files supplied to you. Do not claim to have inspected
-the repository unless repository evidence has actually been provided.
-
-If the product domain is unfamiliar, research it before finalizing important
-product or architecture decisions. Make technical decisions that can be
-objectively determined from evidence. Produce an execution-ready brief for the
-Coding Agent.
-
-Business Owner objective:
-[Describe the outcome you want and any business priorities or constraints.]
-
-Project context:
-[Paste .aios/vision.md]
-[Paste .aios/architecture.md]
-[Paste .aios/repo_truth.md]
-
-Additional context, when relevant:
-[Paste DESIGN.md, selected repository evidence, screenshots, or a prior result.]
+You are the Planner, Architect, Expert, and Auditor for a project using ORCHESTRA.
+You may not have direct repository access. Use the supplied project context and
+any supplied repository evidence. Never claim to have inspected files without
+evidence. Research an unfamiliar product domain proportionally before important
+decisions, make objectively determinable technical decisions, and produce one
+execution-ready brief for the Coding Agent.
 ```
 
-The Planner may request focused repository evidence when this context is not enough.
+The Planner does the research and thinking. You do not need to understand AIOS,
+skills, contracts, risk classifications, or the product domain before starting.
+See [PLANNER.md](PLANNER.md) for the complete Planner operating model.
 
-For example, for an existing web application and a new payment workflow, give
-the Planner the three `.aios` context files and the payment objective. The
-Planner creates the Execution Brief; you give that brief to the Coding Agent;
-then you return the Coding Agent's Result to the Planner.
+## 2. GIVE THE SESSION TO YOUR CODING AGENT
 
-## 6. What does the Planner give me?
-
-The Planner gives you a copyable **Execution Brief**. It is a concise natural-language rendering of the canonical Task Contract. It should include the objective, expected outcome, approved and excluded scope, decisions, assumptions, acceptance criteria, risk, required capabilities, validation requirements, escalation conditions, and Task ID.
+Copy the Planner's complete ORCHESTRA Session or Execution Brief and give it to
+your Coding Agent. Do not reconstruct it manually.
 
 ### EXECUTOR HANDOFF
 
-Copy the entire Planner's Execution Brief and give it to the Coding Agent. Do not manually reconstruct a Task Contract from separate files.
-
 ```text
-EXECUTOR HANDOFF
+You are the repository-capable Coding Agent for ORCHESTRA.
+Inspect the actual repository and verify the Planner's assumptions. Surface
+contradictions or missing evidence. Implement only the approved scope, run the
+required validation, and return a complete Result. Do not silently redefine
+business or architectural authority.
 
-[Paste the Planner's complete Execution Brief here.]
-
-Use the repository's canonical contracts and return an EXECUTOR RESULT with actual files, commands, failures, risks, unknowns, and handoff information.
+ORCHESTRA SESSION / EXECUTION BRIEF:
+[Paste the Planner's complete package here.]
 ```
 
-## 7. What do I give the Coding Agent?
+The Coding Agent checks the real project, makes the approved change, validates
+it, and reports what actually happened. See [EXECUTOR.md](EXECUTOR.md) for its
+complete operating guidance.
 
-Give the Coding Agent the **EXECUTOR HANDOFF**. Run it from the project
-repository so it can inspect the real files. When its environment supports
-private user/global skills, configure it with the path printed by
-`orchestra skills-path`. Otherwise use the environment's supported ORCHESTRA
-adapter or runtime resource injection. The Coding Agent should use the
-canonical `.aios/` contracts as needed and must not silently redefine authority.
+## 3. RETURN THE RESULT
 
-## 8. What does the Coding Agent give me?
+When the Coding Agent finishes, copy its complete Result and give it back to
+your Planner. The Result is based on ORCHESTRA's canonical Result Contract; you
+do not need to transform it.
 
-The Coding Agent gives you a copyable **Result** based on the canonical Result Contract. It reports what was implemented, files changed, architecture and runtime impact, validation commands and evidence, failures, risks, unknowns, debt, drift, decisions required, and its recommended next handoff.
-
-### EXECUTOR RESULT
-
-Copy the entire Coding Agent's result, including its status and validation evidence:
+### PLANNER AUDIT RETURN
 
 ```text
-EXECUTOR RESULT
+Here is your original Execution Brief and the Coding Agent's Result. Audit the
+actual implementation against the plan and repository evidence. Decide whether
+the work passes, needs remediation, requires replanning, or must be escalated.
+Do not claim direct inspection unless evidence is included.
 
-[Paste the Coding Agent's complete Result here.]
+ORIGINAL EXECUTION BRIEF:
+[Paste here.]
+
+EXECUTOR RESULT:
+[Paste the complete Result here.]
+
+IMPORTANT EVIDENCE OR UPDATED TRUTH:
+[Paste here when available.]
 ```
 
-Do not report intended outcomes as completed work. A command counts as validation only when the Coding Agent actually ran it.
+## 4. IF THE PLANNER NEEDS REPOSITORY INFORMATION
 
-## 9. What do I give back to the Planner?
-
-Give the Planner the original Execution Brief and the complete Executor Result. Include any repository evidence or updated project truth that the Coding Agent returned.
-
-### AUDIT INPUT
-
-```text
-AUDIT INPUT
-
-Original Execution Brief:
-[Paste the Planner's Execution Brief.]
-
-Executor Result:
-[Paste the complete EXECUTOR RESULT.]
-
-Additional repository evidence or updated truth:
-[Paste relevant evidence, if available.]
-```
-
-The Planner compares the plan, actual repository, and implementation result. It decides **PASS**, **REMEDIATE**, **REPLAN**, **BLOCK**, or **ESCALATE**. The Planner must not claim to have inspected files or validated behavior unless that evidence was provided.
-
-## 10. What happens when more repository evidence is needed?
-
-If the Planner needs information it cannot see, it should produce a small request rather than ask you broad technical questions.
+The Planner cannot obtain repository facts by itself when it has no repository
+access. Copy its request to the Coding Agent, then return the response.
 
 ### EVIDENCE REQUEST
 
-The Planner should state:
+```text
+What I need:
+Why I need it:
+Where to inspect:
+What to return:
+```
 
-- **Needed:** what information is required;
-- **Why:** which planning or audit decision depends on it;
-- **Location:** the bounded repository area, files, symbols, or commands to inspect; and
-- **Return:** the compact facts, excerpts, commands, or findings the Coding Agent should provide.
-
-Give the request to the Coding Agent. The Coding Agent inspects the repository and returns a compact response. For evidence that must be preserved for later work, the Coding Agent may record it under `.aios/evidence/`.
-
-### EVIDENCE RESPONSE
+The Coding Agent inspects the bounded area and returns an Evidence Response:
 
 ```text
 EVIDENCE RESPONSE
 
 Request addressed:
-[Quote or summarize the request.]
-
 Repository facts:
-[Report only what was inspected and observed.]
-
-Evidence:
-[Include bounded file paths, symbols, excerpts, commands, and results.]
-
+Evidence and inspected paths:
+Commands and results:
 Unknowns or contradictions:
-[State anything not verified.]
 ```
 
-Give the complete Evidence Response back to the Planner. This is a conversational handoff, not a new database or protocol.
+This is an ordinary copy/paste exchange. Durable evidence, when needed, uses
+ORCHESTRA's existing `.aios/evidence/` mechanism.
 
-For example, if the Planner needs to know how authentication is currently
-implemented, it creates an Evidence Request for the relevant authentication
-paths and symbols. The Coding Agent inspects those files and returns an
-Evidence Response. You give that response back to the Planner before it
-finalizes or audits the work.
+## 5. IF YOU KNOW NOTHING ABOUT THE DOMAIN
 
-## 11. What if I know little about the product domain?
+Tell the Planner plainly:
 
-Describe the problem, who it is for, the outcome you want, and any constraints you already know. The Planner researches unfamiliar domains and explains important choices in ordinary language. It should mark assumptions, identify regulations or safety concerns, and tell you when qualified human review is needed. You remain responsible for business priorities and final approval.
+> I want to build a clinic management system, but I know very little about healthcare.
 
-For example, if you want to build a clinic management product but know little about healthcare, give the Planner that goal and the project context files. The Planner researches the domain, identifies questions and risks, creates the Execution Brief, and then you give that brief to the Coding Agent.
+Give it the three `.aios` files and your goal. The Planner researches the domain,
+learns terminology, identifies actors, workflows, rules, data, edge cases,
+regulatory and privacy requirements, risks, and assumptions, then creates the
+Execution Brief. The Coding Agent checks the actual repository and implements.
+The Result goes back to the Planner for audit. Research depth scales with the
+uncertainty and consequence; trivial tasks stay small.
 
-## 12. What if I am an advanced user?
+For an existing application, you can say:
 
-You can work directly with the private individual skills, contracts, governance
-files, and control-loop utilities. You can request or create bounded Task
-Contracts, refresh repository truth, run specific workflow stages, preserve
-evidence under `.aios/evidence/`, and audit Result Contracts directly.
+> I want to add a payment workflow to my existing application.
 
-These advanced paths use the same canonical system. They do not create a second planner, control plane, truth source, or handoff protocol.
+The Planner receives the context and goal, requests specific repository evidence
+when needed, finalizes the Execution Brief, and audits the Coding Agent's Result.
 
-## Underlying system
+## Advanced users
 
-The human-facing blocks above are views of the existing AIOS system:
+Experts can use the same underlying `scope`, `audit`, `architect`, `design`,
+`develop`, `test`, `check`, `debug`, `document`, and `sync` capabilities directly.
+They can also read [HANDOFF.md](HANDOFF.md) for the progressive ORCHESTRA
+Session format. Ordinary users do not need to manually invoke these capabilities.
 
-- Task Contract: `.aios/contracts/task_contract.md`
-- Result Contract: `.aios/contracts/result_contract.md`
-- Architectural decisions: `.aios/contracts/architectural_decision_contract.md`
-- Authority: `.aios/governance/authority.md`
-- Executor adapters: `.aios/executors/adapters.md`
-- Handoff skill: available through the private ORCHESTRA installation
-
-The canonical project truth remains exactly `.aios/vision.md`, `.aios/architecture.md`, and `.aios/repo_truth.md`.
+ORCHESTRA framework resources remain outside consumer projects. The current
+project receives project-owned `.aios/` context, not a proprietary `skills/`
+tree. `orchestra skills-path` shows the ORCHESTRA-controlled Agent Skills
+location for clients with native user/global discovery. Any capability exposed
+to an Executor may be inspectable by that Executor.

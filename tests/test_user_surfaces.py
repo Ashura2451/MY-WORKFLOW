@@ -1,0 +1,39 @@
+import unittest
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class UserSurfaceTest(unittest.TestCase):
+    def test_single_planner_surface_and_session_reference(self):
+        self.assertTrue((ROOT / "PLANNER.md").is_file())
+        self.assertIn("[PLANNER.md](PLANNER.md)", (ROOT / "ORCHESTRA-GUIDE.md").read_text())
+        self.assertIn("ORCHESTRA Session", (ROOT / "HANDOFF.md").read_text())
+
+    def test_beginner_guide_has_copyable_workflow_blocks(self):
+        guide = (ROOT / "ORCHESTRA-GUIDE.md").read_text()
+        for label in [
+            "PLANNER STARTER",
+            "EXECUTOR HANDOFF",
+            "PLANNER AUDIT RETURN",
+            "EVIDENCE REQUEST",
+            "EVIDENCE RESPONSE",
+        ]:
+            self.assertIn(label, guide)
+        self.assertIn("clinic management system", guide)
+        self.assertIn("payment workflow", guide)
+
+    def test_removed_root_entrypoints_stay_absent(self):
+        for name in [
+            "Generate_architecture.md",
+            "Generate_vision.md",
+            "master_planner_prompt.md",
+            "repository_truth_prompt.md",
+            "implementation_report_schema.md",
+        ]:
+            self.assertFalse((ROOT / name).exists(), name)
+
+
+if __name__ == "__main__":
+    unittest.main()

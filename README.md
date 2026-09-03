@@ -33,6 +33,8 @@ Install
 ```
 
 For the complete novice guide, see [ORCHESTRA-GUIDE.md](ORCHESTRA-GUIDE.md).
+Advanced role guidance is available in [PLANNER.md](PLANNER.md),
+[EXECUTOR.md](EXECUTOR.md), and [HANDOFF.md](HANDOFF.md).
 
 ## Five minute path
 

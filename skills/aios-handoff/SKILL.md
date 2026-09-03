@@ -16,9 +16,10 @@ It supports these provider-neutral transitions:
 - Executor to the next executor or Business Owner: the relevant result, evidence,
   decisions required, and next step.
 
-The Business Owner may copy these labeled blocks between actors. They are
-human-friendly views of the existing contracts, not new schemas or a second
-state system.
+An **ORCHESTRA Session** may package the relevant contract and evidence for
+transfer between actors. It is transport/context, not canonical truth or a
+second state system. The Business Owner may copy labeled Session blocks between
+actors; the underlying Task Contract and Result Contract remain authoritative.
 
 ## Contents
 
