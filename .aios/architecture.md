@@ -1,15 +1,15 @@
-# MY-WORKFLOW v2 Architecture
+# ORCHESTRA Architecture
 
 > Canonical truth artifact: intended system architecture.
 
-MY-WORKFLOW v2 is an executor-agnostic AI engineering operating system. Its architecture preserves authority boundaries, converts objectives into explicit work contracts, routes work through risk-aware capabilities, records implementation evidence, audits results, and synchronizes truth when authorized.
+ORCHESTRA is an executor-agnostic operating system for AI-assisted software engineering. Its architecture preserves authority boundaries, converts objectives into explicit work contracts, routes work through risk-aware capabilities, records implementation evidence, audits results, and synchronizes truth when authorized.
 
 ## Conceptual Flow
 
 ```text
 BUSINESS OWNER
   -> PLANNER / ARCHITECT / EXPERT
-  -> MY-WORKFLOW
+  -> ORCHESTRA
   -> TASK CONTRACT
   -> ENGINEERING CAPABILITY LAYER
   -> EXECUTOR ADAPTER
@@ -23,7 +23,7 @@ BUSINESS OWNER
 
 The Planner is provider-neutral and may be any capable reasoning model. The
 Executor is provider-neutral and may be any compatible repository-capable agent.
-MY-WORKFLOW is the shared operating system for truth, governance, workflow,
+ORCHESTRA is the shared operating system for truth, governance, workflow,
 skills, contracts, risk/autonomy, validation, handoff, and convergence; it is
 not itself the Planner or an autonomous planning agent.
 
@@ -170,6 +170,6 @@ Skill and instruction size matter. Capability instructions should stay lean, use
 
 ## Portability
 
-MY-WORKFLOW may learn from JS Mastery workflow patterns such as scope, audit, architect, develop, check, test, debug, document, and sync, but the architecture remains AIOS-native. No executor adapter may own governance, contracts, risk policy, autonomy policy, or truth.
+ORCHESTRA may learn from JS Mastery workflow patterns such as scope, audit, architect, develop, check, test, debug, document, and sync, but the architecture remains AIOS-native. No executor adapter may own governance, contracts, risk policy, autonomy policy, or truth.
 
 The upstream inspection evidence and capability matrix live in `.aios/evidence/upstream_jsm_inspection.md`.

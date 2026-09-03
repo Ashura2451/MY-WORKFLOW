@@ -1,10 +1,13 @@
-# MY-WORKFLOW
+# ORCHESTRA
 
-MY-WORKFLOW is a project-agnostic AI engineering workflow that combines AIOS governance, engineering capability routing, Agent Skills portability, and executor independence.
+ORCHESTRA is the operating system for AI-assisted software engineering. It is
+a model-agnostic system that coordinates a Business Owner, Planner / Expert,
+and repository-capable Coding Agent through shared project truth, governance,
+workflow, validation, and handoff.
 
 ## Start here
 
-MY-WORKFLOW helps a person work with two AI roles:
+ORCHESTRA helps a person work with two AI roles:
 
 1. A Planner / Expert model for research, product reasoning, architecture, and planning.
 2. A Coding Agent for repository inspection, implementation, validation, and reporting.
@@ -29,30 +32,30 @@ Install
   -> Planner audits
 ```
 
-For the complete novice guide, see [MY-WORKFLOW-GUIDE.md](MY-WORKFLOW-GUIDE.md).
+For the complete novice guide, see [ORCHESTRA-GUIDE.md](ORCHESTRA-GUIDE.md).
 
 ## Five minute path
 
-Install MY-WORKFLOW and initialize the project, then follow the Planner to
+Install ORCHESTRA and initialize the project, then follow the Planner to
 Coding Agent handoff above.
 
 ```bash
-python3 -m pip install my-workflow
+python3 -m pip install orchestra
 cd /path/to/your-project
-my-workflow init
+orchestra init
 ```
 
 The initializer creates the AIOS truth and governance structure and installs the workflow skills. Your project keeps ownership of its source, tests, documentation, `DESIGN.md`, and canonical truth.
 
 ## Operating model
 
-MY-WORKFLOW does not replace the expert planner or the coding agent. It gives
+ORCHESTRA does not replace the expert planner or the coding agent. It gives
 them a shared system for truth, planning, governance, execution, validation, and
 handoff:
 
 1. The Business Owner defines the goal, priorities, product direction, and final approval.
 2. The Planner / Architect / Expert model reasons about the problem, researches the domain when needed, makes technical decisions, and creates the bounded execution contract. The Planner may be ChatGPT, Claude, DeepSeek, Gemini, or another capable reasoning model.
-3. MY-WORKFLOW provides canonical truth, governance, workflow, skills, contracts, risk/autonomy policy, validation, handoff, and convergence.
+3. ORCHESTRA provides canonical truth, governance, workflow, skills, contracts, risk/autonomy policy, validation, handoff, and convergence.
 4. The Executor / Coding Agent inspects the actual repository, implements the approved direction, runs validation, and reports evidence. The Executor may be GitHub Copilot, Claude Code, Codex, Cursor, or another compatible agent.
 5. The Planner / Auditor reviews the Result Contract and decides whether the work passes, needs remediation, requires replanning, or must escalate.
 
@@ -70,21 +73,21 @@ It gives an AI-assisted engineering loop a stable structure for turning an objec
 
 ## How it differs from JSMastery
 
-JSMastery contributes useful workflow capabilities and the practical engineering phases: scope, audit, architect, develop, check, test, debug, document, and sync. MY-WORKFLOW keeps those ideas but adds AIOS governance, canonical truth enforcement, risk/autonomy gates, executor-neutral routing, and a clear separation between project context and authoritative architecture.
+JSMastery contributes useful workflow capabilities and the practical engineering phases: scope, audit, architect, develop, check, test, debug, document, and sync. ORCHESTRA keeps those ideas but adds AIOS governance, canonical truth enforcement, risk/autonomy gates, executor-neutral routing, and a clear separation between project context and authoritative architecture.
 
 In short:
 
 - JSMastery = engineering workflow capability reference
-- MY-WORKFLOW = governance + control + engineering workflow
+- ORCHESTRA = governance + control + engineering workflow
 - Agent Skills = portable capability format
 - Executor = runtime implementation environment
 
 ## Install and initialize a project
 
-Install MY-WORKFLOW as a tool, then run the CLI from the consumer project root:
+Install ORCHESTRA as a tool, then run the CLI from the consumer project root:
 
 ```bash
-my-workflow init
+orchestra init
 ```
 
 The equivalent module entrypoint remains available:
@@ -126,7 +129,7 @@ The workflow is adaptive but conceptually follows:
 ```text
 BUSINESS OWNER OBJECTIVE
   -> PLANNER / ARCHITECT / EXPERT
-  -> MY-WORKFLOW: TRUTH / GOVERNANCE / CONTRACTS / ROUTING
+  -> ORCHESTRA: TRUTH / GOVERNANCE / CONTRACTS / ROUTING
   -> EXECUTOR / CODING AGENT
   -> REPOSITORY
   -> RESULT CONTRACT
@@ -160,7 +163,7 @@ The portable skill directory in this repository is under `skills/` and contains 
 - `aios-handoff`
 - `aios-remediation`
 
-Each skill uses the Agent Skills format and progressive disclosure and is designed to be portable across supported executor environments. Discovery depends on the consuming Agent Skills client: some clients can read a project `skills/` directory directly, while others require installation or symlinking into their configured skills directory. `my-workflow init` installs the bundled workflow skills into the consuming repository without assuming that every client auto-discovers that location.
+Each skill uses the Agent Skills format and progressive disclosure and is designed to be portable across supported executor environments. Discovery depends on the consuming Agent Skills client: some clients can read a project `skills/` directory directly, while others require installation or symlinking into their configured skills directory. `orchestra init` installs the bundled workflow skills into the consuming repository without assuming that every client auto-discovers that location.
 
 ## Design workflow
 

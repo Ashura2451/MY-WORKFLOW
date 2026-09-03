@@ -470,7 +470,7 @@ class WorkingTreeTruthTest(unittest.TestCase):
         baseline_commit = self._git(["rev-parse", "--short", "HEAD"])
         snapshot = observe_repository(self.repo)
         truth_content = (
-            "- Repository: MY-WORKFLOW-test\n"
+            "- Repository: ORCHESTRA-test\n"
             f"- Commit: `{baseline_commit}`\n"
             f"- Layout signature: `{snapshot.layout_signature}`\n"
         )

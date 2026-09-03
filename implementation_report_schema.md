@@ -1,4 +1,4 @@
-# MY-WORKFLOW v2 Result Contract
+# ORCHESTRA Result Contract
 
 This compatibility file points executors to the canonical Result Contract:
 

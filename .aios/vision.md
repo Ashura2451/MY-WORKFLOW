@@ -1,8 +1,8 @@
-# MY-WORKFLOW Vision
+# ORCHESTRA Vision
 
 > Canonical truth artifact: business intent.
 
-MY-WORKFLOW exists to help a Business Owner, Planner / Architect / Expert, and Executor keep AI engineering work aligned from intent through implementation evidence. It is a provider-neutral operating system that gives the Planner and Executor shared truth, governance, workflow, contracts, validation, and handoff while turning objectives into bounded engineering work and synchronizing the repository with architectural truth.
+ORCHESTRA exists to help a Business Owner, Planner / Architect / Expert, and Executor keep AI engineering work aligned from intent through implementation evidence. It is a provider-neutral operating system for AI-assisted software engineering that gives the Planner and Executor shared truth, governance, workflow, contracts, validation, and handoff while turning objectives into bounded engineering work and synchronizing the repository with architectural truth.
 
 ## Mission
 
@@ -41,8 +41,7 @@ The finished system enables repeatable AI-assisted engineering across different 
 
 ## Explicit Non-Goals
 
-- MY-WORKFLOW is not a JS Mastery fork.
-- MY-WORKFLOW is not a wrapper around a single AI executor.
-- MY-WORKFLOW is not architecture for its own sake.
-- MY-WORKFLOW does not create extra canonical truth documents.
-
+- ORCHESTRA is not a JS Mastery fork.
+- ORCHESTRA is not a wrapper around a single AI executor.
+- ORCHESTRA is not architecture for its own sake.
+- ORCHESTRA does not create extra canonical truth documents.

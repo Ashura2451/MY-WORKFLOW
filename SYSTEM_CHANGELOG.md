@@ -4,6 +4,12 @@
 
 Canonical truth remains `.aios/vision.md`, `.aios/architecture.md`, and `.aios/repo_truth.md`.
 
+## 2026-09-03 — ORCHESTRA product identity
+
+- Renamed the current public product identity, distribution, and primary CLI to ORCHESTRA, described as the operating system for AI-assisted software engineering.
+- Renamed the human onboarding guide to `ORCHESTRA-GUIDE.md` and retained `my-workflow` as a direct console-script compatibility alias for the same implementation.
+- Updated current canonical identity references and prompts without changing the internal `aios_control` import package or AIOS architecture.
+
 ## 2026-09-03 — Planner and Executor user workflow
 
 - Added a novice-facing guide that explains the provider-neutral Planner to Coding Agent workflow, copyable Execution Brief and Result packages, and focused Evidence Request and Evidence Response exchanges.

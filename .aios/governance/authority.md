@@ -12,7 +12,7 @@ Owns problem analysis, proportional domain discovery, architecture, architectura
 
 Owns repository inspection, implementation, commands, tests, validation, cleanup, and implementation reporting. This role is provider-neutral.
 
-## MY-WORKFLOW
+## ORCHESTRA
 
 Provides shared canonical truth, governance, workflow, skills, contracts,
 risk/autonomy policy, validation, handoff, and convergence. It coordinates the

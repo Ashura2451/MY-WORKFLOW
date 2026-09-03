@@ -1,15 +1,15 @@
-# MY-WORKFLOW Guide
+# ORCHESTRA Guide
 
-## 1. What is MY-WORKFLOW?
+## 1. What is ORCHESTRA?
 
-MY-WORKFLOW helps one person work with two AI roles:
+ORCHESTRA helps one person work with two AI roles:
 
 1. A **Planner / Expert model** for understanding the goal, researching unfamiliar domains, making product and technical decisions, and preparing a plan.
 2. A **Coding Agent** for inspecting the real repository, implementing the approved work, validating it, and reporting what actually happened.
 
 The Planner and Coding Agent can be different products. For example, the Planner could be ChatGPT, Claude, DeepSeek, or Gemini, while the Coding Agent could be Copilot, Claude Code, Codex, Cursor, or Gemini. These are examples, not requirements.
 
-MY-WORKFLOW gives both roles a shared system for project truth, planning, execution, validation, and handoff. You remain the business decision-maker.
+ORCHESTRA provides both roles a shared system for project truth, planning, execution, validation, and handoff. You remain the business decision-maker.
 
 ```text
 BUSINESS OWNER
@@ -35,15 +35,15 @@ PLANNER / AUDITOR
 You need:
 
 - A project repository.
-- MY-WORKFLOW installed once as a command-line tool.
+- ORCHESTRA installed once as a command-line tool.
 - A Planner / Expert model.
 - A repository-capable Coding Agent.
 
 From the project root, initialize the project:
 
 ```bash
-python3 -m pip install my-workflow
-my-workflow init
+python3 -m pip install orchestra
+orchestra init
 ```
 
 Initialization creates the minimum `.aios/` project context, evidence and decision directories, and portable workflow skills. It does not copy this guide into the consumer repository.
@@ -79,14 +79,27 @@ Give the Planner the project context files and your objective. For a newly initi
 
 For a UI task, also provide `DESIGN.md` when it exists. Add selected repository evidence, screenshots, or a prior Executor Result when relevant. You do not need to copy the whole repository.
 
-### PLANNER INPUT
+### PLANNER START
 
-Copy and give the Planner:
+Copy this prompt and the project context files, then give them to the Planner:
 
 ```text
-PLANNER INPUT
+PLANNER START
 
-User objective:
+You are the Planner, Architect, Expert, and Auditor for a project using
+ORCHESTRA.
+
+You may not have direct repository access.
+
+Use the project context files supplied to you. Do not claim to have inspected
+the repository unless repository evidence has actually been provided.
+
+If the product domain is unfamiliar, research it before finalizing important
+product or architecture decisions. Make technical decisions that can be
+objectively determined from evidence. Produce an execution-ready brief for the
+Coding Agent.
+
+Business Owner objective:
 [Describe the outcome you want and any business priorities or constraints.]
 
 Project context:

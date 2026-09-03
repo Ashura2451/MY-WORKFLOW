@@ -4,7 +4,7 @@
 
 You are working inside a repository with workspace access.
 
-Task: generate or refresh `.aios/vision.md` using the MY-WORKFLOW v2 vision model.
+Task: generate or refresh `.aios/vision.md` using the ORCHESTRA vision model.
 
 `.aios/vision.md` is canonical business truth. It must describe why the project exists, who benefits, what success means, and which principles are non-negotiable.
 

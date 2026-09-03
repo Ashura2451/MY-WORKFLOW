@@ -2,7 +2,7 @@
 
 ## JSMastery adapted workflow material
 
-MY-WORKFLOW bundles and adapts 71 files from the JSMastery-derived workflow
+ORCHESTRA bundles and adapts 71 files from the JSMastery-derived workflow
 packages under `skills/scope`, `skills/audit`, `skills/architect`,
 `skills/develop`, `skills/check`, `skills/test`, `skills/debug`,
 `skills/document`, and `skills/sync`. These files are distributed under the

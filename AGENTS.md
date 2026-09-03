@@ -2,7 +2,7 @@
 
 ## Project overview
 
-MY-WORKFLOW is a portable AI engineering governance and workflow package. It keeps the canonical truth in `.aios/vision.md`, `.aios/architecture.md`, and `.aios/repo_truth.md` and routes work through risk-aware AIOS governance.
+ORCHESTRA is a portable AI engineering governance and workflow package. It keeps the canonical truth in `.aios/vision.md`, `.aios/architecture.md`, and `.aios/repo_truth.md` and routes work through risk-aware AIOS governance.
 
 ## Engineering workflow
 

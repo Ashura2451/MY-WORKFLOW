@@ -1,6 +1,6 @@
-# MY-WORKFLOW Distribution Licensing
+# ORCHESTRA Distribution Licensing
 
-MY-WORKFLOW original material is provided under the terms stated by the
+ORCHESTRA original material is provided under the terms stated by the
 repository owner. The adapted JSMastery-derived material bundled under
 `skills/scope`, `skills/audit`, `skills/architect`, `skills/develop`,
 `skills/check`, `skills/test`, `skills/debug`, `skills/document`, and

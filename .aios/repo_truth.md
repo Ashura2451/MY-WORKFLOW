@@ -4,7 +4,7 @@
 
 ## Snapshot Metadata
 
-- Repository: MY-WORKFLOW
+- Repository: ORCHESTRA
 - Current HEAD: inspect with `git rev-parse HEAD` (live).
 - Observed HEAD: `7f745609e307d23253553fe2d0a6548a6cd00fac`
 - Recorded baseline: `7f745609e307d23253553fe2d0a6548a6cd00fac`

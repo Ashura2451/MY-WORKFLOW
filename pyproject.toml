@@ -3,15 +3,16 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "my-workflow"
+name = "orchestra"
 version = "0.1.0"
 description = "Portable AI engineering governance and workflow package"
 readme = "README.md"
 requires-python = ">=3.10"
-authors = [{ name = "MY-WORKFLOW maintainers" }]
+authors = [{ name = "ORCHESTRA maintainers" }]
 license = { file = "LICENSE.md" }
 
 [project.scripts]
+orchestra = "aios_control.__main__:main"
 my-workflow = "aios_control.__main__:main"
 
 [tool.setuptools]

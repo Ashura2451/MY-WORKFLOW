@@ -1,4 +1,4 @@
-"""CLI for the AIOS control plane."""
+"""CLI for the ORCHESTRA control plane."""
 
 from __future__ import annotations
 
@@ -15,9 +15,9 @@ from .policy import assess_risk, assess_truth, classify, select_autonomy, valida
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="MY-WORKFLOW governance control plane")
+    parser = argparse.ArgumentParser(description="ORCHESTRA AI engineering operating system")
     sub = parser.add_subparsers(dest="command", required=True)
-    sub.add_parser("prove", help="run MY-WORKFLOW's deterministic repository proof tests")
+    sub.add_parser("prove", help="run ORCHESTRA's deterministic repository proof tests")
     sub.add_parser("init", help="initialize a consumer project with AIOS truth and workflow skills")
     inspect = sub.add_parser("inspect-truth", help="classify a truth snapshot")
     inspect.add_argument("--commit")
@@ -33,7 +33,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "prove":
         tests_root = Path(__file__).resolve().parents[1] / "tests"
         if not tests_root.is_dir():
-            print("prove is supported from the MY-WORKFLOW source checkout; bundled tests are unavailable.", file=sys.stderr)
+            print("prove is supported from the ORCHESTRA source checkout; bundled tests are unavailable.", file=sys.stderr)
             return 2
         suite = unittest.defaultTestLoader.discover(str(tests_root), pattern="test_*.py")
         result = unittest.TextTestRunner(verbosity=2).run(suite)
@@ -43,7 +43,7 @@ def main(argv: list[str] | None = None) -> int:
         from .init import init_aios
 
         created, skipped = init_aios()
-        print("MY-WORKFLOW initialized.\n")
+        print("ORCHESTRA initialized.\n")
         if created:
             print("Created:")
             for c in created:
@@ -54,8 +54,8 @@ def main(argv: list[str] | None = None) -> int:
                 print("  ", s)
         print(
             "\nNext:\n"
-            "  Next, open this project in your coding tool and describe the change you want to make.\n"
-            "  The installed skills guide planning, implementation, checks, tests, and handoff.\n"
+            "  Next, give .aios/vision.md, .aios/architecture.md, .aios/repo_truth.md, and your objective to your Planner.\n"
+            "  Give the Planner's Execution Brief to your Coding Agent, then return its Result to the Planner.\n"
             "  For UI work, the design skill reads or creates this project's root DESIGN.md; init does not create one."
         )
         return 0
