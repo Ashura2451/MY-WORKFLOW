@@ -2,6 +2,18 @@
 
 MY-WORKFLOW is a project-agnostic AI engineering workflow that combines AIOS governance, engineering capability routing, Agent Skills portability, and executor independence.
 
+## Five minute path
+
+Install MY-WORKFLOW, initialize the project, then open that project in your preferred coding agent and describe the change you want.
+
+```bash
+python3 -m pip install my-workflow
+cd /path/to/your-project
+my-workflow init
+```
+
+The initializer creates the AIOS truth and governance structure and installs the workflow skills. Your project keeps ownership of its source, tests, documentation, `DESIGN.md`, and canonical truth.
+
 ## What it solves
 
 It gives an AI-assisted engineering loop a stable structure for turning an objective into a bounded task, deciding architecture only when needed, validating the result, documenting it, and synchronizing the repo without letting any one executor or skill become the authority over business truth.
@@ -22,8 +34,6 @@ In short:
 Install MY-WORKFLOW as a tool, then run the CLI from the consumer project root:
 
 ```bash
-python3 -m pip install my-workflow
-cd /path/to/your-project
 my-workflow init
 ```
 
@@ -43,6 +53,8 @@ This creates the minimum consumer structure:
 - `skills/` with the portable workflow package
 
 The init command is idempotent, preserves existing files, and does not silently make architectural decisions.
+
+After initialization, describe the desired change in your coding agent. The agent chooses the needed capabilities from the installed `skills/` bundle. It may route through scope, audit, architecture, design, development, checks, tests, documentation, synchronization, and AIOS audit as the objective requires. The CLI is the governance and proof utility; it is not itself a coding agent, and command syntax varies by agent environment.
 
 ## Workflow
 
@@ -95,6 +107,10 @@ Each skill uses the Agent Skills format and progressive disclosure and is design
 
 For substantial UI work, the workflow requires a design check before implementation. If a valid `DESIGN.md` already exists, the executor inherits it. If not, the executor researches suitable references, creates a design direction, records it in `DESIGN.md`, and only then implements the UI. Visual completion remains a design review, not just a passing test suite.
 
+## Validation
+
+Release validation has separate layers: repository structure, contracts and policy, skill integrity, unit and control-loop tests, workflow policy scenarios, package installation, and an external consumer smoke test.
+
 ## Executor independence
 
 The workflow boundary stays provider-neutral. The control plane routes objective work through contracts, risk policy, and capability selection without hardcoding Copilot, Codex, Claude Code, Cursor, or Gemini. Adapters remain thin and optional.
@@ -112,3 +128,7 @@ The canonical truth remains exactly:
 - `.aios/repo_truth.md`
 
 Everything else is state, contracts, evidence, governance, executor metadata, or skill packaging.
+
+## Compatibility material
+
+The root `Generate_*.md`, planner, repository-truth, and result-contract prompt files are compatibility entrypoints for older integrations. They point to the current AIOS truth and contract files; they are not additional canonical truth or a replacement for the installed workflow.

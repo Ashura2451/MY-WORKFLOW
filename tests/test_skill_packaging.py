@@ -1,7 +1,10 @@
 import re
 import subprocess
+import tempfile
 import unittest
 from pathlib import Path
+
+from scripts.validate_skill_references import validate_frontmatter
 
 
 class TestSkillPackaging(unittest.TestCase):
@@ -33,6 +36,26 @@ class TestSkillPackaging(unittest.TestCase):
             "aios-remediation",
         ]:
             self._read_skill(name)
+
+    def test_all_skill_contracts_pass_comprehensive_validator(self):
+        root = Path(__file__).resolve().parents[1] / "skills"
+        skill_roots = [path for path in root.iterdir() if path.is_dir()]
+        self.assertEqual(len(skill_roots), 15)
+        for skill_root in skill_roots:
+            self.assertEqual(validate_frontmatter(skill_root), [], skill_root.name)
+
+    def test_validator_rejects_invalid_skill_contract(self):
+        with tempfile.TemporaryDirectory() as td:
+            skill_root = Path(td) / "bad"
+            skill_root.mkdir()
+            (skill_root / "SKILL.md").write_text(
+                "---\nname: Bad_Name\ndescription:\n---\nOUTPUT-STYLE\n",
+                encoding="utf-8",
+            )
+            errors = validate_frontmatter(skill_root)
+            self.assertTrue(any("invalid skill name" in error for error in errors))
+            self.assertTrue(any("missing skill description" in error for error in errors))
+            self.assertTrue(any("personal output-style" in error for error in errors))
 
     def test_skill_metadata_requires_valid_frontmatter(self):
         for name in ["scope", "develop", "debug", "design"]:

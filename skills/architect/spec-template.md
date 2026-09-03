@@ -12,10 +12,10 @@ File path: `docs/specs/NNNN-kebab-case-title.md`
 
 ## Summary
 
-<!-- HUMAN QUICK READ (plain words, no dashes). Everyone reads this first, technical or not. -->
+<!-- HUMAN QUICK READ (plain language). Everyone reads this first, technical or not. -->
 <Plain language overview in 2 to 4 short sentences. Say what this decision is, why it was made,
 and what it means for building. A busy reader (technical or not) should get the gist in about 20
-seconds. Explain any technical term in plain words (a short gloss in parentheses). Use no dashes
+seconds. Explain any technical term in plain words (a short gloss in parentheses). Use clear punctuation
 of any kind.>
 
 ## Context
@@ -270,7 +270,7 @@ Where each audience's sections physically live depends on the spec shape:
 ## Writing rules
 
 - **Be concise: state each point once.** This spec is loaded by later builds, so words cost tokens every time. Write tight technical prose: prefer bullets and short sentences over long paragraphs with many clauses, never repeat the same point across Context, Rationale, and Consequences, and never pad. Brevity applies to the reasoning most; the build spec sections stay complete but trimmed of waffle.
-- Summary is the human quick read: plain words, 2 to 4 short sentences, no dashes; it comes first so everyone gets the gist fast
+- Summary is the human quick read: plain words, 2 to 4 short sentences; it comes first so everyone gets the gist fast
 - Context describes the problem, not the solution; keep it to the forces that actually shaped the choice
 - **`## Options considered`**: describe each option fairly (no straw men) but compactly, a one to two sentence description plus a tight pros/cons of only the load bearing tradeoffs, not an essay per option
 - Rationale must reference specific forces from Context, not just repeat pros/cons; a few sentences, not paragraphs

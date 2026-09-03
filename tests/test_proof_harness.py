@@ -7,11 +7,11 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from aios_control.audit import expected_validation_depth
+from aios_control.audit import audit_result, expected_validation_depth
 from aios_control.contracts import Objective, TruthSnapshot
 from aios_control.executor import ReferenceExecutor, successful_result
 from aios_control.loop import MAX_REMEDIATION_ATTEMPTS, fresh_truth, run_control_loop
-from aios_control.policy import assess_risk, assess_truth, route_capabilities, validation_for_risk
+from aios_control.policy import assess_risk, assess_truth, classify, form_task_contract, route_capabilities, validation_for_risk
 from aios_control.repo import observe_repository
 
 
@@ -35,6 +35,130 @@ def _low_risk_doc(task_id: str = "A") -> Objective:
 
 
 class ProofHarnessTest(unittest.TestCase):
+    def test_omitted_governance_factors_fail_closed(self):
+        for field in ("impact", "blast_radius", "uncertainty", "irreversibility"):
+            values = {
+                "impact": "low",
+                "blast_radius": "isolated",
+                "uncertainty": "low",
+                "irreversibility": "reversible",
+            }
+            values[field] = None
+            objective = Objective(id=f"unknown-{field}", statement="Make a change", **values)
+            self.assertEqual(assess_risk(objective), "High", field)
+        self.assertEqual(Objective(id="unknown-state", statement="Make a change").architectural_decision_state, "Unknown")
+
+    def test_malformed_governance_factor_is_conservative(self):
+        objective = Objective(
+            id="malformed",
+            statement="Make a change",
+            impact="not-a-factor",
+            blast_radius="isolated",
+            uncertainty="low",
+            irreversibility="reversible",
+        )
+        self.assertEqual(assess_risk(objective), "High")
+
+    def test_irreversibility_and_unknown_factors_raise_risk(self):
+        reversible = Objective(
+            id="reversible",
+            statement="Make a change",
+            impact="low",
+            blast_radius="isolated",
+            uncertainty="low",
+            irreversibility="reversible",
+        )
+        irreversible = Objective(
+            id="irreversible",
+            statement="Make a change",
+            impact="low",
+            blast_radius="isolated",
+            uncertainty="low",
+            irreversibility="irreversible",
+        )
+        mixed_unknown = Objective(
+            id="mixed-unknown",
+            statement="Make a change",
+            impact="low",
+            blast_radius=None,
+            uncertainty="low",
+            irreversibility="reversible",
+        )
+        self.assertEqual(assess_risk(reversible), "Low")
+        self.assertEqual(assess_risk(irreversible), "High")
+        self.assertEqual(assess_risk(mixed_unknown), "High")
+
+    def test_architecture_change_requires_explicit_authorization(self):
+        unauthorized = form_task_contract(
+            _low_risk_doc("unauthorized"), "implementation", "Fresh", "Low", "A3", ["develop", "check"]
+        )
+        changed = successful_result("unauthorized", ["module.py"], ["check"], architecture_changed=True)
+        finding = audit_result(unauthorized, changed)
+        self.assertEqual(finding.outcome, "ESCALATE")
+        authorized_objective = _low_risk_doc("authorized")
+        authorized_objective.architecture_authorized = True
+        authorized_objective.included_scope = ["module.py"]
+        authorized = form_task_contract(
+            authorized_objective, "implementation", "Fresh", "Low", "A3", ["develop", "check"]
+        )
+        changed.task_id = "authorized"
+        changed.truth_synchronized = True
+        self.assertEqual(audit_result(authorized, changed).outcome, "PASS")
+
+    def test_architecture_work_kind_is_explicit_route(self):
+        objective = Objective(
+            id="architecture",
+            statement="Replace the database engine",
+            kind="architecture",
+            impact="high",
+            blast_radius="wide",
+            uncertainty="high",
+            irreversibility="irreversible",
+            architectural_decision_state="Decided",
+        )
+        self.assertIn("architect", route_capabilities(objective, "architecture", assess_risk(objective), "Fresh"))
+
+    def test_workflow_policy_scenarios(self):
+        scenarios = {
+            "Rename a local variable.": ("Low", "implementation"),
+            "Change the color and spacing of an existing settings page.": ("Low", "implementation"),
+            "Add authentication with persistent session storage.": ("High", "implementation"),
+            "Replace the database engine.": ("High", "architecture"),
+            "Modify production payment behavior.": ("Critical", "implementation"),
+            "Update a README typo.": ("Low", "documentation"),
+        }
+        for statement, expected in scenarios.items():
+            objective = Objective(
+                id=statement[:8], statement=statement, kind="architecture" if expected[1] == "architecture" else expected[1],
+                impact="critical" if "production payment" in statement else "low",
+                blast_radius="production" if "production payment" in statement else "isolated",
+                uncertainty="high" if "authentication" in statement or "database" in statement else "low",
+                irreversibility="irreversible" if "database" in statement else "reversible",
+                architectural_decision_state="Decided",
+            )
+            self.assertEqual(assess_risk(objective), expected[0], statement)
+            self.assertEqual(classify(objective), expected[1], statement)
+
+    def test_stale_truth_policy_scenario_blocks_implementation(self):
+        outcome = run_control_loop(
+            _low_risk_doc("stale"),
+            TruthSnapshot("new", "changed", "old", "original"),
+            ReferenceExecutor([]),
+        )
+        self.assertEqual(outcome.gate, "stale-truth")
+
+    def test_control_loop_records_decision_rationale(self):
+        objective = _low_risk_doc("rationale")
+        outcome = run_control_loop(
+            objective,
+            fresh_truth(),
+            ReferenceExecutor([successful_result("rationale", ["docs/note.md"], ["check"])]),
+        )
+        evidence = {stage.name: stage.evidence for stage in outcome.stages}
+        self.assertIn("highest factor rank", evidence["Risk"])
+        self.assertIn("explicit low-risk evidence", evidence["Autonomy"])
+        self.assertIn("selected from", evidence["Routing"])
+
     def test_scenario_a_normal_low_risk_pass(self):
         objective = _low_risk_doc("A")
         executor = ReferenceExecutor(

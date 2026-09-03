@@ -8,10 +8,12 @@ from .executor import ExecutorAdapter
 from .policy import (
     assess_risk,
     assess_truth,
+    autonomy_rationale,
     classify,
     evaluate_gates,
     form_task_contract,
     route_capabilities,
+    risk_rationale,
     select_autonomy,
 )
 
@@ -29,20 +31,20 @@ def run_control_loop(
     ]
 
     truth_status = assess_truth(truth)
-    stages.append(StageRecord("Truth", truth_status, f"truth status is {truth_status}"))
+    stages.append(StageRecord("Truth", truth_status, f"truth status is {truth_status}; canonical artifacts and repository metadata were evaluated"))
 
     classification = classify(objective)
     stages.append(StageRecord("Classification", classification, classification))
 
     risk = assess_risk(objective)
-    stages.append(StageRecord("Risk", risk, f"risk={risk}"))
+    stages.append(StageRecord("Risk", risk, risk_rationale(objective, risk)))
 
     autonomy = select_autonomy(risk, objective)
-    stages.append(StageRecord("Autonomy", autonomy, f"autonomy={autonomy}"))
+    stages.append(StageRecord("Autonomy", autonomy, autonomy_rationale(objective, risk, autonomy)))
 
     capabilities = route_capabilities(objective, classification, risk, truth_status)
     stages.append(
-        StageRecord("Routing", "selected", ", ".join(capabilities)),
+        StageRecord("Routing", "selected", f"{', '.join(capabilities)}; selected from {classification}, {risk}, and {truth_status}"),
     )
 
     gate = evaluate_gates(objective, truth_status, risk, autonomy, capabilities)
@@ -52,7 +54,7 @@ def run_control_loop(
             objective, classification, truth_status, risk, autonomy, capabilities
         )
         stages.append(StageRecord("Task Contract", "formed", task.task_id))
-        stages.append(StageRecord("Executor Boundary", "not-crossed", gate_id))
+        stages.append(StageRecord("Executor Boundary", "not-crossed", f"{gate_id}: {message}"))
         return LoopOutcome(
             status="BLOCKED",
             audit_outcome=None,

@@ -73,10 +73,10 @@ def audit_result(task: TaskContract, result: ResultContract) -> AuditFinding:
     if drift and result.architecture_changed:
         outcome = "ESCALATE"
         reasons.append("material architectural drift requires architect")
-    elif not validation_ok or not validation_performed or not scope_respected:
-        outcome = "REMEDIATE"
     elif not architecture_respected or not ownership_preserved:
         outcome = "ESCALATE"
+    elif not validation_ok or not validation_performed or not scope_respected:
+        outcome = "REMEDIATE"
     elif result.repo_truth_materially_changed and not result.truth_synchronized:
         outcome = "REMEDIATE"
     elif missing:
@@ -107,10 +107,10 @@ def audit_result(task: TaskContract, result: ResultContract) -> AuditFinding:
 
 
 def _architecture_change_authorized(task: TaskContract) -> bool:
-    if task.work_kind == "architecture":
-        return True
-    joined = " ".join(task.included_scope).lower()
-    return "architecture" in joined
+    return task.architecture_authorized or (
+        task.work_kind == "architecture"
+        and task.architectural_decision_state == "Decided"
+    )
 
 
 def _scope_respected(task: TaskContract, result: ResultContract) -> bool:

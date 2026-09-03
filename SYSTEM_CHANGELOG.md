@@ -4,6 +4,10 @@
 
 Canonical truth remains `.aios/vision.md`, `.aios/architecture.md`, and `.aios/repo_truth.md`.
 
+## 2026-09-02 — Elite quality pass
+
+- Hardened omitted governance inputs, explicit architecture authorization, control-loop rationale, repository truth metadata, skill validation, portable skill language, CLI onboarding, workflow scenarios, and CI release gates.
+
 ## 2026-09-02 — MY-WORKFLOW release
 
 - Packaged the reusable AIOS control plane as `my-workflow`, with `my-workflow init` installing the real workflow and design skill bundle into an independent consumer repository.

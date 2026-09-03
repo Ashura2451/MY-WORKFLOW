@@ -94,12 +94,13 @@ class Objective:
     kind: str = "implementation"
     rationale: str = ""
     expected_outcome: str = ""
-    impact: str = "low"
-    blast_radius: str = "isolated"
-    uncertainty: str = "low"
-    irreversibility: str = "reversible"
+    impact: str | None = None
+    blast_radius: str | None = None
+    uncertainty: str | None = None
+    irreversibility: str | None = None
     architectural_decision: str = ""
-    architectural_decision_state: str = "Decided"
+    architectural_decision_state: str = "Unknown"
+    architecture_authorized: bool = False
     decision_rationale: str = ""
     load_bearing: bool = False
     included_scope: list[str] = field(default_factory=list)
@@ -153,10 +154,10 @@ class TaskContract:
     operational_acceptance_criteria: list[str]
     constraints: list[str]
     risk: str
-    impact: str
-    blast_radius: str
-    uncertainty: str
-    irreversibility: str
+    impact: str | None
+    blast_radius: str | None
+    uncertainty: str | None
+    irreversibility: str | None
     autonomy_level: str
     required_capabilities: list[str]
     validation_requirements: list[str]
@@ -165,6 +166,7 @@ class TaskContract:
     classification: str = "implementation"
     truth_status: str = "Fresh"
     work_kind: str = "implementation"
+    architecture_authorized: bool = False
 
     def missing_fields(self) -> list[str]:
         payload = asdict(self)

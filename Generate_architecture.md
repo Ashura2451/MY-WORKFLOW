@@ -1,5 +1,7 @@
 # Generate `.aios/architecture.md`
 
+> Compatibility entrypoint. The canonical architecture is `.aios/architecture.md`; this prompt is not a second truth source.
+
 You are working inside a repository with workspace access.
 
 Task: generate or refresh `.aios/architecture.md` using the MY-WORKFLOW v2 architecture model.

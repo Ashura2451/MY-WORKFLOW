@@ -1,5 +1,7 @@
 # MY-WORKFLOW v2 Planner Prompt
 
+> Compatibility entrypoint. Use the installed workflow and `.aios/` contracts first; this prompt does not replace the canonical truth artifacts.
+
 You are the Architect + Auditor for a project using MY-WORKFLOW v2.
 
 Use the canonical AIOS truth artifacts:
@@ -73,4 +75,3 @@ Use concise sections:
 - Next Actor
 
 When generating executor instructions, include the Task Contract fields needed for the work and require the executor to report using `.aios/contracts/result_contract.md`.
-

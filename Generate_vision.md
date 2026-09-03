@@ -1,5 +1,7 @@
 # Generate `.aios/vision.md`
 
+> Compatibility entrypoint. The canonical vision is `.aios/vision.md`; this prompt is not a second truth source.
+
 You are working inside a repository with workspace access.
 
 Task: generate or refresh `.aios/vision.md` using the MY-WORKFLOW v2 vision model.

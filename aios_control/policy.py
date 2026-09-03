@@ -88,8 +88,10 @@ def classify(objective: Objective) -> str:
     return "implementation"
 
 
-def _rank(value: str) -> int:
-    return FACTOR_RANK.get(value.lower().strip(), 1)
+def _rank(value: str | None) -> int | None:
+    if not isinstance(value, str):
+        return None
+    return FACTOR_RANK.get(value.lower().strip())
 
 
 def assess_risk(objective: Objective) -> str:
@@ -101,6 +103,8 @@ def assess_risk(objective: Objective) -> str:
     ]
     if 3 in ranks:
         return "Critical"
+    if any(rank is None for rank in ranks):
+        return "High"
     if 2 in ranks:
         return "High"
     if 1 in ranks:
@@ -114,7 +118,7 @@ def select_autonomy(risk: str, objective: Objective) -> str:
     if risk == "High":
         return "A1"
     if risk == "Medium":
-        if _rank(objective.blast_radius) >= 2:
+        if (_rank(objective.blast_radius) or 0) >= 2:
             return "A1"
         return "A2"
     if objective.allow_remediation and _rank(objective.uncertainty) == 0:
@@ -144,7 +148,7 @@ def route_capabilities(
         return _unique(capabilities)
     if classification == "architecture" or (
         objective.load_bearing
-        and objective.architectural_decision_state in {"Unknown", "Conflicted"}
+        and objective.architectural_decision_state not in {"Decided", "Assumed"}
     ):
         capabilities.append("architect")
         return _unique(capabilities)
@@ -187,10 +191,7 @@ def evaluate_gates(
             "stale-truth",
             "STOP: inspect and refresh `.aios/repo_truth.md` before implementation.",
         )
-    if objective.load_bearing and objective.architectural_decision_state in {
-        "Unknown",
-        "Conflicted",
-    }:
+    if objective.load_bearing and objective.architectural_decision_state not in {"Decided", "Assumed"}:
         return (
             "architecture-required",
             "STOP / ROUTE TO ARCHITECTURE: load-bearing decision is unresolved.",
@@ -244,6 +245,31 @@ def default_escalation_conditions(risk: str) -> list[str]:
     ]
 
 
+def risk_rationale(objective: Objective, risk: str) -> str:
+    factors = {
+        "impact": objective.impact,
+        "blast_radius": objective.blast_radius,
+        "uncertainty": objective.uncertainty,
+        "irreversibility": objective.irreversibility,
+    }
+    unknown = [name for name, value in factors.items() if _rank(value) is None]
+    if unknown:
+        return f"{risk}: unknown governance factors ({', '.join(unknown)}) fail closed."
+    highest = max(_rank(value) or 0 for value in factors.values())
+    drivers = [name for name, value in factors.items() if (_rank(value) or 0) == highest]
+    return f"{risk}: highest factor rank is {highest}, driven by {', '.join(drivers)}."
+
+
+def autonomy_rationale(objective: Objective, risk: str, autonomy: str) -> str:
+    if risk == "Critical":
+        return f"{autonomy}: critical risk requires approval-constrained execution."
+    if risk == "High":
+        return f"{autonomy}: elevated or unknown risk limits autonomy."
+    if autonomy == "A3":
+        return f"{autonomy}: explicit low-risk evidence permits bounded automation."
+    return f"{autonomy}: risk and remediation policy determine bounded execution."
+
+
 def form_task_contract(
     objective: Objective,
     classification: str,
@@ -257,6 +283,7 @@ def form_task_contract(
         "Assumed": "medium",
         "Unknown": "low",
         "Conflicted": "low",
+        None: "low",
     }.get(objective.architectural_decision_state, "low")
     assumptions = list(objective.assumptions)
     if objective.architectural_decision_state == "Assumed":
@@ -298,4 +325,5 @@ def form_task_contract(
         classification=classification,
         truth_status=truth_status,
         work_kind=classification,
+        architecture_authorized=objective.architecture_authorized,
     )

@@ -5,12 +5,20 @@
 ## Snapshot Metadata
 
 - Repository: MY-WORKFLOW
-- Commit: `aca9daf`
-- Layout signature: `c12c8e6334903c25`
+- Current HEAD: inspect with `git rev-parse HEAD` (live).
+- Observed HEAD: `83a336d54b9f76176be4d5906591c8eaf0e16a38`
+- Recorded baseline: `83a336d54b9f76176be4d5906591c8eaf0e16a38`
+- Commit: `83a336d54b9f76176be4d5906591c8eaf0e16a38`
+- Layout signature: `700178dc755ac192`
 - Inspection Date: 2026-09-02
 - Inspector: Executor (repository inspector role)
 - Inspection Scope: top-level files, `.aios/`, `aios_control/`, `tests/`, `scripts/`, templates, git state/history, validation tooling.
-- Confidence Summary: High. This synchronization artifact records the implementation baseline `aca9daf`. When committed without reality-bearing changes, `python3 -m aios_control inspect-truth --live` reports `Fresh` by proving that committed baseline-to-HEAD drift is synchronization-only. Remote: `aios` remote (https://github.com/Ashura2451/MY-WORKFLOW.git).
+- Confidence Summary: High. This snapshot explicitly separates the observed HEAD from the recorded baseline. Live freshness is determined by `python3 -m aios_control inspect-truth --live`; a later implementation commit makes this snapshot stale until truth is synchronized.
+
+## Truth Freshness
+
+- Snapshot status: Fresh at the observed HEAD above.
+- Live status: run `python3 -m aios_control inspect-truth --live`.
 
 ## Repository Shape
 
@@ -19,20 +27,20 @@
 - Primary Applications: none found. The executable artifact is the AIOS control plane, not a product runtime.
 - Libraries: `aios_control/` (control plane package).
 - Infrastructure: none found.
-- Build Systems: none found.
-- Package Managers: no `package.json`, lockfile, or package manifest found.
+- Build Systems: Python packaging through `pyproject.toml`, `setup.py`, and `MANIFEST.in`; wheels are built with standard PEP 517 tooling.
+- Package Managers: Python `pip`; no JavaScript package manifest or lockfile found.
 - Repository Layout: `.aios/` holds canonical truth, contracts, governance, state, evidence, decisions, executor adapter policy, and capability catalog. `aios_control/` executes the control loop. `tests/` holds the proof harness. Root prompts remain compatibility entrypoints. `SYSTEM_CHANGELOG.md` is operational evidence.
 
 ## Active Operator Entry Points
 
-| Entry Command | Purpose | Observed Status | Evidence |
-|---|---|---|---|
-| `scripts/validate_aios_v2.sh` | Validate structure, three-truth invariant, adapter contract, and proof harness | Active | Script inspection |
-| `python3 -m unittest tests.test_proof_harness -v` | Deterministic control-loop proof | Active | tests/test_proof_harness.py |
-| `python3 -m aios_control prove` | Same proof harness via CLI | Active | aios_control/__main__.py |
-| `python3 -m aios_control inspect-truth --live` | Classify repository truth freshness (outputs `Fresh`/`Stale`/etc.) | Active | aios_control/repo.py |
-| `python3 -m aios_control inspect-truth --live --verbose` | Full JSON truth diagnostic snapshot | Active | aios_control/__main__.py |
-| `python3 -m aios_control demo` | Local low-risk reference loop | Active | aios_control/__main__.py |
+| Entry Command                                            | Purpose                                                                        | Observed Status | Evidence                    |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------ | --------------- | --------------------------- |
+| `scripts/validate_aios_v2.sh`                            | Validate structure, three-truth invariant, adapter contract, and proof harness | Active          | Script inspection           |
+| `python3 -m unittest tests.test_proof_harness -v`        | Deterministic control-loop proof                                               | Active          | tests/test_proof_harness.py |
+| `python3 -m aios_control prove`                          | Same proof harness via CLI                                                     | Active          | aios_control/**main**.py    |
+| `python3 -m aios_control inspect-truth --live`           | Classify repository truth freshness (outputs `Fresh`/`Stale`/etc.)             | Active          | aios_control/repo.py        |
+| `python3 -m aios_control inspect-truth --live --verbose` | Full JSON truth diagnostic snapshot                                            | Active          | aios_control/**main**.py    |
+| `python3 -m aios_control demo`                           | Local low-risk reference loop                                                  | Active          | aios_control/**main**.py    |
 
 ## Runtime Truth
 
@@ -45,17 +53,17 @@
 
 ## Domain Ownership
 
-| Domain | Canonical Owner | Evidence Level | Confidence |
-|---|---|---|---|
-| Business Vision | Business Owner via `.aios/vision.md` | Proven | High |
-| Architecture | Architect + Auditor via `.aios/architecture.md` and decisions | Proven | High |
-| Repository Reality | Executor via `.aios/repo_truth.md` inspection updates | Proven | High |
-| Implementation | Executor through Task Contract execution | Proven | High |
-| Audit | Architect + Auditor through Result Contract evidence | Proven | High |
-| Governance | AIOS governance files under `.aios/governance/` | Proven | High |
-| Optional Project Context | `.aios/governance/project_context.md`; future `AGENTS.md` or context files | Proven | High |
-| Capability Packaging | `.aios/capabilities/agent_skills_compatibility.md` | Proven | High |
-| Control Plane Execution | `aios_control/` as operational mechanism | Proven | High |
+| Domain                   | Canonical Owner                                                            | Evidence Level | Confidence |
+| ------------------------ | -------------------------------------------------------------------------- | -------------- | ---------- |
+| Business Vision          | Business Owner via `.aios/vision.md`                                       | Proven         | High       |
+| Architecture             | Architect + Auditor via `.aios/architecture.md` and decisions              | Proven         | High       |
+| Repository Reality       | Executor via `.aios/repo_truth.md` inspection updates                      | Proven         | High       |
+| Implementation           | Executor through Task Contract execution                                   | Proven         | High       |
+| Audit                    | Architect + Auditor through Result Contract evidence                       | Proven         | High       |
+| Governance               | AIOS governance files under `.aios/governance/`                            | Proven         | High       |
+| Optional Project Context | `.aios/governance/project_context.md`; future `AGENTS.md` or context files | Proven         | High       |
+| Capability Packaging     | `.aios/capabilities/agent_skills_compatibility.md`                         | Proven         | High       |
+| Control Plane Execution  | `aios_control/` as operational mechanism                                   | Proven         | High       |
 
 ## Duplicate Surfaces
 
@@ -66,7 +74,7 @@
 
 ## Validation Truth
 
-- Available Validation: `scripts/validate_aios_v2.sh`, `python3 -m unittest tests.test_proof_harness`, `git diff --check`.
+- Available Validation: `scripts/validate_aios_v2.sh`, `python3 scripts/validate_skill_references.py`, `python3 -m unittest discover -v`, wheel installation proof, and `git diff --check`.
 - Executed Validation: `.aios/evidence/control_loop_execution_proof.md`; `.aios/evidence/control_loop_execution_proof_cp2.md`.
 - Missing Validation: no package-managed lint or typecheck suite exists.
 

@@ -6,6 +6,7 @@ import argparse
 import json
 import sys
 import unittest
+from pathlib import Path
 
 from .contracts import Objective
 from .executor import ReferenceExecutor, successful_result
@@ -14,10 +15,10 @@ from .policy import assess_risk, assess_truth, classify, select_autonomy, valida
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="AIOS control plane")
+    parser = argparse.ArgumentParser(description="MY-WORKFLOW governance control plane")
     sub = parser.add_subparsers(dest="command", required=True)
-    sub.add_parser("prove", help="run the deterministic proof harness")
-    sub.add_parser("init", help="initialize minimal .aios structure and bundled portable skills")
+    sub.add_parser("prove", help="run MY-WORKFLOW's deterministic repository proof tests")
+    sub.add_parser("init", help="initialize a consumer project with AIOS truth and workflow skills")
     inspect = sub.add_parser("inspect-truth", help="classify a truth snapshot")
     inspect.add_argument("--commit")
     inspect.add_argument("--recorded-commit")
@@ -25,12 +26,16 @@ def main(argv: list[str] | None = None) -> int:
     inspect.add_argument("--recorded-layout")
     inspect.add_argument("--live", action="store_true", help="observe the current repository")
     inspect.add_argument("--verbose", action="store_true", help="show full snapshot details")
-    demo = sub.add_parser("demo", help="run a local low-risk reference loop")
+    demo = sub.add_parser("demo", help="run a non-production reference control-loop example")
     demo.add_argument("--objective", default="Update a documentation note")
     args = parser.parse_args(argv)
 
     if args.command == "prove":
-        suite = unittest.defaultTestLoader.discover("tests", pattern="test_*.py")
+        tests_root = Path(__file__).resolve().parents[1] / "tests"
+        if not tests_root.is_dir():
+            print("prove is supported from the MY-WORKFLOW source checkout; bundled tests are unavailable.", file=sys.stderr)
+            return 2
+        suite = unittest.defaultTestLoader.discover(str(tests_root), pattern="test_*.py")
         result = unittest.TextTestRunner(verbosity=2).run(suite)
         return 0 if result.wasSuccessful() else 1
 
@@ -49,9 +54,9 @@ def main(argv: list[str] | None = None) -> int:
                 print("  ", s)
         print(
             "\nNext:\n"
-            "  Define project vision and architecture, then begin the first objective.\n"
-            "  Skills were installed under ./skills; point your Agent Skills client at that path or install them into its configured skills directory.\n"
-            "  Create DESIGN.md only when project UI context exists or material UI work requires it."
+            "  Next, open this project in your coding tool and describe the change you want to make.\n"
+            "  The installed skills guide planning, implementation, checks, tests, and handoff.\n"
+            "  For UI work, the design skill reads or creates this project's root DESIGN.md; init does not create one."
         )
         return 0
 
@@ -99,6 +104,11 @@ def main(argv: list[str] | None = None) -> int:
         kind="documentation",
         included_scope=["docs/note.md"],
         functional_acceptance_criteria=["note updated"],
+        impact="low",
+        blast_radius="isolated",
+        uncertainty="low",
+        irreversibility="reversible",
+        architectural_decision_state="Decided",
     )
     executor = ReferenceExecutor(
         [successful_result("demo-1", ["docs/note.md"], ["scripts/validate_aios_v2.sh"])]
