@@ -67,8 +67,8 @@
 
 ## Duplicate Surfaces
 
-- v1 root prompts overlap with v2 contracts and governance. They remain compatibility entrypoints.
-- `implementation_report_schema.md` points at `.aios/contracts/result_contract.md` and must not be treated as a second Result Contract.
+- Obsolete root prompts were removed after their useful content was consolidated into the current guide and `.aios` contracts.
+- `.aios/contracts/result_contract.md` is the Result Contract authority.
 - Executable dataclasses in `aios_control/contracts.py` instantiate the Markdown contracts; they are not a competing protocol.
 - No vendor-specific core branches found.
 

@@ -4,7 +4,7 @@
 
 ## Current Objective
 
-Prove that MY-WORKFLOW v2 can operate as an executable control loop.
+Prove that ORCHESTRA can operate as an executable control loop.
 
 ## Stage
 

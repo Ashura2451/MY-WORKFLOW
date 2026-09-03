@@ -18,7 +18,8 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="ORCHESTRA AI engineering operating system")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("prove", help="run ORCHESTRA's deterministic repository proof tests")
-    sub.add_parser("init", help="initialize a consumer project with AIOS truth and workflow skills")
+    sub.add_parser("init", help="initialize a consumer project with project-owned AIOS truth")
+    sub.add_parser("skills-path", help="print the private installed ORCHESTRA skill directory")
     inspect = sub.add_parser("inspect-truth", help="classify a truth snapshot")
     inspect.add_argument("--commit")
     inspect.add_argument("--recorded-commit")
@@ -58,6 +59,12 @@ def main(argv: list[str] | None = None) -> int:
             "  Give the Planner's Execution Brief to your Coding Agent, then return its Result to the Planner.\n"
             "  For UI work, the design skill reads or creates this project's root DESIGN.md; init does not create one."
         )
+        return 0
+
+    if args.command == "skills-path":
+        from .init import installed_skill_root
+
+        print(installed_skill_root())
         return 0
 
     if args.command == "inspect-truth":

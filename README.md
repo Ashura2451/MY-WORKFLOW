@@ -45,7 +45,10 @@ cd /path/to/your-project
 orchestra init
 ```
 
-The initializer creates the AIOS truth and governance structure and installs the workflow skills. Your project keeps ownership of its source, tests, documentation, `DESIGN.md`, and canonical truth.
+The initializer creates the project-owned AIOS truth and governance structure.
+ORCHESTRA's proprietary skills remain in the private installation. Your project
+keeps ownership of its source, tests, documentation, `DESIGN.md`, and canonical
+truth.
 
 ## Operating model
 
@@ -103,14 +106,14 @@ This creates the minimum consumer structure:
 - `.aios/repo_truth.md`
 - `.aios/decisions/`
 - `.aios/evidence/`
-- `skills/` with the portable workflow package
+- No ORCHESTRA `skills/` directory
 
 The init command is idempotent, preserves existing files, and does not silently make architectural decisions.
 
 After initialization, provide `.aios/vision.md`, `.aios/architecture.md`,
 `.aios/repo_truth.md`, and your objective to the Planner. For UI work, also
 provide `DESIGN.md` when relevant. The Planner selects the needed capabilities
-from the installed `skills/` bundle, creates the Task Contract and Execution
+from the private installed capability library, creates the Task Contract and Execution
 Brief, and the Coding Agent carries out the approved work. The workflow may
 route through scope, audit, architecture, design, development, checks, tests,
 documentation, synchronization, and AIOS audit as the objective requires. The
@@ -145,7 +148,7 @@ check, test, debug, document, sync, and AIOS audit as the objective requires.
 
 ## Skills
 
-The portable skill directory in this repository is under `skills/` and contains real Agent Skills such as:
+The private ORCHESTRA installation contains portable Agent Skills such as:
 
 - `scope`
 - `audit`
@@ -163,7 +166,13 @@ The portable skill directory in this repository is under `skills/` and contains 
 - `aios-handoff`
 - `aios-remediation`
 
-Each skill uses the Agent Skills format and progressive disclosure and is designed to be portable across supported executor environments. Discovery depends on the consuming Agent Skills client: some clients can read a project `skills/` directory directly, while others require installation or symlinking into their configured skills directory. `orchestra init` installs the bundled workflow skills into the consuming repository without assuming that every client auto-discovers that location.
+Each skill uses the Agent Skills format and progressive disclosure. Discovery
+depends on the consuming Agent Skills client: clients differ in whether they
+support user-level skill directories, project-local directories, or runtime
+resource injection. `orchestra skills-path` prints ORCHESTRA's private installed
+skill directory for clients that support user/global discovery. ORCHESTRA does
+not copy proprietary skills into consumer projects; clients without a suitable
+global mechanism require an explicit provider adapter or runtime integration.
 
 ## Design workflow
 
@@ -191,6 +200,9 @@ The canonical truth remains exactly:
 
 Everything else is state, contracts, evidence, governance, executor metadata, or skill packaging.
 
-## Compatibility material
+## Maintainer materials
 
-The root `Generate_*.md`, planner, repository-truth, and result-contract prompt files are compatibility entrypoints for older integrations. They point to the current AIOS truth and contract files; they are not additional canonical truth or a replacement for the installed workflow.
+The repository root contains maintainer-facing packaging, validation, and
+source skill materials. These are not copied into consumer projects. The
+machine-facing contracts remain under `.aios/contracts/`, and the novice
+starting point is [ORCHESTRA-GUIDE.md](ORCHESTRA-GUIDE.md).

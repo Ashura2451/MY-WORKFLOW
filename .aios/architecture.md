@@ -37,11 +37,23 @@ There are exactly three canonical truth artifacts:
 
 Other files may hold state, governance, contracts, evidence, prompts, decisions, or adapter instructions. They must not redefine canonical truth.
 
+### Private Capability Distribution
+
+ORCHESTRA's proprietary Agent Skills remain in the private installation and are
+packaged as standard `SKILL.md` directories with optional supporting resources.
+`orchestra init` creates only project-owned `.aios` context; it does not copy
+the capability library into consumer repositories. `orchestra skills-path`
+provides the installed private path for agent clients that support user-level or
+global skill discovery. Clients with different discovery mechanisms require an
+explicit adapter or runtime resource injection. The source is not made
+impossible to inspect by an executor that must execute it, but it is not
+automatically committed, archived, or deployed with the consumer project.
+
 Optional project context files such as `AGENTS.md`, build plans, progress trackers, library notes, UI tokens, UI rules, UI registries, and executor-specific pointers may guide execution. They are context, work state, evidence, or adapter metadata, not canonical truth.
 
 ### Repository Truth Synchronization Semantics
 
-The observed repository reality is recorded in `.aios/repo_truth.md`. It tracks the structural layout signature and the baseline observation commit. It uses a portable repository identifier (e.g., `MY-WORKFLOW`) rather than a machine-specific absolute path to remain valid across environments.
+The observed repository reality is recorded in `.aios/repo_truth.md`. It tracks the structural layout signature and the baseline observation commit. It uses a portable repository identifier (e.g., `ORCHESTRA`) rather than a machine-specific absolute path to remain valid across environments.
 
 Truth freshness incorporates both committed changes and uncommitted working-tree state:
 

@@ -4,7 +4,8 @@
 
 Every executor result must be structured enough for audit without reopening the whole repository.
 
-The executable Result Contract lives in `aios_control/contracts.py`. Root `implementation_report_schema.md` is a compatibility pointer to this document, not a parallel schema.
+The executable Result Contract lives in `aios_control/contracts.py`. This
+machine-facing contract is the authority for executor results.
 
 ## Required Fields
 

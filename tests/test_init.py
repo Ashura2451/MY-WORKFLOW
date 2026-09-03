@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from aios_control.init import init_aios
+from aios_control.init import init_aios, installed_skill_root
 
 
 class TestInit(unittest.TestCase):
@@ -19,7 +19,7 @@ class TestInit(unittest.TestCase):
             self.assertTrue((repo / ".aios" / "repo_truth.md").is_file())
             self.assertTrue((repo / ".aios" / "decisions").is_dir())
             self.assertTrue((repo / ".aios" / "evidence").is_dir())
-            self.assertTrue((repo / "skills" / "scope" / "SKILL.md").is_file())
+            self.assertFalse((repo / "skills").exists())
 
     def test_existing_files_preserved(self):
         with tempfile.TemporaryDirectory() as td:
@@ -62,16 +62,14 @@ class TestInit(unittest.TestCase):
             created2, skipped2 = init_aios(root=repo)
             self.assertEqual(created2, [])
 
-    def test_init_installs_real_bundled_workflow_skills(self):
+    def test_init_keeps_workflow_skills_private(self):
         with tempfile.TemporaryDirectory() as td:
             repo = Path(td) / "repo6"
             repo.mkdir()
             created, skipped = init_aios(root=repo)
-            self.assertTrue((repo / "skills" / "scope" / "modes" / "plan.md").exists())
-            self.assertTrue((repo / "skills" / "develop" / "flow" / "build.md").exists())
-            self.assertTrue((repo / "skills" / "check" / "modes" / "verify.md").exists())
-            self.assertTrue((repo / "skills" / "design" / "SKILL.md").exists())
-            self.assertTrue(any(path.startswith("skills/") for path in created))
+            self.assertFalse((repo / "skills").exists())
+            self.assertTrue((installed_skill_root() / "scope" / "SKILL.md").is_file())
+            self.assertFalse(any(path.startswith("skills/") for path in created))
 
     def test_init_does_not_create_generic_design_contract(self):
         with tempfile.TemporaryDirectory() as td:
@@ -79,6 +77,17 @@ class TestInit(unittest.TestCase):
             repo.mkdir()
             init_aios(root=repo)
             self.assertFalse((repo / "DESIGN.md").exists())
+
+    def test_init_does_not_create_framework_files(self):
+        with tempfile.TemporaryDirectory() as td:
+            repo = Path(td) / "repo-framework-boundary"
+            repo.mkdir()
+            init_aios(root=repo)
+            for relative in ["skills", "master_planner_prompt.md", "setup.py", "scripts"]:
+                self.assertFalse((repo / relative).exists(), relative)
+
+    def test_private_skill_path_is_available(self):
+        self.assertTrue((installed_skill_root() / "aios-handoff" / "SKILL.md").is_file())
 
     def test_missing_canonical_template_fails_without_placeholder(self):
         with tempfile.TemporaryDirectory() as td:

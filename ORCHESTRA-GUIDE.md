@@ -46,7 +46,10 @@ python3 -m pip install orchestra
 orchestra init
 ```
 
-Initialization creates the minimum `.aios/` project context, evidence and decision directories, and portable workflow skills. It does not copy this guide into the consumer repository.
+Initialization creates the minimum project-owned `.aios/` context, evidence,
+and decision directories. It does not copy ORCHESTRA's proprietary skills or
+this guide into the consumer repository. Use `orchestra skills-path` when a
+Coding Agent supports a private user/global skill directory.
 
 ## 3. What does the Planner do?
 
@@ -136,7 +139,12 @@ Use the repository's canonical contracts and return an EXECUTOR RESULT with actu
 
 ## 7. What do I give the Coding Agent?
 
-Give the Coding Agent the **EXECUTOR HANDOFF**. Run it from the project repository so it can inspect the real files. The Coding Agent should read the installed skills and canonical `.aios/` contracts as needed. It should not silently redefine business or architectural authority.
+Give the Coding Agent the **EXECUTOR HANDOFF**. Run it from the project
+repository so it can inspect the real files. When its environment supports
+private user/global skills, configure it with the path printed by
+`orchestra skills-path`. Otherwise use the environment's supported ORCHESTRA
+adapter or runtime resource injection. The Coding Agent should use the
+canonical `.aios/` contracts as needed and must not silently redefine authority.
 
 ## 8. What does the Coding Agent give me?
 
@@ -224,7 +232,10 @@ For example, if you want to build a clinic management product but know little ab
 
 ## 12. What if I am an advanced user?
 
-You can work directly with the individual skills, contracts, governance files, and control-loop utilities. You can request or create bounded Task Contracts, refresh repository truth, run specific workflow stages, preserve evidence under `.aios/evidence/`, and audit Result Contracts directly.
+You can work directly with the private individual skills, contracts, governance
+files, and control-loop utilities. You can request or create bounded Task
+Contracts, refresh repository truth, run specific workflow stages, preserve
+evidence under `.aios/evidence/`, and audit Result Contracts directly.
 
 These advanced paths use the same canonical system. They do not create a second planner, control plane, truth source, or handoff protocol.
 
@@ -237,6 +248,6 @@ The human-facing blocks above are views of the existing AIOS system:
 - Architectural decisions: `.aios/contracts/architectural_decision_contract.md`
 - Authority: `.aios/governance/authority.md`
 - Executor adapters: `.aios/executors/adapters.md`
-- Handoff skill: `skills/aios-handoff/SKILL.md`
+- Handoff skill: available through the private ORCHESTRA installation
 
 The canonical project truth remains exactly `.aios/vision.md`, `.aios/architecture.md`, and `.aios/repo_truth.md`.

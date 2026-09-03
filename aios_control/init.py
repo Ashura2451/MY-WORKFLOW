@@ -7,24 +7,6 @@ from typing import Tuple
 
 from .repo import observe_repository
 
-CORE_SKILLS = (
-    "scope",
-    "audit",
-    "architect",
-    "develop",
-    "check",
-    "test",
-    "debug",
-    "document",
-    "sync",
-    "design",
-    "aios-governance",
-    "aios-audit",
-    "aios-convergence",
-    "aios-handoff",
-    "aios-remediation",
-)
-
 
 def _bundle_skill_root() -> Path:
     """Return the canonical checkout skills or installed package resources."""
@@ -32,6 +14,11 @@ def _bundle_skill_root() -> Path:
     if source_root.is_dir():
         return source_root
     return Path(resources.files("aios_control").joinpath("resources", "skills"))
+
+
+def installed_skill_root() -> Path:
+    """Return the private installed skill directory for supported agents."""
+    return _bundle_skill_root()
 
 
 def _bundle_template_root() -> Path:
@@ -42,12 +29,8 @@ def _bundle_template_root() -> Path:
     return Path(resources.files("aios_control").joinpath("resources", "templates"))
 
 
-def _copy_resource_tree(source: Path, destination: Path) -> None:
-    shutil.copytree(source, destination)
-
-
 def init_aios(root: Path | str | None = None, templates_root: Path | None = None) -> Tuple[list[str], list[str]]:
-    """Initialize minimal .aios structure and the real portable skill bundle in a repository.
+    """Initialize project-owned .aios context without copying private skills.
 
     Returns a tuple (created, skipped) listing created and skipped paths.
     """
@@ -59,8 +42,6 @@ def init_aios(root: Path | str | None = None, templates_root: Path | None = None
         templates = Path(templates_root)
     else:
         templates = _bundle_template_root()
-
-    bundled_skill_root = _bundle_skill_root()
 
     aios = repo / ".aios"
     aios.mkdir(parents=True, exist_ok=True)
@@ -102,25 +83,5 @@ def init_aios(root: Path | str | None = None, templates_root: Path | None = None
         content = content.rstrip() + "\n\n- Commit: `" + commit + "`\n- Layout signature: `" + layout + "`\n"
         repo_truth.write_text(content, encoding="utf-8")
         created.append(str(repo_truth.relative_to(repo)))
-
-    skills_root = repo / "skills"
-    if not skills_root.exists():
-        skills_root.mkdir(parents=True, exist_ok=True)
-        created.append("skills")
-    else:
-        skipped.append("skills")
-
-    for skill_name in CORE_SKILLS:
-        source_dir = bundled_skill_root / skill_name
-        destination_dir = skills_root / skill_name
-        if source_dir.is_dir():
-            if destination_dir.exists():
-                skipped.append(str(destination_dir.relative_to(repo)))
-                continue
-            _copy_resource_tree(source_dir, destination_dir)
-            created.append(str(destination_dir.relative_to(repo)))
-            continue
-
-        raise FileNotFoundError(f"bundled workflow skill is missing: {source_dir}")
 
     return created, skipped
