@@ -78,4 +78,3 @@ truth.
 ## Proof Harness
 
 `tests/test_proof_harness.py` proves the loop without a vendor coding agent, using the reference executor adapter.
-

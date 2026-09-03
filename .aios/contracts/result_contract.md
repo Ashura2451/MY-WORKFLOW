@@ -39,8 +39,8 @@ machine-facing contract is the authority for executor results.
 ## Evidence Rules
 
 - Validation evidence must list only commands actually executed.
+- Each validation record must include `observed: true` and an `observed_by` provenance value from `reference-simulation`, `control-plane`, or `executor`; an executor assertion without provenance does not count as observed evidence.
 - Failed or skipped validation must be explicit.
 - Unknowns are acceptable; hidden assumptions are not.
 - Technical debt must be classified as None, Intentional, Transitional, Accidental, or Unknown.
 - Recommendations are evidence for audit, not final architectural decisions.
-

@@ -150,8 +150,23 @@ def run_control_loop(
             synchronized = False
             if should_synchronize(task, result, audit):
                 apply_sync(result)
-                synchronized = True
-                stages.append(StageRecord("Synchronization", "applied", "material truth update"))
+                if result.truth_synchronized:
+                    synchronized = True
+                    stages.append(StageRecord("Synchronization", "applied", "material truth update verified"))
+                else:
+                    stages.append(StageRecord("Synchronization", "failed", "insufficient truth synchronization evidence"))
+                    return LoopOutcome(
+                        status="ESCALATED",
+                        audit_outcome="ESCALATE",
+                        gate=None,
+                        task=task,
+                        result=result,
+                        audit=audit,
+                        attempts=attempts,
+                        stages=stages,
+                        synchronized=False,
+                        message="truth synchronization required but failed: insufficient evidence",
+                    )
             else:
                 stages.append(StageRecord("Synchronization", "not-required", "no material truth change"))
             return LoopOutcome(
@@ -240,6 +255,7 @@ def _failed_executor_result(task, exc: Exception):
                 "command": "executor-boundary",
                 "status": "failed",
                 "observed": True,
+                "observed_by": "control-plane",
                 "capability": "executor",
                 "exit_code": 1,
                 "summary": "Executor raised an unexpected exception before returning a Result Contract.",

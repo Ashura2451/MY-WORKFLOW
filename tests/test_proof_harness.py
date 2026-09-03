@@ -5,6 +5,7 @@ from __future__ import annotations
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 from aios_control.audit import audit_result, expected_validation_depth
@@ -481,9 +482,10 @@ class ProofHarnessTest(unittest.TestCase):
             included_scope=["auth.py"],
         )
         result = successful_result("validate", ["auth.py"], ["check", "test"])
+        # With failed validation but proper observed_by field, should reject
         result.validation_evidence = [
-            {"command": "./scripts/check.sh", "status": "passed", "observed": True, "capability": "check"},
-            {"command": "pytest -q", "status": "failed", "observed": True, "capability": "test"},
+            {"command": "./scripts/check.sh", "status": "passed", "observed": True, "observed_by": "reference-simulation", "capability": "check"},
+            {"command": "pytest -q", "status": "failed", "observed": True, "observed_by": "reference-simulation", "capability": "test"},
         ]
         result.validation_passed = False
         result.failures = ["test validation failed"]
@@ -492,9 +494,10 @@ class ProofHarnessTest(unittest.TestCase):
         self.assertFalse(finding.required_validation_performed)
         self.assertEqual(finding.outcome, "REMEDIATE")
 
+        # With all passed validation and proper provenance, should accept
         result.validation_evidence = [
-            {"command": "./scripts/check.sh", "status": "passed", "observed": True, "capability": "check"},
-            {"command": "pytest -q", "status": "passed", "observed": True, "capability": "test"},
+            {"command": "./scripts/check.sh", "status": "passed", "observed": True, "observed_by": "reference-simulation", "capability": "check"},
+            {"command": "pytest -q", "status": "passed", "observed": True, "observed_by": "reference-simulation", "capability": "test"},
         ]
         result.validation_passed = True
         result.failures = []
@@ -513,6 +516,147 @@ class ProofHarnessTest(unittest.TestCase):
         self.assertFalse(apply_sync(result).truth_synchronized)
         result.aios_handoff["truth_sync_verified"] = True
         self.assertTrue(apply_sync(result).truth_synchronized)
+
+    def test_sync_stage_state_agrees_with_truth_synchronized(self):
+        """Synchronization stage must only report success when truth_synchronized is true."""
+        from aios_control.policy import form_task_contract
+        from aios_control.audit import AuditFinding, apply_sync, should_synchronize
+
+        # When sync is not required, the stage records that explicitly.
+        objective = _low_risk_doc("no-sync")
+        task = form_task_contract(objective, "documentation", "Fresh", "Low", "A3", ["document", "check"])
+        executor = ReferenceExecutor([successful_result("no-sync", ["docs/note.md"])])
+        outcome = run_control_loop(objective, fresh_truth(), executor)
+        sync_stage = next((s for s in outcome.stages if s.name == "Synchronization"), None)
+        self.assertIsNotNone(sync_stage)
+        self.assertEqual(sync_stage.outcome, "not-required")
+        self.assertFalse(outcome.synchronized)
+        self.assertEqual(outcome.status, "COMPLETE")
+
+        # Synchronization requires all three handoff evidence fields.
+        result = successful_result("test", [".aios/repo_truth.md"], ["check"])
+        result.truth_synchronized = True  # Initially true
+        result.repo_truth_materially_changed = True
+        result.aios_handoff = {
+            "truth_sync_requested": True,
+            "truth_sync_applied": True,
+            "truth_sync_verified": False,
+        }
+
+        self.assertTrue(result.truth_synchronized)
+        apply_sync(result)
+        self.assertFalse(result.truth_synchronized,
+            "apply_sync must clear truth_synchronized when verification fails")
+
+        # Force the control path past audit so this test isolates the loop's
+        # post-apply check rather than validation setup.
+        result_impl = successful_result("impl", [".aios/repo_truth.md"], ["check"])
+        result_impl.truth_synchronized = True
+        result_impl.repo_truth_materially_changed = True
+        result_impl.aios_handoff = {
+            "truth_sync_requested": True,
+            "truth_sync_applied": True,
+            "truth_sync_verified": False,
+        }
+        objective_impl = _low_risk_doc("impl")
+        task_impl = form_task_contract(objective_impl, "documentation", "Fresh", "Low", "A3", ["document", "check"])
+        executor_impl = ReferenceExecutor([result_impl])
+        with patch("aios_control.loop.audit_result", return_value=AuditFinding(
+            objective_satisfied=True,
+            scope_respected=True,
+            architecture_respected=True,
+            repository_truth_accurate=True,
+            canonical_ownership_preserved=True,
+            unnecessary_complexity=False,
+            acceptance_criteria_satisfied=True,
+            required_validation_performed=True,
+            security_or_regression_concern=False,
+            technical_debt_impact="None",
+            architectural_drift="NONE",
+            safe_continuation=True,
+            outcome="PASS",
+            reasons=["audit passed"],
+        )):
+            outcome_impl = run_control_loop(objective_impl, fresh_truth(), executor_impl)
+
+        self.assertEqual(outcome_impl.status, "ESCALATED")
+        self.assertFalse(outcome_impl.synchronized)
+        sync_stage_impl = next((s for s in outcome_impl.stages if s.name == "Synchronization"), None)
+        self.assertIsNotNone(sync_stage_impl)
+        self.assertEqual(sync_stage_impl.outcome, "failed")
+        self.assertFalse(outcome_impl.result.truth_synchronized)
+
+    def test_validation_evidence_requires_observed_by_provenance(self):
+        """Validation evidence must include observed_by to distinguish executor claims from verified execution."""
+        from aios_control.policy import form_task_contract
+
+        objective = Objective(
+            id="prov-test",
+            statement="Test evidence provenance",
+            kind="implementation",
+            impact="medium",
+            blast_radius="wide",
+            uncertainty="low",
+            irreversibility="reversible",
+            architectural_decision_state="Decided",
+            included_scope=["src.py"],
+        )
+        task = form_task_contract(objective, "implementation", "Fresh", "Medium", "A2", ["develop", "check", "test"])
+
+        # Case 1: Evidence without observed_by should be rejected
+        result_no_prov = successful_result("prov-test", ["src.py"], ["check", "test"])
+        # Remove observed_by to simulate missing provenance
+        for evidence in result_no_prov.validation_evidence:
+            if "observed_by" in evidence:
+                del evidence["observed_by"]
+
+        finding = audit_result(task, result_no_prov)
+        self.assertFalse(finding.required_validation_performed)
+        self.assertEqual(finding.outcome, "REMEDIATE")
+
+        # Case 2: Evidence with valid observed_by should be accepted
+        result_with_prov = successful_result("prov-test", ["src.py"], ["check", "test"])
+        for evidence in result_with_prov.validation_evidence:
+            evidence["observed_by"] = "reference-simulation"
+
+        finding2 = audit_result(task, result_with_prov)
+        self.assertTrue(finding2.required_validation_performed)
+
+    def test_executor_assertion_without_provenance_fails_validation(self):
+        """Executor-supplied observed=true without observed_by provenance field must not count as evidence."""
+        result = successful_result("no-prov", ["test.py"], ["test"])
+        # Simulate an executor just setting observed=true without proper provenance tracking
+        result.validation_evidence = [
+            {
+                "command": "pytest test.py",
+                "status": "passed",
+                "observed": True,
+                # Missing "observed_by" field - this is the problem
+                "capability": "test",
+                "exit_code": 0,
+            }
+        ]
+        result.validation_passed = True
+        result.failures = []
+
+        from aios_control.policy import form_task_contract
+        objective = Objective(
+            id="no-prov",
+            statement="Test missing provenance",
+            kind="implementation",
+            impact="low",
+            blast_radius="narrow",
+            uncertainty="low",
+            irreversibility="reversible",
+            architectural_decision_state="Decided",
+            included_scope=["test.py"],
+        )
+        task = form_task_contract(objective, "implementation", "Fresh", "Low", "A3", ["develop", "test"])
+
+        finding = audit_result(task, result)
+        # Without observed_by, the test evidence should be rejected
+        self.assertFalse(finding.required_validation_performed)
+        self.assertEqual(finding.outcome, "REMEDIATE")
 
 
 from aios_control.audit import apply_sync

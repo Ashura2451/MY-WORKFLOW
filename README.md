@@ -11,22 +11,30 @@ You need a supported Python 3.10+ installation, a Planner / Expert model, a
 repository-capable Coding Agent, and either an existing project or a new empty
 project directory.
 
-## Step 1: Install ORCHESTRA
+## Step 1: Install ORCHESTRA once on this machine
 
-ORCHESTRA is currently distributed as a private package artifact, not through a
-public package registry or an automatic download command. Obtain the approved
-wheel from the ORCHESTRA release owner or your organization's private artifact
-store, save it locally, then install that file:
+ORCHESTRA is a private machine-level tool, not a dependency of each project.
+It is currently distributed as a private package artifact, not through a public
+package registry or an automatic download command. Obtain the approved wheel
+from the ORCHESTRA release owner or your organization's private artifact store,
+save it locally, then install it into one dedicated user environment:
 
 ```bash
-python3 -m pip install /path/to/orchestra-0.1.0-py3-none-any.whl
+python3 -m venv ~/.orchestra/venv
+~/.orchestra/venv/bin/python -m pip install /path/to/orchestra-0.1.0-py3-none-any.whl
+mkdir -p ~/.local/bin
+ln -sfn ~/.orchestra/venv/bin/orchestra ~/.local/bin/orchestra
+ln -sfn ~/.orchestra/venv/bin/my-workflow ~/.local/bin/my-workflow
 ```
 
-This installs ORCHESTRA once on your computer. It does not copy ORCHESTRA into
-your projects. For ORCHESTRA maintainers working from this source repository,
-the development installation is `python3 -m pip install -e .` instead.
+The symlink makes the command available from any project without activating the
+ORCHESTRA environment. Ensure `~/.local/bin` is on your user `PATH`; on macOS
+with zsh, add `export PATH="$HOME/.local/bin:$PATH"` to `~/.zprofile` once if it
+is not already present, then open a new terminal. For maintainers working from
+this source repository, use the same dedicated environment with
+`~/.orchestra/venv/bin/python -m pip install -e .`.
 
-## Step 2: Verify
+## Step 2: Verify from a fresh terminal
 
 Run:
 
@@ -40,6 +48,10 @@ Success means the commands print ORCHESTRA help and a version such as
 installed in the Python environment your shell is using. Re-run the install
 with `python3 -m pip`, or activate the environment where you installed it;
 `python3 -m pip show orchestra` helps confirm which installation was used.
+
+Do not activate `~/.orchestra/venv` for normal daily use. A shell or IDE restart
+may discard temporary activation, but it does not remove the machine-local
+installation or its symlink.
 
 ## Step 3: Open the ORCHESTRA Guide
 

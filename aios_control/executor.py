@@ -113,6 +113,7 @@ def successful_result(
                 "command": normalized,
                 "status": "passed" if validation_passed else "failed",
                 "observed": True,
+                "observed_by": "reference-simulation",
                 "capability": capability,
                 "exit_code": 0 if validation_passed else 1,
                 "result": "pass" if validation_passed else "fail",

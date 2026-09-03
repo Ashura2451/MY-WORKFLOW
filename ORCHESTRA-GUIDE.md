@@ -19,13 +19,17 @@ of Planners. Copilot, Claude Code, Codex, Cursor, and Gemini are examples of
 Coding Agents. None is required. The Planner may not have repository access;
 the Coding Agent does.
 
-## 1. INSTALL, VERIFY, AND OPEN THE GUIDE
+## 1. INSTALL ONCE, VERIFY, AND OPEN THE GUIDE
 
-Install ORCHESTRA, verify that the command is available, and find the installed
-human-facing documentation:
+Install ORCHESTRA once on your machine, verify that the command is available,
+and find the installed human-facing documentation:
 
 ```bash
-python3 -m pip install /path/to/orchestra-0.1.0-py3-none-any.whl
+python3 -m venv ~/.orchestra/venv
+~/.orchestra/venv/bin/python -m pip install /path/to/orchestra-0.1.0-py3-none-any.whl
+mkdir -p ~/.local/bin
+ln -sfn ~/.orchestra/venv/bin/orchestra ~/.local/bin/orchestra
+ln -sfn ~/.orchestra/venv/bin/my-workflow ~/.local/bin/my-workflow
 orchestra --help
 orchestra --version
 orchestra docs-path
@@ -37,8 +41,9 @@ That folder also contains `PLANNER.md`, `EXECUTOR.md`, and `HANDOFF.md`.
 ORCHESTRA is currently distributed as a private wheel/artifact, not a public
 package registry or an automatic download command. Obtain the approved wheel
 from the ORCHESTRA release owner or your organization's private artifact store.
-If the shell says `command not found`, install with `python3 -m pip` in the
-environment you intend to use, or activate that environment before retrying.
+If the shell says `command not found`, check that `~/.local/bin` is on your
+user `PATH`, then open a new terminal. Do not activate `~/.orchestra/venv` for
+normal use.
 
 ## 2. INITIALIZE YOUR PROJECT
 
@@ -61,8 +66,10 @@ cd /path/to/project-b
 orchestra init
 ```
 
-To upgrade ORCHESTRA, install the newer approved private wheel. Project source
-and project truth are not automatically modified.
+To upgrade ORCHESTRA, install the newer approved private wheel into
+`~/.orchestra/venv`. To roll back, reinstall the previous approved wheel. If
+the environment is corrupted, recreate `~/.orchestra/venv` and the two stable
+symlinks. Project source and project truth are not modified.
 
 Give your Planner:
 

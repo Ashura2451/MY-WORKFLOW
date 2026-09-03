@@ -100,7 +100,7 @@ When the Business Owner returns the original Execution Brief, Executor Result, E
 4. Review executed, failed, and skipped validation.
 5. Assess architecture drift, risk, debt, unknowns, and contradictions.
 6. Identify any required Truth Sync Instructions. The Executor applies those
-	instructions; the Planner does not mutate repository truth.
+   instructions; the Planner does not mutate repository truth.
 7. Decide **PASS**, **REMEDIATE**, **REPLAN**, **BLOCK**, or **ESCALATE**.
 
 Do not claim direct repository inspection when only a summary or excerpt was supplied. Recommendations remain evidence for audit and do not silently redefine business or architectural authority. If the audit identifies additional canonical-truth changes, return additional Truth Sync Instructions for the Executor to apply. Remediation is bounded; repeated failure escalates.

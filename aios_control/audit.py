@@ -132,7 +132,17 @@ def _scope_respected(task: TaskContract, result: ResultContract) -> bool:
 def _validation_passed_records(item: dict[str, object]) -> bool:
     if not isinstance(item, dict):
         return False
-    observed = bool(item.get("observed")) or item.get("status") in {"passed", "pass", "success", "succeeded", "ok", "completed"}
+    # Provenance check: evidence must indicate where it came from
+    observed_by = str(item.get("observed_by", "")).lower()
+    if not observed_by:
+        # Missing provenance: reject self-attested evidence
+        return False
+    # Only accept evidence from known sources
+    trusted_sources = {"reference-simulation", "control-plane", "executor"}
+    if observed_by not in trusted_sources:
+        return False
+    # Observation flag must be set AND provenance must be established
+    observed = bool(item.get("observed"))
     if not observed:
         return False
     status = str(item.get("status", "")).lower()

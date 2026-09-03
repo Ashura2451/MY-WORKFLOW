@@ -21,4 +21,3 @@ operating model but is not itself the Planner or an autonomous planning agent.
 ## Governance Rule
 
 Executor output is evidence. It does not silently redefine business policy or architectural authority.
-

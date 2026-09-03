@@ -4,6 +4,16 @@
 
 Canonical truth remains `.aios/vision.md`, `.aios/architecture.md`, and `.aios/repo_truth.md`.
 
+## 2026-09-03 — Truth-sync and validation evidence hardening
+
+- Synchronization now escalates when requested, applied, and verified evidence does not establish `truth_synchronized`; the stage cannot report success unconditionally.
+- Validation evidence now requires explicit trusted provenance, preventing `observed=true` from an Executor alone from being treated as control-plane observation.
+
+## 2026-09-03 — Machine-local personal installation
+
+- Documented one dedicated `~/.orchestra/venv` installation with stable `~/.local/bin` CLI symlinks, so daily use works across projects and fresh terminals without environment activation.
+- Added explicit upgrade, rollback, corruption recovery, and restart guidance while preserving wheel packaging and consumer-project isolation.
+
 ## 2026-09-03 — Installed onboarding documentation
 
 - Packaged `ORCHESTRA-GUIDE.md`, `PLANNER.md`, `EXECUTOR.md`, and `HANDOFF.md` as installed framework documentation and exposed them through `orchestra docs-path`.

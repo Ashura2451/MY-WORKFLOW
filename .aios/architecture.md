@@ -49,6 +49,16 @@ explicit adapter or runtime resource injection. Any capability exposed to an
 Executor may be inspected by that Executor; the source is not automatically
 committed, archived, or deployed with the consumer project.
 
+### Personal Machine Installation
+
+For the personal-use operating model, ORCHESTRA is installed once in a
+dedicated machine-local environment at `~/.orchestra/venv`. A stable user-level
+executable path such as `~/.local/bin/orchestra` points to that installation,
+so projects do not need ORCHESTRA environments or shell activation. The wheel
+remains the reproducible installation, upgrade, rollback, and recovery artifact;
+it is not a consumer-project dependency. Project-owned truth remains inside
+each project's `.aios/` directory.
+
 Optional project context files such as `AGENTS.md`, build plans, progress trackers, library notes, UI tokens, UI rules, UI registries, and executor-specific pointers may guide execution. They are context, work state, evidence, or adapter metadata, not canonical truth.
 
 ### Repository Truth Synchronization Semantics
