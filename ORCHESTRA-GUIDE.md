@@ -19,20 +19,28 @@ of Planners. Copilot, Claude Code, Codex, Cursor, and Gemini are examples of
 Coding Agents. None is required. The Planner may not have repository access;
 the Coding Agent does.
 
-## 1. INSTALL, VERIFY, AND INITIALIZE
+## 1. INSTALL, VERIFY, AND OPEN THE GUIDE
 
-Install ORCHESTRA, then verify that the command is available:
+Install ORCHESTRA, verify that the command is available, and find the installed
+human-facing documentation:
 
 ```bash
 python3 -m pip install /path/to/orchestra-0.1.0-py3-none-any.whl
 orchestra --help
 orchestra --version
+orchestra docs-path
 ```
 
+Open `ORCHESTRA-GUIDE.md` from the folder printed by `orchestra docs-path`.
+That folder also contains `PLANNER.md`, `EXECUTOR.md`, and `HANDOFF.md`.
+
 ORCHESTRA is currently distributed as a private wheel/artifact, not a public
-package registry. Obtain the approved wheel from your private ORCHESTRA source.
+package registry or an automatic download command. Obtain the approved wheel
+from the ORCHESTRA release owner or your organization's private artifact store.
 If the shell says `command not found`, install with `python3 -m pip` in the
 environment you intend to use, or activate that environment before retrying.
+
+## 2. INITIALIZE YOUR PROJECT
 
 This command initializes a project:
 
@@ -87,7 +95,7 @@ The Planner does the research and thinking. You do not need to understand AIOS,
 skills, contracts, risk classifications, or the product domain before starting.
 See [PLANNER.md](PLANNER.md) for the complete Planner operating model.
 
-## 2. GIVE THE SESSION TO YOUR CODING AGENT
+## 3. GIVE THE SESSION TO YOUR CODING AGENT
 
 Copy the Planner's complete ORCHESTRA Session or Execution Brief and give it to
 your Coding Agent. Do not reconstruct it manually.
@@ -113,7 +121,7 @@ If the package contains a `TRUTH SYNC INSTRUCTION`, the Coding Agent applies the
 authorized update to the named canonical file, validates the resulting diff,
 and reports the evidence in the Result.
 
-## 3. RETURN THE RESULT
+## 4. RETURN THE RESULT
 
 When the Coding Agent finishes, copy its complete Result and give it back to
 your Planner. The Result is based on ORCHESTRA's canonical Result Contract; you
@@ -137,7 +145,7 @@ IMPORTANT EVIDENCE OR TRUTH SYNC RESULT:
 [Paste here when available.]
 ```
 
-## 4. IF THE PLANNER NEEDS REPOSITORY INFORMATION
+## 5. IF THE PLANNER NEEDS REPOSITORY INFORMATION
 
 The Planner cannot obtain repository facts by itself when it has no repository
 access. Copy its request to the Coding Agent, then return the response.
@@ -166,7 +174,7 @@ Unknowns or contradictions:
 This is an ordinary copy/paste exchange. Durable evidence, when needed, uses
 ORCHESTRA's existing `.aios/evidence/` mechanism.
 
-## 5. IF YOU KNOW NOTHING ABOUT THE DOMAIN
+## 6. IF YOU KNOW NOTHING ABOUT THE DOMAIN
 
 Tell the Planner plainly:
 

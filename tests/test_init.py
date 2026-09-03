@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from aios_control.init import init_aios, installed_skill_root
+from aios_control.init import init_aios, installed_docs_root, installed_skill_root
 
 
 class TestInit(unittest.TestCase):
@@ -88,6 +88,10 @@ class TestInit(unittest.TestCase):
 
     def test_private_skill_path_is_available(self):
         self.assertTrue((installed_skill_root() / "aios-handoff" / "SKILL.md").is_file())
+
+    def test_installed_docs_are_available(self):
+        for name in ["ORCHESTRA-GUIDE.md", "PLANNER.md", "EXECUTOR.md", "HANDOFF.md"]:
+            self.assertTrue((installed_docs_root() / name).is_file(), name)
 
     def test_missing_canonical_template_fails_without_placeholder(self):
         with tempfile.TemporaryDirectory() as td:

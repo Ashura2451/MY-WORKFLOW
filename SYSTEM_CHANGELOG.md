@@ -4,6 +4,12 @@
 
 Canonical truth remains `.aios/vision.md`, `.aios/architecture.md`, and `.aios/repo_truth.md`.
 
+## 2026-09-03 — Installed onboarding documentation
+
+- Packaged `ORCHESTRA-GUIDE.md`, `PLANNER.md`, `EXECUTOR.md`, and `HANDOFF.md` as installed framework documentation and exposed them through `orchestra docs-path`.
+- Updated the first-use path so users verify the CLI, open the installed guide, and only then initialize a consumer project.
+- Documented the current private artifact acquisition limitation without inventing a public registry or automatic download channel.
+
 ## 2026-09-03 — Planner truth-sync boundary
 
 - Clarified that the Planner identifies canonical-truth changes and emits Truth Sync Instructions, while the Executor applies, validates, and reports repository-file mutations.

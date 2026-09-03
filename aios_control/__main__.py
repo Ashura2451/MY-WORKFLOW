@@ -28,6 +28,7 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("init", help="initialize a project with project-owned AIOS context")
     sub.add_parser("skills-path", help="show the ORCHESTRA-controlled Agent Skills location")
+    sub.add_parser("docs-path", help="show the installed ORCHESTRA guide and role documentation")
     inspect = sub.add_parser("inspect-truth", help="[maintainer] classify a truth snapshot")
     inspect.add_argument("--commit")
     inspect.add_argument("--recorded-commit")
@@ -74,6 +75,12 @@ def main(argv: list[str] | None = None) -> int:
         from .init import installed_skill_root
 
         print(installed_skill_root())
+        return 0
+
+    if args.command == "docs-path":
+        from .init import installed_docs_root
+
+        print(installed_docs_root())
         return 0
 
     if args.command == "inspect-truth":

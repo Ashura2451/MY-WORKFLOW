@@ -14,8 +14,9 @@ project directory.
 ## Step 1: Install ORCHESTRA
 
 ORCHESTRA is currently distributed as a private package artifact, not through a
-public package registry. Obtain the approved wheel from your private ORCHESTRA
-distribution source, then install that file:
+public package registry or an automatic download command. Obtain the approved
+wheel from the ORCHESTRA release owner or your organization's private artifact
+store, save it locally, then install that file:
 
 ```bash
 python3 -m pip install /path/to/orchestra-0.1.0-py3-none-any.whl
@@ -40,7 +41,19 @@ installed in the Python environment your shell is using. Re-run the install
 with `python3 -m pip`, or activate the environment where you installed it;
 `python3 -m pip show orchestra` helps confirm which installation was used.
 
-## Step 3: Initialize your project
+## Step 3: Open the ORCHESTRA Guide
+
+After installation, run:
+
+```bash
+orchestra docs-path
+```
+
+This prints the installed folder containing `ORCHESTRA-GUIDE.md`, `PLANNER.md`,
+`EXECUTOR.md`, and `HANDOFF.md`. Open `ORCHESTRA-GUIDE.md` first. The documents
+are part of the ORCHESTRA installation and are not copied into your project.
+
+## Step 4: Initialize your project
 
 Move into the project directory and run:
 
@@ -57,29 +70,29 @@ Install ORCHESTRA once and use it with multiple projects. Run `orchestra init`
 from each project root; upgrading ORCHESTRA means installing a newer approved
 private wheel and does not automatically modify project source or truth.
 
-## Step 4: Start with your Planner
+## Step 5: Start with your Planner
 
 Give the Planner those three `.aios` files and your objective. The Planner may
 not have repository access. It returns an Execution Brief or asks for focused
 repository evidence.
 
-## Step 5: Give the plan to your Coding Agent
+## Step 6: Give the plan to your Coding Agent
 
 Copy the Planner's complete Execution Brief or ORCHESTRA Session into your
 repository-capable Coding Agent.
 
-## Step 6: Return the result
+## Step 7: Return the result
 
 Copy the Coding Agent's complete Result back to the Planner for audit.
 
-For the beginner workflow and copyable prompts, see
-[ORCHESTRA-GUIDE.md](ORCHESTRA-GUIDE.md).
+For the beginner workflow and copyable prompts, open `ORCHESTRA-GUIDE.md` from
+the folder printed by `orchestra docs-path`.
 
 ## Advanced use
 
-See [PLANNER.md](PLANNER.md), [EXECUTOR.md](EXECUTOR.md),
-[HANDOFF.md](HANDOFF.md), the `.aios/contracts/` documents, and the private
-Agent Skills installation for advanced operation.
+The same folder contains `PLANNER.md`, `EXECUTOR.md`, and `HANDOFF.md`. The
+`.aios/contracts/` documents and private Agent Skills installation provide the
+advanced machine-facing references.
 
 ## Operating model
 

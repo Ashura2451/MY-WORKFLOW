@@ -1,6 +1,7 @@
 import subprocess
 import sys
 import unittest
+from pathlib import Path
 
 
 class CliTest(unittest.TestCase):
@@ -21,6 +22,12 @@ class CliTest(unittest.TestCase):
         self.assertIn("initialize a project", result.stdout)
         self.assertIn("[maintainer]", result.stdout)
         self.assertIn("skills-path", result.stdout)
+        self.assertIn("docs-path", result.stdout)
+
+    def test_docs_path_points_to_human_documentation(self):
+        result = self.run_cli("docs-path")
+        docs_root = Path(result.stdout.strip())
+        self.assertTrue((docs_root / "ORCHESTRA-GUIDE.md").is_file())
 
 
 if __name__ == "__main__":

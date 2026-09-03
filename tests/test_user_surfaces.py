@@ -18,6 +18,7 @@ class UserSurfaceTest(unittest.TestCase):
         guide = (ROOT / "ORCHESTRA-GUIDE.md").read_text()
         self.assertIn("orchestra --help", guide)
         self.assertIn("orchestra --version", guide)
+        self.assertIn("orchestra docs-path", guide)
         self.assertIn("multiple", guide)
         for label in [
             "PLANNER STARTER",

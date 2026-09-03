@@ -21,6 +21,14 @@ def installed_skill_root() -> Path:
     return _bundle_skill_root()
 
 
+def installed_docs_root() -> Path:
+    """Return the installed human-facing ORCHESTRA documentation directory."""
+    source_root = Path(__file__).resolve().parents[1]
+    if (source_root / "ORCHESTRA-GUIDE.md").is_file():
+        return source_root
+    return Path(resources.files("aios_control").joinpath("resources", "docs"))
+
+
 def _bundle_template_root() -> Path:
     """Return the canonical checkout templates or installed package resources."""
     source_root = Path(__file__).resolve().parents[1] / "templates"

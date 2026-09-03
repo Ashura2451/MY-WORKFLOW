@@ -2,3 +2,7 @@ recursive-include skills *
 recursive-include templates *
 include LICENSE.md
 include THIRD_PARTY_NOTICES.md
+include ORCHESTRA-GUIDE.md
+include PLANNER.md
+include EXECUTOR.md
+include HANDOFF.md
