@@ -6,9 +6,9 @@
 
 - Repository: MY-WORKFLOW
 - Current HEAD: inspect with `git rev-parse HEAD` (live).
-- Observed HEAD: `83a336d54b9f76176be4d5906591c8eaf0e16a38`
-- Recorded baseline: `83a336d54b9f76176be4d5906591c8eaf0e16a38`
-- Commit: `83a336d54b9f76176be4d5906591c8eaf0e16a38`
+- Observed HEAD: `1744739`
+- Recorded baseline: `1744739`
+- Commit: `1744739`
 - Layout signature: `700178dc755ac192`
 - Inspection Date: 2026-09-02
 - Inspector: Executor (repository inspector role)
