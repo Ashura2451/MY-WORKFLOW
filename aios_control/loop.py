@@ -79,8 +79,60 @@ def run_control_loop(
     attempts = 0
     while attempts < max_remediation:
         attempts += 1
-        handle = executor.start(task)
-        result = executor.result(handle)
+        try:
+            handle = executor.start(task)
+            result = executor.result(handle)
+        except Exception as exc:  # pragma: no cover - boundary containment
+            result = _failed_executor_result(task, exc)
+            stages.append(StageRecord("Execution", f"attempt-{attempts}", "Executor boundary failure"))
+            stages.append(StageRecord("Result Contract", result.status, result.summary))
+            audit = audit_result(task, result)
+            last_audit = audit
+            stages.append(StageRecord("Audit", audit.outcome, "; ".join(audit.reasons)))
+            if audit.outcome == "PASS":
+                return LoopOutcome(
+                    status="ESCALATED",
+                    audit_outcome="ESCALATE",
+                    gate=None,
+                    task=task,
+                    result=result,
+                    audit=audit,
+                    attempts=attempts,
+                    stages=stages,
+                    synchronized=False,
+                    message="executor boundary failure escaped into failed result",
+                )
+            if audit.outcome == "ESCALATE":
+                stages.append(StageRecord("Escalation", "escalated", "; ".join(audit.reasons)))
+                return LoopOutcome(
+                    status="ESCALATED",
+                    audit_outcome="ESCALATE",
+                    gate=None,
+                    task=task,
+                    result=result,
+                    audit=audit,
+                    attempts=attempts,
+                    stages=stages,
+                    synchronized=False,
+                    message="; ".join(audit.reasons),
+                )
+            stages.append(StageRecord("Remediation", f"attempt-{attempts}", "; ".join(audit.reasons)))
+            if attempts >= max_remediation:
+                stages.append(StageRecord("Escalation", "retry-budget-exhausted", f"attempts={attempts} max={max_remediation}"))
+                return LoopOutcome(
+                    status="ESCALATED",
+                    audit_outcome="ESCALATE",
+                    gate=None,
+                    task=task,
+                    result=result,
+                    audit=audit,
+                    attempts=attempts,
+                    stages=stages,
+                    synchronized=False,
+                    message="remediation budget exhausted",
+                )
+            continue
+
         last_result = result
         stages.append(
             StageRecord(
@@ -169,6 +221,47 @@ def run_control_loop(
         stages=stages,
         synchronized=False,
         message="remediation budget exhausted",
+    )
+
+
+def _failed_executor_result(task, exc: Exception):
+    from .contracts import ResultContract
+
+    return ResultContract(
+        task_id=task.task_id,
+        status="Failed",
+        summary="Executor boundary failure: execution did not produce a governed Result Contract.",
+        actual_scope=[],
+        files_changed=[],
+        architecture_impact="none",
+        runtime_impact="none",
+        validation_evidence=[
+            {
+                "command": "executor-boundary",
+                "status": "failed",
+                "observed": True,
+                "capability": "executor",
+                "exit_code": 1,
+                "summary": "Executor raised an unexpected exception before returning a Result Contract.",
+            }
+        ],
+        failures=[f"executor exception: {type(exc).__name__}: {exc}"],
+        risks=["Executor boundary failure"],
+        unknowns=["Executor did not return structured validation or repository evidence."],
+        technical_debt_created="Unknown",
+        technical_debt_removed="None",
+        architectural_drift="NONE",
+        decisions_required=[],
+        recommendation="Remediate",
+        aios_handoff={
+            "executor_failed": True,
+            "repository_truth_refresh_required": True,
+            "truth_sync_requested": False,
+            "truth_sync_applied": False,
+            "truth_sync_verified": False,
+        },
+        validation_passed=False,
+        truth_synchronized=False,
     )
 
 

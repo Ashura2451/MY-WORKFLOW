@@ -98,10 +98,26 @@ def successful_result(
     if extra_files:
         files.extend(extra_files)
     commands = validation_commands or ["scripts/validate_aios_v2.sh"]
-    evidence = [
-        {"command": command, "result": "pass" if validation_passed else "fail"}
-        for command in commands
-    ]
+    evidence = []
+    for command in commands:
+        normalized = str(command).strip()
+        capability = "check"
+        if any(token in normalized.lower() for token in ("pytest", "unittest", "test")):
+            capability = "test"
+        elif any(token in normalized.lower() for token in ("verify", "smoke", "browser")):
+            capability = "verify"
+        elif any(token in normalized.lower() for token in ("review", "audit")):
+            capability = "review"
+        evidence.append(
+            {
+                "command": normalized,
+                "status": "passed" if validation_passed else "failed",
+                "observed": True,
+                "capability": capability,
+                "exit_code": 0 if validation_passed else 1,
+                "result": "pass" if validation_passed else "fail",
+            }
+        )
     return ResultContract(
         task_id=task_id,
         status="Completed" if validation_passed and drift == "NONE" else "Failed",
@@ -123,6 +139,9 @@ def successful_result(
             "objective_completed": validation_passed and drift == "NONE",
             "repository_truth_refresh_required": architecture_changed,
             "architecture_drift_present": drift != "NONE",
+            "truth_sync_requested": False,
+            "truth_sync_applied": False,
+            "truth_sync_verified": False,
         },
         architecture_changed=architecture_changed,
         repo_truth_materially_changed=architecture_changed,

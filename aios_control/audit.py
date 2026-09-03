@@ -129,20 +129,48 @@ def _scope_respected(task: TaskContract, result: ResultContract) -> bool:
     return changed.isdisjoint(excluded)
 
 
+def _validation_passed_records(item: dict[str, object]) -> bool:
+    if not isinstance(item, dict):
+        return False
+    observed = bool(item.get("observed")) or item.get("status") in {"passed", "pass", "success", "succeeded", "ok", "completed"}
+    if not observed:
+        return False
+    status = str(item.get("status", "")).lower()
+    if status in {"failed", "fail", "error", "errored"}:
+        return False
+    result_value = str(item.get("result", "")).lower()
+    if result_value in {"failed", "fail", "error", "errored"}:
+        return False
+    return True
+
+
 def _validation_performed(required: set[str], result: ResultContract) -> bool:
-    blob = " ".join(
-        str(item.get("command", "")) for item in result.validation_evidence if isinstance(item, dict)
-    ).lower()
     aliases = {
         "check": ("check", "validate", "lint", "git diff --check"),
-        "test": ("test", "unittest", "pytest"),
-        "verify": ("verify", "runtime", "browser"),
+        "test": ("test", "unittest", "pytest", "cargo test", "go test"),
+        "verify": ("verify", "runtime", "browser", "smoke"),
         "review": ("review", "audit"),
         "independent-review": ("independent-review", "review"),
     }
+    evidence = result.validation_evidence
     for capability in required:
-        tokens = aliases.get(capability, (capability,))
-        if not any(token in blob for token in tokens):
+        matched_success = False
+        saw_failed_for_capability = False
+        for item in evidence:
+            if not isinstance(item, dict):
+                continue
+            command = str(item.get("command", "")).lower()
+            capability_name = str(item.get("capability", "")).lower()
+            tokens = aliases.get(capability, (capability,))
+            command_matches = any(token in command for token in tokens)
+            capability_matches = capability_name == capability.lower()
+            if not (command_matches or capability_matches):
+                continue
+            if _validation_passed_records(item):
+                matched_success = True
+            else:
+                saw_failed_for_capability = True
+        if not matched_success or saw_failed_for_capability:
             return False
     return True
 
@@ -154,9 +182,14 @@ def should_synchronize(task: TaskContract, result: ResultContract, audit: AuditF
 
 
 def apply_sync(result: ResultContract) -> ResultContract:
-    result.truth_synchronized = True
-    result.aios_handoff = dict(result.aios_handoff)
-    result.aios_handoff["repository_truth_refresh_required"] = False
+    handoff = dict(result.aios_handoff or {})
+    requested = bool(handoff.get("truth_sync_requested"))
+    applied = bool(handoff.get("truth_sync_applied"))
+    verified = bool(handoff.get("truth_sync_verified"))
+    result.truth_synchronized = requested and applied and verified
+    handoff["repository_truth_refresh_required"] = not result.truth_synchronized
+    handoff["truth_sync_result"] = "verified" if result.truth_synchronized else "missing-evidence"
+    result.aios_handoff = handoff
     return result
 
 

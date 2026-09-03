@@ -442,6 +442,81 @@ class ProofHarnessTest(unittest.TestCase):
         executor.cancel(handle)
         self.assertEqual(executor.status(handle), "cancelled")
 
+    def test_executor_exception_is_contained_and_records_failed_result(self):
+        class ExplodingExecutor:
+            name = "exploding"
+
+            def start(self, task):
+                raise RuntimeError("executor crashed")
+
+            def status(self, handle):
+                return "failed"
+
+            def result(self, handle):
+                raise RuntimeError("executor crashed")
+
+            def cancel(self, handle):
+                pass
+
+        objective = _low_risk_doc("explode")
+        outcome = run_control_loop(objective, fresh_truth(), ExplodingExecutor())
+        self.assertIsNotNone(outcome.result)
+        self.assertEqual(outcome.result.status, "Failed")
+        self.assertFalse(outcome.result.validation_passed)
+        self.assertIn("Executor", outcome.result.summary)
+        self.assertNotIn("executor crashed", outcome.result.summary.lower())
+        self.assertIsNotNone(outcome.audit)
+        self.assertIn(outcome.audit.outcome, {"REMEDIATE", "ESCALATE"})
+
+    def test_validation_evidence_requires_observed_success(self):
+        objective = Objective(
+            id="validate",
+            statement="Change access control logic",
+            kind="implementation",
+            impact="high",
+            blast_radius="wide",
+            uncertainty="medium",
+            irreversibility="reversible",
+            architectural_decision_state="Decided",
+            included_scope=["auth.py"],
+        )
+        result = successful_result("validate", ["auth.py"], ["check", "test"])
+        result.validation_evidence = [
+            {"command": "./scripts/check.sh", "status": "passed", "observed": True, "capability": "check"},
+            {"command": "pytest -q", "status": "failed", "observed": True, "capability": "test"},
+        ]
+        result.validation_passed = False
+        result.failures = ["test validation failed"]
+        task = form_task_contract(objective, "implementation", "Fresh", "Medium", "A2", ["develop", "check", "test"])
+        finding = audit_result(task, result)
+        self.assertFalse(finding.required_validation_performed)
+        self.assertEqual(finding.outcome, "REMEDIATE")
+
+        result.validation_evidence = [
+            {"command": "./scripts/check.sh", "status": "passed", "observed": True, "capability": "check"},
+            {"command": "pytest -q", "status": "passed", "observed": True, "capability": "test"},
+        ]
+        result.validation_passed = True
+        result.failures = []
+        task = form_task_contract(objective, "implementation", "Fresh", "Medium", "A2", ["develop", "check", "test"])
+        self.assertTrue(audit_result(task, result).required_validation_performed)
+
+    def test_truth_sync_requires_verified_evidence(self):
+        result = successful_result("sync", [".aios/repo_truth.md"], ["check"], architecture_changed=False)
+        result.repo_truth_materially_changed = True
+        result.aios_handoff = {
+            "truth_sync_requested": True,
+            "truth_sync_applied": True,
+            "truth_sync_verified": False,
+            "repository_truth_refresh_required": True,
+        }
+        self.assertFalse(apply_sync(result).truth_synchronized)
+        result.aios_handoff["truth_sync_verified"] = True
+        self.assertTrue(apply_sync(result).truth_synchronized)
+
+
+from aios_control.audit import apply_sync
+
 
 class WorkingTreeTruthTest(unittest.TestCase):
     def setUp(self):
