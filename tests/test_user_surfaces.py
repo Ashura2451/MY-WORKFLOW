@@ -13,6 +13,9 @@ class UserSurfaceTest(unittest.TestCase):
 
     def test_beginner_guide_has_copyable_workflow_blocks(self):
         guide = (ROOT / "ORCHESTRA-GUIDE.md").read_text()
+        self.assertIn("orchestra --help", guide)
+        self.assertIn("orchestra --version", guide)
+        self.assertIn("multiple", guide)
         for label in [
             "PLANNER STARTER",
             "EXECUTOR HANDOFF",

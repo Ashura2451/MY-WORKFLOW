@@ -19,14 +19,42 @@ of Planners. Copilot, Claude Code, Codex, Cursor, and Gemini are examples of
 Coding Agents. None is required. The Planner may not have repository access;
 the Coding Agent does.
 
-## 1. START WITH YOUR PLANNER
+## 1. INSTALL, VERIFY, AND INITIALIZE
 
-Install ORCHESTRA and initialize your project:
+Install ORCHESTRA, then verify that the command is available:
 
 ```bash
-python3 -m pip install orchestra
+python3 -m pip install /path/to/orchestra-0.1.0-py3-none-any.whl
+orchestra --help
+orchestra --version
+```
+
+ORCHESTRA is currently distributed as a private wheel/artifact, not a public
+package registry. Obtain the approved wheel from your private ORCHESTRA source.
+If the shell says `command not found`, install with `python3 -m pip` in the
+environment you intend to use, or activate that environment before retrying.
+
+This command initializes a project:
+
+```bash
+cd /path/to/your-project
 orchestra init
 ```
+
+Initialization creates the project's `.aios/` context, decisions, and evidence
+directories. It does not copy ORCHESTRA source, skills, or documentation into
+the project. Install ORCHESTRA once and use the same installation with multiple
+projects:
+
+```bash
+cd /path/to/project-a
+orchestra init
+cd /path/to/project-b
+orchestra init
+```
+
+To upgrade ORCHESTRA, install the newer approved private wheel. Project source
+and project truth are not automatically modified.
 
 Give your Planner:
 

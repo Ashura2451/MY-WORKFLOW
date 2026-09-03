@@ -6,6 +6,7 @@ import argparse
 import json
 import sys
 import unittest
+from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
 from .contracts import Objective
@@ -14,20 +15,28 @@ from .loop import fresh_truth, run_control_loop
 from .policy import assess_risk, assess_truth, classify, select_autonomy, validation_for_risk
 
 
+def _package_version() -> str:
+    try:
+        return version("orchestra")
+    except PackageNotFoundError:
+        return "development checkout"
+
+
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="ORCHESTRA AI engineering operating system")
+    parser = argparse.ArgumentParser(description="ORCHESTRA: the operating system for AI-assisted software engineering")
+    parser.add_argument("--version", action="version", version=f"ORCHESTRA {_package_version()}")
     sub = parser.add_subparsers(dest="command", required=True)
-    sub.add_parser("prove", help="run ORCHESTRA's deterministic repository proof tests")
-    sub.add_parser("init", help="initialize a consumer project with project-owned AIOS truth")
-    sub.add_parser("skills-path", help="print the private installed ORCHESTRA skill directory")
-    inspect = sub.add_parser("inspect-truth", help="classify a truth snapshot")
+    sub.add_parser("init", help="initialize a project with project-owned AIOS context")
+    sub.add_parser("skills-path", help="show the ORCHESTRA-controlled Agent Skills location")
+    inspect = sub.add_parser("inspect-truth", help="[maintainer] classify a truth snapshot")
     inspect.add_argument("--commit")
     inspect.add_argument("--recorded-commit")
     inspect.add_argument("--layout")
     inspect.add_argument("--recorded-layout")
     inspect.add_argument("--live", action="store_true", help="observe the current repository")
     inspect.add_argument("--verbose", action="store_true", help="show full snapshot details")
-    demo = sub.add_parser("demo", help="run a non-production reference control-loop example")
+    sub.add_parser("prove", help="[maintainer] run ORCHESTRA's deterministic proof tests")
+    demo = sub.add_parser("demo", help="[maintainer] run a non-production reference control-loop example")
     demo.add_argument("--objective", default="Update a documentation note")
     args = parser.parse_args(argv)
 

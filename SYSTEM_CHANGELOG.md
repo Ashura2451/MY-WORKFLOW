@@ -4,6 +4,11 @@
 
 Canonical truth remains `.aios/vision.md`, `.aios/architecture.md`, and `.aios/repo_truth.md`.
 
+## 2026-09-03 — First-use installation clarity
+
+- Documented the supported private wheel/artifact installation path, explicit CLI verification, environment/path recovery guidance, independent project initialization, and multi-project use.
+- Added `orchestra --version` and clarified normal consumer commands versus maintainer diagnostics without adding an installer or package manager.
+
 ## 2026-09-03 — Planner, Executor, and Session refinement
 
 - Consolidated the full Planner operating model into `PLANNER.md`, added the repository-capable Executor operating guidance in `EXECUTOR.md`, and added `HANDOFF.md` for the ephemeral ORCHESTRA Session transport format.

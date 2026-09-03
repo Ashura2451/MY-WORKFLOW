@@ -5,52 +5,81 @@ a model-agnostic system that coordinates a Business Owner, Planner / Expert,
 and repository-capable Coding Agent through shared project truth, governance,
 workflow, validation, and handoff.
 
-## Start here
+## Before you start
 
-ORCHESTRA helps a person work with two AI roles:
+You need a supported Python 3.10+ installation, a Planner / Expert model, a
+repository-capable Coding Agent, and either an existing project or a new empty
+project directory.
 
-1. A Planner / Expert model for research, product reasoning, architecture, and planning.
-2. A Coding Agent for repository inspection, implementation, validation, and reporting.
+## Step 1: Install ORCHESTRA
 
-The Planner and Coding Agent can be different products. ChatGPT, Claude,
-DeepSeek, and Gemini are examples of Planner models. Copilot, Claude Code,
-Codex, Cursor, and Gemini are examples of Coding Agents. They are examples,
-not requirements.
-
-The Planner may not have repository access. The Coding Agent does. You remain
-the business decision-maker, and you do not need to understand every skill or
-already be a domain expert.
-
-```text
-Install
-  -> Initialize project
-  -> Give project context + goal to Planner
-  -> Receive Execution Brief
-  -> Give Execution Brief to Coding Agent
-  -> Receive Result
-  -> Give Result back to Planner
-  -> Planner audits
-```
-
-For the complete novice guide, see [ORCHESTRA-GUIDE.md](ORCHESTRA-GUIDE.md).
-Advanced role guidance is available in [PLANNER.md](PLANNER.md),
-[EXECUTOR.md](EXECUTOR.md), and [HANDOFF.md](HANDOFF.md).
-
-## Five minute path
-
-Install ORCHESTRA and initialize the project, then follow the Planner to
-Coding Agent handoff above.
+ORCHESTRA is currently distributed as a private package artifact, not through a
+public package registry. Obtain the approved wheel from your private ORCHESTRA
+distribution source, then install that file:
 
 ```bash
-python3 -m pip install orchestra
+python3 -m pip install /path/to/orchestra-0.1.0-py3-none-any.whl
+```
+
+This installs ORCHESTRA once on your computer. It does not copy ORCHESTRA into
+your projects. For ORCHESTRA maintainers working from this source repository,
+the development installation is `python3 -m pip install -e .` instead.
+
+## Step 2: Verify
+
+Run:
+
+```bash
+orchestra --help
+orchestra --version
+```
+
+Success means the commands print ORCHESTRA help and a version such as
+`ORCHESTRA 0.1.0`. If your shell says `command not found`, the package is not
+installed in the Python environment your shell is using. Re-run the install
+with `python3 -m pip`, or activate the environment where you installed it;
+`python3 -m pip show orchestra` helps confirm which installation was used.
+
+## Step 3: Initialize your project
+
+Move into the project directory and run:
+
+```bash
 cd /path/to/your-project
 orchestra init
 ```
 
-The initializer creates the project-owned AIOS truth and governance structure.
-ORCHESTRA's proprietary skills remain in the private installation. Your project
-keeps ownership of its source, tests, documentation, `DESIGN.md`, and canonical
-truth.
+This creates `.aios/vision.md`, `.aios/architecture.md`,
+`.aios/repo_truth.md`, `.aios/decisions/`, and `.aios/evidence/`. It does not
+copy ORCHESTRA source, skills, or documentation into the project.
+
+Install ORCHESTRA once and use it with multiple projects. Run `orchestra init`
+from each project root; upgrading ORCHESTRA means installing a newer approved
+private wheel and does not automatically modify project source or truth.
+
+## Step 4: Start with your Planner
+
+Give the Planner those three `.aios` files and your objective. The Planner may
+not have repository access. It returns an Execution Brief or asks for focused
+repository evidence.
+
+## Step 5: Give the plan to your Coding Agent
+
+Copy the Planner's complete Execution Brief or ORCHESTRA Session into your
+repository-capable Coding Agent.
+
+## Step 6: Return the result
+
+Copy the Coding Agent's complete Result back to the Planner for audit.
+
+For the beginner workflow and copyable prompts, see
+[ORCHESTRA-GUIDE.md](ORCHESTRA-GUIDE.md).
+
+## Advanced use
+
+See [PLANNER.md](PLANNER.md), [EXECUTOR.md](EXECUTOR.md),
+[HANDOFF.md](HANDOFF.md), the `.aios/contracts/` documents, and the private
+Agent Skills installation for advanced operation.
 
 ## Operating model
 
@@ -87,13 +116,10 @@ In short:
 - Agent Skills = portable capability format
 - Executor = runtime implementation environment
 
-## Install and initialize a project
+## Project initialization
 
-Install ORCHESTRA as a tool, then run the CLI from the consumer project root:
-
-```bash
-orchestra init
-```
+Run `orchestra init` from the consumer project root after completing the
+installation and verification steps above.
 
 The equivalent module entrypoint remains available:
 
