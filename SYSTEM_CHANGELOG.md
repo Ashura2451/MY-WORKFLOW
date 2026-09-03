@@ -4,6 +4,12 @@
 
 Canonical truth remains `.aios/vision.md`, `.aios/architecture.md`, and `.aios/repo_truth.md`.
 
+## 2026-09-03 — Planner and Executor user workflow
+
+- Added a novice-facing guide that explains the provider-neutral Planner to Coding Agent workflow, copyable Execution Brief and Result packages, and focused Evidence Request and Evidence Response exchanges.
+- Clarified README and planner prompt onboarding so repository access, project-context inputs, domain research, audit inputs, and the existing Task and Result Contracts are explicit.
+- Expanded the handoff skill to cover Planner, Executor, owner, reviewer, evidence, and escalation transitions without adding a new protocol or state system.
+
 ## 2026-09-02 — Elite quality pass
 
 - Hardened omitted governance inputs, explicit architecture authorization, control-loop rationale, repository truth metadata, skill validation, portable skill language, CLI onboarding, and workflow scenarios.

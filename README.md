@@ -2,9 +2,39 @@
 
 MY-WORKFLOW is a project-agnostic AI engineering workflow that combines AIOS governance, engineering capability routing, Agent Skills portability, and executor independence.
 
+## Start here
+
+MY-WORKFLOW helps a person work with two AI roles:
+
+1. A Planner / Expert model for research, product reasoning, architecture, and planning.
+2. A Coding Agent for repository inspection, implementation, validation, and reporting.
+
+The Planner and Coding Agent can be different products. ChatGPT, Claude,
+DeepSeek, and Gemini are examples of Planner models. Copilot, Claude Code,
+Codex, Cursor, and Gemini are examples of Coding Agents. They are examples,
+not requirements.
+
+The Planner may not have repository access. The Coding Agent does. You remain
+the business decision-maker, and you do not need to understand every skill or
+already be a domain expert.
+
+```text
+Install
+  -> Initialize project
+  -> Give project context + goal to Planner
+  -> Receive Execution Brief
+  -> Give Execution Brief to Coding Agent
+  -> Receive Result
+  -> Give Result back to Planner
+  -> Planner audits
+```
+
+For the complete novice guide, see [MY-WORKFLOW-GUIDE.md](MY-WORKFLOW-GUIDE.md).
+
 ## Five minute path
 
-Install MY-WORKFLOW, initialize the project, then open that project in your preferred coding agent and describe the change you want.
+Install MY-WORKFLOW and initialize the project, then follow the Planner to
+Coding Agent handoff above.
 
 ```bash
 python3 -m pip install my-workflow
@@ -26,11 +56,13 @@ handoff:
 4. The Executor / Coding Agent inspects the actual repository, implements the approved direction, runs validation, and reports evidence. The Executor may be GitHub Copilot, Claude Code, Codex, Cursor, or another compatible agent.
 5. The Planner / Auditor reviews the Result Contract and decides whether the work passes, needs remediation, requires replanning, or must escalate.
 
-The Business Owner does not need to understand every skill or already be a
-domain expert. The Planner investigates unfamiliar domains and makes technical
-choices that can be determined from evidence. Advanced users can explicitly
-control workflow stages when useful, but ordinary users can simply describe the
-desired change in their coding agent.
+The Business Owner gives the Planner the project context files and objective.
+The Planner investigates unfamiliar domains and makes technical choices that
+can be determined from evidence, then returns a copyable Execution Brief. The
+Business Owner gives that brief to the Coding Agent and gives the resulting
+copyable Result back to the Planner for audit. Advanced users can explicitly
+control workflow stages when useful, but ordinary users can follow this same
+handoff without learning the internal skill names.
 
 ## What it solves
 
@@ -72,7 +104,20 @@ This creates the minimum consumer structure:
 
 The init command is idempotent, preserves existing files, and does not silently make architectural decisions.
 
-After initialization, describe the desired change in your preferred coding agent. The Planner selects the needed capabilities from the installed `skills/` bundle and the Executor carries out the approved Task Contract. The workflow may route through scope, audit, architecture, design, development, checks, tests, documentation, synchronization, and AIOS audit as the objective requires. The CLI is the governance and proof utility; it is not itself a Planner or coding agent, and command syntax varies by agent environment.
+After initialization, provide `.aios/vision.md`, `.aios/architecture.md`,
+`.aios/repo_truth.md`, and your objective to the Planner. For UI work, also
+provide `DESIGN.md` when relevant. The Planner selects the needed capabilities
+from the installed `skills/` bundle, creates the Task Contract and Execution
+Brief, and the Coding Agent carries out the approved work. The workflow may
+route through scope, audit, architecture, design, development, checks, tests,
+documentation, synchronization, and AIOS audit as the objective requires. The
+CLI is the governance and proof utility; it is not itself a Planner or coding
+agent, and command syntax varies by agent environment.
+
+When the Planner needs repository information it cannot access, it creates a
+focused Evidence Request. Give that request to the Coding Agent, then return
+the Coding Agent's Evidence Response to the Planner. Do not copy the whole
+repository unless a specific workflow requires it.
 
 ## Workflow
 
