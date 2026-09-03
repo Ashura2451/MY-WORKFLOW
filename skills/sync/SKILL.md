@@ -14,6 +14,12 @@ Closes the loop on a completed change: syncs AGENTS.md files, the scope, and lin
 
 **Canonical file:** durable context lives in the tool agnostic **`AGENTS.md`**; **`CLAUDE.md` is only a pointer** to it. /sync edits/creates both, treating them only as targets, never as a change source.
 
+When a Planner identifies a required update to canonical project truth, that
+decision travels in a Truth Sync Instruction. The repository-capable Executor
+applies and validates the repository-file mutation; this skill does not grant
+the Planner repository-writing authority. Canonical truth remains exactly
+`.aios/vision.md`, `.aios/architecture.md`, and `.aios/repo_truth.md`.
+
 ## Boundaries
 
 | Action | /sync | Owner |

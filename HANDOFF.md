@@ -22,6 +22,7 @@ Project Context:
 Planner Decisions:
 Domain Understanding:
 Execution Brief:
+Truth Sync Instructions:
 Evidence Requests:
 Evidence Responses:
 Executor Result:
@@ -110,3 +111,23 @@ Next action:
 ```
 
 These blocks are views of the existing contracts and evidence model. They do not create a fourth canonical truth file, new schema, database, or orchestration engine.
+
+## Truth Sync Instruction
+
+```text
+TRUTH SYNC INSTRUCTION
+
+Target canonical file:
+Section/topic:
+Intended new truth:
+Reason/evidence:
+Requirement: [required | recommended]
+Uncertainty to preserve:
+Executor action: apply the authorized update, validate the resulting diff, and report evidence.
+```
+
+The Planner creates this instruction when it determines that canonical truth
+needs updating. The Executor applies the repository-file change and reports the
+result. The instruction is transport context; `.aios/vision.md`,
+`.aios/architecture.md`, and `.aios/repo_truth.md` remain the only canonical
+truth files.

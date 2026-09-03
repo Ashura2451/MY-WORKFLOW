@@ -66,6 +66,10 @@ Give your Planner:
 For a UI task, add `DESIGN.md`. Add screenshots, specific repository evidence,
 or a previous Result only when relevant.
 
+The Planner may identify that one of the three canonical project-truth files is
+stale or needs a change, but it does not edit or commit repository files. It
+returns a Truth Sync Instruction for the Coding Agent to apply and report.
+
 ### PLANNER STARTER
 
 Copy this short prompt with the three `.aios` files and your objective:
@@ -105,6 +109,10 @@ The Coding Agent checks the real project, makes the approved change, validates
 it, and reports what actually happened. See [EXECUTOR.md](EXECUTOR.md) for its
 complete operating guidance.
 
+If the package contains a `TRUTH SYNC INSTRUCTION`, the Coding Agent applies the
+authorized update to the named canonical file, validates the resulting diff,
+and reports the evidence in the Result.
+
 ## 3. RETURN THE RESULT
 
 When the Coding Agent finishes, copy its complete Result and give it back to
@@ -125,7 +133,7 @@ ORIGINAL EXECUTION BRIEF:
 EXECUTOR RESULT:
 [Paste the complete Result here.]
 
-IMPORTANT EVIDENCE OR UPDATED TRUTH:
+IMPORTANT EVIDENCE OR TRUTH SYNC RESULT:
 [Paste here when available.]
 ```
 

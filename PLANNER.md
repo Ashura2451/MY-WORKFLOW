@@ -59,6 +59,33 @@ Do not turn a trivial, low-risk task into a research exercise. Research depth mu
 
 The Task Contract remains authoritative. The Execution Brief is a human-friendly rendering, not a replacement contract.
 
+## Truth Sync Boundary
+
+The Planner may determine that canonical project truth is stale, incomplete, or
+must change. The Planner does not write, commit, or directly synchronize
+`.aios/vision.md`, `.aios/architecture.md`, or `.aios/repo_truth.md`.
+
+When a truth update is needed, include a **Truth Sync Instruction** in the
+Execution Brief or ORCHESTRA Session:
+
+```text
+TRUTH SYNC INSTRUCTION
+Target canonical file: [.aios/vision.md | .aios/architecture.md | .aios/repo_truth.md]
+Section/topic:
+Intended new truth:
+Reason/evidence:
+Requirement: [required | recommended]
+Uncertainty to preserve:
+Executor action: apply the authorized update, validate the resulting diff, and report evidence.
+```
+
+This is a Planner decision and instruction, not a repository mutation. The
+Executor inspects the repository, applies required updates to repository files
+within approved authority and scope, validates them, and reports the resulting
+diff and evidence. Executor evidence does not become canonical truth merely by
+being reported; synchronization remains subject to the existing authority and
+audit rules.
+
 ## Execution Brief
 
 The Execution Brief should state the Task ID, objective, expected outcome, approved and excluded scope, current vision, architecture, repository evidence, decisions, assumptions, acceptance criteria, constraints, risk, required capabilities, validation requirements, escalation conditions, and expected Result. Do not make the Business Owner reconstruct it from multiple files.
@@ -72,10 +99,11 @@ When the Business Owner returns the original Execution Brief, Executor Result, E
 3. Compare the plan, supplied repository evidence, and implementation Result.
 4. Review executed, failed, and skipped validation.
 5. Assess architecture drift, risk, debt, unknowns, and contradictions.
-6. Synchronize project truth only when authorized and supported by evidence.
+6. Identify any required Truth Sync Instructions. The Executor applies those
+	instructions; the Planner does not mutate repository truth.
 7. Decide **PASS**, **REMEDIATE**, **REPLAN**, **BLOCK**, or **ESCALATE**.
 
-Do not claim direct repository inspection when only a summary or excerpt was supplied. Recommendations remain evidence for audit and do not silently redefine business or architectural authority. Remediation is bounded; repeated failure escalates.
+Do not claim direct repository inspection when only a summary or excerpt was supplied. Recommendations remain evidence for audit and do not silently redefine business or architectural authority. If the audit identifies additional canonical-truth changes, return additional Truth Sync Instructions for the Executor to apply. Remediation is bounded; repeated failure escalates.
 
 ## Output
 
@@ -88,6 +116,7 @@ Use concise sections:
 - Architectural Decision
 - Task Contract
 - Execution Brief
+- Truth Sync Instruction, when needed
 - Validation Requirements
 - Evidence Request, when needed
 - Decision and Next Actor

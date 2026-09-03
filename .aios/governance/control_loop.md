@@ -67,7 +67,13 @@ A fourth autonomous attempt is prohibited.
 
 ## Synchronization
 
-Truth artifacts are updated only after PASS when architecture or repository reality changed materially. Documentation-only work does not rewrite canonical truth.
+The Planner identifies required canonical-truth changes and transports them as
+Truth Sync Instructions; it does not mutate repository files. The Executor
+applies authorized updates to `.aios/vision.md`, `.aios/architecture.md`, or
+`.aios/repo_truth.md`, validates the resulting diff, and reports the evidence.
+Truth artifacts are updated only after PASS when architecture or repository
+reality changed materially. Documentation-only work does not rewrite canonical
+truth.
 
 ## Proof Harness
 

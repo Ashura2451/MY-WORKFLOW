@@ -16,6 +16,20 @@ Before changing files:
 
 Do not silently reinterpret business priorities or architectural authority. Ask for an Evidence Request or escalate through the handoff when the plan cannot be executed safely.
 
+## Truth Sync Boundary
+
+The Planner may identify required changes to `.aios/vision.md`,
+`.aios/architecture.md`, or `.aios/repo_truth.md`, but the Planner does not
+write or commit those files. A Truth Sync Instruction is an authorized planning
+instruction carried in the Execution Brief or ORCHESTRA Session.
+
+The Executor is responsible for inspecting the repository, applying required
+canonical-truth updates within approved scope, validating the resulting diff,
+and reporting the actual evidence. Confirm the target file, section, intended
+truth, reason/evidence, requirement level, and uncertainty before editing. Do
+not convert an Executor recommendation into canonical truth without the
+existing authority and audit process.
+
 ## Inspect and Implement
 
 Inspect only the repository areas relevant to the approved scope. Do not read secrets such as `.env`, credentials, private keys, or tokens. Keep the change bounded, reversible where possible, and consistent with canonical truth and ratified architectural decisions.
@@ -38,7 +52,7 @@ Do not turn an ordinary evidence exchange into a durable project file. Preserve 
 
 Run the validation required by the Execution Brief and the repository. Report only commands actually executed, including failures and skipped checks.
 
-Return one complete **Result** based on `.aios/contracts/result_contract.md`, including status, summary, actual scope, files changed, architecture and runtime impact, validation evidence, failures, risks, unknowns, technical debt, architectural drift, decisions required, recommendation, and next handoff.
+Return one complete **Result** based on `.aios/contracts/result_contract.md`, including status, summary, actual scope, files changed, architecture and runtime impact, canonical-truth synchronization performed, validation evidence, failures, risks, unknowns, technical debt, architectural drift, decisions required, recommendation, and next handoff.
 
 The Result is evidence for the Planner / Auditor. It does not ratify architecture or business policy.
 

@@ -29,7 +29,7 @@
 - Infrastructure: none found.
 - Build Systems: Python packaging through `pyproject.toml`, `setup.py`, and `MANIFEST.in`; wheels are built with standard PEP 517 tooling.
 - Package Managers: Python `pip`; no JavaScript package manifest or lockfile found.
-- Repository Layout: `.aios/` holds canonical truth, contracts, governance, state, evidence, decisions, executor adapter policy, and capability catalog. `aios_control/` executes the control loop. `tests/` holds the proof harness. Root prompts remain compatibility entrypoints. `SYSTEM_CHANGELOG.md` is operational evidence.
+- Repository Layout: `.aios/` holds canonical truth, contracts, governance, state, evidence, decisions, executor adapter policy, and capability catalog. `aios_control/` executes the control loop. `tests/` holds the proof harness. Root planner prompts were removed after consolidation. `SYSTEM_CHANGELOG.md` is operational evidence.
 
 ## Active Operator Entry Points
 

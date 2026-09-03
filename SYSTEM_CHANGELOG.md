@@ -4,6 +4,11 @@
 
 Canonical truth remains `.aios/vision.md`, `.aios/architecture.md`, and `.aios/repo_truth.md`.
 
+## 2026-09-03 — Planner truth-sync boundary
+
+- Clarified that the Planner identifies canonical-truth changes and emits Truth Sync Instructions, while the Executor applies, validates, and reports repository-file mutations.
+- Added the Truth Sync Instruction to the existing handoff/session transport without creating a fourth truth file, schema, or synchronization subsystem.
+
 ## 2026-09-03 — First-use installation clarity
 
 - Documented the supported private wheel/artifact installation path, explicit CLI verification, environment/path recovery guidance, independent project initialization, and multi-project use.

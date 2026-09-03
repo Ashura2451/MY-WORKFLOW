@@ -10,6 +10,9 @@ class UserSurfaceTest(unittest.TestCase):
         self.assertTrue((ROOT / "PLANNER.md").is_file())
         self.assertIn("[PLANNER.md](PLANNER.md)", (ROOT / "ORCHESTRA-GUIDE.md").read_text())
         self.assertIn("ORCHESTRA Session", (ROOT / "HANDOFF.md").read_text())
+        planner = (ROOT / "PLANNER.md").read_text()
+        self.assertIn("Truth Sync Boundary", planner)
+        self.assertIn("does not write, commit, or directly synchronize", planner)
 
     def test_beginner_guide_has_copyable_workflow_blocks(self):
         guide = (ROOT / "ORCHESTRA-GUIDE.md").read_text()
@@ -22,6 +25,7 @@ class UserSurfaceTest(unittest.TestCase):
             "PLANNER AUDIT RETURN",
             "EVIDENCE REQUEST",
             "EVIDENCE RESPONSE",
+            "Truth Sync Instruction",
         ]:
             self.assertIn(label, guide)
         self.assertIn("clinic management system", guide)
