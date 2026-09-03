@@ -2,7 +2,7 @@
 
 > Canonical truth artifact: business intent.
 
-MY-WORKFLOW exists to help a Business Owner, Architect, and Executor keep AI engineering work aligned from intent through implementation evidence. It is an executor-agnostic operating system for turning objectives into bounded engineering work, validating the result, and synchronizing the repository with architectural truth.
+MY-WORKFLOW exists to help a Business Owner, Planner / Architect / Expert, and Executor keep AI engineering work aligned from intent through implementation evidence. It is a provider-neutral operating system that gives the Planner and Executor shared truth, governance, workflow, contracts, validation, and handoff while turning objectives into bounded engineering work and synchronizing the repository with architectural truth.
 
 ## Mission
 
@@ -15,6 +15,8 @@ The finished system enables repeatable AI-assisted engineering across different 
 ## Business Objectives
 
 - Improve implementation quality through clear authority boundaries.
+- Keep the Planner independent of any specific reasoning-model provider and the Executor independent of any specific coding-agent provider.
+- Keep domain discovery with the Planner when the Business Owner lacks subject-matter knowledge.
 - Reduce architectural drift by comparing intended architecture with repository reality.
 - Improve auditability through stable task and result contracts.
 - Preserve executor portability across Codex, GitHub Copilot, Claude Code, Cursor, Gemini, and compatible agents.

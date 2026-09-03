@@ -8,19 +8,24 @@ MY-WORKFLOW v2 is an executor-agnostic AI engineering operating system. Its arch
 
 ```text
 BUSINESS OWNER
-  -> AIOS GOVERNANCE
-  -> AIOS BRAIN
-  -> CONTROL PLANE
+  -> PLANNER / ARCHITECT / EXPERT
+  -> MY-WORKFLOW
   -> TASK CONTRACT
   -> ENGINEERING CAPABILITY LAYER
   -> EXECUTOR ADAPTER
-  -> EXECUTOR
+  -> EXECUTOR / CODING AGENT
   -> REPOSITORY
   -> RESULT CONTRACT
-  -> AIOS AUDIT
+  -> PLANNER / AUDITOR
   -> PASS / REMEDIATE / ESCALATE
   -> CONVERGENCE
 ```
+
+The Planner is provider-neutral and may be any capable reasoning model. The
+Executor is provider-neutral and may be any compatible repository-capable agent.
+MY-WORKFLOW is the shared operating system for truth, governance, workflow,
+skills, contracts, risk/autonomy, validation, handoff, and convergence; it is
+not itself the Planner or an autonomous planning agent.
 
 ## Canonical Truth Model
 
@@ -56,8 +61,10 @@ A completed checkpoint is perfectly `Fresh` because updating the truth and evide
 ## Authority Boundaries
 
 - Business Owner owns vision, priorities, product direction, commercial decisions, and business tradeoffs.
-- Architect + Auditor owns architecture, technical strategy, technical tradeoffs, system boundaries, sequencing, technical risk, and technical audit.
-- Executor owns repository inspection, implementation, commands, tests, validation, cleanup, and implementation reporting.
+- Planner / Architect / Expert / Auditor owns problem analysis, domain discovery, architecture, technical strategy, technical tradeoffs, system boundaries, sequencing, technical risk, Task Contract creation, and technical audit.
+- Executor / Coding Agent owns repository inspection, implementation, commands, tests, validation, cleanup, and implementation reporting.
+- The Planner performs proportional domain discovery when the Business Owner is unfamiliar with a specialized, regulated, operationally complex, or high-consequence domain. It distinguishes facts, inferences, assumptions, business decisions, technical decisions, and open questions, and flags matters requiring qualified human review.
+- The Business Owner owns vision, priorities, product direction, commercial decisions, business tradeoffs, and final approval; objectively determinable technical choices remain with the Planner.
 
 Executor output informs architecture but does not silently become architecture.
 
@@ -69,7 +76,7 @@ Defines authority boundaries, approval gates, risk model, autonomy model, protec
 
 ### AIOS Brain
 
-Interprets truth artifacts, evaluates convergence, selects workflow routes, and keeps decision quality grounded in evidence.
+Interprets truth artifacts, evaluates convergence, selects workflow routes, and keeps decision quality grounded in evidence. It supports the Planner; it does not replace the Planner's domain discovery, product reasoning, or technical authority.
 
 ### Control Plane
 
