@@ -17,6 +17,11 @@ class build_py_with_bundle(build_py):
             if not source.is_dir():
                 raise FileNotFoundError(f"canonical package source is missing: {source}")
             shutil.copytree(source, destination, dirs_exist_ok=True)
+        for name in ("LICENSE.md", "THIRD_PARTY_NOTICES.md"):
+            source = Path(__file__).parent / name
+            if not source.is_file():
+                raise FileNotFoundError(f"distribution notice is missing: {source}")
+            shutil.copyfile(source, package_root / name)
 
 
 setup(cmdclass={"build_py": build_py_with_bundle})

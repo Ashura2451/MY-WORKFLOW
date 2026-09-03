@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import shutil
-from contextlib import ExitStack
 from importlib import resources
 from pathlib import Path
 from typing import Tuple
@@ -56,79 +55,72 @@ def init_aios(root: Path | str | None = None, templates_root: Path | None = None
     created: list[str] = []
     skipped: list[str] = []
 
-    stack = ExitStack()
-    try:
-        if templates_root:
-            templates = Path(templates_root)
+    if templates_root:
+        templates = Path(templates_root)
+    else:
+        templates = _bundle_template_root()
+
+    bundled_skill_root = _bundle_skill_root()
+
+    aios = repo / ".aios"
+    aios.mkdir(parents=True, exist_ok=True)
+
+    decisions = aios / "decisions"
+    evidence = aios / "evidence"
+    for d in (decisions, evidence):
+        if not d.exists():
+            d.mkdir(parents=True, exist_ok=True)
+            created.append(str(d.relative_to(repo)))
         else:
-            templates = _bundle_template_root()
+            skipped.append(str(d.relative_to(repo)))
 
-        try:
-            bundled_skill_root = _bundle_skill_root()
-        except FileNotFoundError:
-            bundled_skill_root = _bundle_skill_root()
+    def _create_from_template(name: str):
+        dest = aios / name
+        if dest.exists():
+            skipped.append(str(dest.relative_to(repo)))
+            return
+        src = templates / name
+        if not src.is_file():
+            raise FileNotFoundError(f"bundled canonical template is missing: {src}")
+        shutil.copyfile(src, dest)
+        created.append(str(dest.relative_to(repo)))
 
-        aios = repo / ".aios"
-        aios.mkdir(parents=True, exist_ok=True)
+    for fname in ("vision.md", "architecture.md"):
+        _create_from_template(fname)
 
-        decisions = aios / "decisions"
-        evidence = aios / "evidence"
-        for d in (decisions, evidence):
-            if not d.exists():
-                d.mkdir(parents=True, exist_ok=True)
-                created.append(str(d.relative_to(repo)))
-            else:
-                skipped.append(str(d.relative_to(repo)))
+    repo_truth = aios / "repo_truth.md"
+    if repo_truth.exists():
+        skipped.append(str(repo_truth.relative_to(repo)))
+    else:
+        snapshot = observe_repository(repo)
+        tpl = templates / "repo_truth.md"
+        if not tpl.is_file():
+            raise FileNotFoundError(f"bundled canonical template is missing: {tpl}")
+        content = tpl.read_text(encoding="utf-8")
+        commit = snapshot.commit or "unknown"
+        layout = snapshot.layout_signature or "unknown"
+        content = content.rstrip() + "\n\n- Commit: `" + commit + "`\n- Layout signature: `" + layout + "`\n"
+        repo_truth.write_text(content, encoding="utf-8")
+        created.append(str(repo_truth.relative_to(repo)))
 
-        def _create_from_template(name: str):
-            dest = aios / name
-            if dest.exists():
-                skipped.append(str(dest.relative_to(repo)))
-                return
-            src = templates / name
-            if not src.is_file():
-                raise FileNotFoundError(f"bundled canonical template is missing: {src}")
-            shutil.copyfile(src, dest)
-            created.append(str(dest.relative_to(repo)))
+    skills_root = repo / "skills"
+    if not skills_root.exists():
+        skills_root.mkdir(parents=True, exist_ok=True)
+        created.append("skills")
+    else:
+        skipped.append("skills")
 
-        for fname in ("vision.md", "architecture.md"):
-            _create_from_template(fname)
-
-        repo_truth = aios / "repo_truth.md"
-        if repo_truth.exists():
-            skipped.append(str(repo_truth.relative_to(repo)))
-        else:
-            snapshot = observe_repository(repo)
-            tpl = templates / "repo_truth.md"
-            if not tpl.is_file():
-                raise FileNotFoundError(f"bundled canonical template is missing: {tpl}")
-            content = tpl.read_text(encoding="utf-8")
-            commit = snapshot.commit or "unknown"
-            layout = snapshot.layout_signature or "unknown"
-            content = content.rstrip() + "\n\n- Commit: `" + commit + "`\n- Layout signature: `" + layout + "`\n"
-            repo_truth.write_text(content, encoding="utf-8")
-            created.append(str(repo_truth.relative_to(repo)))
-
-        skills_root = repo / "skills"
-        if not skills_root.exists():
-            skills_root.mkdir(parents=True, exist_ok=True)
-            created.append("skills")
-        else:
-            skipped.append("skills")
-
-        for skill_name in CORE_SKILLS:
-            source_dir = bundled_skill_root / skill_name
-            destination_dir = skills_root / skill_name
-            if source_dir.is_dir():
-                if destination_dir.exists():
-                    skipped.append(str(destination_dir.relative_to(repo)))
-                    continue
-                _copy_resource_tree(source_dir, destination_dir)
-                created.append(str(destination_dir.relative_to(repo)))
+    for skill_name in CORE_SKILLS:
+        source_dir = bundled_skill_root / skill_name
+        destination_dir = skills_root / skill_name
+        if source_dir.is_dir():
+            if destination_dir.exists():
+                skipped.append(str(destination_dir.relative_to(repo)))
                 continue
+            _copy_resource_tree(source_dir, destination_dir)
+            created.append(str(destination_dir.relative_to(repo)))
+            continue
 
-            raise FileNotFoundError(f"bundled workflow skill is missing: {source_dir}")
+        raise FileNotFoundError(f"bundled workflow skill is missing: {source_dir}")
 
-        return created, skipped
-    finally:
-        stack.close()
+    return created, skipped
