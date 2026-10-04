@@ -65,10 +65,12 @@ bounded evidence, unknowns, and contradictions.
 10. Require the Executor to return a Result Packet after implementation and
     validation.
 
-For every selected capability, the packet records why policy selected it, its
-actor, its inline delivery method, and its current receipt status. Selection is
-not proof of delivery: the Executor adapter must acknowledge each delivered
-capability before work proceeds.
+For each selected capability, the packet carries its canonical name and why it
+is needed, alongside task-specific constraints and acceptance criteria. The
+Planner does not need to know the internal `.orchestra/` layout or provide skill
+contents. The Executor uses its project-local context to resolve the named
+capability. Repository facts still require bounded Evidence Requests because
+the Planner may not have repository access.
 
 ## Truth Sync Boundary
 

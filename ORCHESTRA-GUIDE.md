@@ -38,9 +38,8 @@ orchestra docs-path
 Open `ORCHESTRA-GUIDE.md` from the folder printed by `orchestra docs-path`.
 That folder also contains `PLANNER.md`, `EXECUTOR.md`, and `HANDOFF.md`.
 
-ORCHESTRA is currently distributed as a private wheel or artifact, not a public
-package registry or an automatic download command. Obtain it from the approved
-release source. If the shell says `command not found`, check that
+ORCHESTRA is distributed as a machine-local wheel or artifact. Obtain it from
+the approved release source. If the shell says `command not found`, check that
 `~/.local/bin` is on your user `PATH`, then open a new terminal.
 
 ## 2. INITIALIZE YOUR PROJECT
@@ -52,9 +51,18 @@ cd /path/to/your-project
 orchestra init
 ```
 
-Initialization creates the project's `.aios/` context. It does not copy
-ORCHESTRA source, skills, or documentation into the project. Install ORCHESTRA
-once and use the same installation with multiple projects.
+Initialization creates `.aios/` project truth and `.orchestra/`, a versioned
+snapshot of the complete reusable Executor working context. The snapshot
+contains skills and support files, role guidance, protocols, contracts, and
+templates, but not runtime source, tests, release tooling, or maintainer files.
+Init creates a provider-neutral root `AGENTS.md` entrypoint. If one already
+exists, it preserves the user-authored content and adds a clearly marked
+ORCHESTRA section; `orchestra sync` updates only that section. If the file or
+markers cannot be handled safely, init reports the exact recovery section
+while still materializing `.orchestra/`. Install ORCHESTRA once and use the same
+central runtime with multiple projects. Refresh generated context with
+`orchestra sync`; other locally modified generated files are preserved and
+reported as conflicts.
 
 Give your Planner:
 
@@ -67,8 +75,9 @@ For a UI task, add `DESIGN.md`. Add screenshots, specific repository evidence,
 or a previous Result only when relevant.
 
 For material UI work, the Planner should select the canonical `design`
-capability. The Execution Packet includes actionable design instructions, so
-the Executor does not depend on discovering an Agent Skill.
+capability. The Execution Packet names the capability; the Executor reads its
+full local guidance in `.orchestra/skills/design/`; global or provider-native skill discovery is not required. The consumer's `DESIGN.md` remains the
+product-specific design direction.
 
 The Planner may identify that one of the three canonical project-truth files is
 stale or needs a change, but it does not edit or commit repository files. It
@@ -195,9 +204,9 @@ Experts can use the same underlying `scope`, `audit`, `architect`, `design`,
 directly. They can also read [HANDOFF.md](HANDOFF.md) for the packet format.
 Ordinary users do not need to manually invoke these capabilities.
 
-ORCHESTRA framework resources remain outside consumer projects. The current
-project receives project-owned `.aios/` context, not a proprietary `skills/`
-tree. Any capability exposed to an Executor may be inspectable by that Executor.
+The runtime remains in the machine-local ORCHESTRA installation. Each consumer
+project carries its generated `.orchestra/` working context beside its separate
+project-owned `.aios/` truth.
 
 ## Truth Sync Instruction
 

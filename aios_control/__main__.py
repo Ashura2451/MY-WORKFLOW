@@ -26,8 +26,9 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="ORCHESTRA: the operating system for AI-assisted software engineering")
     parser.add_argument("--version", action="version", version=f"ORCHESTRA {_package_version()}")
     sub = parser.add_subparsers(dest="command", required=True)
-    sub.add_parser("init", help="initialize a project with project-owned AIOS context")
-    sub.add_parser("skills-path", help="show optional Agent Skills packages; required capability delivery is inline")
+    sub.add_parser("init", help="initialize a project with .aios truth and generated .orchestra working context")
+    sub.add_parser("sync", help="safely refresh generated .orchestra context from this ORCHESTRA installation")
+    sub.add_parser("skills-path", help="show canonical skill sources used to generate project-local .orchestra/ context")
     sub.add_parser("docs-path", help="show the installed ORCHESTRA guide and role documentation")
     inspect = sub.add_parser("inspect-truth", help="[maintainer] classify a truth snapshot")
     inspect.add_argument("--commit")
@@ -65,10 +66,43 @@ def main(argv: list[str] | None = None) -> int:
                 print("  ", s)
         print(
             "\nNext:\n"
-            "  Next, give .aios/vision.md, .aios/architecture.md, .aios/repo_truth.md, and your objective to your Planner.\n"
+            "  .aios/ contains project truth; .orchestra/ contains generated ORCHESTRA working context.\n"
+            "  Give .aios/vision.md, .aios/architecture.md, .aios/repo_truth.md, and your objective to your Planner.\n"
             "  Give the Planner's Execution Packet to your Coding Agent, then return its Result Packet to the Planner.\n"
-            "  For UI work, the Execution Packet includes design instructions; the consumer's DESIGN.md defines that product's direction."
+            "  The Executor starts from the project-root AGENTS.md entrypoint and reads only required local skills; refresh with `orchestra sync`.\n"
+            "  For UI work, .orchestra/skills/design/ explains the work; the consumer's DESIGN.md defines that product's direction."
         )
+        return 1 if any(item.startswith("Executor discovery not established:") for item in skipped) else 0
+
+    if args.command == "sync":
+        from .context import sync_orchestra_context
+
+        try:
+            result = sync_orchestra_context()
+        except (OSError, ValueError) as exc:
+            print(f"ORCHESTRA context sync failed: {exc}", file=sys.stderr)
+            return 1
+        print(f"ORCHESTRA context: {result.status}")
+        print(f"Version: {result.orchestra_version}")
+        print(f"Source revision: {result.source_revision}")
+        if result.entrypoint_issue:
+            print(f"Executor discovery not established: {result.entrypoint_issue}", file=sys.stderr)
+            print("Required action: add or repair this section in project-root AGENTS.md:", file=sys.stderr)
+            print(result.entrypoint_action, file=sys.stderr)
+        for label, values in (
+            ("Created", result.created),
+            ("Updated", result.updated),
+            ("Removed", result.removed),
+            ("Conflicts", result.conflicts),
+        ):
+            if values:
+                print(f"{label}:")
+                for value in values:
+                    display = value.removeprefix("@root/") if value.startswith("@root/") else f".orchestra/{value}"
+                    print(f"  {display}")
+        if result.conflicts:
+            print("Local modifications were preserved; resolve conflicts before retrying sync.", file=sys.stderr)
+            return 1
         return 0
 
     if args.command == "skills-path":

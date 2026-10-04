@@ -21,7 +21,7 @@ result(handle) -> ResultContract
 cancel(handle)
 ```
 
-The control plane must not contain vendor branches such as `if copilot` or `if codex`. Provider-specific rendering belongs only in a dedicated adapter.
+The control plane must not contain vendor branches such as `if copilot` or `if codex`. Provider-specific entrypoint projections, when required, belong only in a dedicated adapter and derive from the same Executor role source.
 
 ## Reference Adapter
 
@@ -36,11 +36,13 @@ Compatible executors may include Codex, GitHub Copilot, Claude Code, Cursor, Gem
 ## Adapter Responsibilities
 
 - Consume the Execution Packet and return an ExecutionHandle with explicit acknowledgements for each delivered capability.
+- Read complete local capability material from `.orchestra/skills/` and project-local protocols/roles before acting.
 - Preserve authority boundaries.
 - Preserve scope and validation requirements.
 - Return an `ExecutionHandle` with explicit capability acknowledgements, then a Result Contract.
 - Report executor limitations honestly.
 - Do not claim capability delivery when no acknowledgement was returned.
+- Do not depend on global skill discovery or provider resource injection for required capabilities.
 
 ## Adapter Non-Responsibilities
 

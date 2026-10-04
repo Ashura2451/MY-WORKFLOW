@@ -22,7 +22,7 @@ Task ID:
 Objective:
 Approved scope:
 Selected capabilities:
-Capability delivery manifest: [rationale, actor, method, instruction, receipt status]
+Why each capability is needed:
 Acceptance criteria:
 Validation requirements:
 Escalation rules:
@@ -62,3 +62,6 @@ Unknowns:
 
 No additional handoff document is required for ordinary work. The packets are
 the user-facing boundaries.
+
+The Executor resolves each selected capability against the complete local
+`.orchestra/skills/` context. The packet does not carry duplicate skill bodies.

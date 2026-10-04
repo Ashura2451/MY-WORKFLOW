@@ -20,44 +20,33 @@ BUSINESS OWNER
   -> CONVERGENCE
 ```
 
-The Planner is provider-neutral and may be any capable reasoning model. The
-Executor is provider-neutral and may be any compatible repository-capable agent.
-ORCHESTRA is the shared operating system for truth, governance, workflow,
-skills, contracts, risk/autonomy, validation, handoff, and convergence; it is
-not itself the Planner or an autonomous planning agent.
+The Planner is a chat-based, provider-neutral reasoning model and may not have
+repository access. The Executor is a repository-capable IDE or coding agent.
+The human transports one packet between them. The central ORCHESTRA runtime
+provides CLI/control-loop functionality; initialized projects receive a
+generated snapshot of reusable working context.
 
 ## Capability Architecture Reset
 
-The control plane treats a capability as a canonical definition with stable
-identity, metadata, actor projections, delivery status, and verification rules.
-A capability is not a provider-discovered skill alone; it is a provider-neutral
-unit rendered for Planner and Executor audiences from one definition. The
-canonical registry is `aios_control.capabilities.CANONICAL_CAPABILITIES`;
-Agent Skills are optional detailed instruction packages, not additional
-capability authorities. Runtime selection and inline instructions come from
-the registry.
-
-The canonical source lives in `aios_control.capabilities.CANONICAL_CAPABILITIES`.
-The Planner and Executor receive actor-specific projections through the same
-metadata. Definitions are AVAILABLE only when executable. Per-packet delivery
-records capture selection rationale, actor, inline method, actionable
-instruction, and status. Status advances AVAILABLE -> DELIVERED when the packet
-crosses the adapter boundary and to ACKNOWLEDGED only when the adapter confirms
-receipt; missing acknowledgements cancel and escalate. The registry definition
-is never mutated to represent a task's delivery state.
+The central registry `aios_control.capabilities.CANONICAL_CAPABILITIES` owns
+capability identity, applicability, risk metadata, and the canonical paths to
+full local material. All source `skills/` and supporting files are packaged in
+the wheel and copied byte-for-byte into each project's `.orchestra/skills/`.
+The registry does not repeat full skill behavior. Capability paths are checked
+against the generated source snapshot and selected by name in the Execution
+Packet. Provider-native/global discovery is not required.
 
 ## Packet Boundary
 
 The control plane distinguishes machine protocol objects from human transport
-objects. `ExecutionPacket` carries the Planner-to-Executor payload and is the
-actual input to the executor adapter; it includes the selected canonical
-capabilities and their Executor projections. The internal `TaskContract` remains
-the control plane's governed planning record. `ResultContract` is the typed
-executor result consumed by audit, while `ResultPacket` is its human-facing
-return projection. `EvidencePacket` bounds facts and records inspected paths,
-commands, and unknowns for a focused repository response. The user copies one
-packet at each boundary; there is no parallel Session or Execution Brief
-workflow.
+objects. `ExecutionPacket` carries task-specific scope, evidence, acceptance
+criteria, and required capability identifiers; it does not duplicate full skill
+contents. The Executor resolves those names against `.orchestra/skills/` and
+supporting local files. The internal `TaskContract` remains a central runtime
+governance record. `ResultContract` is the typed result consumed by audit;
+`ResultPacket` is its human-facing return. `EvidencePacket` carries bounded
+facts, paths, commands, and unknowns. The normal human bridge is one Execution
+Packet and one Result Packet.
 
 ## Canonical Truth Model
 
@@ -69,20 +58,34 @@ There are exactly three canonical truth artifacts:
 
 Other files may hold state, governance, contracts, evidence, prompts, decisions, or adapter instructions. They must not redefine canonical truth.
 
-### Private Capability Distribution
+### Runtime, Project Context, and Project Truth
 
-ORCHESTRA's proprietary Agent Skills remain in the private installation and are
-packaged as standard `SKILL.md` directories with optional supporting resources.
-`orchestra init` creates only project-owned `.aios` context; it does not copy
-the capability library into consumer repositories. `orchestra skills-path`
-provides an optional installed path for agent clients that support user-level or
-global skill discovery. Required capability delivery does not depend on that
-discovery: selected Executor instructions are included inline in the
-ExecutionPacket and acknowledged by the adapter. Provider-native discovery is
-only a convenience for additional progressive-disclosure material. Any
-capability exposed to an Executor may be inspected by that Executor; the source
-is not automatically committed, archived, or deployed with the consumer
-project.
+- **ORCHESTRA runtime:** installed once per user on the machine. The Python
+  package, CLI, control loop, adapters, tests, release tooling, and maintainer
+  scripts remain central and are never copied into a consumer project.
+- **ORCHESTRA project context:** `orchestra init` generates `.orchestra/` from
+  canonical repository resources. It contains the complete skill tree and
+  supporting material, Executor role guidance and entrypoint, protocols,
+  contract references, and project-usable templates. It is a versioned snapshot,
+  not a separately installed package and not business or architecture truth.
+- **Project truth:** `.aios/` contains exactly `.aios/vision.md`,
+  `.aios/architecture.md`, `.aios/repo_truth.md`, `.aios/decisions/`, and
+  `.aios/evidence/`. No `.orchestra/` artifact can override this authority.
+
+The generated `.orchestra/manifest.json` records package version, context schema
+version, deterministic source-content revision, capability-registry digest,
+generation time, and hashes of managed files. `orchestra sync` updates
+unchanged generated files, restores missing ones, removes unchanged obsolete
+managed files, and reports rather than overwrites locally modified files. It
+never changes `.aios/`. A provider-neutral root `AGENTS.md` entrypoint is created
+when absent. If it already exists, init adds a marked ORCHESTRA section and sync
+updates only that section, preserving user-authored bytes outside its explicit
+markers. Unsafe files or malformed markers are reported with the exact recovery
+section; the local `.orchestra/` context is still materialized.
+
+`DESIGN.md` remains separate and describes the consumer product's design
+direction. The local design skill explains how to perform the work; it does not
+impose ORCHESTRA's own visual identity.
 
 ### Personal Machine Installation
 
@@ -94,7 +97,10 @@ remains the reproducible installation, upgrade, rollback, and recovery artifact;
 it is not a consumer-project dependency. Project-owned truth remains inside
 each project's `.aios/` directory.
 
-Optional project context files such as `AGENTS.md`, build plans, progress trackers, library notes, UI tokens, UI rules, UI registries, and executor-specific pointers may guide execution. They are context, work state, evidence, or adapter metadata, not canonical truth.
+Optional project context files such as user-owned `AGENTS.md`, build plans,
+progress trackers, library notes, UI tokens, and executor pointers remain
+subordinate to `.aios/` truth. `orchestra sync` will not replace user-owned
+context files.
 
 ### Repository Truth Synchronization Semantics
 
@@ -153,25 +159,27 @@ context artifacts do not replace either the contract or packet boundary.
 
 ### Engineering Capability Layer
 
-Provides reusable workflow capabilities from the single runtime registry in
-`aios_control.capabilities`. Policy routing resolves selected names against
-that registry. Planner and Executor instructions are projections from the same
-metadata. Agent Skills package selected capability guidance for compatible
-clients; `.aios/capabilities/catalog.md` is descriptive documentation, not a
-second routing registry.
+The runtime registry in `aios_control.capabilities` owns names and metadata;
+the full `skills/` source tree owns detailed reusable procedures. `.orchestra/`
+is a generated snapshot of those canonical sources. Registry context paths are
+validated against the generated files. Skills may provide detailed procedure,
+examples, and supporting resources but cannot redefine capability identity or
+routing.
 
 ### Executor Adapters
 
-Accept an ExecutionPacket and return a ResultContract. Adapters remain thin and
-must not duplicate governance, capability definitions, workflow logic, or
-canonical truth. Provider-specific translation is confined to the adapter.
+Accept an ExecutionPacket and return a ResultContract. The local Executor reads
+the generated role/protocol/capability material directly from the project.
+Adapters remain thin and provider-specific projections, when required, derive
+from the same canonical role source. They must not duplicate capability
+behavior, governance, or canonical truth.
 
 The generic adapter operations are `start`, `status`, `result`, and `cancel`.
 `start` receives an ExecutionPacket and returns an ExecutionHandle whose
-acknowledged capability names form the delivery receipt. Core AIOS must not
-branch on vendor identity. A reference adapter exists for deterministic proof;
-vendor adapters are optional and isolated. Public types are exported from the
-package root and defined once in `aios_control.capabilities`.
+acknowledged capability names form the receipt. Core AIOS must not branch on
+vendor identity. A reference adapter exists for deterministic proof; vendor
+adapters are optional and isolated. Public types are exported from the package
+root and defined once in `aios_control.capabilities`.
 
 Agent Skills are a supported packaging format for capabilities when reuse or portability justifies them. A skill's `SKILL.md`, scripts, references, assets, and adapter metadata are packaging and instructions, not AIOS protocol.
 
@@ -208,19 +216,18 @@ The loop is executable. Audit outcomes are PASS, REMEDIATE, or ESCALATE. Default
 | HANDOFF.md                      | CONSOLIDATE           | Document the single packet boundary and bounded evidence exchange.                      |
 | Evidence Request                | KEEP                  | Focused bounded request for repository facts.                                           |
 | Evidence Response               | RENDER FROM NEW MODEL | Use EvidencePacket with paths, commands, facts, and unknowns.                           |
-| `skills/`                       | KEEP                  | Optional detailed instruction packages; not a routing registry.                         |
+| `skills/`                       | KEEP                  | Central canonical full procedures; generated byte-for-byte into `.orchestra/skills/`.   |
 | Policy and routing              | CONSOLIDATE           | Typed work kind and risk policy select canonical registry names; no keyword classifier. |
-| Provider/resource discovery     | KEEP                  | Optional optimization only; inline packet instructions deliver required capabilities.   |
+| Provider/resource discovery     | CONSOLIDATE           | No required global discovery; local `.orchestra/` is the Executor source.               |
 | CLI surfaces                    | RENDER FROM NEW MODEL | Point users to Execution Packet and Result Packet; skill discovery remains optional.    |
 | Planner documentation           | RENDER FROM NEW MODEL | Explain packet creation, evidence limits, and audit of Result Packet.                   |
-| Executor documentation          | RENDER FROM NEW MODEL | Explain packet consumption, explicit delivery receipt, execution, and result reporting. |
-| Package resources and templates | RENDER FROM NEW MODEL | Ship packet-oriented docs and architecture seed; no Brief or Session template.          |
+| Executor documentation          | RENDER FROM NEW MODEL | Materialize full role guidance and a provider-neutral local entrypoint.                 |
+| Package resources and templates | RENDER FROM NEW MODEL | Central wheel ships canonical context sources; init generates the filtered project set. |
 
-The registry owns capability identity, purpose, applicability, actor metadata,
-delivery method, availability, and inline actor projections. Skills may add
-detail but cannot override these fields or introduce routing aliases. No
-compatibility wrapper modules are retained because the redundant modules were
-introduced during this reset and have no prior consumers to preserve.
+The registry owns capability identity, purpose, applicability, risk, and local
+context paths. Skills provide complete procedures and supporting references.
+The manifest validates the generated snapshot against canonical sources; no
+consumer copy is independently maintained.
 
 ## Risk Model
 

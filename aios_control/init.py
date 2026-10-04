@@ -5,11 +5,12 @@ from importlib import resources
 from pathlib import Path
 from typing import Tuple
 
+from .context import sync_orchestra_context
 from .repo import observe_repository
 
 
 def _bundle_skill_root() -> Path:
-    """Return the canonical checkout skills or installed package resources."""
+    """Return canonical source skills from the checkout or installed wheel."""
     source_root = Path(__file__).resolve().parents[1] / "skills"
     if source_root.is_dir():
         return source_root
@@ -17,7 +18,7 @@ def _bundle_skill_root() -> Path:
 
 
 def installed_skill_root() -> Path:
-    """Return the private installed skill directory for supported agents."""
+    """Return canonical wheel/checkout skills used to generate project context."""
     return _bundle_skill_root()
 
 
@@ -38,7 +39,7 @@ def _bundle_template_root() -> Path:
 
 
 def init_aios(root: Path | str | None = None, templates_root: Path | None = None) -> Tuple[list[str], list[str]]:
-    """Initialize project-owned .aios context without copying private skills.
+    """Initialize project truth and generated ORCHESTRA working context.
 
     Returns a tuple (created, skipped) listing created and skipped paths.
     """
@@ -92,4 +93,28 @@ def init_aios(root: Path | str | None = None, templates_root: Path | None = None
         repo_truth.write_text(content, encoding="utf-8")
         created.append(str(repo_truth.relative_to(repo)))
 
+    context_result = sync_orchestra_context(repo)
+    created.extend(
+        relative.removeprefix("@root/") if relative.startswith("@root/") else f".orchestra/{relative}"
+        for relative in context_result.created
+    )
+    created.extend(
+        relative.removeprefix("@root/") if relative.startswith("@root/") else f".orchestra/{relative}"
+        for relative in context_result.updated
+    )
+    skipped.extend(
+        "conflict: " + (
+            relative.removeprefix("@root/")
+            if relative.startswith("@root/")
+            else f".orchestra/{relative}"
+        )
+        for relative in context_result.conflicts
+    )
+    if context_result.entrypoint_issue:
+        skipped.append(
+            "Executor discovery not established: "
+            + context_result.entrypoint_issue
+            + "\nRequired action: make project-root AGENTS.md a regular writable file and add or repair this section:\n"
+            + (context_result.entrypoint_action or "")
+        )
     return created, skipped

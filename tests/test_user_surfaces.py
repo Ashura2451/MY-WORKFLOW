@@ -35,7 +35,7 @@ class UserSurfaceTest(unittest.TestCase):
         self.assertIn("clinic management system", guide)
         self.assertIn("payment workflow", guide)
         self.assertIn("canonical `design`", guide)
-        self.assertIn("does not depend on discovering an Agent Skill", guide)
+        self.assertIn("global or provider-native skill discovery is not required", guide)
 
     def test_removed_root_entrypoints_stay_absent(self):
         for name in [

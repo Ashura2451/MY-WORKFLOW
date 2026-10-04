@@ -30,6 +30,11 @@ acknowledgements, audits the Result Contract, and exposes the Result Packet.
 Missing required acknowledgements cancel the adapter handle and escalate without
 continuing execution.
 
+For initialized consumer repositories, `orchestra init` also generates the
+versioned `.orchestra/` Executor context. `orchestra sync` refreshes unchanged
+generated files, restores missing files, and reports local edits as conflicts;
+it never updates `.aios/` truth.
+
 Truth freshness:
 
 - Fresh

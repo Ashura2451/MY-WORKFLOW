@@ -15,6 +15,7 @@ from aios_control.capabilities import (
     resolve_capability,
 )
 from aios_control.contracts import Objective
+from aios_control.context import canonical_context_files
 from aios_control.executor import ReferenceExecutor, successful_result
 from aios_control.loop import fresh_truth, run_control_loop
 from aios_control.policy import route_capabilities
@@ -27,17 +28,23 @@ class CapabilityPacketModelTest(unittest.TestCase):
         self.assertEqual(capability.name, "design")
         self.assertIn("design", capability.identifier)
 
-    def test_planner_projection_can_be_generated(self):
+    def test_planner_selects_canonical_capability_reference(self):
         capability = resolve_capability("design")
-        content = capability.render_planner()
-        self.assertIn("Planner", content)
-        self.assertIn("design", content.lower())
+        self.assertEqual(capability.name, "design")
+        self.assertIn("skills/design/SKILL.md", capability.context_paths)
 
-    def test_executor_projection_can_be_generated(self):
+    def test_executor_receives_full_local_capability_reference(self):
         capability = resolve_capability("develop")
-        content = capability.render_executor()
-        self.assertIn("Executor", content)
-        self.assertIn("develop", content.lower())
+        self.assertIn("skills/develop/SKILL.md", capability.context_paths)
+        packet = ExecutionPacket(selected_capabilities=["develop"])
+        self.assertIn(".orchestra/skills/develop/SKILL.md", packet.capability_instructions[0])
+
+    def test_capability_context_paths_resolve_to_canonical_source_files(self):
+        source_files = canonical_context_files()
+        for capability in CANONICAL_CAPABILITIES.values():
+            self.assertTrue(capability.context_paths, capability.name)
+            for path in capability.context_paths:
+                self.assertIn(path, source_files, f"{capability.name}: {path}")
 
     def test_unavailable_capability_is_detected(self):
         with self.assertRaises(ValueError):
@@ -72,8 +79,8 @@ class CapabilityPacketModelTest(unittest.TestCase):
         self.assertEqual(delivery.status, CapabilityStatus.AVAILABLE)
         self.assertTrue(delivery.why_selected)
         self.assertEqual(delivery.actor, "executor")
-        self.assertEqual(delivery.delivery_method, "inline-packet")
-        self.assertIn("DESIGN.md", delivery.instruction)
+        self.assertEqual(delivery.delivery_method, "project-context")
+        self.assertIn(".orchestra/skills/design/SKILL.md", delivery.instruction)
         packet.mark_delivered()
         self.assertEqual(delivery.status, CapabilityStatus.DELIVERED)
         self.assertEqual(packet.acknowledge_capabilities(["design"]), [])
@@ -234,10 +241,10 @@ class CapabilityPacketModelTest(unittest.TestCase):
         )
         self.assertEqual(outcome.status, "COMPLETE")
         self.assertEqual(design_delivery.actor, "executor")
-        self.assertEqual(design_delivery.delivery_method, "inline-packet")
+        self.assertEqual(design_delivery.delivery_method, "project-context")
         self.assertEqual(design_delivery.status, CapabilityStatus.ACKNOWLEDGED)
-        self.assertIn("DESIGN.md", design_delivery.instruction)
-        self.assertIn("product-specific", design_delivery.instruction)
+        self.assertIn(".orchestra/skills/design/SKILL.md", design_delivery.instruction)
+        self.assertNotIn("product-specific", design_delivery.instruction)
 
     def test_unacknowledged_capability_delivery_fails_closed(self):
         class UnacknowledgingExecutor(ReferenceExecutor):

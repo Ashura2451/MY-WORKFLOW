@@ -4,6 +4,12 @@
 
 Canonical truth remains `.aios/vision.md`, `.aios/architecture.md`, and `.aios/repo_truth.md`.
 
+## 2026-10-04 — Managed Executor discovery entrypoint
+
+- Added a thin canonical root `AGENTS.md` projection that points to the local `.orchestra/AGENTS.md` context.
+- Existing project instructions are preserved byte-for-byte outside `<!-- ORCHESTRA:BEGIN -->` / `<!-- ORCHESTRA:END -->`; sync updates only the marked section and reports malformed or unsafe entrypoints without blocking context materialization.
+- Added filesystem and CLI integration coverage for user edits, repeated init/sync, malformed markers, and unchanged `.aios/vision.md`.
+
 ## 2026-10-04 — Capability and packet reset
 
 - Replaced the implicit skill-only model with a single canonical capability registry in `aios_control/capabilities.py`.

@@ -76,6 +76,10 @@ Describe any Prototype, Alpha, Beta, or GA routing guidance. Describe any Tracer
 Describe how the adapter consumes the provider-neutral Execution Packet and
 returns explicit capability acknowledgements before execution proceeds.
 
+Describe the central runtime versus generated project `.orchestra/` working
+context and project `.aios/` truth boundary. `orchestra sync` must preserve
+locally modified generated files and never modify project truth.
+
 If capabilities are packaged as Agent Skills, follow the Agent Skills compatibility policy and keep AIOS contracts as the protocol.
 
 ## Validation and Evidence

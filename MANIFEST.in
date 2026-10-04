@@ -1,5 +1,9 @@
 recursive-include skills *
 recursive-include templates *
+recursive-include context *
+recursive-include .aios/contracts *.md
+include .aios/governance/control_loop.md
+include .aios/executors/adapters.md
 include LICENSE.md
 include THIRD_PARTY_NOTICES.md
 include ORCHESTRA-GUIDE.md

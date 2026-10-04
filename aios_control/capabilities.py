@@ -1,7 +1,7 @@
 """Canonical capability registry and execution packet abstractions.
 
-This module keeps a single defined capability source and renders actor-specific
-projections without duplicating the underlying capability logic.
+This module keeps one capability registry and maps each capability to its full
+project-local context material.
 """
 
 from __future__ import annotations
@@ -40,9 +40,9 @@ class Capability:
     outputs: list[str] = field(default_factory=list)
     validation: list[str] = field(default_factory=list)
     risk: str = "Low"
-    delivery: str = "inline-packet"
+    delivery: str = "project-context"
     delivery_status: CapabilityStatus = CapabilityStatus.AVAILABLE
-    instructions: dict[str, str] = field(default_factory=dict)
+    context_paths: list[str] = field(default_factory=list)
 
     def __post_init__(self) -> None:
         self.name = _normalize_name(self.name)
@@ -50,6 +50,7 @@ class Capability:
         self.inputs = list(self.inputs or [])
         self.outputs = list(self.outputs or [])
         self.validation = list(self.validation or [])
+        self.context_paths = list(self.context_paths or [])
 
     @property
     def identifier(self) -> str:
@@ -62,34 +63,6 @@ class Capability:
     @status.setter
     def status(self, value: CapabilityStatus | str) -> None:
         self.delivery_status = CapabilityStatus(value)
-
-    def render_planner(self) -> str:
-        text = self.instructions.get("planner")
-        if text:
-            return text
-        return (
-            f"Planner projection for {self.name}: {self.purpose}. "
-            f"Use this capability when {self.when_applicable or 'the objective requires it'}; "
-            f"inputs={', '.join(self.inputs) or 'none'}; outputs={', '.join(self.outputs) or 'none'}."
-        )
-
-    def render_executor(self) -> str:
-        text = self.instructions.get("executor")
-        if text:
-            return text
-        return (
-            f"Executor projection for {self.name}: {self.purpose}. "
-            f"Deliver this capability only when {self.when_applicable or 'the execution packet names it'} and "
-            f"validate with {', '.join(self.validation) or 'the required validation evidence'}."
-        )
-
-    def render_human(self, actor: str) -> str:
-        if actor.lower() == "planner":
-            return self.render_planner()
-        if actor.lower() == "executor":
-            return self.render_executor()
-        return self.render_planner() + "\n" + self.render_executor()
-
 
 @dataclass
 class CapabilityDelivery:
@@ -122,10 +95,9 @@ def _capability(
     outputs: Iterable[str] | None = None,
     validation: Iterable[str] | None = None,
     risk: str = "Low",
-    delivery: str = "inline-packet",
+    delivery: str = "project-context",
     status: CapabilityStatus = CapabilityStatus.AVAILABLE,
-    planner_instruction: str | None = None,
-    executor_instruction: str | None = None,
+    context_paths: Iterable[str] = (),
 ) -> Capability:
     return Capability(
         name=name,
@@ -139,10 +111,7 @@ def _capability(
         risk=risk,
         delivery=delivery,
         delivery_status=status,
-        instructions={
-            "planner": planner_instruction,
-            "executor": executor_instruction,
-        },
+        context_paths=list(context_paths),
     )
 
 
@@ -155,7 +124,8 @@ CANONICAL_CAPABILITIES: dict[str, Capability] = {
         inputs=["objective", "project truth"],
         outputs=["approved scope", "acceptance criteria"],
         validation=["check"],
-        delivery="inline-packet",
+        context_paths=["skills/scope/SKILL.md"],
+        delivery="project-context",
     ),
     "audit": _capability(
         "audit",
@@ -165,7 +135,8 @@ CANONICAL_CAPABILITIES: dict[str, Capability] = {
         inputs=["result packet", " repository evidence"],
         outputs=["audit outcome"],
         validation=["review"],
-        delivery="inline-packet",
+        context_paths=["skills/audit/SKILL.md"],
+        delivery="project-context",
     ),
     "architect": _capability(
         "architect",
@@ -176,7 +147,8 @@ CANONICAL_CAPABILITIES: dict[str, Capability] = {
         outputs=["approved architecture decision"],
         validation=["review"],
         risk="High",
-        delivery="inline-packet",
+        context_paths=["skills/architect/SKILL.md"],
+        delivery="project-context",
     ),
     "design": _capability(
         "design",
@@ -188,21 +160,8 @@ CANONICAL_CAPABILITIES: dict[str, Capability] = {
         outputs=["design guidance", "UI acceptance criteria"],
         validation=["check", "verify"],
         risk="Medium",
-        delivery="inline-packet",
-        planner_instruction=(
-            "Planner projection for design: select for material UI work; provide "
-            "the product objective and any known user, platform, or brand constraints. "
-            "Do not prescribe ORCHESTRA's own visual style to the consumer product."
-        ),
-        executor_instruction=(
-            "Executor design capability: inspect the consumer repository and its UI. "
-            "Read the project-root DESIGN.md if present and valid. If it is absent, "
-            "derive the existing system from UI code and tokens; for greenfield or "
-            "insufficient evidence, research relevant references and create a "
-            "product-specific DESIGN.md before material UI implementation. Keep the "
-            "consumer design distinct from ORCHESTRA's own style, implement against "
-            "that contract, and verify the rendered result against it."
-        ),
+        delivery="project-context",
+        context_paths=["skills/design/SKILL.md", "skills/design/guides/research.md", "skills/design/guides/review.md"],
     ),
     "develop": _capability(
         "develop",
@@ -213,7 +172,8 @@ CANONICAL_CAPABILITIES: dict[str, Capability] = {
         outputs=["repository changes"],
         validation=["check"],
         risk="Low",
-        delivery="inline-packet",
+        context_paths=["skills/develop/SKILL.md", "skills/develop/ui-guide.md", "skills/develop/logical-guide.md"],
+        delivery="project-context",
     ),
     "check": _capability(
         "check",
@@ -224,7 +184,8 @@ CANONICAL_CAPABILITIES: dict[str, Capability] = {
         outputs=["validation result"],
         validation=["check"],
         risk="Low",
-        delivery="inline-packet",
+        context_paths=["skills/check/SKILL.md"],
+        delivery="project-context",
     ),
     "verify": _capability(
         "verify",
@@ -235,7 +196,8 @@ CANONICAL_CAPABILITIES: dict[str, Capability] = {
         outputs=["verification evidence"],
         validation=["verify"],
         risk="Medium",
-        delivery="inline-packet",
+        context_paths=["skills/check/SKILL.md", "skills/check/modes/verify.md"],
+        delivery="project-context",
     ),
     "review": _capability(
         "review",
@@ -246,7 +208,8 @@ CANONICAL_CAPABILITIES: dict[str, Capability] = {
         outputs=["review findings"],
         validation=["review"],
         risk="High",
-        delivery="inline-packet",
+        context_paths=["skills/check/SKILL.md", "skills/check/modes/review.md"],
+        delivery="project-context",
     ),
     "test": _capability(
         "test",
@@ -257,7 +220,8 @@ CANONICAL_CAPABILITIES: dict[str, Capability] = {
         outputs=["test evidence"],
         validation=["test"],
         risk="Medium",
-        delivery="inline-packet",
+        context_paths=["skills/test/SKILL.md", "skills/test/writing-guide.md"],
+        delivery="project-context",
     ),
     "debug": _capability(
         "debug",
@@ -268,7 +232,8 @@ CANONICAL_CAPABILITIES: dict[str, Capability] = {
         outputs=["root cause", "remediation plan"],
         validation=["verify"],
         risk="Medium",
-        delivery="inline-packet",
+        context_paths=["skills/debug/SKILL.md"],
+        delivery="project-context",
     ),
     "document": _capability(
         "document",
@@ -279,7 +244,8 @@ CANONICAL_CAPABILITIES: dict[str, Capability] = {
         outputs=["updated docs"],
         validation=["check"],
         risk="Low",
-        delivery="inline-packet",
+        context_paths=["skills/document/SKILL.md"],
+        delivery="project-context",
     ),
     "sync": _capability(
         "sync",
@@ -290,7 +256,8 @@ CANONICAL_CAPABILITIES: dict[str, Capability] = {
         outputs=["truth sync result"],
         validation=["review"],
         risk="Medium",
-        delivery="inline-packet",
+        context_paths=["skills/sync/SKILL.md"],
+        delivery="project-context",
     ),
     "governance": _capability(
         "governance",
@@ -301,7 +268,8 @@ CANONICAL_CAPABILITIES: dict[str, Capability] = {
         outputs=["autonomy decision", "gates"],
         validation=["review"],
         risk="Low",
-        delivery="inline-packet",
+        context_paths=["skills/aios-governance/SKILL.md"],
+        delivery="project-context",
     ),
     "aios-audit": _capability(
         "aios-audit",
@@ -312,7 +280,8 @@ CANONICAL_CAPABILITIES: dict[str, Capability] = {
         outputs=["audit decision"],
         validation=["review"],
         risk="Medium",
-        delivery="inline-packet",
+        context_paths=["skills/aios-audit/SKILL.md"],
+        delivery="project-context",
     ),
     "handoff": _capability(
         "handoff",
@@ -323,7 +292,8 @@ CANONICAL_CAPABILITIES: dict[str, Capability] = {
         outputs=["packet transfer"],
         validation=["check"],
         risk="Low",
-        delivery="inline-packet",
+        context_paths=["skills/aios-handoff/SKILL.md"],
+        delivery="project-context",
     ),
     "convergence": _capability(
         "convergence",
@@ -334,7 +304,8 @@ CANONICAL_CAPABILITIES: dict[str, Capability] = {
         outputs=["reconciliation plan"],
         validation=["review"],
         risk="Medium",
-        delivery="inline-packet",
+        context_paths=["skills/aios-convergence/SKILL.md"],
+        delivery="project-context",
     ),
     "bounded-remediation": _capability(
         "bounded-remediation",
@@ -345,7 +316,8 @@ CANONICAL_CAPABILITIES: dict[str, Capability] = {
         outputs=["remediation result"],
         validation=["verify"],
         risk="Medium",
-        delivery="inline-packet",
+        context_paths=["skills/aios-remediation/SKILL.md"],
+        delivery="project-context",
     ),
 }
 
@@ -389,7 +361,10 @@ def build_capability_deliveries(
                 ),
                 actor=recipient,
                 delivery_method=capability.delivery,
-                instruction=capability.render_executor(),
+                instruction=(
+                    f"Read the full capability material: "
+                    f"{', '.join('.orchestra/' + path for path in capability.context_paths)}."
+                ),
                 status=CapabilityStatus.AVAILABLE,
             )
         )

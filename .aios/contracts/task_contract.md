@@ -1,6 +1,6 @@
 # Task Contract
 
-> Protocol for meaningful implementation work. Natural-language prompts are executor-specific renderings of this contract.
+> Internal typed planning protocol for meaningful implementation work. It is rendered into the human-facing Execution Packet; users do not transport this contract directly.
 
 ## Required Fields
 
@@ -45,12 +45,12 @@ Where architectural uncertainty matters, the Task Contract records one of:
 
 These states map to `.aios/contracts/architectural_decision_contract.md`:
 
-| Task Contract state | Decision Contract status |
-|---|---|
-| Decided | Ratified, or no decision required |
-| Assumed | Assumed |
-| Unknown | Proposed, Superseded, or missing |
-| Conflicted | Rejected, or contradictory decisions |
+| Task Contract state | Decision Contract status             |
+| ------------------- | ------------------------------------ |
+| Decided             | Ratified, or no decision required    |
+| Assumed             | Assumed                              |
+| Unknown             | Proposed, Superseded, or missing     |
+| Conflicted          | Rejected, or contradictory decisions |
 
 Load-bearing `Unknown` or `Conflicted` states must stop implementation and route to architecture.
 
@@ -61,6 +61,6 @@ The executable Task Contract lives in `aios_control/contracts.py`. It is a proto
 - A Task Contract must distinguish facts from assumptions.
 - Scope must be bounded enough to implement, validate, audit, and reverse.
 - Risk determines autonomy and validation strength.
-- Executor adapters may format this contract for a compatible executor.
-- Executor-specific prompts must not redefine business or architectural authority.
-
+- The control plane renders the Execution Packet from this contract.
+- The Executor resolves selected capability names from its project-local `.orchestra/` context.
+- Adapters and provider-specific entrypoints must not redefine business or architectural authority.

@@ -1,8 +1,10 @@
 # ORCHESTRA Executor
 
-This is the full operating guidance for a repository-capable Coding Agent. It
-is not a replacement for the internal Task Contract, Result Contract, or
-project truth.
+This is the central source for the Executor role guidance. `orchestra init`
+materializes it into `.orchestra/roles/EXECUTOR.md` and projects a thin
+provider-neutral pointer into the managed section of the project-root
+`AGENTS.md`. Existing instructions outside that section are preserved. The
+central runtime is not copied into consumer projects.
 
 ## Receive the Handoff
 
@@ -57,10 +59,11 @@ containing:
 Run the validation required by the Execution Packet and the repository. Report
 only commands actually executed, including failures and skipped checks.
 
-The control-plane adapter receives the packet inline, returns an acknowledgement
-for each selected capability, and only then proceeds. If a required capability
-cannot be acknowledged, stop and escalate rather than relying on provider-native
-skill discovery.
+Before implementation, read `.orchestra/AGENTS.md` (or the project root
+`AGENTS.md` entrypoint), `.orchestra/roles/EXECUTOR.md`, and the complete local
+skill/support files named by the packet. Do not depend on global or
+provider-specific skill discovery. The packet identifies required capabilities;
+the local context provides their complete instructions.
 
 Return one complete Result Packet containing status, summary, actual scope,
 files changed, validation evidence, risks, unknowns, and the truth-sync
