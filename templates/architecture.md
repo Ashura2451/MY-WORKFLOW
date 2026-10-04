@@ -8,16 +8,14 @@ This document defines how the system is intended to work. It is technology-aware
 
 ```text
 BUSINESS OWNER
-  -> AIOS GOVERNANCE
-  -> AIOS BRAIN
-  -> CONTROL PLANE
-  -> TASK CONTRACT
-  -> ENGINEERING CAPABILITY LAYER
-  -> EXECUTOR ADAPTER
-  -> EXECUTOR
+  -> PLANNER / EXPERT
+  -> AIOS CONTROL PLANE
+  -> CANONICAL CAPABILITY SELECTION
+  -> EXECUTION PACKET
+  -> EXECUTOR ADAPTER / CODING AGENT
   -> REPOSITORY
-  -> RESULT CONTRACT
-  -> AIOS AUDIT
+  -> RESULT PACKET
+  -> PLANNER / AUDITOR
   -> PASS / REMEDIATE / ESCALATE
   -> CONVERGENCE
 ```
@@ -40,13 +38,16 @@ Define Business Owner, Architect + Auditor, and Executor authority.
 
 For each domain include purpose, responsibilities, inputs, outputs, dependencies, and non-responsibilities.
 
-## Task Contract
+## Internal Task Contract and Execution Packet
 
-Reference the canonical Task Contract and describe how objectives become bounded implementation work.
+Reference the internal typed Task Contract and explain how it renders into one
+Execution Packet. The packet, not the Task Contract, is the Planner-to-Executor
+human transfer boundary.
 
-## Result Contract
+## Internal Result Contract and Result Packet
 
-Reference the canonical Result Contract and describe how implementation evidence returns for audit.
+Reference the internal typed Result Contract and explain how it returns through
+one Result Packet for Planner / Auditor review.
 
 ## Architectural Decision Contract
 
@@ -72,7 +73,8 @@ Describe any Prototype, Alpha, Beta, or GA routing guidance. Describe any Tracer
 
 ## Executor Adapter Strategy
 
-Describe how executor-specific prompts remain thin views of the Task Contract.
+Describe how the adapter consumes the provider-neutral Execution Packet and
+returns explicit capability acknowledgements before execution proceeds.
 
 If capabilities are packaged as Agent Skills, follow the Agent Skills compatibility policy and keep AIOS contracts as the protocol.
 

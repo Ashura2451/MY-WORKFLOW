@@ -4,6 +4,29 @@
 
 Canonical truth remains `.aios/vision.md`, `.aios/architecture.md`, and `.aios/repo_truth.md`.
 
+## 2026-10-04 — Capability and packet reset
+
+- Replaced the implicit skill-only model with a single canonical capability registry in `aios_control/capabilities.py`.
+- Added explicit capability availability and packet receipt lifecycle: DEFINED, AVAILABLE, DELIVERED, and ACKNOWLEDGED.
+- Added actor-specific planner and executor projections from the same canonical capability metadata.
+- Introduced the packet boundary model: `ExecutionPacket`, `ResultPacket`, and `EvidencePacket` as the human-facing transfer layer.
+- Kept the provider-neutral core in control-plane code; the executor adapter remains thin and not hardcoded to a single provider.
+- Added regression tests proving canonical resolution, planner/executor projection generation, unavailable capability detection, explicit delivery status, and bounded evidence packet behavior.
+- This reset consolidates the previous multi-artifact handoff confusion into one obvious packet at each boundary without removing the useful underlying contracts.
+
+## 2026-10-04 — Packet boundary integration
+
+- Routed the real control-loop adapter call through `ExecutionPacket` rather than passing the internal `TaskContract` directly; the packet carries Executor projections rendered from the selected canonical capabilities.
+- Kept `TaskContract` and `ResultContract` as internal typed protocol objects, with `ResultPacket` as the human-facing return projection.
+- Registered risk-required `review` as a canonical capability so policy-selected names are never silently filtered as undefined.
+- Reconciled the capability catalog, handoff skill, Planner / Executor docs, and canonical architecture with the single runtime registry and packet-only human handoff.
+- Removed redundant `capability.py`, `packets.py`, and `transport.py` wrappers; no prior consumer imports existed, so the public package exports the single canonical definitions directly.
+- Added regression coverage for packet delivery through the actual loop-to-adapter boundary and canonical risk-based review routing.
+- Added per-packet AVAILABLE -> DELIVERED -> ACKNOWLEDGED lifecycle, inline actionable design instructions, adapter receipt verification, and fail-closed cancellation/escalation.
+- Simplified classification and security gating to use typed objective fields instead of keyword matching; explicit unknown required capabilities now block.
+- Added the current-to-target concept migration map to canonical architecture and updated adapter, loop, evidence, and package-template documentation.
+- Validation: all 83 repository unit tests passed; `scripts/validate_aios_v2.sh` and package compilation passed; the final wheel contains the updated role docs, optional design skill resource, and architecture template (SHA-256 `70ede1fbb9f67b13f3ea567a90ca8eeea51afabde062af1b8b273e227e448d3c`). `git diff --check` passed.
+
 ## 2026-09-03 — Truth-sync and validation evidence hardening
 
 - Synchronization now escalates when requested, applied, and verified evidence does not establish `truth_synchronized`; the stage cannot report success unconditionally.
@@ -32,7 +55,7 @@ Canonical truth remains `.aios/vision.md`, `.aios/architecture.md`, and `.aios/r
 
 ## 2026-09-03 — Planner, Executor, and Session refinement
 
-- Consolidated the full Planner operating model into `PLANNER.md`, added the repository-capable Executor operating guidance in `EXECUTOR.md`, and added `HANDOFF.md` for the ephemeral ORCHESTRA Session transport format.
+- Consolidated the full Planner operating model into `PLANNER.md`, added the repository-capable Executor operating guidance in `EXECUTOR.md`, and added `HANDOFF.md` for the then-current ephemeral handoff format (superseded by the 2026-10-04 packet reset).
 - Simplified `ORCHESTRA-GUIDE.md` to three novice actions with copyable Planner Starter, Executor Handoff, Planner Audit Return, Evidence Request, and Evidence Response blocks.
 - Preserved the private framework boundary: `orchestra init` creates project-owned `.aios` context only, while `orchestra skills-path` exposes the ORCHESTRA-controlled capability location for compatible clients.
 
@@ -44,7 +67,7 @@ Canonical truth remains `.aios/vision.md`, `.aios/architecture.md`, and `.aios/r
 
 ## 2026-09-03 — Planner and Executor user workflow
 
-- Added a novice-facing guide that explains the provider-neutral Planner to Coding Agent workflow, copyable Execution Brief and Result packages, and focused Evidence Request and Evidence Response exchanges.
+- Added a novice-facing guide that explained the then-current Planner to Coding Agent workflow and evidence exchanges (superseded by the 2026-10-04 packet reset).
 - Clarified README and planner prompt onboarding so repository access, project-context inputs, domain research, audit inputs, and the existing Task and Result Contracts are explicit.
 - Expanded the handoff skill to cover Planner, Executor, owner, reviewer, evidence, and escalation transitions without adding a new protocol or state system.
 

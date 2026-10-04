@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from .capabilities import CapabilityStatus, resolve_capability
 from .contracts import Objective, TaskContract, TruthSnapshot
 
 FACTOR_RANK = {
@@ -76,15 +77,6 @@ def assess_truth(snapshot: TruthSnapshot) -> str:
 def classify(objective: Objective) -> str:
     if objective.kind in WORK_KINDS:
         return objective.kind
-    text = objective.statement.lower()
-    if any(token in text for token in ("inspect", "repository truth", "freshness")):
-        return "inspection"
-    if any(token in text for token in ("architect", "decision", "adr")):
-        return "architecture"
-    if any(token in text for token in ("document", "docs", "readme")):
-        return "documentation"
-    if any(token in text for token in ("test", "validate", "verify")):
-        return "validation"
     return "implementation"
 
 
@@ -143,18 +135,28 @@ def route_capabilities(
     truth_status: str,
 ) -> list[str]:
     capabilities: list[str] = ["governance"]
+    if objective.required_capability:
+        capabilities.append(objective.required_capability)
+    canonicalized: list[str] = []
+
+    def _capability_name(name: str) -> str | None:
+        try:
+            return resolve_capability(name).name
+        except ValueError:
+            return None
+
     if truth_status in {"Stale", "Unknown"}:
-        capabilities.append("inspection")
-        return _unique(capabilities)
+        capabilities.append("audit")
+        return _unique([name for name in capabilities if _capability_name(name)])
     if classification == "architecture" or (
         objective.load_bearing
         and objective.architectural_decision_state not in {"Decided", "Assumed"}
     ):
         capabilities.append("architect")
-        return _unique(capabilities)
+        return _unique([name for name in capabilities if _capability_name(name)])
     if classification == "inspection":
-        capabilities.append("inspection")
-        return _unique(capabilities)
+        capabilities.append("audit")
+        return _unique([name for name in capabilities if _capability_name(name)])
     if classification == "documentation":
         capabilities.extend(["document", "check"])
     elif classification == "validation":
@@ -164,10 +166,13 @@ def route_capabilities(
         capabilities.extend(validation_for_risk(risk))
         if risk in {"High", "Critical"}:
             capabilities.append("audit")
-    capabilities.append("AIOS audit")
     if risk != "Low":
         capabilities.append("sync")
-    return _unique(capabilities)
+    for item in capabilities:
+        resolved = _capability_name(item)
+        if resolved:
+            canonicalized.append(resolved)
+    return _unique(canonicalized)
 
 
 def _unique(items: list[str]) -> list[str]:
@@ -206,13 +211,22 @@ def evaluate_gates(
             "critical-approval",
             "STOP: critical risk requires explicit approval before execution.",
         )
-    if objective.required_capability and objective.required_capability in (
-        objective.unavailable_capabilities or []
-    ):
-        return (
-            "capability-unavailable",
-            f"STOP: required capability `{objective.required_capability}` is unavailable.",
-        )
+    if objective.required_capability:
+        try:
+            required = resolve_capability(objective.required_capability)
+        except ValueError:
+            return (
+                "capability-unavailable",
+                f"STOP: required capability `{objective.required_capability}` is unavailable.",
+            )
+        if (
+            required.delivery_status != CapabilityStatus.AVAILABLE
+            or objective.required_capability in (objective.unavailable_capabilities or [])
+        ):
+            return (
+                "capability-unavailable",
+                f"STOP: required capability `{objective.required_capability}` is unavailable.",
+            )
     if (
         objective.functional_acceptance_criteria
         and not validation_for_risk(risk)
@@ -222,7 +236,7 @@ def evaluate_gates(
             "unprovable-acceptance",
             "STOP: acceptance criteria cannot be proven with available validation.",
         )
-    if "security" in objective.statement.lower() and objective.uncertainty == "high":
+    if objective.security_sensitive and objective.uncertainty == "high":
         return (
             "security-uncertainty",
             "STOP: security-sensitive uncertainty requires architect review.",
@@ -326,4 +340,5 @@ def form_task_contract(
         truth_status=truth_status,
         work_kind=classification,
         architecture_authorized=objective.architecture_authorized,
+        security_sensitive=objective.security_sensitive,
     )

@@ -10,6 +10,8 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass, field
 from typing import Any
 
+from .capabilities import ExecutionPacket, ResultPacket
+
 DECISION_STATES = ("Decided", "Assumed", "Unknown", "Conflicted")
 RESULT_STATUSES = (
     "Completed",
@@ -114,6 +116,7 @@ class Objective:
     unavailable_capabilities: list[str] = field(default_factory=list)
     allow_remediation: bool = True
     input_coverage_complete: bool = True
+    security_sensitive: bool = False
 
 
 @dataclass
@@ -167,6 +170,7 @@ class TaskContract:
     truth_status: str = "Fresh"
     work_kind: str = "implementation"
     architecture_authorized: bool = False
+    security_sensitive: bool = False
 
     def missing_fields(self) -> list[str]:
         payload = asdict(self)
@@ -255,6 +259,8 @@ class LoopOutcome:
     stages: list[StageRecord]
     synchronized: bool
     message: str
+    execution_packet: ExecutionPacket | None = None
+    result_packet: ResultPacket | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -263,6 +269,8 @@ class LoopOutcome:
             "gate": self.gate,
             "task": self.task.to_dict() if self.task else None,
             "result": self.result.to_dict() if self.result else None,
+            "execution_packet": self.execution_packet.to_dict() if self.execution_packet else None,
+            "result_packet": self.result_packet.to_dict() if self.result_packet else None,
             "audit": asdict(self.audit) if self.audit else None,
             "attempts": self.attempts,
             "stages": [asdict(stage) for stage in self.stages],

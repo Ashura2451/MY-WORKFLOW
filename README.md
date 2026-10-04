@@ -1,227 +1,150 @@
 # ORCHESTRA
 
 ORCHESTRA is the operating system for AI-assisted software engineering. It is
-a model-agnostic system that coordinates a Business Owner, Planner / Expert,
-and repository-capable Coding Agent through shared project truth, governance,
+a model-agnostic system that coordinates a Business Owner, a Planner / Expert,
+and a repository-capable Coding Agent through shared project truth, governance,
 workflow, validation, and handoff.
 
-## Before you start
+## Normal workflow
 
-You need a supported Python 3.10+ installation, a Planner / Expert model, a
-repository-capable Coding Agent, and either an existing project or a new empty
-project directory.
+The normal user path is:
 
-## Step 1: Install ORCHESTRA once on this machine
+Planner -> Execution Packet -> Executor -> Result Packet -> Planner / Auditor
 
-ORCHESTRA is a private machine-level tool, not a dependency of each project.
-It is currently distributed as a private package artifact, not through a public
-package registry or an automatic download command. Obtain the approved wheel
-from the ORCHESTRA release owner or your organization's private artifact store,
-save it locally, then install it into one dedicated user environment:
+This is a provider-neutral workflow. The planner and executor are roles, not
+vendor-specific products.
+
+## Install once
 
 ```bash
 python3 -m venv ~/.orchestra/venv
 ~/.orchestra/venv/bin/python -m pip install /path/to/orchestra-0.1.0-py3-none-any.whl
 mkdir -p ~/.local/bin
 ln -sfn ~/.orchestra/venv/bin/orchestra ~/.local/bin/orchestra
-ln -sfn ~/.orchestra/venv/bin/my-workflow ~/.local/bin/my-workflow
 ```
 
-The symlink makes the command available from any project without activating the
-ORCHESTRA environment. Ensure `~/.local/bin` is on your user `PATH`; on macOS
-with zsh, add `export PATH="$HOME/.local/bin:$PATH"` to `~/.zprofile` once if it
-is not already present, then open a new terminal. For maintainers working from
-this source repository, use the same dedicated environment with
-`~/.orchestra/venv/bin/python -m pip install -e .`.
-
-## Step 2: Verify from a fresh terminal
-
-Run:
+Then verify:
 
 ```bash
 orchestra --help
 orchestra --version
-```
-
-Success means the commands print ORCHESTRA help and a version such as
-`ORCHESTRA 0.1.0`. If your shell says `command not found`, the package is not
-installed in the Python environment your shell is using. Re-run the install
-with `python3 -m pip`, or activate the environment where you installed it;
-`python3 -m pip show orchestra` helps confirm which installation was used.
-
-Do not activate `~/.orchestra/venv` for normal daily use. A shell or IDE restart
-may discard temporary activation, but it does not remove the machine-local
-installation or its symlink.
-
-## Step 3: Open the ORCHESTRA Guide
-
-After installation, run:
-
-```bash
 orchestra docs-path
 ```
 
-This prints the installed folder containing `ORCHESTRA-GUIDE.md`, `PLANNER.md`,
-`EXECUTOR.md`, and `HANDOFF.md`. Open `ORCHESTRA-GUIDE.md` first. The documents
-are part of the ORCHESTRA installation and are not copied into your project.
-
-## Step 4: Initialize your project
-
-Move into the project directory and run:
+## Initialize a project
 
 ```bash
 cd /path/to/your-project
 orchestra init
 ```
 
-This creates `.aios/vision.md`, `.aios/architecture.md`,
-`.aios/repo_truth.md`, `.aios/decisions/`, and `.aios/evidence/`. It does not
-copy ORCHESTRA source, skills, or documentation into the project.
+This creates the project-owned `.aios/` context. It does not copy ORCHESTRA
+framework internals or skill trees into the project.
 
-Install ORCHESTRA once and use it with multiple projects. Run `orchestra init`
-from each project root; upgrading ORCHESTRA means installing a newer approved
-private wheel and does not automatically modify project source or truth.
+## Use the workflow
 
-## Step 5: Start with your Planner
+1. Give the Planner the project objective and the canonical `.aios` files.
+2. The Planner produces one Execution Packet.
+3. Copy that packet to the repository-capable Executor.
+4. The Executor returns one Result Packet after implementation and validation.
+5. The Planner / Auditor reviews the result and decides pass, remediate,
+   replan, or escalate.
 
-Give the Planner those three `.aios` files and your objective. The Planner may
-not have repository access. It returns an Execution Brief or asks for focused
-repository evidence.
+The detailed human guidance lives in [ORCHESTRA-GUIDE.md](ORCHESTRA-GUIDE.md),
+[PLANNER.md](PLANNER.md), [EXECUTOR.md](EXECUTOR.md), and [HANDOFF.md](HANDOFF.md).
 
-## Step 6: Give the plan to your Coding Agent
+## Project context
 
-Copy the Planner's complete Execution Brief or ORCHESTRA Session into your
-repository-capable Coding Agent.
-
-## Step 7: Return the result
-
-Copy the Coding Agent's complete Result back to the Planner for audit.
-
-For the beginner workflow and copyable prompts, open `ORCHESTRA-GUIDE.md` from
-the folder printed by `orchestra docs-path`.
-
-## Advanced use
-
-The same folder contains `PLANNER.md`, `EXECUTOR.md`, and `HANDOFF.md`. The
-`.aios/contracts/` documents and private Agent Skills installation provide the
-advanced machine-facing references.
-
-## Operating model
-
-ORCHESTRA does not replace the expert planner or the coding agent. It gives
-them a shared system for truth, planning, governance, execution, validation, and
-handoff:
-
-1. The Business Owner defines the goal, priorities, product direction, and final approval.
-2. The Planner / Architect / Expert model reasons about the problem, researches the domain when needed, makes technical decisions, and creates the bounded execution contract. The Planner may be ChatGPT, Claude, DeepSeek, Gemini, or another capable reasoning model.
-3. ORCHESTRA provides canonical truth, governance, workflow, skills, contracts, risk/autonomy policy, validation, handoff, and convergence.
-4. The Executor / Coding Agent inspects the actual repository, implements the approved direction, runs validation, and reports evidence. The Executor may be GitHub Copilot, Claude Code, Codex, Cursor, or another compatible agent.
-5. The Planner / Auditor reviews the Result Contract and decides whether the work passes, needs remediation, requires replanning, or must escalate.
-
-The Business Owner gives the Planner the project context files and objective.
-The Planner investigates unfamiliar domains and makes technical choices that
-can be determined from evidence, then returns a copyable Execution Brief. The
-Business Owner gives that brief to the Coding Agent and gives the resulting
-copyable Result back to the Planner for audit. Advanced users can explicitly
-control workflow stages when useful, but ordinary users can follow this same
-handoff without learning the internal skill names.
-
-## What it solves
-
-It gives an AI-assisted engineering loop a stable structure for turning an objective into a bounded task, deciding architecture only when needed, validating the result, documenting it, and synchronizing the repo without letting any one executor or skill become the authority over business truth.
-
-## How it differs from JSMastery
-
-JSMastery contributes useful workflow capabilities and the practical engineering phases: scope, audit, architect, develop, check, test, debug, document, and sync. ORCHESTRA keeps those ideas but adds AIOS governance, canonical truth enforcement, risk/autonomy gates, executor-neutral routing, and a clear separation between project context and authoritative architecture.
-
-In short:
-
-- JSMastery = engineering workflow capability reference
-- ORCHESTRA = governance + control + engineering workflow
-- Agent Skills = portable capability format
-- Executor = runtime implementation environment
-
-## Project initialization
-
-Run `orchestra init` from the consumer project root after completing the
-installation and verification steps above.
-
-The equivalent module entrypoint remains available:
-
-```bash
-python3 -m aios_control init
-```
-
-This creates the minimum consumer structure:
+The canonical truth remains exactly:
 
 - `.aios/vision.md`
 - `.aios/architecture.md`
 - `.aios/repo_truth.md`
-- `.aios/decisions/`
-- `.aios/evidence/`
-- No ORCHESTRA `skills/` directory
 
-The init command is idempotent, preserves existing files, and does not silently make architectural decisions.
+Everything else is state, contracts, evidence, governance, executor metadata,
+or skill packaging.
 
-After initialization, provide `.aios/vision.md`, `.aios/architecture.md`,
-`.aios/repo_truth.md`, and your objective to the Planner. For UI work, also
-provide `DESIGN.md` when relevant. The Planner selects the needed capabilities
-from the private installed capability library, creates the Task Contract and Execution
-Brief, and the Coding Agent carries out the approved work. The workflow may
-route through scope, audit, architecture, design, development, checks, tests,
-documentation, synchronization, and AIOS audit as the objective requires. The
-CLI is the governance and proof utility; it is not itself a Planner or coding
-agent, and command syntax varies by agent environment.
+## Design workflow
 
-When the Planner needs repository information it cannot access, it creates a
-focused Evidence Request. Give that request to the Coding Agent, then return
-the Coding Agent's Evidence Response to the Planner. Do not copy the whole
-repository unless a specific workflow requires it.
+For substantial UI work, an explicit design pass is required before the main
+implementation. If a valid `DESIGN.md` already exists, the executor uses it. If
+not, the executor researches suitable references, records the chosen direction,
+and then implements.
 
-## Workflow
+## Validation
 
-The workflow is adaptive but conceptually follows:
+Validation is layered: repository structure, contracts and policy, unit tests,
+control-loop tests, and consumer workflow checks. The project keeps explicit
+checks instead of allowing silent assumptions.
 
-```text
-BUSINESS OWNER OBJECTIVE
-  -> PLANNER / ARCHITECT / EXPERT
-  -> ORCHESTRA: TRUTH / GOVERNANCE / CONTRACTS / ROUTING
-  -> EXECUTOR / CODING AGENT
-  -> REPOSITORY
-  -> RESULT CONTRACT
-  -> PLANNER / AUDITOR
-  -> PASS / REMEDIATE / ESCALATE
-  -> NEXT OBJECTIVE
+## Executor independence
+
+The workflow boundary remains provider-neutral. The control plane routes work
+through contracts, risk policy, and capability selection without hardcoding a
+single agent vendor. Adapters remain thin and optional.
+
+# ORCHESTRA
+
+ORCHESTRA is the operating system for AI-assisted software engineering. It is
+a model-agnostic system that coordinates a Business Owner, Planner / Expert,
+
+~/.orchestra/venv/bin/python -m pip install /path/to/orchestra-0.1.0-py3-none-any.whl 2. The Planner / Architect / Expert model reasons about the problem, researches the domain when needed, makes technical decisions, and creates the bounded execution contract. The Planner may be ChatGPT, Claude, DeepSeek, Gemini, or another capable reasoning model.
+
+# ORCHESTRA
+
+ORCHESTRA is the operating system for AI-assisted software engineering. It
+gives a Planner / Expert model and a repository-capable Executor a shared and
+governed workflow without turning either one into the sole authority for the
+project.
+
+## Normal workflow
+
+The normal user path is:
+
+Planner -> Execution Packet -> Executor -> Result Packet -> Planner / Auditor
+
+The internal Task Contract and Result Contract remain typed protocol objects.
+The user-facing boundary is the packet.
+
+## Install once
+
+```bash
+python3 -m venv ~/.orchestra/venv
+~/.orchestra/venv/bin/python -m pip install /path/to/orchestra-0.1.0-py3-none-any.whl
+mkdir -p ~/.local/bin
+ln -sfn ~/.orchestra/venv/bin/orchestra ~/.local/bin/orchestra
 ```
 
-The selected capabilities may include scope, audit, architect, design, develop,
-check, test, debug, document, sync, and AIOS audit as the objective requires.
+Then verify:
 
-`DEBUG` is routable whenever a defect or implementation failure is discovered. UI-touched work requires a read of the existing `DESIGN.md` or a research-driven design direction before implementation.
+```bash
+orchestra --help
+orchestra --version
+orchestra docs-path
+```
 
-## Skills
+## Initialize a project
 
-The private ORCHESTRA installation contains portable Agent Skills such as:
+```bash
+cd /path/to/your-project
+orchestra init
+```
 
-- `scope`
-- `audit`
-- `architect`
-- `design`
-- `develop`
-- `check`
-- `test`
-- `debug`
-- `document`
-- `sync`
-- `aios-governance`
-- `aios-audit`
-- `aios-convergence`
-- `aios-handoff`
-- `aios-remediation`
+This creates the consumer project's `.aios/` context. It does not copy the
+ORCHESTRA skills tree or framework internals into the project.
 
-Each skill uses the Agent Skills format and progressive disclosure. Discovery
-depends on the consuming Agent Skills client: clients differ in whether they
-support user-level skill directories, project-local directories, or runtime
+## Use the workflow
+
+1. Provide the Planner with the project objective and the canonical `.aios`
+   files.
+2. The Planner produces a single Execution Packet.
+3. Copy that packet to the repository-capable Executor.
+4. The Executor returns one Result Packet after implementation and validation.
+5. The Planner / Auditor reviews the result and decides pass, remediate,
+   replan, or escalate.
+
+The detailed human guidance lives in [ORCHESTRA-GUIDE.md](ORCHESTRA-GUIDE.md),
+[PLANNER.md](PLANNER.md), [EXECUTOR.md](EXECUTOR.md), and [HANDOFF.md](HANDOFF.md).
 resource injection. `orchestra skills-path` prints ORCHESTRA's private installed
 skill directory for clients that support user/global discovery. ORCHESTRA does
 not copy proprietary skills into consumer projects; clients without a suitable

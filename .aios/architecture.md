@@ -10,12 +10,11 @@ ORCHESTRA is an executor-agnostic operating system for AI-assisted software engi
 BUSINESS OWNER
   -> PLANNER / ARCHITECT / EXPERT
   -> ORCHESTRA
-  -> TASK CONTRACT
-  -> ENGINEERING CAPABILITY LAYER
-  -> EXECUTOR ADAPTER
-  -> EXECUTOR / CODING AGENT
+  -> CAPABILITY SELECTION
+  -> EXECUTION PACKET
+  -> EXECUTOR ADAPTER / REPOSITORY-CAPABLE AGENT
   -> REPOSITORY
-  -> RESULT CONTRACT
+  -> RESULT PACKET
   -> PLANNER / AUDITOR
   -> PASS / REMEDIATE / ESCALATE
   -> CONVERGENCE
@@ -26,6 +25,39 @@ Executor is provider-neutral and may be any compatible repository-capable agent.
 ORCHESTRA is the shared operating system for truth, governance, workflow,
 skills, contracts, risk/autonomy, validation, handoff, and convergence; it is
 not itself the Planner or an autonomous planning agent.
+
+## Capability Architecture Reset
+
+The control plane treats a capability as a canonical definition with stable
+identity, metadata, actor projections, delivery status, and verification rules.
+A capability is not a provider-discovered skill alone; it is a provider-neutral
+unit rendered for Planner and Executor audiences from one definition. The
+canonical registry is `aios_control.capabilities.CANONICAL_CAPABILITIES`;
+Agent Skills are optional detailed instruction packages, not additional
+capability authorities. Runtime selection and inline instructions come from
+the registry.
+
+The canonical source lives in `aios_control.capabilities.CANONICAL_CAPABILITIES`.
+The Planner and Executor receive actor-specific projections through the same
+metadata. Definitions are AVAILABLE only when executable. Per-packet delivery
+records capture selection rationale, actor, inline method, actionable
+instruction, and status. Status advances AVAILABLE -> DELIVERED when the packet
+crosses the adapter boundary and to ACKNOWLEDGED only when the adapter confirms
+receipt; missing acknowledgements cancel and escalate. The registry definition
+is never mutated to represent a task's delivery state.
+
+## Packet Boundary
+
+The control plane distinguishes machine protocol objects from human transport
+objects. `ExecutionPacket` carries the Planner-to-Executor payload and is the
+actual input to the executor adapter; it includes the selected canonical
+capabilities and their Executor projections. The internal `TaskContract` remains
+the control plane's governed planning record. `ResultContract` is the typed
+executor result consumed by audit, while `ResultPacket` is its human-facing
+return projection. `EvidencePacket` bounds facts and records inspected paths,
+commands, and unknowns for a focused repository response. The user copies one
+packet at each boundary; there is no parallel Session or Execution Brief
+workflow.
 
 ## Canonical Truth Model
 
@@ -43,11 +75,14 @@ ORCHESTRA's proprietary Agent Skills remain in the private installation and are
 packaged as standard `SKILL.md` directories with optional supporting resources.
 `orchestra init` creates only project-owned `.aios` context; it does not copy
 the capability library into consumer repositories. `orchestra skills-path`
-provides the installed private path for agent clients that support user-level or
-global skill discovery. Clients with different discovery mechanisms require an
-explicit adapter or runtime resource injection. Any capability exposed to an
-Executor may be inspected by that Executor; the source is not automatically
-committed, archived, or deployed with the consumer project.
+provides an optional installed path for agent clients that support user-level or
+global skill discovery. Required capability delivery does not depend on that
+discovery: selected Executor instructions are included inline in the
+ExecutionPacket and acknowledged by the adapter. Provider-native discovery is
+only a convenience for additional progressive-disclosure material. Any
+capability exposed to an Executor may be inspected by that Executor; the source
+is not automatically committed, archived, or deployed with the consumer
+project.
 
 ### Personal Machine Installation
 
@@ -108,19 +143,35 @@ The executable control plane is the `aios_control` package. It is an operational
 
 ### Contracts
 
-Defines the Task Contract, Result Contract, and Architectural Decision Contract. Contracts are the protocol; prompts are executor-specific renderings.
-
-Task Contracts may reference optional scope, build plan, workflow depth, delivery strategy, and project context artifacts, but those artifacts do not replace the contract.
+Defines the internal Task Contract, Result Contract, and Architectural Decision
+Contract. These typed contracts remain the control plane protocol and are not
+the user's copy/paste transport format. The control plane renders an
+ExecutionPacket from the Task Contract, sends that packet to the adapter, and
+renders a ResultPacket from the Result Contract for return to the Planner.
+Optional scope, build plan, workflow depth, delivery strategy, and project
+context artifacts do not replace either the contract or packet boundary.
 
 ### Engineering Capability Layer
 
-Provides reusable workflow capabilities: scope, audit, architect, develop, check, test, debug, document, sync, governance, AIOS audit, handoff, convergence, and bounded remediation.
+Provides reusable workflow capabilities from the single runtime registry in
+`aios_control.capabilities`. Policy routing resolves selected names against
+that registry. Planner and Executor instructions are projections from the same
+metadata. Agent Skills package selected capability guidance for compatible
+clients; `.aios/capabilities/catalog.md` is descriptive documentation, not a
+second routing registry.
 
 ### Executor Adapters
 
-Translate Task Contracts into executor-specific instructions and translate executor output back into Result Contracts. Adapters remain thin and must not duplicate governance, workflow logic, or canonical truth.
+Accept an ExecutionPacket and return a ResultContract. Adapters remain thin and
+must not duplicate governance, capability definitions, workflow logic, or
+canonical truth. Provider-specific translation is confined to the adapter.
 
-The generic adapter operations are `start`, `status`, `result`, and `cancel`. Core AIOS must not branch on vendor identity. A reference adapter exists for deterministic proof; vendor adapters are optional and isolated.
+The generic adapter operations are `start`, `status`, `result`, and `cancel`.
+`start` receives an ExecutionPacket and returns an ExecutionHandle whose
+acknowledged capability names form the delivery receipt. Core AIOS must not
+branch on vendor identity. A reference adapter exists for deterministic proof;
+vendor adapters are optional and isolated. Public types are exported from the
+package root and defined once in `aios_control.capabilities`.
 
 Agent Skills are a supported packaging format for capabilities when reuse or portability justifies them. A skill's `SKILL.md`, scripts, references, assets, and adapter metadata are packaging and instructions, not AIOS protocol.
 
@@ -136,15 +187,40 @@ Collects validation results, implementation reports, drift findings, and review 
 4. Assess risk.
 5. Determine autonomy.
 6. Select required capabilities.
-7. Create Task Contract.
-8. Execute.
-9. Collect Result Contract.
+7. Create the internal Task Contract and render the Execution Packet.
+8. Send the Execution Packet to the executor adapter.
+9. Collect the Result Contract and render the Result Packet.
 10. Audit.
 11. Complete, remediate, replan, block, or escalate.
 12. Synchronize truth.
 13. Select next objective.
 
 The loop is executable. Audit outcomes are PASS, REMEDIATE, or ESCALATE. Default remediation budget is three attempts.
+
+## Current-to-Target Migration Decisions
+
+| Existing concept                | Decision              | Target role                                                                             |
+| ------------------------------- | --------------------- | --------------------------------------------------------------------------------------- |
+| Task Contract                   | KEEP                  | Internal typed planning and governance protocol.                                        |
+| Result Contract                 | KEEP                  | Internal typed execution result consumed by audit.                                      |
+| Execution Brief                 | DELETE                | No separate human artifact; its useful content is rendered in the Execution Packet.     |
+| ORCHESTRA Session               | DELETE                | No accumulated session package or session state.                                        |
+| HANDOFF.md                      | CONSOLIDATE           | Document the single packet boundary and bounded evidence exchange.                      |
+| Evidence Request                | KEEP                  | Focused bounded request for repository facts.                                           |
+| Evidence Response               | RENDER FROM NEW MODEL | Use EvidencePacket with paths, commands, facts, and unknowns.                           |
+| `skills/`                       | KEEP                  | Optional detailed instruction packages; not a routing registry.                         |
+| Policy and routing              | CONSOLIDATE           | Typed work kind and risk policy select canonical registry names; no keyword classifier. |
+| Provider/resource discovery     | KEEP                  | Optional optimization only; inline packet instructions deliver required capabilities.   |
+| CLI surfaces                    | RENDER FROM NEW MODEL | Point users to Execution Packet and Result Packet; skill discovery remains optional.    |
+| Planner documentation           | RENDER FROM NEW MODEL | Explain packet creation, evidence limits, and audit of Result Packet.                   |
+| Executor documentation          | RENDER FROM NEW MODEL | Explain packet consumption, explicit delivery receipt, execution, and result reporting. |
+| Package resources and templates | RENDER FROM NEW MODEL | Ship packet-oriented docs and architecture seed; no Brief or Session template.          |
+
+The registry owns capability identity, purpose, applicability, actor metadata,
+delivery method, availability, and inline actor projections. Skills may add
+detail but cannot override these fields or introduce routing aliases. No
+compatibility wrapper modules are retained because the redundant modules were
+introduced during this reset and have no prior consumers to preserve.
 
 ## Risk Model
 

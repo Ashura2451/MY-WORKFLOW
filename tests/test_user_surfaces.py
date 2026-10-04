@@ -6,10 +6,11 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class UserSurfaceTest(unittest.TestCase):
-    def test_single_planner_surface_and_session_reference(self):
+    def test_single_planner_surface_and_packet_reference(self):
         self.assertTrue((ROOT / "PLANNER.md").is_file())
         self.assertIn("[PLANNER.md](PLANNER.md)", (ROOT / "ORCHESTRA-GUIDE.md").read_text())
-        self.assertIn("ORCHESTRA Session", (ROOT / "HANDOFF.md").read_text())
+        self.assertIn("Execution Packet", (ROOT / "HANDOFF.md").read_text())
+        self.assertIn("Result Packet", (ROOT / "HANDOFF.md").read_text())
         planner = (ROOT / "PLANNER.md").read_text()
         self.assertIn("Truth Sync Boundary", planner)
         self.assertIn("does not write, commit, or directly synchronize", planner)
@@ -26,13 +27,15 @@ class UserSurfaceTest(unittest.TestCase):
             "PLANNER STARTER",
             "EXECUTOR HANDOFF",
             "PLANNER AUDIT RETURN",
-            "EVIDENCE REQUEST",
-            "EVIDENCE RESPONSE",
+            "Execution Packet",
+            "Result Packet",
             "Truth Sync Instruction",
         ]:
             self.assertIn(label, guide)
         self.assertIn("clinic management system", guide)
         self.assertIn("payment workflow", guide)
+        self.assertIn("canonical `design`", guide)
+        self.assertIn("does not depend on discovering an Agent Skill", guide)
 
     def test_removed_root_entrypoints_stay_absent(self):
         for name in [
@@ -43,6 +46,12 @@ class UserSurfaceTest(unittest.TestCase):
             "implementation_report_schema.md",
         ]:
             self.assertFalse((ROOT / name).exists(), name)
+
+    def test_primary_surfaces_do_not_offer_old_packet_choice(self):
+        for name in ["README.md", "ORCHESTRA-GUIDE.md", "PLANNER.md", "EXECUTOR.md", "HANDOFF.md"]:
+            text = (ROOT / name).read_text().lower()
+            self.assertNotIn("copy the execution brief", text, name)
+            self.assertNotIn("copy the orchestra session", text, name)
 
 
 if __name__ == "__main__":

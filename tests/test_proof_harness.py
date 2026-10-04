@@ -12,7 +12,7 @@ from aios_control.audit import audit_result, expected_validation_depth
 from aios_control.contracts import Objective, TruthSnapshot
 from aios_control.executor import ReferenceExecutor, successful_result
 from aios_control.loop import MAX_REMEDIATION_ATTEMPTS, fresh_truth, run_control_loop
-from aios_control.policy import assess_risk, assess_truth, classify, form_task_contract, route_capabilities, validation_for_risk
+from aios_control.policy import assess_risk, assess_truth, classify, evaluate_gates, form_task_contract, route_capabilities, validation_for_risk
 from aios_control.repo import observe_repository
 
 
@@ -36,6 +36,37 @@ def _low_risk_doc(task_id: str = "A") -> Objective:
 
 
 class ProofHarnessTest(unittest.TestCase):
+    def test_classification_uses_typed_work_kind_not_keywords(self):
+        objective = Objective(
+            id="typed-classification",
+            statement="Validate the security architecture documentation.",
+            kind="implementation",
+            impact="low",
+            blast_radius="isolated",
+            uncertainty="low",
+            irreversibility="reversible",
+        )
+
+        self.assertEqual(classify(objective), "implementation")
+        self.assertIsNone(
+            evaluate_gates(objective, "Fresh", "Low", "A2", ["governance"])
+        )
+
+    def test_unknown_explicit_required_capability_blocks(self):
+        objective = Objective(
+            id="missing-capability",
+            statement="Make a change",
+            required_capability="not-registered",
+            impact="low",
+            blast_radius="isolated",
+            uncertainty="low",
+            irreversibility="reversible",
+        )
+
+        gate = evaluate_gates(objective, "Fresh", "Low", "A2", ["governance"])
+
+        self.assertEqual(gate[0], "capability-unavailable")
+
     def test_omitted_governance_factors_fail_closed(self):
         for field in ("impact", "blast_radius", "uncertainty", "irreversibility"):
             values = {
@@ -433,15 +464,27 @@ class ProofHarnessTest(unittest.TestCase):
         self.assertTrue(any(stage.outcome == "Slightly Stale" for stage in outcome.stages))
 
     def test_reference_adapter_cancel(self):
-        from aios_control.policy import form_task_contract
+        from aios_control.capabilities import ExecutionPacket
 
-        objective = _low_risk_doc("Z")
-        task = form_task_contract(objective, "documentation", "Fresh", "Low", "A3", ["document", "check"])
+        packet = ExecutionPacket(
+            task_id="Z",
+            objective="Update a documentation note",
+            selected_capabilities=["document", "check"],
+        )
         executor = ReferenceExecutor([successful_result("Z", ["docs/note.md"], ["check"])])
-        handle = executor.start(task)
+        handle = executor.start(packet)
         self.assertEqual(executor.status(handle), "started")
         executor.cancel(handle)
         self.assertEqual(executor.status(handle), "cancelled")
+
+    def test_reference_adapter_rejects_internal_task_contract(self):
+        from aios_control.policy import form_task_contract
+
+        objective = _low_risk_doc("internal-only")
+        task = form_task_contract(objective, "documentation", "Fresh", "Low", "A3", ["document", "check"])
+
+        with self.assertRaisesRegex(TypeError, "ExecutionPacket only"):
+            ReferenceExecutor().start(task)
 
     def test_executor_exception_is_contained_and_records_failed_result(self):
         class ExplodingExecutor:

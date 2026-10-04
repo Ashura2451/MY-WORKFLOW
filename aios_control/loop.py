@@ -3,7 +3,13 @@
 from __future__ import annotations
 
 from .audit import apply_sync, audit_result, should_synchronize
-from .contracts import LoopOutcome, Objective, StageRecord, TruthSnapshot
+from .capabilities import (
+    ExecutionPacket,
+    build_capability_deliveries,
+    build_execution_packet,
+    build_result_packet,
+)
+from .contracts import LoopOutcome, Objective, StageRecord, TaskContract, TruthSnapshot
 from .executor import ExecutorAdapter
 from .policy import (
     assess_risk,
@@ -18,6 +24,33 @@ from .policy import (
 )
 
 MAX_REMEDIATION_ATTEMPTS = 3
+
+
+def _execution_packet(
+    task: TaskContract,
+    capabilities: list[str],
+    classification: str,
+    risk: str,
+    truth_status: str,
+) -> ExecutionPacket:
+    return build_execution_packet(
+        task_id=task.task_id,
+        objective=task.objective,
+        approved_scope=task.included_scope,
+        selected_capabilities=capabilities,
+        capability_deliveries=build_capability_deliveries(
+            capabilities,
+            f"Selected by policy for {classification} work at {risk} risk with {truth_status} repository truth",
+        ),
+        key_decisions=[task.architectural_decision or "no load-bearing decision required"],
+        project_truth=[".aios/vision.md", ".aios/architecture.md", ".aios/repo_truth.md"],
+        repository_evidence=[task.repository_reality],
+        acceptance_criteria=task.functional_acceptance_criteria,
+        validation_requirements=task.validation_requirements,
+        escalation_rules=task.escalation_conditions,
+        implementation_constraints=task.constraints,
+        security_sensitive=task.security_sensitive,
+    )
 
 
 def run_control_loop(
@@ -53,7 +86,11 @@ def run_control_loop(
         task = form_task_contract(
             objective, classification, truth_status, risk, autonomy, capabilities
         )
+        execution_packet = _execution_packet(
+            task, capabilities, classification, risk, truth_status
+        )
         stages.append(StageRecord("Task Contract", "formed", task.task_id))
+        stages.append(StageRecord("Execution Packet", "rendered", execution_packet.render_human().splitlines()[0]))
         stages.append(StageRecord("Executor Boundary", "not-crossed", f"{gate_id}: {message}"))
         return LoopOutcome(
             status="BLOCKED",
@@ -61,6 +98,7 @@ def run_control_loop(
             gate=gate_id,
             task=task,
             result=None,
+            execution_packet=execution_packet,
             audit=None,
             attempts=0,
             stages=stages,
@@ -71,7 +109,11 @@ def run_control_loop(
     task = form_task_contract(
         objective, classification, truth_status, risk, autonomy, capabilities
     )
+    execution_packet = _execution_packet(
+        task, capabilities, classification, risk, truth_status
+    )
     stages.append(StageRecord("Task Contract", "formed", task.task_id))
+    stages.append(StageRecord("Execution Packet", "rendered", execution_packet.render_human().splitlines()[0]))
     stages.append(StageRecord("Executor Boundary", "adapter", getattr(executor, "name", "adapter")))
 
     last_result = None
@@ -80,12 +122,82 @@ def run_control_loop(
     while attempts < max_remediation:
         attempts += 1
         try:
-            handle = executor.start(task)
+            handle = executor.start(execution_packet)
+            execution_packet.mark_delivered()
+            unacknowledged = execution_packet.acknowledge_capabilities(
+                getattr(handle, "acknowledged_capabilities", [])
+            )
+            if unacknowledged:
+                try:
+                    executor.cancel(handle)
+                except Exception:
+                    pass
+                error = RuntimeError(
+                    "Executor did not acknowledge required capabilities: "
+                    + ", ".join(unacknowledged)
+                )
+                result = _failed_executor_result(task, error)
+                result_packet = build_result_packet(
+                    task_id=result.task_id,
+                    status=result.status,
+                    summary=result.summary,
+                    files_changed=result.files_changed,
+                    validation_evidence=[
+                        entry.get("command", "")
+                        for entry in result.validation_evidence or []
+                    ],
+                    actual_result=result.summary,
+                )
+                stages.append(
+                    StageRecord(
+                        "Capability Delivery",
+                        "unverified",
+                        ", ".join(unacknowledged),
+                    )
+                )
+                stages.append(StageRecord("Result Contract", result.status, result.summary))
+                stages.append(
+                    StageRecord(
+                        "Result Packet",
+                        result.status,
+                        result_packet.render_human().splitlines()[0],
+                    )
+                )
+                stages.append(
+                    StageRecord(
+                        "Escalation",
+                        "capability-delivery-unverified",
+                        ", ".join(unacknowledged),
+                    )
+                )
+                return LoopOutcome(
+                    status="ESCALATED",
+                    audit_outcome="ESCALATE",
+                    gate="capability-delivery-unverified",
+                    task=task,
+                    result=result,
+                    execution_packet=execution_packet,
+                    result_packet=result_packet,
+                    audit=None,
+                    attempts=attempts,
+                    stages=stages,
+                    synchronized=False,
+                    message=str(error),
+                )
             result = executor.result(handle)
         except Exception as exc:  # pragma: no cover - boundary containment
             result = _failed_executor_result(task, exc)
             stages.append(StageRecord("Execution", f"attempt-{attempts}", "Executor boundary failure"))
             stages.append(StageRecord("Result Contract", result.status, result.summary))
+            result_packet = build_result_packet(
+                task_id=result.task_id,
+                status=result.status,
+                summary=result.summary,
+                files_changed=result.files_changed,
+                validation_evidence=[entry.get("command", "") for entry in result.validation_evidence or []],
+                actual_result=result.summary,
+            )
+            stages.append(StageRecord("Result Packet", result.status, result_packet.render_human().splitlines()[0]))
             audit = audit_result(task, result)
             last_audit = audit
             stages.append(StageRecord("Audit", audit.outcome, "; ".join(audit.reasons)))
@@ -96,6 +208,8 @@ def run_control_loop(
                     gate=None,
                     task=task,
                     result=result,
+                    execution_packet=execution_packet,
+                    result_packet=result_packet,
                     audit=audit,
                     attempts=attempts,
                     stages=stages,
@@ -110,6 +224,8 @@ def run_control_loop(
                     gate=None,
                     task=task,
                     result=result,
+                    execution_packet=execution_packet,
+                    result_packet=result_packet,
                     audit=audit,
                     attempts=attempts,
                     stages=stages,
@@ -125,6 +241,8 @@ def run_control_loop(
                     gate=None,
                     task=task,
                     result=result,
+                    execution_packet=execution_packet,
+                    result_packet=result_packet,
                     audit=audit,
                     attempts=attempts,
                     stages=stages,
@@ -134,6 +252,14 @@ def run_control_loop(
             continue
 
         last_result = result
+        result_packet = build_result_packet(
+            task_id=result.task_id,
+            status=result.status,
+            summary=result.summary,
+            files_changed=result.files_changed,
+            validation_evidence=[entry.get("command", "") for entry in result.validation_evidence or []],
+            actual_result=result.summary,
+        )
         stages.append(
             StageRecord(
                 "Execution",
@@ -142,6 +268,7 @@ def run_control_loop(
             )
         )
         stages.append(StageRecord("Result Contract", result.status, result.summary))
+        stages.append(StageRecord("Result Packet", result.status, result_packet.render_human().splitlines()[0]))
         audit = audit_result(task, result)
         last_audit = audit
         stages.append(StageRecord("Audit", audit.outcome, "; ".join(audit.reasons)))
@@ -161,6 +288,8 @@ def run_control_loop(
                         gate=None,
                         task=task,
                         result=result,
+                        execution_packet=execution_packet,
+                        result_packet=result_packet,
                         audit=audit,
                         attempts=attempts,
                         stages=stages,
@@ -175,6 +304,8 @@ def run_control_loop(
                 gate=None,
                 task=task,
                 result=result,
+                execution_packet=execution_packet,
+                result_packet=result_packet,
                 audit=audit,
                 attempts=attempts,
                 stages=stages,
@@ -190,6 +321,8 @@ def run_control_loop(
                 gate=None,
                 task=task,
                 result=result,
+                execution_packet=execution_packet,
+                result_packet=result_packet,
                 audit=audit,
                 attempts=attempts,
                 stages=stages,
@@ -218,6 +351,8 @@ def run_control_loop(
                 gate=None,
                 task=task,
                 result=result,
+                execution_packet=execution_packet,
+                result_packet=result_packet,
                 audit=audit,
                 attempts=attempts,
                 stages=stages,
@@ -231,6 +366,15 @@ def run_control_loop(
         gate=None,
         task=task,
         result=last_result,
+        execution_packet=execution_packet,
+        result_packet=build_result_packet(
+            task_id=last_result.task_id if last_result else task.task_id,
+            status=last_result.status if last_result else "FAILED",
+            summary=last_result.summary if last_result else "No result contract was produced.",
+            files_changed=last_result.files_changed if last_result else [],
+            validation_evidence=[entry.get("command", "") for entry in (last_result.validation_evidence if last_result else [])],
+            actual_result=(last_result.summary if last_result else "No result contract was produced."),
+        ) if last_result else None,
         audit=last_audit,
         attempts=attempts,
         stages=stages,

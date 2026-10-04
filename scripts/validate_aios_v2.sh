@@ -66,7 +66,7 @@ grep -q 'AGENTS.md' .aios/governance/project_context.md || fail "project context
 grep -q 'skills-ref validate' .aios/capabilities/agent_skills_compatibility.md || fail "Agent Skills compatibility missing validation guidance"
 grep -q 'Capability Matrix' .aios/evidence/upstream_jsm_inspection.md || fail "upstream inspection missing capability matrix"
 grep -q 'Executor adapters are thin' .aios/executors/adapters.md || fail "executor adapter thinness rule missing"
-grep -q 'start(task)' .aios/executors/adapters.md || fail "executor adapter missing start(task) contract"
+grep -q 'start(execution_packet)' .aios/executors/adapters.md || fail "executor adapter missing Execution Packet start contract"
 grep -q 'MAX_REMEDIATION_ATTEMPTS = 3' aios_control/loop.py || fail "remediation bound is not 3"
 grep -q 'PASS' aios_control/audit.py || fail "audit missing PASS"
 grep -q 'REMEDIATE' aios_control/audit.py || fail "audit missing REMEDIATE"

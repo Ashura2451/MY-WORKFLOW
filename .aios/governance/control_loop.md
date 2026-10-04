@@ -8,9 +8,9 @@
 4. Assess risk.
 5. Determine autonomy.
 6. Select required capabilities.
-7. Create Task Contract.
-8. Execute.
-9. Collect Result Contract.
+7. Create the internal Task Contract and render one Execution Packet.
+8. Deliver selected capability instructions inline and require adapter acknowledgements.
+9. Collect the Result Contract and render one Result Packet.
 10. Audit.
 11. Complete, remediate, replan, block, or escalate.
 12. Synchronize truth.
@@ -24,7 +24,11 @@ python3 -m aios_control inspect-truth --live
 python3 -m aios_control demo
 ```
 
-`run_control_loop()` is the production entry for the loop. It records stage evidence, forms a Task Contract, crosses a generic executor adapter, audits a Result Contract, and returns PASS, REMEDIATE, or ESCALATE behaviour.
+`run_control_loop()` records stage evidence, forms the internal Task Contract,
+passes an Execution Packet to the generic adapter, verifies per-capability
+acknowledgements, audits the Result Contract, and exposes the Result Packet.
+Missing required acknowledgements cancel the adapter handle and escalate without
+continuing execution.
 
 Truth freshness:
 

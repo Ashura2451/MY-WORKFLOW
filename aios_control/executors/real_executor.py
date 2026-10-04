@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict
 
+from ..capabilities import ExecutionPacket
 from ..contracts import ResultContract
 from ..executor import ExecutionHandle
 
@@ -30,7 +31,10 @@ class RealExecutor:
         completed = subprocess.run(cmd, cwd=cwd, shell=True, capture_output=True, text=True)
         return completed.returncode, completed.stdout + "\n" + completed.stderr
 
-    def start(self, task):
+    def start(self, packet: ExecutionPacket):
+        if not isinstance(packet, ExecutionPacket):
+            raise TypeError("executor adapters accept ExecutionPacket only")
+        task_id = packet.task_id
         repo = Path(self.repo_path)
         # record pre-commit head
         code, out = self._run("git rev-parse --short HEAD", cwd=repo)
@@ -81,7 +85,7 @@ class RealExecutor:
         ]
 
         result = successful_result(
-            task.task_id,
+            task_id,
             files_changed=changed or None,
             validation_commands=["python3 -m unittest discover -s tests -p 'test_*.py' -v"],
             validation_passed=(rc == 0),
@@ -92,8 +96,12 @@ class RealExecutor:
         result.validation_evidence = validation_evidence
         result.summary = "Real executor applied changes and ran consumer tests.\n" + output
 
-        handle = ExecutionHandle(task_id=task.task_id, adapter_name=self.name)
-        self._results[task.task_id] = result
+        handle = ExecutionHandle(
+            task_id=task_id,
+            adapter_name=self.name,
+            acknowledged_capabilities=list(packet.selected_capabilities),
+        )
+        self._results[task_id] = result
         return handle
 
     def status(self, handle: ExecutionHandle) -> str:

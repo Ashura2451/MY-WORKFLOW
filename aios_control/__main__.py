@@ -27,7 +27,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--version", action="version", version=f"ORCHESTRA {_package_version()}")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("init", help="initialize a project with project-owned AIOS context")
-    sub.add_parser("skills-path", help="show the ORCHESTRA-controlled Agent Skills location")
+    sub.add_parser("skills-path", help="show optional Agent Skills packages; required capability delivery is inline")
     sub.add_parser("docs-path", help="show the installed ORCHESTRA guide and role documentation")
     inspect = sub.add_parser("inspect-truth", help="[maintainer] classify a truth snapshot")
     inspect.add_argument("--commit")
@@ -66,8 +66,8 @@ def main(argv: list[str] | None = None) -> int:
         print(
             "\nNext:\n"
             "  Next, give .aios/vision.md, .aios/architecture.md, .aios/repo_truth.md, and your objective to your Planner.\n"
-            "  Give the Planner's Execution Brief to your Coding Agent, then return its Result to the Planner.\n"
-            "  For UI work, the design skill reads or creates this project's root DESIGN.md; init does not create one."
+            "  Give the Planner's Execution Packet to your Coding Agent, then return its Result Packet to the Planner.\n"
+            "  For UI work, the Execution Packet includes design instructions; the consumer's DESIGN.md defines that product's direction."
         )
         return 0
 

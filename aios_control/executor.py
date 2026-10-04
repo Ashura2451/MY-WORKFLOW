@@ -8,10 +8,11 @@ belongs in a dedicated adapter module, not in the control plane.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Protocol
 
-from .contracts import ResultContract, TaskContract
+from .capabilities import ExecutionPacket
+from .contracts import ResultContract
 
 
 @dataclass
@@ -19,12 +20,13 @@ class ExecutionHandle:
     task_id: str
     adapter_name: str
     state: str = "started"
+    acknowledged_capabilities: list[str] = field(default_factory=list)
 
 
 class ExecutorAdapter(Protocol):
     name: str
 
-    def start(self, task: TaskContract) -> ExecutionHandle: ...
+    def start(self, packet: ExecutionPacket) -> ExecutionHandle: ...
 
     def status(self, handle: ExecutionHandle) -> str: ...
 
@@ -51,10 +53,18 @@ class ReferenceExecutor:
     def queue(self, result: ResultContract) -> None:
         self._results.append(result)
 
-    def start(self, task: TaskContract) -> ExecutionHandle:
-        handle = ExecutionHandle(task_id=task.task_id, adapter_name=self.name)
-        self._handles[task.task_id] = handle
-        self.started_tasks.append(task.task_id)
+    def start(self, packet: ExecutionPacket) -> ExecutionHandle:
+        if not isinstance(packet, ExecutionPacket):
+            raise TypeError("executor adapters accept ExecutionPacket only")
+        task_id = packet.task_id or "execution-packet"
+        acknowledged_capabilities = list(packet.selected_capabilities)
+        handle = ExecutionHandle(
+            task_id=task_id,
+            adapter_name=self.name,
+            acknowledged_capabilities=acknowledged_capabilities,
+        )
+        self._handles[task_id] = handle
+        self.started_tasks.append(task_id)
         return handle
 
     def status(self, handle: ExecutionHandle) -> str:

@@ -9,17 +9,19 @@ This skill prepares the transition to the next stage without hiding uncertainty.
 
 It supports these provider-neutral transitions:
 
-- Planner to Executor: an **Execution Brief**, rendered from the Task Contract.
-- Executor to Planner: a **Result**, rendered from the Result Contract.
+- Planner to Executor: an **Execution Packet**, rendered from the internal Task
+  Contract and selected canonical capabilities.
+- Executor to Planner: a **Result Packet**, rendered from the internal Result
+  Contract and observed evidence.
 - Planner to Executor for missing repository facts: an **Evidence Request**.
-- Executor to Planner with inspected facts: an **Evidence Response**.
+- Executor to Planner with inspected facts: a bounded **Evidence Packet**.
 - Executor to the next executor or Business Owner: the relevant result, evidence,
   decisions required, and next step.
 
-An **ORCHESTRA Session** may package the relevant contract and evidence for
-transfer between actors. It is transport/context, not canonical truth or a
-second state system. The Business Owner may copy labeled Session blocks between
-actors; the underlying Task Contract and Result Contract remain authoritative.
+The packet is the sole human transfer boundary for ordinary work. It carries
+context but is not canonical truth or a separate state system. The typed Task
+Contract and Result Contract remain internal protocol objects used by the
+control plane and its audit logic.
 
 ## Contents
 

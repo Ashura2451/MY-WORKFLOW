@@ -15,10 +15,10 @@ Actual Executor
 Implemented by `aios_control.executor.ExecutorAdapter`:
 
 ```text
-start(task)
-status(task)
-result(task)
-cancel(task)
+start(execution_packet) -> ExecutionHandle
+status(handle) -> status
+result(handle) -> ResultContract
+cancel(handle)
 ```
 
 The control plane must not contain vendor branches such as `if copilot` or `if codex`. Provider-specific rendering belongs only in a dedicated adapter.
@@ -35,11 +35,12 @@ Compatible executors may include Codex, GitHub Copilot, Claude Code, Cursor, Gem
 
 ## Adapter Responsibilities
 
-- Render a Task Contract into executor-appropriate instructions.
+- Consume the Execution Packet and return an ExecutionHandle with explicit acknowledgements for each delivered capability.
 - Preserve authority boundaries.
 - Preserve scope and validation requirements.
-- Return a Result Contract.
+- Return an `ExecutionHandle` with explicit capability acknowledgements, then a Result Contract.
 - Report executor limitations honestly.
+- Do not claim capability delivery when no acknowledgement was returned.
 
 ## Adapter Non-Responsibilities
 
@@ -51,5 +52,6 @@ Compatible executors may include Codex, GitHub Copilot, Claude Code, Cursor, Gem
 
 ## Prompt Rendering Rule
 
-Natural-language prompts are views of the Task Contract. They are not the protocol itself.
-
+Natural-language instructions are rendered into the Execution Packet from
+canonical capability definitions. Provider-specific formatting may change in
+an adapter, but the packet and its delivery receipt remain provider-neutral.
