@@ -5,19 +5,19 @@
 ## Snapshot Metadata
 
 - Repository: ORCHESTRA
-- Current HEAD: `79a751f243b5036c6924becea509af0b94eb9929`
-- Observed HEAD: `79a751f243b5036c6924becea509af0b94eb9929`
-- Recorded baseline: `79a751f243b5036c6924becea509af0b94eb9929`
-- Commit: `79a751f243b5036c6924becea509af0b94eb9929`
-- Layout signature: `741739950944f5a7`
-- Inspection Date: 2026-09-03
+- Current HEAD: `4d01b0cfd24dacbdac77bd04bfb32963c313cfa9`
+- Observed HEAD: `4d01b0cfd24dacbdac77bd04bfb32963c313cfa9`
+- Recorded baseline: `4d01b0cfd24dacbdac77bd04bfb32963c313cfa9`
+- Commit: `4d01b0cfd24dacbdac77bd04bfb32963c313cfa9`
+- Layout signature: `fcb51a4d9d1aaf90`
+- Inspection Date: 2026-10-04
 - Inspector: Executor (repository inspector role)
 - Inspection Scope: top-level files, `.aios/`, `aios_control/`, `tests/`, `scripts/`, templates, git state/history, validation tooling.
-- Confidence Summary: High. This snapshot reflects the authoritative hardening commit and its synchronized publication.
+- Confidence Summary: High. The implementation checkpoint is committed and the observed layout signature matches. This truth-only synchronization will record that checkpoint as the baseline.
 
 ## Truth Freshness
 
-- Snapshot status: Fresh at the observed HEAD above for the authoritative hardening state.
+- Snapshot status: Fresh at the committed implementation checkpoint `4d01b0cfd24dacbdac77bd04bfb32963c313cfa9`, layout signature `fcb51a4d9d1aaf90`. The subsequent synchronization commit changes only `.aios/repo_truth.md`, an authorized truth artifact.
 - Live status: `python3 -m aios_control inspect-truth --live`.
 
 ## Repository Shape
@@ -29,7 +29,13 @@
 - Infrastructure: none found.
 - Build Systems: Python packaging through `pyproject.toml`, `setup.py`, and `MANIFEST.in`; wheels are built with standard PEP 517 tooling.
 - Package Managers: Python `pip`; no JavaScript package manifest or lockfile found.
-- Repository Layout: `.aios/` holds canonical truth, contracts, governance, state, evidence, decisions, executor adapter policy, and capability catalog. `aios_control/` executes the control loop. `tests/` holds the proof harness. Root planner prompts were removed after consolidation. `SYSTEM_CHANGELOG.md` is operational evidence.
+- Repository Layout: `.aios/` holds canonical truth, contracts, governance, state, evidence, decisions, executor adapter policy, and capability guidance. `aios_control/` owns the runtime registry and control loop. `tests/` holds unit, packet-boundary, and proof-harness coverage. Root planner prompts were removed after consolidation. `SYSTEM_CHANGELOG.md` is operational evidence.
+- Capability source: `aios_control/capabilities.py` owns `CANONICAL_CAPABILITIES`, actor projections, and packet types. Policy routing resolves selected names against this registry.
+- Packet boundary: the control loop passes an `ExecutionPacket`, populated with selected Executor projections, to the adapter. Per-capability status advances from AVAILABLE to DELIVERED to ACKNOWLEDGED only on adapter receipt; missing receipts cancel and escalate. The loop consumes a typed `ResultContract` for audit and exposes a `ResultPacket` as the human-facing return. `EvidencePacket` bounds facts and records inspected paths, commands, and unknowns.
+- Module ownership: capability and packet definitions live only in `aios_control/capabilities.py` and are exported from the package root. Redundant wrapper modules introduced during this reset were removed because no existing consumer API depended on them.
+- Migration decisions: TaskContract and ResultContract remain internal typed protocol objects; Execution Brief and ORCHESTRA Session are deleted; HANDOFF is consolidated around packets; Evidence Responses render as EvidencePacket; skills remain optional progressive-disclosure resources, not a routing registry; routing uses typed objective fields and canonical capability lookup.
+- Design delivery: material UI work explicitly selects the canonical `design` capability. Its actionable Executor instructions are inline in the ExecutionPacket, reference the consumer's `DESIGN.md` as product truth, and do not require provider-native skill discovery.
+- Capability delivery: Agent Skills package guidance for compatible clients; `.aios/capabilities/catalog.md` documents the boundary and does not define a second routing registry.
 
 ## Active Operator Entry Points
 
@@ -46,7 +52,7 @@
 
 - Canonical Runtime: not a product application runtime. Executable control plane: `aios_control.loop.run_control_loop`.
 - Runtime Entry: `python3 -m aios_control`.
-- Lifecycle: objective intake, truth establishment, classification, risk, autonomy, task contract, executor adapter, result contract, audit, remediation or escalation, synchronization.
+- Lifecycle: objective intake, truth establishment, classification, risk, autonomy, canonical capability selection, internal Task Contract, Execution Packet adapter input, Result Contract, Result Packet, audit, remediation or escalation, synchronization.
 - Major Boundaries: truth, work state, evidence, governance, contracts, capabilities, executor adapters, control plane.
 - Evidence: repository file inspection and proof-harness execution.
 - Confidence: High.
@@ -58,11 +64,12 @@
 | Business Vision          | Business Owner via `.aios/vision.md`                                       | Proven         | High       |
 | Architecture             | Architect + Auditor via `.aios/architecture.md` and decisions              | Proven         | High       |
 | Repository Reality       | Executor via `.aios/repo_truth.md` inspection updates                      | Proven         | High       |
-| Implementation           | Executor through Task Contract execution                                   | Proven         | High       |
+| Implementation           | Executor through the Execution Packet adapter boundary                     | Proven         | High       |
 | Audit                    | Architect + Auditor through Result Contract evidence                       | Proven         | High       |
 | Governance               | AIOS governance files under `.aios/governance/`                            | Proven         | High       |
 | Optional Project Context | `.aios/governance/project_context.md`; future `AGENTS.md` or context files | Proven         | High       |
 | Capability Packaging     | `.aios/capabilities/agent_skills_compatibility.md`                         | Proven         | High       |
+| Capability Definitions   | `aios_control.capabilities.CANONICAL_CAPABILITIES`                         | Proven         | High       |
 | Control Plane Execution  | `aios_control/` as operational mechanism                                   | Proven         | High       |
 
 ## Duplicate Surfaces
@@ -70,12 +77,15 @@
 - Obsolete root prompts were removed after their useful content was consolidated into the current guide and `.aios` contracts.
 - `.aios/contracts/result_contract.md` is the Result Contract authority.
 - Executable dataclasses in `aios_control/contracts.py` instantiate the Markdown contracts; they are not a competing protocol.
+- `aios_control/capabilities.py` is the sole owner of capability definitions and packet classes; no duplicate compatibility modules remain.
+- The Planner-to-Executor human boundary is `ExecutionPacket`; the Executor-to-Planner return boundary is `ResultPacket`. Session and Execution Brief are not current workflow artifacts.
+- The runtime capability registry is authoritative for routing. Skills package capability guidance, and `.aios/capabilities/catalog.md` is descriptive documentation rather than a second registry.
 - No vendor-specific core branches found.
 
 ## Validation Truth
 
 - Available Validation: `scripts/validate_aios_v2.sh`, `python3 scripts/validate_skill_references.py`, `python3 -m unittest discover -v`, wheel installation proof, and `git diff --check`.
-- Executed Validation: `.aios/evidence/control_loop_execution_proof.md`; `.aios/evidence/control_loop_execution_proof_cp2.md`.
+- Executed Validation: `python -m unittest discover -v` (83 tests); `bash scripts/validate_aios_v2.sh` (39 proof tests and skill-reference validation); Python compileall; `git diff --check`; wheel build SHA-256 `70ede1fbb9f67b13f3ea567a90ca8eeea51afabde062af1b8b273e227e448d3c`; `.aios/evidence/control_loop_execution_proof.md`; `.aios/evidence/control_loop_execution_proof_cp2.md`.
 - Missing Validation: no package-managed lint or typecheck suite exists.
 
 ## Architectural Risks
@@ -93,9 +103,8 @@
 ## Highest-Leverage Opportunities
 
 - Exercise the control plane on a real consuming-repository objective before adding skills or vendor adapters.
-- After this reconciliation commit is pushed to `aios/main`, the repository truth will be synchronized with the public remote.
+- Local branch `main` is expected to be two commits ahead of configured remote `aios/main`; no push was performed in this task.
 
 ## Unknowns
 
-- Whether future users want Agent Skills directories or the catalog plus control-plane routing as the primary capability representation.
-- Whether a consuming product repository will prefer inline Task Contract JSON or Markdown prompt rendering as the primary executor interface.
+- Which provider-specific adapter formats consuming repositories need; the canonical Execution Packet remains provider-neutral.
