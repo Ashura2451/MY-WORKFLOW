@@ -5,19 +5,19 @@
 ## Snapshot Metadata
 
 - Repository: ORCHESTRA
-- Current HEAD: `4d01b0cfd24dacbdac77bd04bfb32963c313cfa9`
-- Observed HEAD: `4d01b0cfd24dacbdac77bd04bfb32963c313cfa9`
-- Recorded baseline: `4d01b0cfd24dacbdac77bd04bfb32963c313cfa9`
-- Commit: `4d01b0cfd24dacbdac77bd04bfb32963c313cfa9`
-- Layout signature: `fcb51a4d9d1aaf90`
+- Current HEAD: `042c32f8c50ff8486def187913f1a71b17037505`
+- Observed HEAD: `042c32f8c50ff8486def187913f1a71b17037505`
+- Recorded baseline: `042c32f8c50ff8486def187913f1a71b17037505`
+- Commit: `042c32f8c50ff8486def187913f1a71b17037505`
+- Layout signature: `42ecfba3e103f3c5`
 - Inspection Date: 2026-10-04
 - Inspector: Executor (repository inspector role)
-- Inspection Scope: top-level files, `.aios/`, `aios_control/`, `tests/`, `scripts/`, templates, git state/history, validation tooling.
-- Confidence Summary: High. The implementation checkpoint is committed and the observed layout signature matches. This truth-only synchronization will record that checkpoint as the baseline.
+- Inspection Scope: top-level files, `.aios/`, `aios_control/`, `context/`, `skills/`, `tests/`, `scripts/`, templates, package resources, git state/history, and validation tooling.
+- Confidence Summary: High. The project-context reset is committed and the observed layout signature matches. This truth-only synchronization records that checkpoint as the baseline.
 
 ## Truth Freshness
 
-- Snapshot status: Fresh at the committed implementation checkpoint `4d01b0cfd24dacbdac77bd04bfb32963c313cfa9`, layout signature `fcb51a4d9d1aaf90`. The subsequent synchronization commit changes only `.aios/repo_truth.md`, an authorized truth artifact.
+- Snapshot status: Fresh at the committed implementation checkpoint `042c32f8c50ff8486def187913f1a71b17037505`, layout signature `42ecfba3e103f3c5`. The subsequent synchronization commit changes only `.aios/repo_truth.md`, an authorized truth artifact.
 - Live status: `python3 -m aios_control inspect-truth --live`.
 
 ## Repository Shape
@@ -29,12 +29,12 @@
 - Infrastructure: none found.
 - Build Systems: Python packaging through `pyproject.toml`, `setup.py`, and `MANIFEST.in`; wheels are built with standard PEP 517 tooling.
 - Package Managers: Python `pip`; no JavaScript package manifest or lockfile found.
-- Repository Layout: `.aios/` holds canonical truth, contracts, governance, state, evidence, decisions, executor adapter policy, and capability guidance. `aios_control/` owns the runtime registry and control loop. `tests/` holds unit, packet-boundary, and proof-harness coverage. Root planner prompts were removed after consolidation. `SYSTEM_CHANGELOG.md` is operational evidence.
-- Capability source: `aios_control/capabilities.py` owns `CANONICAL_CAPABILITIES`, actor projections, and packet types. Policy routing resolves selected names against this registry.
-- Packet boundary: the control loop passes an `ExecutionPacket`, populated with selected Executor projections, to the adapter. Per-capability status advances from AVAILABLE to DELIVERED to ACKNOWLEDGED only on adapter receipt; missing receipts cancel and escalate. The loop consumes a typed `ResultContract` for audit and exposes a `ResultPacket` as the human-facing return. `EvidencePacket` bounds facts and records inspected paths, commands, and unknowns.
+- Repository Layout: `.aios/` holds canonical truth, contracts, governance, state, evidence, decisions, executor adapter policy, and capability guidance. `aios_control/` owns the central runtime registry and control loop. `skills/` and `context/` are canonical reusable Executor sources. Consumer `orchestra init` materializes a versioned `.orchestra/` context and a thin root `AGENTS.md` pointer. `tests/` holds unit, packet-boundary, and proof-harness coverage. `SYSTEM_CHANGELOG.md` is operational evidence.
+- Capability source: `aios_control/capabilities.py` owns `CANONICAL_CAPABILITIES`, routing metadata, and packet types. Each capability names canonical project-local paths; full skills remain centrally sourced under `skills/` and are generated into `.orchestra/skills/`.
+- Packet boundary: the control loop passes an `ExecutionPacket` containing task-specific scope and selected capability names/paths to the adapter. Full skill contents are not repeated in the packet. Per-capability status advances from AVAILABLE to DELIVERED to ACKNOWLEDGED only on adapter receipt; missing receipts cancel and escalate. The loop consumes a typed `ResultContract` for audit and exposes a `ResultPacket` as the human-facing return. `EvidencePacket` bounds facts and records inspected paths, commands, and unknowns.
 - Module ownership: capability and packet definitions live only in `aios_control/capabilities.py` and are exported from the package root. Redundant wrapper modules introduced during this reset were removed because no existing consumer API depended on them.
-- Migration decisions: TaskContract and ResultContract remain internal typed protocol objects; Execution Brief and ORCHESTRA Session are deleted; HANDOFF is consolidated around packets; Evidence Responses render as EvidencePacket; skills remain optional progressive-disclosure resources, not a routing registry; routing uses typed objective fields and canonical capability lookup.
-- Design delivery: material UI work explicitly selects the canonical `design` capability. Its actionable Executor instructions are inline in the ExecutionPacket, reference the consumer's `DESIGN.md` as product truth, and do not require provider-native skill discovery.
+- Migration decisions: TaskContract and ResultContract remain internal typed protocol objects; Execution Brief and ORCHESTRA Session are deleted; HANDOFF is consolidated around packets; Evidence Responses render as EvidencePacket; full canonical skills are generated locally as reusable context; routing uses typed objective fields and canonical capability lookup.
+- Design delivery: material UI work explicitly selects the canonical `design` capability. The Execution Packet points to its full local skill and support files under `.orchestra/skills/design/`; project `DESIGN.md` remains product truth. No global or provider-native skill discovery is required.
 - Capability delivery: Agent Skills package guidance for compatible clients; `.aios/capabilities/catalog.md` documents the boundary and does not define a second routing registry.
 
 ## Active Operator Entry Points
@@ -44,6 +44,8 @@
 | `scripts/validate_aios_v2.sh`                            | Validate structure, three-truth invariant, adapter contract, and proof harness | Active          | Script inspection           |
 | `python3 -m unittest tests.test_proof_harness -v`        | Deterministic control-loop proof                                               | Active          | tests/test_proof_harness.py |
 | `python3 -m aios_control prove`                          | Same proof harness via CLI                                                     | Active          | aios_control/**main**.py    |
+| `python3 -m aios_control init`                           | Create `.aios/` and generated `.orchestra/` project context                     | Active          | aios_control/init.py        |
+| `python3 -m aios_control sync`                           | Safely refresh generated context and the marked root entrypoint                  | Active          | aios_control/context.py     |
 | `python3 -m aios_control inspect-truth --live`           | Classify repository truth freshness (outputs `Fresh`/`Stale`/etc.)             | Active          | aios_control/repo.py        |
 | `python3 -m aios_control inspect-truth --live --verbose` | Full JSON truth diagnostic snapshot                                            | Active          | aios_control/**main**.py    |
 | `python3 -m aios_control demo`                           | Local low-risk reference loop                                                  | Active          | aios_control/**main**.py    |
