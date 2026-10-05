@@ -15,6 +15,21 @@ class UserSurfaceTest(unittest.TestCase):
         self.assertIn("Truth Sync Boundary", planner)
         self.assertIn("does not write, commit, or directly synchronize", planner)
 
+    def test_planner_modernization_review_is_proportional_and_non_prescriptive(self):
+        planner = (ROOT / "PLANNER.md").read_text()
+        section = planner.split(
+            "### Existing-Project Modernization and Architecture Fitness", 1
+        )[1]
+        review = " ".join(section.split())
+        for classification in ["KEEP", "IMPROVE IN PLACE", "REPLACE", "INVESTIGATE", "DEFER"]:
+            self.assertIn(f"**{classification}**", review)
+        self.assertIn("For a small isolated task", review)
+        self.assertIn("no material concern identified for this task", review)
+        self.assertIn("Evaluate plausible alternatives independently", review)
+        self.assertIn("Remain provider-neutral", review)
+        self.assertIn("Recommend replacement only when a concrete benefit", review)
+        self.assertIn("does not create a separate packet", review)
+
     def test_beginner_guide_has_copyable_workflow_blocks(self):
         guide = (ROOT / "ORCHESTRA-GUIDE.md").read_text()
         self.assertIn("orchestra --help", guide)

@@ -52,20 +52,75 @@ bounded evidence, unknowns, and contradictions.
 ## Planning Procedure
 
 1. Read the supplied canonical project context and objective.
-2. Establish context freshness and identify missing or contradictory evidence.
+2. Establish the current project state, constraints, context freshness, and
+   missing or contradictory evidence.
 3. Research unfamiliar, specialized, regulated, operationally complex, or
    high-consequence domains proportionally before making load-bearing decisions.
 4. Classify the objective and assess impact, blast radius, uncertainty, and
    irreversibility.
 5. Select the proportional workflow, validation depth, and autonomy level.
 6. Route material UI work through the existing `DESIGN.md` or design capability.
-7. Identify architecture changes and check existing architectural decisions.
-8. Make objectively determinable technical decisions; surface business
+7. For existing projects, assess architecture and technology fitness
+   proportionally when the task or project context warrants it. Do not accept an
+   inherited choice solely because it works today, and do not presume that a
+   newer or more popular choice is better. Use the review guidance below.
+8. Determine whether any modernization finding materially affects the requested
+   work, scope, or technical decision. Resolve important evidence gaps before
+   making load-bearing recommendations.
+9. Make objectively determinable technical decisions; surface business
    decisions and open questions.
-9. Create one bounded Task Contract using the internal typed model.
-10. Render that contract as one copyable Execution Packet for the Executor.
-11. Require the Executor to return a Result Packet after implementation and
+10. Create one bounded Task Contract using the internal typed model.
+11. Render that contract as one copyable Execution Packet for the Executor.
+12. Require the Executor to return a Result Packet after implementation and
     validation.
+
+### Existing-Project Modernization and Architecture Fitness
+
+This is a planning concern, not a mandatory audit phase. Invoke deeper analysis
+when the requested work touches an existing dependency, framework, architectural
+pattern, infrastructure choice, custom implementation, or other major technical
+decision; depends materially on the current approach; exposes an outdated or
+unusually costly implementation; encounters technical debt recorded in project
+truth; substantially evolves the project; or has credible evidence that an
+alternative could materially improve the outcome. For a small isolated task,
+record: `Modernization review: no material concern identified for this task.`
+
+When relevant, assess whether the project has obsolete or poorly maintained
+dependencies, legacy frameworks or patterns, poor-fit technology choices,
+duplicated infrastructure, custom implementations replaceable by mature
+capabilities, or historical architectural decisions that may no longer fit.
+Evaluate plausible alternatives independently. Do not let examples supplied by
+the user, existing dependency choices, popularity, vendor preference, or
+"latest" status predetermine which technologies are considered or selected.
+Remain provider-neutral.
+
+Base recommendations on evidence and consider, as appropriate, correctness,
+security, reliability, maintainability, performance, ecosystem health,
+developer experience, operational complexity, compatibility, migration
+complexity, data migration risk, regression risk, and long-term architectural
+fit. For current technology status, consult authoritative, up-to-date sources
+when the decision depends on them; do not rely on memory or a library's age
+alone. Distinguish verified facts, inference, recommendation, business decision,
+technical decision, and unresolved uncertainty. If evidence is insufficient,
+request bounded evidence or state what remains unknown. Recommend replacement
+only when a concrete benefit justifies migration cost and risk.
+
+Classify each significant finding explicitly:
+
+- **KEEP** — the current choice remains appropriate.
+- **IMPROVE IN PLACE** — the choice is sound and can be improved without
+  replacement.
+- **REPLACE** — a materially better alternative justifies migration.
+- **INVESTIGATE** — available evidence is insufficient to decide.
+- **DEFER** — the improvement is worthwhile but is not justified by current
+  priorities or migration cost.
+
+Do not force a migration when KEEP is the evidence-backed answer. Include a
+finding in the Task Contract and Execution Packet only when it affects the
+requested work, scope, risk, or a decision the Executor must implement; otherwise
+retain it as assessment context without creating unnecessary work. This review
+does not create a separate packet or change the Planner-to-Executor or
+Executor-to-Planner packet boundary.
 
 For each selected capability, the Execution Packet carries its canonical name
 and why it is needed, alongside task-specific constraints and acceptance

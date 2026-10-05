@@ -4,6 +4,17 @@
 
 Canonical truth remains `.aios/vision.md`, `.aios/architecture.md`, and `.aios/repo_truth.md`.
 
+## 2026-10-05 — Existing-project modernization review
+
+- Added proportional Planner guidance to assess architecture and technology
+  fitness on existing projects without making modernization mandatory for every
+  task or presuming newer or more popular choices are better.
+- Added evidence-based KEEP, IMPROVE IN PLACE, REPLACE, INVESTIGATE, and DEFER
+  classifications, current-source research expectations, and migration-risk
+  criteria while preserving the existing TaskContract and ExecutionPacket flow.
+- Added focused Planner-surface coverage for proportionality, unbiased
+  evaluation, explicit classifications, and the unchanged packet boundary.
+
 ## 2026-10-05 — Project context truth-template cleanup
 
 - Removed central bootstrap truth templates from generated `.orchestra`
