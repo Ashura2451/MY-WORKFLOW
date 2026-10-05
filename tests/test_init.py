@@ -22,6 +22,11 @@ ROOT_END = b"<!-- ORCHESTRA:END -->"
 
 
 class TestInit(unittest.TestCase):
+    def assert_uninitialized_truth_template(self, path):
+        text = path.read_text(encoding="utf-8")
+        self.assertIn("Initialization status: UNINITIALIZED TEMPLATE", text)
+        self.assertIn("not authoritative project truth", text)
+
     def test_init_creates_structure(self):
         with tempfile.TemporaryDirectory() as td:
             repo = Path(td) / "repo"
@@ -53,6 +58,8 @@ class TestInit(unittest.TestCase):
             self.assertEqual(manifest["context_schema_version"], 1)
             self.assertTrue(manifest["source_revision"])
             self.assertTrue(manifest["capability_registry_sha256"])
+            self.assert_uninitialized_truth_template(repo / ".aios" / "vision.md")
+            self.assert_uninitialized_truth_template(repo / ".aios" / "architecture.md")
 
     def test_existing_files_preserved(self):
         with tempfile.TemporaryDirectory() as td:
@@ -63,6 +70,58 @@ class TestInit(unittest.TestCase):
             (aios / "vision.md").write_text("existing")
             created, skipped = init_aios(root=repo)
             self.assertEqual((aios / "vision.md").read_text(), "existing")
+
+    def test_existing_repo_truth_preserved_and_missing_truth_is_marked_uninitialized(self):
+        with tempfile.TemporaryDirectory() as td:
+            repo = Path(td) / "consumer-existing-truth"
+            repo.mkdir()
+            aios = repo / ".aios"
+            aios.mkdir()
+            repo_truth = b"# Repository Truth\n\nProject-specific tracked truth.\n"
+            (aios / "repo_truth.md").write_bytes(repo_truth)
+
+            created, skipped = init_aios(root=repo)
+            sync_result = sync_orchestra_context(repo)
+
+            self.assertEqual((aios / "repo_truth.md").read_bytes(), repo_truth)
+            self.assert_uninitialized_truth_template(aios / "vision.md")
+            self.assert_uninitialized_truth_template(aios / "architecture.md")
+            self.assertEqual(sync_result.status, "current")
+
+    def test_existing_user_authored_vision_and_architecture_are_preserved_byte_for_byte(self):
+        with tempfile.TemporaryDirectory() as td:
+            repo = Path(td) / "consumer-authored-truth"
+            repo.mkdir()
+            aios = repo / ".aios"
+            aios.mkdir()
+            vision = b"# Vision\n\nUser-owned business truth.\n"
+            architecture = b"# Architecture\n\nUser-owned architecture truth.\n"
+            (aios / "vision.md").write_bytes(vision)
+            (aios / "architecture.md").write_bytes(architecture)
+
+            init_aios(root=repo)
+            init_aios(root=repo)
+            sync_orchestra_context(repo)
+
+            self.assertEqual((aios / "vision.md").read_bytes(), vision)
+            self.assertEqual((aios / "architecture.md").read_bytes(), architecture)
+            self.assertTrue((aios / "repo_truth.md").is_file())
+
+    def test_partial_aios_state_is_completed_without_overwriting_user_truth(self):
+        with tempfile.TemporaryDirectory() as td:
+            repo = Path(td) / "consumer-partial-truth"
+            repo.mkdir()
+            aios = repo / ".aios"
+            aios.mkdir()
+            vision = b"# Vision\n\nSpecific user-authored vision.\n"
+            (aios / "vision.md").write_bytes(vision)
+
+            init_aios(root=repo)
+            init_aios(root=repo)
+
+            self.assertEqual((aios / "vision.md").read_bytes(), vision)
+            self.assert_uninitialized_truth_template(aios / "architecture.md")
+            self.assertTrue((aios / "repo_truth.md").is_file())
 
     def test_partial_structure_completed(self):
         with tempfile.TemporaryDirectory() as td:

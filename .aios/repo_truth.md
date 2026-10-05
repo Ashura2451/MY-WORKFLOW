@@ -10,7 +10,7 @@
 - Recorded baseline: `407251d5e26f8443fa2bace7cef74cd7ba23d940`
 - Commit: `407251d`
 - Layout signature: `356e0ef6a26907b2`
-- Generated context revision: `bd734ee2cdcfc54ff4614b594a9bbe598c96bc147b00536055937d0eef7ce07d`
+- Generated context revision: `e2addf15a2fa20868442eefb54cc9d92b0efe3f3a0be1ed9409579f1e24c36f8`
 - Inspection Date: 2026-10-05
 - Inspector: Executor (repository inspector role)
 - Inspection Scope: top-level files, `.aios/`, `aios_control/`, `context/`, `skills/`, `tests/`, `scripts/`, templates, package resources, git state/history, and validation tooling.
@@ -31,13 +31,14 @@
 - Build Systems: Python packaging through `pyproject.toml`, `setup.py`, and `MANIFEST.in`; wheels are built with standard PEP 517 tooling. Setuptools build output is directed to `.setuptools-build/` so generated `build/` content cannot shadow the Python build frontend.
 - Package Managers: Python `pip`; no JavaScript package manifest or lockfile found.
 - Repository Layout: `.aios/` holds canonical truth, contracts, governance, state, evidence, decisions, executor adapter policy, and capability guidance. `aios_control/` owns the central runtime registry and control loop. `skills/` and `context/` are canonical reusable Executor sources. Consumer `orchestra init` materializes a versioned `.orchestra/` context and a thin root `AGENTS.md` pointer. `tests/` holds unit, packet-boundary, and proof-harness coverage. `SYSTEM_CHANGELOG.md` is operational evidence.
+- Existing-project initialization: `orchestra init` preserves existing `.aios` truth files byte-for-byte. Missing `vision.md` and `architecture.md` are created as explicitly uninitialized templates so their existence is not mistaken for authored project truth. Missing `repo_truth.md` is seeded from repository observation.
 - Capability source: `aios_control/capabilities.py` owns `CANONICAL_CAPABILITIES`, routing metadata, and packet types. Each capability names canonical project-local paths; full skills remain centrally sourced under `skills/` and are generated into `.orchestra/skills/`.
 - Provider neutrality: generic skill instructions under `skills/` are expected to execute from project-local `.orchestra` context without hidden provider, IDE, model-family, or agent-mode defaults. Provider-specific metadata remains isolated under explicit adapter/projection files such as `skills/*/agents/openai.yaml`.
 - Packet boundary: the control loop passes an `ExecutionPacket` containing task-specific scope and selected capability names/paths to the adapter. Full skill contents are not repeated in the packet. Per-capability status advances from AVAILABLE to DELIVERED to ACKNOWLEDGED only on adapter receipt; missing receipts cancel and escalate. The loop consumes a typed `ResultContract` for audit and exposes a `ResultPacket` as the human-facing transport projection, preserving audit-critical fields for Planner review. Completed results require substantive actual scope, validation evidence, handoff, risks, unknowns, debt, drift, and recommendation fields; implementation and documentation work also requires changed files unless task semantics explicitly allow no repository changes. `EvidencePacket` bounds facts and records inspected paths, commands, and unknowns.
 - Module ownership: capability and packet definitions live only in `aios_control/capabilities.py` and are exported from the package root. Redundant wrapper modules introduced during this reset were removed because no existing consumer API depended on them.
 - Migration decisions: TaskContract and ResultContract remain internal typed protocol objects; Execution Brief and ORCHESTRA Session are deleted; HANDOFF is consolidated around packets; Evidence Responses render as EvidencePacket; full canonical skills are generated locally as reusable context; routing uses typed objective fields and canonical capability lookup.
 - Design delivery: typed `Objective.material_ui` work explicitly selects the canonical `design` capability without keyword matching. The Execution Packet points to its full local skill and support files under `.orchestra/skills/design/`; project `DESIGN.md` remains product truth. No global or provider-native skill discovery is required.
-- Runtime freshness: `orchestra context-revision` reports the installed generated-context revision. The installed runtime and canonical source both report `bd734ee2cdcfc54ff4614b594a9bbe598c96bc147b00536055937d0eef7ce07d`.
+- Runtime freshness: `orchestra context-revision` reports the installed generated-context revision. The installed runtime and canonical source both report `e2addf15a2fa20868442eefb54cc9d92b0efe3f3a0be1ed9409579f1e24c36f8`.
 - Capability delivery: Agent Skills package guidance for compatible clients; `.aios/capabilities/catalog.md` documents the boundary and does not define a second routing registry.
 
 ## Active Operator Entry Points
@@ -91,7 +92,7 @@
 ## Validation Truth
 
 - Available Validation: `scripts/validate_aios_v2.sh`, `python3 scripts/validate_skill_references.py`, `python3 -m unittest discover -v`, wheel installation proof, and `git diff --check`.
-- Executed Validation: `python3 -m unittest discover -v` (111 tests); `bash scripts/validate_aios_v2.sh` (43 proof tests and skill-reference validation); `git diff --check`; wheel build and dedicated-runtime reinstall; installed `orchestra context-revision`; Vet consumer `orchestra sync` propagation and idempotence; disposable fresh-consumer `orchestra init`.
+- Executed Validation: `python3 -m unittest discover -v` (114 tests); `bash scripts/validate_aios_v2.sh` (43 proof tests and skill-reference validation); `git diff --check`; wheel build and dedicated-runtime reinstall; installed `orchestra context-revision`; Vet consumer `orchestra sync` propagation and idempotence; disposable fresh-consumer `orchestra init`; focused partial-`.aios` initialization coverage.
 - Missing Validation: no package-managed lint or typecheck suite exists.
 
 ## Architectural Risks

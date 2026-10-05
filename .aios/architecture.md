@@ -76,6 +76,10 @@ Other files may hold state, governance, contracts, evidence, prompts, decisions,
 - **Project truth:** `.aios/` contains exactly `.aios/vision.md`,
   `.aios/architecture.md`, `.aios/repo_truth.md`, `.aios/decisions/`, and
   `.aios/evidence/`. No `.orchestra/` artifact can override this authority.
+  During initialization, missing vision and architecture files are materialized
+  as explicitly uninitialized templates; they are placeholders, not established
+  project truth, until their prompts are replaced with approved project-specific
+  content. Existing truth files are preserved byte-for-byte.
 
 The generated `.orchestra/manifest.json` records package version, context schema
 version, deterministic source-content revision, capability-registry digest,

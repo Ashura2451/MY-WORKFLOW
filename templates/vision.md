@@ -1,6 +1,9 @@
 # Project Vision
 
 > Canonical truth artifact: business intent.
+> Initialization status: UNINITIALIZED TEMPLATE.
+> This file is not authoritative project truth until the placeholders below are
+> replaced with project-specific Business Owner approved content.
 
 This document defines why the project exists, what success means, what must not be compromised, and which business principles guide architectural and implementation decisions.
 

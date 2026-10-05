@@ -8,6 +8,7 @@ Canonical truth remains `.aios/vision.md`, `.aios/architecture.md`, and `.aios/r
 
 - Accepted the packet/capability architecture baseline after dedicated-runtime reinstall, Vet consumer propagation, idempotent sync, fresh-consumer initialization, and provider-neutral generated-context verification.
 - Recorded the installed generated-context revision as observable through `orchestra context-revision` and synchronized repository truth to the final architecture baseline checkpoint.
+- Clarified existing-project initialization so generated `vision.md` and `architecture.md` placeholders are marked uninitialized until replaced with project-specific truth.
 
 ## 2026-10-04 — Provider-neutral skill hardening
 

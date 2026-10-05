@@ -40,6 +40,10 @@ This creates:
 
 - `.aios/`: project truth, containing exactly `vision.md`, `architecture.md`,
   `repo_truth.md`, `decisions/`, and `evidence/`.
+  Missing `vision.md` and `architecture.md` are created as clearly marked
+  uninitialized templates; they become authoritative only after their
+  placeholders are replaced with project-specific approved truth. Existing
+  truth files are preserved.
 - `.orchestra/`: a versioned generated snapshot of the full reusable Executor
   context, including skills and their support files, role guidance, protocols,
   contracts, and templates.

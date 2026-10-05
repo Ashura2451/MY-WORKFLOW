@@ -1,6 +1,9 @@
 # Architecture
 
 > Canonical truth artifact: intended architecture.
+> Initialization status: UNINITIALIZED TEMPLATE.
+> This file is not authoritative project truth until the placeholders below are
+> replaced with project-specific Architect / Auditor approved content.
 
 This document defines how the system is intended to work. It is technology-aware but implementation-independent.
 
