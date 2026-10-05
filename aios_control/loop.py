@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from dataclasses import asdict
+
 from .audit import apply_sync, audit_result, should_synchronize
 from .capabilities import (
     ExecutionPacket,
@@ -9,7 +11,14 @@ from .capabilities import (
     build_execution_packet,
     build_result_packet,
 )
-from .contracts import LoopOutcome, Objective, StageRecord, TaskContract, TruthSnapshot
+from .contracts import (
+    HumanApproval,
+    LoopOutcome,
+    Objective,
+    StageRecord,
+    TaskContract,
+    TruthSnapshot,
+)
 from .executor import ExecutorAdapter
 from .policy import (
     assess_risk,
@@ -37,6 +46,8 @@ def _execution_packet(
         task_id=task.task_id,
         objective=task.objective,
         approved_scope=task.included_scope,
+        approved_paths=task.included_paths,
+        excluded_paths=task.excluded_paths,
         selected_capabilities=capabilities,
         capability_deliveries=build_capability_deliveries(
             capabilities,
@@ -50,6 +61,11 @@ def _execution_packet(
         escalation_rules=task.escalation_conditions,
         implementation_constraints=task.constraints,
         security_sensitive=task.security_sensitive,
+        approval_evidence=(
+            asdict(task.human_approval)
+            if isinstance(task.human_approval, HumanApproval)
+            else None
+        ),
     )
 
 
@@ -95,6 +111,8 @@ def run_control_loop(
         )
         stages.append(StageRecord("Task Contract", "formed", task.task_id))
         stages.append(StageRecord("Execution Packet", "rendered", execution_packet.render_human().splitlines()[0]))
+        if task.human_approval is not None:
+            stages.append(_human_approval_stage(task.human_approval))
         stages.append(StageRecord("Executor Boundary", "not-crossed", f"{gate_id}: {message}"))
         return LoopOutcome(
             status="BLOCKED",
@@ -118,6 +136,8 @@ def run_control_loop(
     )
     stages.append(StageRecord("Task Contract", "formed", task.task_id))
     stages.append(StageRecord("Execution Packet", "rendered", execution_packet.render_human().splitlines()[0]))
+    if task.human_approval is not None:
+        stages.append(_human_approval_stage(task.human_approval))
     stages.append(StageRecord("Executor Boundary", "adapter", getattr(executor, "name", "adapter")))
 
     last_result = None
@@ -396,6 +416,9 @@ def _failed_executor_result(task, exc: Exception):
         },
         validation_passed=False,
         truth_synchronized=False,
+        scope_assessment="unassessed",
+        scope_assessment_source="unsupported",
+        scope_assessment_evidence=[],
     )
 
 
@@ -405,4 +428,18 @@ def fresh_truth(commit: str = "abc123", layout: str = "layout-v1") -> TruthSnaps
         layout_signature=layout,
         recorded_commit=commit,
         recorded_layout_signature=layout,
+    )
+
+
+def _human_approval_stage(approval: object) -> StageRecord:
+    if not isinstance(approval, HumanApproval):
+        return StageRecord(
+            "Human Approval",
+            "malformed",
+            "Approval evidence is not a valid HumanApproval record.",
+        )
+    return StageRecord(
+        "Human Approval",
+        approval.decision,
+        f"approved by {approval.approved_by}: {approval.rationale}",
     )

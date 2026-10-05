@@ -26,6 +26,7 @@ machine-facing contract is the authority for executor results.
 - Decisions Required
 - Recommendation
 - AIOS Handoff
+- Scope Assessment, source, and supporting evidence when scope is semantic
 
 ## Status Values
 
@@ -45,7 +46,17 @@ machine-facing contract is the authority for executor results.
 - Risks and Unknowns must either list real issues or explicitly state none
   identified; empty lists are not enough for completed work.
 - Validation evidence must list only commands actually executed.
-- Each validation record must include `observed: true` and an `observed_by` provenance value from `reference-simulation`, `control-plane`, or `executor`; an executor assertion without provenance does not count as observed evidence.
+- Each validation record must identify the executed command, a positive result
+  (or successful exit code), `observed: true`, and an `observed_by` or
+  `evidence_origin` source. String values such as `"false"` do not count as
+  observed. Recognized sources are classified separately as executor-reported,
+  control-plane-observed, independently re-run, independent-review, or
+  reference simulation; a provenance label describes a claim and does not
+  authenticate it.
+- Audit checks Result Contract task identity against the Task Contract ID.
+- Explicit included and excluded paths are evaluated against declared changed
+  paths. Semantic scope needs an assessment, supporting evidence, and a
+  recognized source; missing or unsupported evidence cannot pass.
 - Failed or skipped validation must be explicit.
 - Unknowns are acceptable; hidden assumptions are not.
 - Technical debt must be classified as None, Intentional, Transitional, Accidental, or Unknown.

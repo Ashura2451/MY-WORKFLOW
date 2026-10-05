@@ -4,6 +4,19 @@
 
 Canonical truth remains `.aios/vision.md`, `.aios/architecture.md`, and `.aios/repo_truth.md`.
 
+## 2026-10-05 — Governance-boundary hardening
+
+- Preserved every field in the human-facing packet renderings and added explicit
+  changed-path, semantic-scope, task-identity, and evidence-provenance checks
+  to the audit boundary.
+- Added task-bound critical approval evidence to the existing Execution Packet
+  flow; approval does not introduce a new packet or authenticate identity.
+- Required explicit positive validation outcomes and strict boolean observation
+  records so missing results or string `"false"` cannot satisfy validation.
+- Documented instruction precedence and the limits of provenance claims; removed
+  the unused real executor that performed hard-coded edits, `shell=True`
+  commands, and automatic `git add -A`/commit operations.
+
 ## 2026-10-05 — Existing-project modernization review
 
 - Added proportional Planner guidance to assess architecture and technology

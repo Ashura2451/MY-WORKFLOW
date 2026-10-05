@@ -52,6 +52,10 @@ governance record. `ResultContract` is the typed result consumed by audit;
 audit-critical fields needed when the Planner lacks repository access.
 `EvidencePacket` carries bounded facts, paths, commands, and unknowns. The
 normal human bridge is one Execution Packet and one Result Packet.
+The Execution Packet also carries explicit included/excluded paths and, when
+applicable, task-bound approval evidence. The Result Packet preserves task
+identity, scope assessment evidence, and validation provenance for audit.
+Provenance is classified evidence, not cryptographic authentication.
 
 ## Canonical Truth Model
 
@@ -211,10 +215,13 @@ Collects validation results, implementation reports, drift findings, and review 
 4. Assess risk.
 5. Determine autonomy.
 6. Select required capabilities.
-7. Create the internal Task Contract and render the Execution Packet.
+7. Assess architecture and technology fitness when relevant to the task or
+   project evidence; do not presume replacement, then create the internal Task
+   Contract and render the Execution Packet.
 8. Send the Execution Packet to the executor adapter.
 9. Collect the Result Contract and render the Result Packet.
-10. Audit.
+10. Audit task identity, scope evidence, validation evidence, architecture,
+    acceptance, and truth accuracy.
 11. Complete, remediate, replan, block, or escalate.
 12. Synchronize truth.
 13. Select next objective.

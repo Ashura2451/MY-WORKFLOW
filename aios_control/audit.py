@@ -2,29 +2,32 @@
 
 from __future__ import annotations
 
+from pathlib import PurePosixPath
+
 from .contracts import AuditFinding, ResultContract, TaskContract
 from .policy import validation_for_risk
 
 
 def audit_result(task: TaskContract, result: ResultContract) -> AuditFinding:
     reasons: list[str] = []
+    task_identity_matches = result.task_id == task.task_id
+    if not task_identity_matches:
+        reasons.append(
+            f"result task ID `{result.task_id}` does not match task ID `{task.task_id}`"
+        )
     missing = result.missing_fields(require_files_changed=_requires_changed_files(task, result))
     if missing:
         reasons.append(f"incomplete Result Contract: {', '.join(missing)}")
 
-    scope_respected = _scope_respected(task, result)
+    scope_respected, scope_evidence_status = _scope_assessment(task, result)
     if not scope_respected:
-        reasons.append("actual scope exceeded Task Contract")
+        reasons.append("scope is outside the approved paths or lacks sufficient assessment evidence")
 
     required = set(task.validation_requirements)
-    performed = {
-        item.get("command", "")
-        for item in result.validation_evidence
-        if isinstance(item, dict)
-    }
     # Commands may be capability names or script paths; require each
     # validation capability to appear in evidence either as itself or mapped.
     validation_performed = _validation_performed(required, result)
+    validation_evidence_status = _validation_evidence_status(required, result)
     if not validation_performed:
         reasons.append("required validation not performed")
 
@@ -45,7 +48,9 @@ def audit_result(task: TaskContract, result: ResultContract) -> AuditFinding:
     objective_satisfied = (
         result.status in {"Completed", "Completed with Follow-up Required"}
         and validation_ok
+        and validation_performed
         and not drift
+        and task_identity_matches
         and scope_respected
         and not missing
     )
@@ -71,7 +76,9 @@ def audit_result(task: TaskContract, result: ResultContract) -> AuditFinding:
     acceptance = objective_satisfied and scope_respected and architecture_respected
     security = any("security" in failure.lower() for failure in result.failures)
 
-    if drift and result.architecture_changed:
+    if not task_identity_matches:
+        outcome = "REMEDIATE"
+    elif drift and result.architecture_changed:
         outcome = "ESCALATE"
         reasons.append("material architectural drift requires architect")
     elif not architecture_respected or not ownership_preserved:
@@ -104,6 +111,9 @@ def audit_result(task: TaskContract, result: ResultContract) -> AuditFinding:
         safe_continuation=safe,
         outcome=outcome,
         reasons=reasons,
+        task_identity_matches=task_identity_matches,
+        scope_evidence_status=scope_evidence_status,
+        validation_evidence_status=validation_evidence_status,
     )
 
 
@@ -114,20 +124,78 @@ def _architecture_change_authorized(task: TaskContract) -> bool:
     )
 
 
-def _scope_respected(task: TaskContract, result: ResultContract) -> bool:
-    allowed = set(task.included_scope)
-    if not allowed:
-        return True
-    changed = set(result.files_changed)
-    # If included_scope lists objectives rather than files, allow file changes
-    # unless they collide with explicit exclusions.
-    file_like = {item for item in allowed if "/" in item or item.endswith(".md")}
-    if file_like and not changed.issubset(file_like):
-        extra = changed - file_like
-        if extra:
-            return False
-    excluded = set(task.excluded_scope)
-    return changed.isdisjoint(excluded)
+def _scope_assessment(task: TaskContract, result: ResultContract) -> tuple[bool, str]:
+    changed_paths = [_safe_relative_path(item) for item in result.files_changed]
+    if any(path is None for path in changed_paths):
+        return False, "unsupported"
+
+    allowed_paths = [_safe_relative_path(item) for item in task.included_paths]
+    excluded_paths = [_safe_relative_path(item) for item in task.excluded_paths]
+    if any(path is None for path in (*allowed_paths, *excluded_paths)):
+        return False, "unsupported"
+
+    changed = [path for path in changed_paths if path is not None]
+    allowed = [path for path in allowed_paths if path is not None]
+    excluded = [path for path in excluded_paths if path is not None]
+
+    if allowed and any(not _under_any_path(path, allowed) for path in changed):
+        return False, "path-check-failed"
+    if any(_under_any_path(path, excluded) for path in changed):
+        return False, "path-check-failed"
+
+    if task.semantic_scope:
+        source = _scope_evidence_source(result.scope_assessment_source)
+        evidence_present = any(
+            isinstance(item, str) and item.strip()
+            for item in result.scope_assessment_evidence
+        )
+        if result.scope_assessment != "within-scope" or not evidence_present:
+            return False, "unverified"
+        if source == "unsupported":
+            return False, "unsupported"
+        return True, source
+    return True, "path-checked"
+
+
+def _safe_relative_path(value: str) -> str | None:
+    if not isinstance(value, str) or not value or "\\" in value:
+        return None
+    path = PurePosixPath(value)
+    if (
+        path == PurePosixPath(".")
+        or path.is_absolute()
+        or any(part in {"", ".", ".."} for part in path.parts)
+    ):
+        return None
+    return path.as_posix()
+
+
+def _under_any_path(path: str, roots: list[str]) -> bool:
+    return any(path == root or path.startswith(root.rstrip("/") + "/") for root in roots)
+
+
+def _scope_evidence_source(source: str) -> str:
+    return {
+        "executor-reported": "executor-reported",
+        "executor": "executor-reported",
+        "control-plane-observed": "control-plane-observed",
+        "independently-re-run": "independently-re-run",
+        "independent-review": "independent-review",
+        "reference-simulation": "simulated",
+    }.get(str(source).lower(), "unsupported")
+
+
+def _validation_source(item: dict[str, object]) -> str:
+    raw = str(item.get("evidence_origin") or item.get("observed_by") or "").lower()
+    return {
+        "executor": "executor-reported",
+        "executor-reported": "executor-reported",
+        "control-plane": "control-plane-observed",
+        "control-plane-observed": "control-plane-observed",
+        "independently-re-run": "independently-re-run",
+        "independent-review": "independent-review",
+        "reference-simulation": "simulated",
+    }.get(raw, "unsupported")
 
 
 def _requires_changed_files(task: TaskContract, result: ResultContract) -> bool:
@@ -145,26 +213,26 @@ def _requires_changed_files(task: TaskContract, result: ResultContract) -> bool:
 def _validation_passed_records(item: dict[str, object]) -> bool:
     if not isinstance(item, dict):
         return False
-    # Provenance check: evidence must indicate where it came from
-    observed_by = str(item.get("observed_by", "")).lower()
-    if not observed_by:
-        # Missing provenance: reject self-attested evidence
+    if _validation_source(item) == "unsupported":
         return False
-    # Only accept evidence from known sources
-    trusted_sources = {"reference-simulation", "control-plane", "executor"}
-    if observed_by not in trusted_sources:
-        return False
-    # Observation flag must be set AND provenance must be established
-    observed = bool(item.get("observed"))
+    observed = item.get("observed") is True
     if not observed:
         return False
     status = str(item.get("status", "")).lower()
-    if status in {"failed", "fail", "error", "errored"}:
-        return False
     result_value = str(item.get("result", "")).lower()
-    if result_value in {"failed", "fail", "error", "errored"}:
+    exit_code = item.get("exit_code")
+    if (
+        status in {"failed", "fail", "error", "errored"}
+        or result_value in {"failed", "fail", "error", "errored"}
+        or (isinstance(exit_code, int) and not isinstance(exit_code, bool) and exit_code != 0)
+    ):
         return False
-    return True
+    successful_states = {"pass", "passed", "success", "successful", "ok", "completed"}
+    return (
+        status in successful_states
+        or result_value in successful_states
+        or (isinstance(exit_code, int) and not isinstance(exit_code, bool) and exit_code == 0)
+    )
 
 
 def _validation_performed(required: set[str], result: ResultContract) -> bool:
@@ -173,7 +241,7 @@ def _validation_performed(required: set[str], result: ResultContract) -> bool:
         "test": ("test", "unittest", "pytest", "cargo test", "go test"),
         "verify": ("verify", "runtime", "browser", "smoke"),
         "review": ("review", "audit"),
-        "independent-review": ("independent-review", "review"),
+        "independent-review": ("independent-review", "independent review"),
     }
     evidence = result.validation_evidence
     for capability in required:
@@ -196,6 +264,46 @@ def _validation_performed(required: set[str], result: ResultContract) -> bool:
         if not matched_success or saw_failed_for_capability:
             return False
     return True
+
+
+def _validation_evidence_status(required: set[str], result: ResultContract) -> str:
+    aliases = {
+        "check": ("check", "validate", "lint", "git diff --check"),
+        "test": ("test", "unittest", "pytest", "cargo test", "go test"),
+        "verify": ("verify", "runtime", "browser", "smoke"),
+        "review": ("review", "audit"),
+        "independent-review": ("independent-review", "independent review"),
+    }
+    sources: list[str] = []
+    for capability in required:
+        tokens = aliases.get(capability, (capability,))
+        matching = [
+            item
+            for item in result.validation_evidence
+            if isinstance(item, dict)
+            and (
+                str(item.get("capability", "")).lower() == capability.lower()
+                or any(
+                    token in str(item.get("command", "")).lower()
+                    for token in tokens
+                )
+            )
+        ]
+        if not matching:
+            return "unsupported"
+        sources.extend(_validation_source(item) for item in matching)
+
+    if not sources or "unsupported" in sources:
+        return "unsupported"
+    if "executor-reported" in sources:
+        return "executor-reported"
+    if "simulated" in sources:
+        return "simulated"
+    if "independent-review" in sources:
+        return "independent-review"
+    if "independently-re-run" in sources:
+        return "independently-re-run"
+    return "control-plane-observed"
 
 
 def should_synchronize(task: TaskContract, result: ResultContract, audit: AuditFinding) -> bool:

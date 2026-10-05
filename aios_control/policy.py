@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from pathlib import PurePosixPath
+
 from .capabilities import CapabilityStatus, resolve_capability
-from .contracts import Objective, TaskContract, TruthSnapshot
+from .contracts import Objective, TaskContract, TruthSnapshot, valid_human_approval
 
 FACTOR_RANK = {
     "low": 0,
@@ -208,10 +210,12 @@ def evaluate_gates(
             "input-coverage",
             "STOP / ROUTE TO ARCHITECTURE: required inputs lack a named source.",
         )
-    if risk == "Critical" and autonomy == "A0":
+    if risk == "Critical" and (
+        autonomy != "A0" or not valid_human_approval(objective)
+    ):
         return (
             "critical-approval",
-            "STOP: critical risk requires explicit approval before execution.",
+            "STOP: critical risk requires task-bound, valid human approval before execution.",
         )
     if objective.required_capability:
         try:
@@ -304,6 +308,12 @@ def form_task_contract(
     assumptions = list(objective.assumptions)
     if objective.architectural_decision_state == "Assumed":
         assumptions.append("Architectural decision is Assumed, not Ratified.")
+    scope_items = objective.included_scope or (
+        [] if objective.included_paths else [objective.statement]
+    )
+    inferred_paths = [item for item in scope_items if _is_explicit_path(item)]
+    semantic_scope = [item for item in scope_items if item not in inferred_paths]
+    included_paths = list(dict.fromkeys([*inferred_paths, *objective.included_paths]))
     return TaskContract(
         task_id=objective.id,
         parent_objective=objective.parent_objective or objective.id,
@@ -344,4 +354,25 @@ def form_task_contract(
         architecture_authorized=objective.architecture_authorized,
         security_sensitive=objective.security_sensitive,
         material_ui=objective.material_ui,
+        included_paths=included_paths,
+        excluded_paths=list(
+            dict.fromkeys(
+                [
+                    *[item for item in objective.excluded_scope if _is_explicit_path(item)],
+                    *objective.excluded_paths,
+                ]
+            )
+        ),
+        semantic_scope=semantic_scope,
+        human_approval=objective.human_approval,
+    )
+
+
+def _is_explicit_path(value: str) -> bool:
+    if not isinstance(value, str) or not value or any(char.isspace() for char in value):
+        return False
+    return (
+        value.startswith((".", "/"))
+        or "/" in value
+        or bool(PurePosixPath(value).suffix)
     )

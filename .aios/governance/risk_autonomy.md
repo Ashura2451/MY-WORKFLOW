@@ -27,5 +27,6 @@ Impact x Blast Radius x Uncertainty x Irreversibility
 - Low risk may use A2.
 - Medium risk may use A1 or A2 depending on blast radius.
 - High risk normally requires A1 plus stronger validation and review.
-- Critical risk requires A0 approval gates.
-
+- Critical risk requires A0 approval gates and a task-bound approval record
+  matching the objective. Any material objective or task-ID change invalidates
+  the prior approval; the record is not a cryptographic identity assertion.

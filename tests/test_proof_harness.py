@@ -5,14 +5,30 @@ from __future__ import annotations
 import subprocess
 import tempfile
 import unittest
+from dataclasses import replace
 from unittest.mock import patch
 from pathlib import Path
 
 from aios_control.audit import audit_result, expected_validation_depth
-from aios_control.contracts import Objective, ResultContract, TruthSnapshot
+from aios_control.contracts import (
+    HumanApproval,
+    Objective,
+    ResultContract,
+    TruthSnapshot,
+    approval_fingerprint,
+)
 from aios_control.executor import ReferenceExecutor, successful_result
 from aios_control.loop import MAX_REMEDIATION_ATTEMPTS, fresh_truth, run_control_loop
-from aios_control.policy import assess_risk, assess_truth, classify, evaluate_gates, form_task_contract, route_capabilities, validation_for_risk
+from aios_control.policy import (
+    assess_risk,
+    assess_truth,
+    classify,
+    evaluate_gates,
+    form_task_contract,
+    route_capabilities,
+    select_autonomy,
+    validation_for_risk,
+)
 from aios_control.repo import observe_repository
 
 
@@ -36,6 +52,246 @@ def _low_risk_doc(task_id: str = "A") -> Objective:
 
 
 class ProofHarnessTest(unittest.TestCase):
+    def test_mismatched_result_task_and_out_of_scope_env_cannot_pass(self):
+        objective = Objective(
+            id="exact-probe-task",
+            statement="Change login refresh behavior",
+            included_scope=["Change login refresh behavior"],
+            excluded_paths=[".env"],
+            impact="low",
+            blast_radius="isolated",
+            uncertainty="low",
+            irreversibility="reversible",
+            architectural_decision_state="Decided",
+        )
+        task = form_task_contract(
+            objective, "implementation", "Fresh", "Low", "A3", ["develop", "check"]
+        )
+        result = successful_result("different-task", [".env"], ["check"])
+        result.scope_assessment = "unassessed"
+        result.scope_assessment_evidence = []
+
+        finding = audit_result(task, result)
+
+        self.assertFalse(finding.task_identity_matches)
+        self.assertFalse(finding.scope_respected)
+        self.assertEqual(finding.outcome, "REMEDIATE")
+        self.assertNotEqual(finding.outcome, "PASS")
+
+    def test_semantic_scope_without_evidence_is_unverified(self):
+        objective = Objective(
+            id="semantic-scope",
+            statement="Change login refresh behavior",
+            included_scope=["Change login refresh behavior"],
+            impact="low",
+            blast_radius="isolated",
+            uncertainty="low",
+            irreversibility="reversible",
+            architectural_decision_state="Decided",
+        )
+        task = form_task_contract(
+            objective, "implementation", "Fresh", "Low", "A3", ["develop", "check"]
+        )
+        result = successful_result("semantic-scope", ["auth/session.py"], ["check"])
+        result.scope_assessment = "unassessed"
+        result.scope_assessment_evidence = []
+
+        finding = audit_result(task, result)
+
+        self.assertFalse(finding.scope_respected)
+        self.assertEqual(finding.scope_evidence_status, "unverified")
+        self.assertEqual(finding.outcome, "REMEDIATE")
+
+    def test_explicit_path_scope_is_enforced(self):
+        objective = Objective(
+            id="path-scope",
+            statement="Update the parser",
+            included_paths=["src/parser.py"],
+            excluded_paths=[".env"],
+            impact="low",
+            blast_radius="isolated",
+            uncertainty="low",
+            irreversibility="reversible",
+            architectural_decision_state="Decided",
+        )
+        task = form_task_contract(
+            objective, "implementation", "Fresh", "Low", "A3", ["develop", "check"]
+        )
+        outside_allowed = successful_result("path-scope", ["src/other.py"], ["check"])
+        excluded = successful_result("path-scope", [".env"], ["check"])
+
+        self.assertFalse(audit_result(task, outside_allowed).scope_respected)
+        self.assertFalse(audit_result(task, excluded).scope_respected)
+        self.assertEqual(audit_result(task, outside_allowed).outcome, "REMEDIATE")
+
+    def test_validation_provenance_is_reported_or_verified_without_conflation(self):
+        objective = _low_risk_doc("evidence-provenance")
+        task = form_task_contract(
+            objective, "documentation", "Fresh", "Low", "A3", ["document", "check"]
+        )
+
+        reported = successful_result("evidence-provenance", ["docs/note.md"], ["check"])
+        reported.validation_evidence[0]["evidence_origin"] = "executor-reported"
+        reported.validation_evidence[0]["observed_by"] = "executor-reported"
+        reported_audit = audit_result(task, reported)
+        self.assertEqual(reported_audit.validation_evidence_status, "executor-reported")
+
+        verified = successful_result("evidence-provenance", ["docs/note.md"], ["check"])
+        verified.validation_evidence[0]["evidence_origin"] = "independently-re-run"
+        verified.validation_evidence[0]["observed_by"] = "independently-re-run"
+        verified_audit = audit_result(task, verified)
+        self.assertEqual(verified_audit.validation_evidence_status, "independently-re-run")
+        self.assertTrue(verified_audit.required_validation_performed)
+
+    def test_normal_review_does_not_substitute_for_independent_review(self):
+        objective = Objective(
+            id="critical-review-depth",
+            statement="Validate critical operation",
+            kind="implementation",
+            impact="critical",
+            blast_radius="production",
+            uncertainty="critical",
+            irreversibility="critical",
+            architectural_decision_state="Decided",
+        )
+        task = form_task_contract(
+            objective,
+            "implementation",
+            "Fresh",
+            "Critical",
+            "A0",
+            ["develop", "check", "test", "verify", "review", "independent-review"],
+        )
+        result = successful_result(
+            objective.id,
+            ["src/operation.py"],
+            ["check", "test", "verify", "review"],
+        )
+
+        finding = audit_result(task, result)
+
+        self.assertFalse(finding.required_validation_performed)
+        self.assertFalse(finding.objective_satisfied)
+        self.assertEqual(finding.outcome, "REMEDIATE")
+
+    def test_valid_semantic_assessment_and_matching_result_remain_acceptable(self):
+        objective = Objective(
+            id="valid-semantic-task",
+            statement="Change login refresh behavior",
+            included_scope=["Change login refresh behavior"],
+            impact="low",
+            blast_radius="isolated",
+            uncertainty="low",
+            irreversibility="reversible",
+            architectural_decision_state="Decided",
+        )
+        task = form_task_contract(
+            objective, "implementation", "Fresh", "Low", "A3", ["develop", "check"]
+        )
+        result = successful_result(
+            "valid-semantic-task", ["auth/session.py"], ["check"]
+        )
+
+        finding = audit_result(task, result)
+
+        self.assertTrue(finding.task_identity_matches)
+        self.assertTrue(finding.scope_respected)
+        self.assertEqual(finding.scope_evidence_status, "simulated")
+        self.assertEqual(finding.outcome, "PASS")
+
+    def test_critical_approval_is_task_bound_and_audited(self):
+        objective = Objective(
+            id="critical-approved-task",
+            statement="Apply approved production recovery",
+            impact="critical",
+            blast_radius="production",
+            uncertainty="critical",
+            irreversibility="critical",
+            architectural_decision_state="Decided",
+        )
+        risk = assess_risk(objective)
+        autonomy = select_autonomy(risk, objective)
+        self.assertEqual(risk, "Critical")
+        self.assertEqual(autonomy, "A0")
+        self.assertEqual(
+            evaluate_gates(objective, "Fresh", risk, autonomy, ["governance"])[0],
+            "critical-approval",
+        )
+
+        objective.human_approval = HumanApproval(
+            task_id=objective.id,
+            objective_fingerprint=approval_fingerprint(objective),
+            decision="APPROVED",
+            approved_by="business-owner",
+            rationale="Approved bounded recovery",
+            approved_at="2026-10-05T10:00:00-04:00",
+        )
+        self.assertIsNone(
+            evaluate_gates(objective, "Fresh", risk, autonomy, ["governance"])
+        )
+        valid_approval = objective.human_approval
+        changed_objective = replace(objective, statement="Changed recovery objective")
+        self.assertEqual(
+            evaluate_gates(
+                changed_objective,
+                "Fresh",
+                risk,
+                autonomy,
+                ["governance"],
+            )[0],
+            "critical-approval",
+        )
+        objective.human_approval = replace(
+            objective.human_approval,
+            approved_by=None,
+        )
+        self.assertEqual(
+            evaluate_gates(objective, "Fresh", risk, autonomy, ["governance"])[0],
+            "critical-approval",
+        )
+        objective.human_approval = valid_approval
+        objective.human_approval = "approved"
+        self.assertEqual(
+            evaluate_gates(objective, "Fresh", risk, autonomy, ["governance"])[0],
+            "critical-approval",
+        )
+        blocked = run_control_loop(objective, fresh_truth(), ReferenceExecutor())
+        self.assertEqual(blocked.status, "BLOCKED")
+        self.assertTrue(
+            any(
+                stage.name == "Human Approval" and stage.outcome == "malformed"
+                for stage in blocked.stages
+            )
+        )
+        objective.human_approval = valid_approval
+
+        changed_task = replace(objective, id="different-critical-task")
+        changed_risk = assess_risk(changed_task)
+        self.assertEqual(
+            evaluate_gates(
+                changed_task,
+                "Fresh",
+                changed_risk,
+                select_autonomy(changed_risk, changed_task),
+                ["governance"],
+            )[0],
+            "critical-approval",
+        )
+
+        executor = ReferenceExecutor(
+            [successful_result(objective.id, ["recovery.py"], ["check", "test", "verify", "review", "independent-review"])]
+        )
+        outcome = run_control_loop(objective, fresh_truth(), executor)
+        self.assertEqual(outcome.status, "COMPLETE")
+        self.assertEqual(outcome.task.human_approval.approved_by, "business-owner")
+        self.assertIn(
+            "business-owner",
+            outcome.execution_packet.render_human(),
+        )
+        self.assertTrue(
+            any(stage.name == "Human Approval" and stage.outcome == "APPROVED" for stage in outcome.stages)
+        )
+
     def test_classification_uses_typed_work_kind_not_keywords(self):
         objective = Objective(
             id="typed-classification",
@@ -757,10 +1013,21 @@ class ProofHarnessTest(unittest.TestCase):
         for evidence in result_no_prov.validation_evidence:
             if "observed_by" in evidence:
                 del evidence["observed_by"]
+            evidence.pop("evidence_origin", None)
 
         finding = audit_result(task, result_no_prov)
         self.assertFalse(finding.required_validation_performed)
         self.assertEqual(finding.outcome, "REMEDIATE")
+
+        result_unverified = successful_result("prov-test", ["src.py"], ["check", "test"])
+        for evidence in result_unverified.validation_evidence:
+            evidence["observed"] = "false"
+            evidence.pop("status", None)
+            evidence.pop("result", None)
+            evidence.pop("exit_code", None)
+        finding_unverified = audit_result(task, result_unverified)
+        self.assertFalse(finding_unverified.required_validation_performed)
+        self.assertEqual(finding_unverified.outcome, "REMEDIATE")
 
         # Case 2: Evidence with valid observed_by should be accepted
         result_with_prov = successful_result("prov-test", ["src.py"], ["check", "test"])

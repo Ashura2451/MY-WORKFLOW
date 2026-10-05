@@ -1,3 +1,4 @@
+import json
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -96,6 +97,45 @@ class CapabilityPacketModelTest(unittest.TestCase):
         self.assertIn("design", packet.selected_capabilities)
         self.assertIn("execution packet", packet.render_human().lower())
 
+    def test_execution_packet_human_render_is_complete_and_round_trips(self):
+        packet = ExecutionPacket(
+            task_id="render-task-71",
+            objective="Change only the named parser rule.",
+            approved_scope=["parser rule"],
+            approved_paths=["src/parser.py"],
+            excluded_paths=[".env"],
+            key_decisions=["retain parser API"],
+            project_truth=["vision-rev-a"],
+            repository_evidence=["src/parser.py inspected"],
+            selected_capabilities=["develop"],
+            acceptance_criteria=["reject malformed token"],
+            validation_requirements=["run parser regression suite"],
+            escalation_rules=["stop on API drift"],
+            truth_sync_instructions=["update architecture truth if boundary changes"],
+            implementation_constraints=["do not read secrets"],
+            security_sensitive=True,
+            approval_evidence={"decision": "APPROVED", "approved_by": "owner-71"},
+        )
+
+        rendered = packet.render_human()
+        encoded = json.loads(rendered.split("\n", 1)[1])
+        self.assertEqual(encoded, packet.to_dict())
+        for value in (
+            "render-task-71",
+            "parser rule",
+            "src/parser.py",
+            ".env",
+            "retain parser API",
+            "vision-rev-a",
+            "src/parser.py inspected",
+            "run parser regression suite",
+            "stop on API drift",
+            "update architecture truth if boundary changes",
+            "do not read secrets",
+            "owner-71",
+        ):
+            self.assertIn(value, rendered)
+
     def test_result_packet_represents_actual_result_state(self):
         packet = ResultPacket(
             task_id="task-7",
@@ -143,6 +183,9 @@ class CapabilityPacketModelTest(unittest.TestCase):
             "repo_truth_materially_changed",
             "truth_synchronized",
             "validation_passed",
+            "scope_assessment",
+            "scope_assessment_source",
+            "scope_assessment_evidence",
         ):
             self.assertEqual(payload[field], round_trip.to_dict()[field], field)
         self.assertEqual(packet.files_changed, result.files_changed)
@@ -151,6 +194,19 @@ class CapabilityPacketModelTest(unittest.TestCase):
         self.assertTrue(packet.repo_truth_materially_changed)
         self.assertTrue(packet.truth_synchronized)
         self.assertFalse(packet.validation_passed)
+
+    def test_result_packet_human_render_includes_validation_evidence(self):
+        result = successful_result("evidence-render", ["src/evidence.py"], ["pytest -q"])
+        result.validation_evidence[0]["evidence_origin"] = "independently-re-run"
+        packet = build_result_packet(result_contract=result)
+
+        rendered = packet.render_human()
+        encoded = json.loads(rendered.split("\n", 1)[1])
+        self.assertEqual(encoded, packet.to_dict())
+        self.assertIn("pytest -q", rendered)
+        self.assertIn("independently-re-run", rendered)
+        self.assertIn("status", rendered)
+        self.assertIn("scope_assessment_evidence", rendered)
 
     def test_thin_completed_result_packet_reports_missing_audit_fields(self):
         packet = ResultPacket(

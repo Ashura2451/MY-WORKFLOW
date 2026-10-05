@@ -7,6 +7,8 @@ They are protocol instances, not additional canonical truth.
 
 from __future__ import annotations
 
+import hashlib
+import json
 from dataclasses import asdict, dataclass, field
 from typing import Any
 
@@ -89,6 +91,49 @@ RESULT_REQUIRED_FIELDS = (
 
 
 @dataclass
+class HumanApproval:
+    task_id: str
+    objective_fingerprint: str
+    decision: str
+    approved_by: str
+    rationale: str
+    approved_at: str
+
+
+def approval_fingerprint(objective: "Objective") -> str:
+    payload = asdict(objective)
+    payload.pop("human_approval", None)
+    encoded = json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(encoded).hexdigest()
+
+
+def valid_human_approval(objective: "Objective") -> bool:
+    approval = objective.human_approval
+    if not isinstance(approval, HumanApproval):
+        return False
+    if not all(
+        isinstance(value, str)
+        for value in (
+            approval.task_id,
+            approval.objective_fingerprint,
+            approval.decision,
+            approval.approved_by,
+            approval.rationale,
+            approval.approved_at,
+        )
+    ):
+        return False
+    return (
+        approval.task_id == objective.id
+        and approval.objective_fingerprint == approval_fingerprint(objective)
+        and approval.decision == "APPROVED"
+        and bool(approval.approved_by.strip())
+        and bool(approval.rationale.strip())
+        and bool(approval.approved_at.strip())
+    )
+
+
+@dataclass
 class Objective:
     id: str
     statement: str
@@ -118,6 +163,9 @@ class Objective:
     input_coverage_complete: bool = True
     security_sensitive: bool = False
     material_ui: bool = False
+    included_paths: list[str] = field(default_factory=list)
+    excluded_paths: list[str] = field(default_factory=list)
+    human_approval: HumanApproval | None = None
 
 
 @dataclass
@@ -173,6 +221,10 @@ class TaskContract:
     architecture_authorized: bool = False
     security_sensitive: bool = False
     material_ui: bool = False
+    included_paths: list[str] = field(default_factory=list)
+    excluded_paths: list[str] = field(default_factory=list)
+    semantic_scope: list[str] = field(default_factory=list)
+    human_approval: HumanApproval | None = None
 
     def missing_fields(self) -> list[str]:
         payload = asdict(self)
@@ -210,6 +262,9 @@ class ResultContract:
     repo_truth_materially_changed: bool = False
     truth_synchronized: bool = False
     validation_passed: bool = True
+    scope_assessment: str = "unassessed"
+    scope_assessment_source: str = "unsupported"
+    scope_assessment_evidence: list[str] = field(default_factory=list)
 
     def missing_fields(self, *, require_files_changed: bool = False) -> list[str]:
         payload = asdict(self)
@@ -275,6 +330,9 @@ class AuditFinding:
     safe_continuation: bool
     outcome: str
     reasons: list[str]
+    task_identity_matches: bool = True
+    scope_evidence_status: str = "unverified"
+    validation_evidence_status: str = "unsupported"
 
 
 @dataclass

@@ -83,8 +83,6 @@ class ReferenceExecutor:
         result = self._results[self._index]
         self._index += 1
         handle.state = "completed"
-        if result.task_id != handle.task_id:
-            result.task_id = handle.task_id
         return result
 
     def cancel(self, handle: ExecutionHandle) -> None:
@@ -124,6 +122,7 @@ def successful_result(
                 "status": "passed" if validation_passed else "failed",
                 "observed": True,
                 "observed_by": "reference-simulation",
+                "evidence_origin": "reference-simulation",
                 "capability": capability,
                 "exit_code": 0 if validation_passed else 1,
                 "result": "pass" if validation_passed else "fail",
@@ -158,4 +157,7 @@ def successful_result(
         repo_truth_materially_changed=architecture_changed,
         truth_synchronized=False,
         validation_passed=validation_passed,
+        scope_assessment="within-scope",
+        scope_assessment_source="reference-simulation",
+        scope_assessment_evidence=["ReferenceExecutor's scripted result fixture."],
     )

@@ -39,6 +39,14 @@ Classify important information as fact, observation, inference, assumption,
 business decision, technical decision, open question, or recommendation. Record
 evidence quality as Proven, Strong, Likely, or Unknown.
 
+Apply the authority hierarchy in `.aios/governance/authority.md`. Keep the
+three canonical truth domains distinct, treat the Execution Packet as authority
+only for its authorized task scope, and surface material conflicts rather than
+silently preferring lower-authority instructions or repository content.
+Executor and tool evidence records describe claimed provenance; do not present
+them as authenticated identity or independent verification unless that was
+actually established.
+
 An Evidence Request must say:
 
 - What I need

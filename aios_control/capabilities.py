@@ -6,6 +6,7 @@ project-local context material.
 
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass, field
 from enum import Enum
 from typing import Any, Iterable, Mapping
@@ -376,6 +377,8 @@ class ExecutionPacket:
     task_id: str = ""
     objective: str = ""
     approved_scope: list[str] = field(default_factory=list)
+    approved_paths: list[str] = field(default_factory=list)
+    excluded_paths: list[str] = field(default_factory=list)
     key_decisions: list[str] = field(default_factory=list)
     project_truth: list[str] = field(default_factory=list)
     repository_evidence: list[str] = field(default_factory=list)
@@ -387,6 +390,7 @@ class ExecutionPacket:
     truth_sync_instructions: list[str] = field(default_factory=list)
     implementation_constraints: list[str] = field(default_factory=list)
     security_sensitive: bool = False
+    approval_evidence: dict[str, str] | None = None
 
     @property
     def capabilities(self) -> list[str]:
@@ -415,6 +419,8 @@ class ExecutionPacket:
         if self.capability_deliveries:
             self.selected_capabilities = delivery_names
         self.approved_scope = list(self.approved_scope or [])
+        self.approved_paths = list(self.approved_paths or [])
+        self.excluded_paths = list(self.excluded_paths or [])
         self.key_decisions = list(self.key_decisions or [])
         self.project_truth = list(self.project_truth or [])
         self.repository_evidence = list(self.repository_evidence or [])
@@ -423,6 +429,7 @@ class ExecutionPacket:
         self.escalation_rules = list(self.escalation_rules or [])
         self.truth_sync_instructions = list(self.truth_sync_instructions or [])
         self.implementation_constraints = list(self.implementation_constraints or [])
+        self.approval_evidence = dict(self.approval_evidence or {}) or None
         if not self.task_id and self.objective:
             base = "".join(ch if ch.isalnum() else "-" for ch in self.objective.lower()).strip("-")
             self.task_id = (base or "execution-packet")[:24]
@@ -447,27 +454,17 @@ class ExecutionPacket:
         ]
 
     def render_human(self) -> str:
-        lines = [
-            "Execution Packet",
-            f"Task ID: {self.task_id or 'not assigned'}",
-            f"Objective: {self.objective}",
-            f"Approved scope: {', '.join(self.approved_scope) if self.approved_scope else 'not specified'}",
-            f"Selected capabilities: {', '.join(self.selected_capabilities) if self.selected_capabilities else 'none'}",
-            *[
-                f"Capability delivery: {item.capability_name} to {item.actor} via {item.delivery_method} [{item.status.value}] because {item.why_selected}"
-                for item in self.capability_deliveries
-            ],
-            *[f"Capability instruction: {item.instruction}" for item in self.capability_deliveries],
-            f"Acceptance criteria: {', '.join(self.acceptance_criteria) if self.acceptance_criteria else 'not specified'}",
-            f"Security-sensitive: {'yes' if self.security_sensitive else 'no'}",
-        ]
-        return "\n".join(lines)
+        return "Execution Packet\n" + json.dumps(
+            self.to_dict(), indent=2, sort_keys=True, ensure_ascii=False
+        )
 
     def to_dict(self) -> dict[str, object]:
         return {
             "task_id": self.task_id,
             "objective": self.objective,
             "approved_scope": list(self.approved_scope),
+            "approved_paths": list(self.approved_paths),
+            "excluded_paths": list(self.excluded_paths),
             "key_decisions": list(self.key_decisions),
             "project_truth": list(self.project_truth),
             "repository_evidence": list(self.repository_evidence),
@@ -479,6 +476,7 @@ class ExecutionPacket:
             "truth_sync_instructions": list(self.truth_sync_instructions),
             "implementation_constraints": list(self.implementation_constraints),
             "security_sensitive": self.security_sensitive,
+            "approval_evidence": dict(self.approval_evidence) if self.approval_evidence else None,
         }
 
 
@@ -510,6 +508,9 @@ class ResultPacket:
     truth_synchronized: bool = False
     validation_passed: bool = True
     actual_result: str = ""
+    scope_assessment: str = "unassessed"
+    scope_assessment_source: str = "unsupported"
+    scope_assessment_evidence: list[str] = field(default_factory=list)
 
     def __post_init__(self) -> None:
         self.actual_scope = list(self.actual_scope or [])
@@ -523,6 +524,7 @@ class ResultPacket:
         self.unknowns = list(self.unknowns or [])
         self.decisions_required = list(self.decisions_required or [])
         self.aios_handoff = dict(self.aios_handoff or {})
+        self.scope_assessment_evidence = list(self.scope_assessment_evidence or [])
         if not self.actual_result:
             self.actual_result = self.summary
 
@@ -531,25 +533,8 @@ class ResultPacket:
         return self.status
 
     def render_human(self) -> str:
-        return "\n".join(
-            [
-                "Result Packet",
-                f"Task ID: {self.task_id}",
-                f"Status: {self.status}",
-                f"Summary: {self.summary}",
-                f"Actual scope: {', '.join(self.actual_scope) if self.actual_scope else 'none reported'}",
-                f"Files changed: {', '.join(self.files_changed) if self.files_changed else 'none'}",
-                f"Validation evidence: {len(self.validation_evidence)} record(s)",
-                f"Risks: {', '.join(self.risks) if self.risks else 'not reported'}",
-                f"Unknowns: {', '.join(self.unknowns) if self.unknowns else 'not reported'}",
-                f"Technical debt created: {self.technical_debt_created or 'not reported'}",
-                f"Technical debt removed: {self.technical_debt_removed or 'not reported'}",
-                f"Architectural drift: {self.architectural_drift or 'not reported'}",
-                f"Decisions required: {', '.join(self.decisions_required) if self.decisions_required else 'none'}",
-                f"Recommendation: {self.recommendation or 'not reported'}",
-                f"AIOS handoff: {self.aios_handoff if self.aios_handoff else 'not reported'}",
-                f"Truth synchronized: {self.truth_synchronized}",
-            ]
+        return "Result Packet\n" + json.dumps(
+            self.to_dict(), indent=2, sort_keys=True, ensure_ascii=False
         )
 
     def missing_fields(self) -> list[str]:
@@ -568,6 +553,9 @@ class ResultPacket:
             "architectural_drift",
             "recommendation",
             "aios_handoff",
+            "scope_assessment",
+            "scope_assessment_source",
+            "scope_assessment_evidence",
         )
         payload = self.to_dict()
         missing: list[str] = []
@@ -605,6 +593,13 @@ class ResultPacket:
             truth_synchronized=bool(getattr(result, "truth_synchronized", False)),
             validation_passed=bool(getattr(result, "validation_passed", True)),
             actual_result=str(getattr(result, "summary", "")),
+            scope_assessment=str(getattr(result, "scope_assessment", "unassessed")),
+            scope_assessment_source=str(
+                getattr(result, "scope_assessment_source", "unsupported")
+            ),
+            scope_assessment_evidence=list(
+                getattr(result, "scope_assessment_evidence", []) or []
+            ),
         )
 
     def to_dict(self) -> dict[str, object]:
@@ -631,6 +626,9 @@ class ResultPacket:
             "truth_synchronized": self.truth_synchronized,
             "validation_passed": self.validation_passed,
             "actual_result": self.actual_result,
+            "scope_assessment": self.scope_assessment,
+            "scope_assessment_source": self.scope_assessment_source,
+            "scope_assessment_evidence": list(self.scope_assessment_evidence),
         }
 
 

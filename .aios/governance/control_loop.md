@@ -8,10 +8,15 @@
 4. Assess risk.
 5. Determine autonomy.
 6. Select required capabilities.
-7. Create the internal Task Contract and render one Execution Packet.
-8. Deliver selected capability instructions inline and require adapter acknowledgements.
+7. Assess architecture and technology fitness when the objective or project
+   evidence warrants it; resolve material uncertainty proportionally, then
+   create the internal Task Contract and render one Execution Packet.
+8. Deliver the Execution Packet and require adapter acknowledgements for its
+   selected capabilities; the executor resolves full instructions from its
+   project-local context.
 9. Collect the Result Contract and render one Result Packet.
-10. Audit.
+10. Audit task identity, declared scope and its evidence, validation evidence
+    and provenance, architecture, acceptance, and truth synchronization.
 11. Complete, remediate, replan, block, or escalate.
 12. Synchronize truth.
 13. Select next objective.
@@ -43,6 +48,16 @@ Truth freshness:
 - Unknown
 
 Stale or Unknown truth stops implementation for inspection and refresh. Slightly Stale (commit moved, layout unchanged) may continue.
+
+Critical risk remains A0 and cannot cross the executor boundary without a
+task-bound Human Approval record whose fingerprint matches the objective.
+The record is carried within the existing Execution Packet; it does not add a
+packet type. A task or objective change invalidates the prior record.
+
+Modernization and architecture-fitness review is proportional, not a mandatory
+phase. Record that no material concern was identified for small isolated work;
+perform deeper comparison when the task touches, depends on, or has credible
+evidence of a poor-fit technical choice.
 
 ## Gates
 

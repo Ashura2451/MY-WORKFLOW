@@ -23,6 +23,8 @@ Execution Packet
 Task ID:
 Objective:
 Approved scope:
+Approved paths:
+Excluded paths:
 Selected capabilities:
 Why each capability is needed:
 Acceptance criteria:
@@ -30,6 +32,7 @@ Validation requirements:
 Escalation rules:
 Truth sync instructions:
 Security-sensitive:
+Task-bound approval evidence (when required):
 ```
 
 ## Result Packet
@@ -62,7 +65,14 @@ Repo truth materially changed:
 Truth synchronized:
 Validation passed:
 Actual result:
+Scope assessment / source / evidence:
 ```
+
+Validation evidence must distinguish the source of each claim, include an
+explicit successful outcome, and list only commands actually executed.
+Provenance labels aid audit but do not authenticate the claimed executor or
+command. Explicit path scope is checked against reported changed paths; semantic
+scope requires an assessment and supporting evidence.
 
 ## Evidence exchange
 

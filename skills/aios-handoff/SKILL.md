@@ -28,8 +28,12 @@ control plane and its audit logic.
 - current progress
 - objective status
 - scope summary
+- explicit included/excluded paths and task-bound approval evidence when
+  required by the task
 - needed decisions or unresolved risks
 - validation evidence
+- validation outcome and provenance, distinguishing reported claims from
+  independent reruns/reviews and reference simulations
 - recommended next step
 - explicit recipient and handoff type
 
@@ -40,6 +44,7 @@ control plane and its audit logic.
 - Keep the summary factual and concise.
 - Never claim repository inspection or validation that was not actually provided
   or performed.
+- Do not imply that provenance labels authenticate an identity or result.
 - Keep evidence requests bounded: state what is needed, why, where to inspect,
   and what response to return.
 - Keep unresolved authority, architecture, and business decisions visible for
