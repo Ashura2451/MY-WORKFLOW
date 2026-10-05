@@ -144,6 +144,7 @@ class TestInit(unittest.TestCase):
                 "ANTHROPIC_MODEL",
                 ".claude/settings",
                 "contrasting Claude reviewer",
+                "contrasting Claude model",
             ]
             for path in context_root.rglob("*"):
                 if not path.is_file():
