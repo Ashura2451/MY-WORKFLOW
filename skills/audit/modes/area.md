@@ -4,7 +4,7 @@ Trigger: a path or area name was given (e.g. `/audit src/auth`).
 
 Pre-flight additionally:
 1. Check the area path exists. If not: stop immediately, tell the engineer "Path `<area>` not found. Check the path and try again.", and do nothing further.
-2. Root `AGENTS.md` (the canonical file): missing, with no legacy CLAUDE.md to migrate → run the whole-repo scan (`modes/whole-repo.md`) fully first (write root AGENTS.md + CLAUDE.md pointer), then continue with the area scan. Only a legacy root `CLAUDE.md` → run the legacy migration first. Exists → proceed directly.
+2. Root `AGENTS.md` (the canonical file): missing, with no legacy provider context file to migrate → run the whole-repo scan (`modes/whole-repo.md`) fully first (write root AGENTS.md plus any optional provider pointer that is already present, requested, or adapter-required), then continue with the area scan. Only a legacy provider context file exists → run the legacy migration first. Exists → proceed directly.
 3. Check if `<area>/AGENTS.md` exists; note present or missing.
 
 The main thread writes the area's `AGENTS.md` itself, following the AREA phase in `agent-prompt.md`. Reading the area is the expensive part: for a large area, offload it to a read only `scout` subagent on the cheapest model (Claude Code: `haiku`, not inheriting the session model) that returns a compact map, then write from it; a small area, read directly. Read `agent-prompt.md` at write time. The inputs to apply: `PHASE=area`, `AREA=<path>`, root AGENTS.md path, area AGENTS.md path or MISSING. Add the nested pointer line to root `AGENTS.md` via the Edit tool; do not create root again. The AREA phase produces its `Root gaps flagged` output for you to handle below.

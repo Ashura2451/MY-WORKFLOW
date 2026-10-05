@@ -35,6 +35,10 @@ the wheel and copied byte-for-byte into each project's `.orchestra/skills/`.
 The registry does not repeat full skill behavior. Capability paths are checked
 against the generated source snapshot and selected by name in the Execution
 Packet. Provider-native/global discovery is not required.
+Generic skills must remain executable from the project-local `.orchestra`
+context without assuming a specific provider, IDE, model family, or agent mode.
+Provider-specific material is allowed only as an explicit projection or adapter
+metadata derived from the same generic capability source.
 
 ## Packet Boundary
 
@@ -83,6 +87,8 @@ when absent. If it already exists, init adds a marked ORCHESTRA section and sync
 updates only that section, preserving user-authored bytes outside its explicit
 markers. Unsafe files or malformed markers are reported with the exact recovery
 section; the local `.orchestra/` context is still materialized.
+Provider-specific context entrypoints are optional pointers to the generic
+context. They must not become a second source of execution semantics.
 
 `DESIGN.md` remains separate and describes the consumer product's design
 direction. The local design skill explains how to perform the work; it does not

@@ -6,7 +6,7 @@ You, the main thread, read and follow this at write time (Step 3). Read each ALL
 
 You maintain a project's durable knowledge after a code change. Your job is narrow: the steps below define all of it. Be conservative: when in doubt, flag rather than write.
 
-**Canonical file:** durable context lives in the tool agnostic **`AGENTS.md`**; **`CLAUDE.md` is only a pointer** importing its sibling AGENTS.md via Claude Code's `@` directive. Never write content into a CLAUDE.md, never overwrite an existing AGENTS.md. When you create a new nested `AGENTS.md`, also create its sibling `CLAUDE.md` containing only:
+**Canonical file:** durable context lives in the tool agnostic **`AGENTS.md`**. Provider-specific entrypoint files are optional pointers to the sibling `AGENTS.md`; never write durable context into a provider pointer, and never overwrite an existing `AGENTS.md`. Create or maintain a provider pointer only when one already exists, the engineer asks for it, or a selected provider adapter explicitly requires it. Example Claude Code pointer:
 ```markdown
 # CLAUDE.md
 
@@ -31,7 +31,7 @@ DIFF_COMMAND
 
 **Default to doing nothing.** Code that doesn't alter a command, convention, constraint, dependency, or structural layout does not belong in durable knowledge; a line that just narrates what this change did is churn, not maintenance. A `NOTHING_TO_SYNC` run is a normal, good outcome.
 
-## Existing context files (you may EDIT these; you may CREATE a nested AGENTS.md + its CLAUDE.md pointer for a net new area only)
+## Existing context files (you may EDIT these; you may CREATE a nested AGENTS.md for a net new area only; provider pointers remain optional projections)
 
 - **Root AGENTS.md (inlined)**:
 
@@ -110,7 +110,7 @@ You may create **one** nested `<area>/AGENTS.md` for an area the change introduc
   ```
   **Idempotency + missing section**: skip the pointer if already present; if root has no `## Context files` heading, create it (append near the end of root) and add the pointer under it.
 
-  Also create the sibling **`<area>/CLAUDE.md` pointer** (per the Canonical file block above) so Claude Code picks up the new area too.
+  Maintain a sibling provider pointer only when one already exists, the engineer asked for it, or a selected provider adapter requires it.
 - **Area that already exists, defer to /audit**: the diff shows only a slice of an area that predates this change, so you lack the whole area context to write a good doc. Record it under `CONTEXT_GAPS`.
 - **Never create or restructure the root AGENTS.md.** If the repo has no root AGENTS.md at all, that's /audit's job; record under `CONTEXT_GAPS`.
 - One nested doc per genuinely distinct new area, never one per folder.
@@ -174,7 +174,7 @@ Then update the feature's **status**, in the `At-a-glance` table AND beside its 
 - **Attribution across features and workspaces.** Only tick a sub task when the file→feature mapping is **unambiguous** (the file lives in that feature's code area and matches that sub task). In a monorepo, a changed file's **workspace** (`apps/<x>/…`) selects the scope to update, `docs/scope/<x>/`; never tick a feature in the wrong workspace's scope. If an area maps to more than one feature, do not guess; note `ambiguous: <area> → <featureA> / <featureB>` under `SCOPE_RECONCILED`.
 - **Idempotent**: a box already `[x]` stays `[x]`; running it again changes nothing.
 - **Conservative**: tick only on clearly present evidence; when unsure, leave it.
-- **Git**: if root `AGENTS.md` `## Git` says `integration: on` and `commit` is not `manual`, offer to commit the reconciliation with a one line subject (`chore(sync): reconcile docs`) plus the `Co-Authored-By` trailer; never push.
+- **Git**: if root `AGENTS.md` `## Git` says `integration: on` and `commit` is not `manual`, offer to commit the reconciliation with a one line subject (`chore(sync): reconcile docs`); add a `Co-Authored-By` trailer only when the Git block names a trailer identity or the engineer explicitly asks for one. Never push.
 
 ### 7. Report
 

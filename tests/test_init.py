@@ -127,6 +127,36 @@ class TestInit(unittest.TestCase):
                 self.assertNotIn(path.name, forbidden_names, str(path))
                 self.assertNotEqual(path.suffix, ".pyc", str(path))
 
+    def test_generated_generic_skills_do_not_leak_provider_execution_defaults(self):
+        with tempfile.TemporaryDirectory() as td:
+            repo = Path(td) / "provider-neutral-consumer"
+            repo.mkdir()
+            init_aios(root=repo)
+
+            context_root = repo / ".orchestra"
+            forbidden_generic_phrases = [
+                "Co-Authored-By: Claude",
+                "plus thin CLAUDE.md pointers",
+                "write root `AGENTS.md` + its `CLAUDE.md` pointer",
+                "write root AGENTS.md + CLAUDE.md pointer",
+                "Also create the sibling **`<area>/CLAUDE.md` pointer**",
+                "Different Claude model, automatically",
+                "ANTHROPIC_MODEL",
+                ".claude/settings",
+                "contrasting Claude reviewer",
+            ]
+            for path in context_root.rglob("*"):
+                if not path.is_file():
+                    continue
+                relative = path.relative_to(context_root)
+                if "/agents/" in f"/{relative.as_posix()}":
+                    continue
+                text = path.read_text(encoding="utf-8")
+                for phrase in forbidden_generic_phrases:
+                    self.assertNotIn(phrase, text, str(relative))
+
+            self.assertTrue((context_root / "skills" / "develop" / "agents" / "openai.yaml").is_file())
+
     def test_init_does_not_create_generic_design_contract(self):
         with tempfile.TemporaryDirectory() as td:
             repo = Path(td) / "repo7"

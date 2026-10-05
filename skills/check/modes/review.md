@@ -6,7 +6,7 @@ The `review` mode of `/check`: a senior code review, before merge, on a differen
 
 Your role: the senior reviewer with fresh eyes, the one who didn't write the code. Read the diff for what it actually does, not what it was meant to do; rank findings by the harm they'd cause in production. The one rule that never bends: the review runs on a different model than wrote the code, because a model reviewing its own output shares its blind spots. Write severity ranked findings.
 
-- Different Claude model, automatically: the review runs in a subagent on the contrasting Claude model. No API keys, no external setup.
+- Different capable model, when available: use your agent's model-switching or worker capability to review on a model/provider different from the one that wrote the code. If that is unavailable, run inline and state the degraded independence.
 - Read only on code: produces findings, never edits the code under review.
 - Want a different provider? For the most independent review, switch your active model (`/model`, or your other AI tool) and run the review there; a recommendation, not machinery. The skill never sends your code anywhere itself.
 
@@ -35,47 +35,23 @@ Any Agent Skills client on macOS, Linux, or Windows:
 
 ## Execution
 
-### 1. Determine the author model, then pick a DIFFERENT reviewer
+### 1. Determine the author model/tool, then pick a DIFFERENT reviewer
 
-Do not rely on self-introspection or the "You are powered by…" system prompt line (written at session start, stale the moment the user switches with `/model`): the model cannot reliably name itself. Detect from durable config, then confirm.
+Do not rely on self-introspection or a startup system prompt to name the active model; that can be stale or unavailable. Use durable, provider-neutral evidence when it exists: the user request, explicit `with <model>` steering, the agent UI's visible model selection, recent commit/trailer metadata, or project notes. Do not read secrets. If the author model/tool is uncertain, ask one plain question before reviewing.
 
-**1a: Detect the author model (best effort).** The author model is whatever is generating code in this session. Using your file tools, read `ANTHROPIC_MODEL` from the env if set, and check `.claude/settings.local.json`, `.claude/settings.json`, and the user-level `.claude/settings.json` in the home directory for a `"model"` value. Map ids to families: `claude-opus-*` → `opus`, `claude-sonnet-*` → `sonnet`, `claude-haiku-*` → `haiku`, `claude-fable-*` → `fable`. Use the system-prompt value only as a last-resort weak hint, possibly stale.
+**1a: Identify the author model/tool (best effort).** The author is whatever model/tool generated the code under review. Record the evidence you used, or `unknown`.
 
-**1b: Confirm the author model (one question).** A wrong guess silently reviews code with the same model and defeats the skill, so confirm before spawning. Pre-select the detected family as the recommended option. Present via your agent's interactive option picker (`AskUserQuestion` on Claude Code), or as plain-text options with the same choices if it has none:
+**1b: Pick an independent reviewer.** Prefer a strong model/provider different from the author. Use whichever capability your agent actually has:
 
-```
-"Which model wrote this code? I'll review on a different one."
-  header: "Author model"
-  options:
-    - label: "<detected> (detected, recommended)"   # e.g. "opus (detected, recommended)"
-      description: "I'll review with <contrasting model> for a fresh perspective"
-    - label: "<next strong model>"
-      description: "Review will run on <its contrast>"
-    - label: "<another strong model>"
-      description: "Review will run on <its contrast>"
-```
+- spawn a read only worker on a different available model/provider;
+- switch the active model/tool and run the review there;
+- open the diff in another assistant the engineer chooses;
+- if none of those are available, review inline and state that independence is degraded.
 
-Skip the question only when detection was unambiguous and the user passed an explicit `with <model>` reviewer override (the override settles which model reviews). Otherwise ask.
+If the user passed `with <model>`, honor it only when it differs from the author. If they named the author's own model/tool, refuse that choice and ask for a different reviewer or explicit permission to run a degraded same-model review.
 
-**1c: Map to the contrasting Claude reviewer.** No API keys, no external setup; a subagent spawns a different-model reviewer and that model does the review:
-
-| Author model | Reviewer model to spawn |
-|---|---|
-| `opus` | `sonnet` |
-| `sonnet` | `opus` |
-| `fable` | `opus` |
-| `haiku` | `sonnet` |
-
-Rules:
-- The reviewer must never be the same family as the author, the one invariant this skill exists to guarantee.
-- Never review with `haiku`; review is high-value reasoning, use a strong model.
-- If no differing strong model is available (an org `availableModels`/`enforceAvailableModels` restriction, or a client whose subagents inherit the parent's model, e.g. Antigravity's `invoke_subagent`, which runs on the parent model), fall back to the strongest available model that differs from the author. If none differs, run the review inline on the author's model and say so plainly: a degraded review that shares the author's blind spots, not the cross-model guarantee. When independence matters, prefer switching your active model (below) over accepting the same-model review.
-- If the user passed `with <model>`: honor it only if it differs from the author. If they named the author's own model, refuse and explain: "That's the model that wrote the code. Reviewing with it shares its blind spots. Using `<contrast>` instead."
-
-State the final choice plainly before spawning:
-> "Author on `opus`; running the review on `sonnet`, a second model catches what the author model is blind to."
-
-Want a different provider (GPT, Gemini)? Don't wire up API keys; switch your active model in your AI tool (`/model` for a different Claude, or open the change in your other assistant) and run the review there. The skill recommends this in its closing note for high-stakes changes; it never sends your code anywhere itself.
+State the final choice plainly before reviewing:
+> "Author appears to be `<author>` from `<evidence>`; reviewing with `<reviewer>` for an independent read."
 
 ### 2. Scope the change set (cheap, names only, let the subagent read the diff)
 

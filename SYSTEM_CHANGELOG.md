@@ -4,6 +4,12 @@
 
 Canonical truth remains `.aios/vision.md`, `.aios/architecture.md`, and `.aios/repo_truth.md`.
 
+## 2026-10-04 — Provider-neutral skill hardening
+
+- Removed hidden Claude-specific defaults from generic audit, sync, check, develop, and test skill instructions.
+- Kept provider-specific OpenAI/Codex skill metadata isolated under explicit `agents/openai.yaml` adapter projection files.
+- Added generated-context coverage preventing generic `.orchestra` skills from reintroducing the audited provider-coupling phrases.
+
 ## 2026-10-04 — Result packet and audit hardening
 
 - Strengthened completed-result validation so empty actual scope, missing validation evidence, missing AIOS handoff, and missing implementation file changes cannot pass as successful work.

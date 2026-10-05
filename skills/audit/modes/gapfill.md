@@ -1,6 +1,6 @@
 # Audit Mode: gap-fill (Phase 4: root AGENTS.md already exists)
 
-Trigger: no area argument, codebase exists, AND root AGENTS.md already exists (including right after a legacy `CLAUDE.md` migration). Audit the whole codebase against what's written and fill the holes, conservatively.
+Trigger: no area argument, codebase exists, AND root AGENTS.md already exists (including right after a legacy provider-file migration). Audit the whole codebase against what's written and fill the holes, conservatively.
 
 Pre-flight additionally: note root `AGENTS.md`'s path, and list all nested `AGENTS.md` paths (excluding `node_modules` and `.git`) to pass inline.
 

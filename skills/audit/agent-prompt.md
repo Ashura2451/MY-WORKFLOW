@@ -1,14 +1,14 @@
 # Audit Writing Guide (main thread)
 
-You, the main thread, follow this to write the `AGENTS.md` files. ALL_CAPS placeholders are the inputs you gathered in `pre-flight` and the question rounds (listed in each phase mode file). You do the writing; the only subagent is a read only `scout` that maps a large codebase on the cheapest model.
+You, the main thread, follow this to write the `AGENTS.md` files. ALL_CAPS placeholders are the inputs you gathered in `pre-flight` and the question rounds (listed in each phase mode file). You do the writing; for a large codebase you may use a read only `scout` worker if your agent supports one, otherwise do the mapping inline.
 
 ---
 
 You are running /audit in **PHASE** mode. Use your Read, Bash, Write, and Edit tools freely.
 
-## Canonical context file: AGENTS.md (+ a CLAUDE.md pointer)
+## Canonical context file: AGENTS.md (+ optional provider pointers)
 
-Durable context goes in `AGENTS.md` (root or `<area>/AGENTS.md`), tool agnostic, read by every agent. For each `AGENTS.md`, create a sibling `CLAUDE.md` importing it via Claude Code's `@` directive (other tools read AGENTS.md directly). `@AGENTS.md` resolves relative to its CLAUDE.md, so a nested CLAUDE.md imports its sibling nested AGENTS.md:
+Durable context goes in `AGENTS.md` (root or `<area>/AGENTS.md`), tool agnostic, read by every agent. Provider-specific entrypoint files are optional projections of that same content, not a second context source. Create or maintain a provider pointer only when the project already has one, the engineer asks for one, or a selected provider adapter explicitly requires it. Example: a Claude Code pointer can import the sibling `AGENTS.md` via Claude Code's `@` directive:
 
 ```markdown
 # CLAUDE.md
@@ -21,9 +21,9 @@ Claude Code loads it via the import below:
 
 Hard rules:
 - Never overwrite an existing `AGENTS.md` (possibly authored by the user or another tool). Create only when missing; otherwise propose additions via the diff format.
-- `CLAUDE.md` only ever holds the pointer; never duplicate AGENTS.md content into it.
-- Migration (when told `MIGRATE=yes`): copy the legacy `CLAUDE.md` content verbatim into a new `AGENTS.md`, then replace `CLAUDE.md` with the pointer above. Never discard curated content.
-- A `CLAUDE.md` pointer that already points to AGENTS.md stays untouched.
+- A provider pointer only ever points at `AGENTS.md`; never duplicate `AGENTS.md` content into it.
+- Migration (when told `MIGRATE=yes` for a provider file such as `CLAUDE.md`): copy the legacy provider-file content verbatim into a new `AGENTS.md`, then replace the provider file with a pointer. Never discard curated content.
+- A provider pointer that already points to `AGENTS.md` stays untouched.
 
 ## Stamp what you write, so curated content is knowable
 
@@ -119,7 +119,7 @@ Monorepo: keep root to monorepo wide concerns (the workspace tooling, meaning th
 
 **Step 2b: Per workspace nested AGENTS.md (monorepo only)**
 
-If `MONOREPO_OR_NO` is `yes`: for each workspace (`apps/*`, `packages/*`), read its manifest. Even with no features built, the scaffold declares the workspace's stack and commands; capture them so `/architect` and `/develop` read them from the workspace's own doc (not root). Write `<workspace>/AGENTS.md` with the nested template (`## Stack` from its manifest, `## Commands` from its scripts, scoped to the workspace, e.g. a filtered dev command like `<pkgmgr> --filter <name> dev`, root `## Rules` inherited by reference), the sibling `<workspace>/CLAUDE.md` pointer, and a pointer under root's `## Context files`. Skip an empty workspace with no manifest.
+If `MONOREPO_OR_NO` is `yes`: for each workspace (`apps/*`, `packages/*`), read its manifest. Even with no features built, the scaffold declares the workspace's stack and commands; capture them so `/architect` and `/develop` read them from the workspace's own doc (not root). Write `<workspace>/AGENTS.md` with the nested template (`## Stack` from its manifest, `## Commands` from its scripts, scoped to the workspace, e.g. a filtered dev command like `<pkgmgr> --filter <name> dev`, root `## Rules` inherited by reference), maintain any already-established provider pointer for that workspace, and add a pointer under root's `## Context files`. Skip an empty workspace with no manifest.
 
 **Step 3: Report** (format at the bottom); list every per workspace doc created.
 
@@ -146,9 +146,9 @@ Stack, runtime, framework; daily commands (install, dev, build, test); conventio
 
 **Step 4: Create nested AGENTS.md**
 
-Monorepo (`MONOREPO_OR_NO` = yes): don't judge or deep scan. Every workspace (`apps/*`, `packages/*`) gets a light stub `AGENTS.md` at its root (`## Stack` + `## Commands` from its manifest, scoped, e.g. `<pkgmgr> -F <name> …`, plus a one line overview), the sibling `CLAUDE.md` pointer, and a root `## Context files` pointer. Deep conventions come later via `/audit <workspace>`. A doc buried below a workspace root with no root doc: follow the relocation rule the main agent surfaced. Skip the judgment step below.
+Monorepo (`MONOREPO_OR_NO` = yes): don't judge or deep scan. Every workspace (`apps/*`, `packages/*`) gets a light stub `AGENTS.md` at its root (`## Stack` + `## Commands` from its manifest, scoped, e.g. `<pkgmgr> -F <name> …`, plus a one line overview), any already-established provider pointer is kept pointing at that `AGENTS.md`, and a root `## Context files` pointer is added. Deep conventions come later via `/audit <workspace>`. A doc buried below a workspace root with no root doc: follow the relocation rule the main agent surfaced. Skip the judgment step below.
 
-Single repo: identify the major areas/modules (e.g. `src/auth`, `src/payments`, `src/api`); judge each. Warrants a nested doc: distinct conventions, not obvious rules, local commands, external integrations, or gotchas a developer must know before touching it. Does not: a simple module with no surprises, or root already covers it (skip; never one per folder). For each warranted area: write `<area>/AGENTS.md` with the nested template, its sibling `<area>/CLAUDE.md` pointer, and one pointer line in root's `## Context files` via Edit:
+Single repo: identify the major areas/modules (e.g. `src/auth`, `src/payments`, `src/api`); judge each. Warrants a nested doc: distinct conventions, not obvious rules, local commands, external integrations, or gotchas a developer must know before touching it. Does not: a simple module with no surprises, or root already covers it (skip; never one per folder). For each warranted area: write `<area>/AGENTS.md` with the nested template, maintain any already-established provider pointer for that area, and add one pointer line in root's `## Context files` via Edit:
 ```
 - [<area>/AGENTS.md](<area>/AGENTS.md): <one-line description>
 ```

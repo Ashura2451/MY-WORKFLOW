@@ -10,7 +10,7 @@ Closes the loop on a completed change: syncs AGENTS.md files, the scope, and lin
 
 **`agent-prompt.md`** is the single source of truth for the maintenance rules; SKILL.md covers only orchestration. The main thread reads it and does the maintenance itself (see Step 3).
 
-**Canonical file:** durable context lives in the tool agnostic **`AGENTS.md`**; **`CLAUDE.md` is only a pointer** to it. /sync edits/creates both, treating them only as targets, never as a change source.
+**Canonical file:** durable context lives in the tool agnostic **`AGENTS.md`**. Provider-specific entrypoint files, when present or explicitly requested, are pointer projections of `AGENTS.md`; /sync may maintain those pointers as targets, never as a change source. Do not create a provider-specific pointer by default.
 
 When a Planner identifies a required update to canonical project truth, that
 decision travels in a Truth Sync Instruction. The repository-capable Executor
