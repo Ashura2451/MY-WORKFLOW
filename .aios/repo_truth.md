@@ -5,20 +5,20 @@
 ## Snapshot Metadata
 
 - Repository: ORCHESTRA
-- Architecture baseline checkpoint: `2a30b7387fb4074e42c015b1943eb4f1655c57ce`
-- Observed HEAD: `2a30b7387fb4074e42c015b1943eb4f1655c57ce`
-- Recorded baseline: `2a30b7387fb4074e42c015b1943eb4f1655c57ce`
-- Commit: `2a30b73`
+- Architecture baseline checkpoint: `b4e5d2b27dde1f37750d32bd58ed5a43d593cbd0`
+- Observed HEAD: `b4e5d2b27dde1f37750d32bd58ed5a43d593cbd0`
+- Recorded baseline: `b4e5d2b27dde1f37750d32bd58ed5a43d593cbd0`
+- Commit: `b4e5d2b`
 - Layout signature: `eeebfec9f31772a3`
-- Generated context revision: `6ee46c8db554a57e8dbe35958cf8e6b93053424911b36c844387b1202d5a506f`
+- Generated context revision: `de2177398a75b4c868bc077fb6c8feb5c7d8c34ee1c3a48e76899beaf59c947e`
 - Inspection Date: 2026-10-05
 - Inspector: Executor (repository inspector role)
-- Inspection Scope: top-level files, `.aios/`, `aios_control/`, `context/`, `skills/`, `tests/`, `scripts/`, templates, package resources, git state/history, and validation tooling.
-- Confidence Summary: High. The packet/capability architecture, provider-neutral generated context, task-bound approval gate, exact task identity and scope checks, evidence classifications, runtime freshness diagnostic, and prior Vet consumer propagation have been validated. This truth-only synchronization records the committed implementation checkpoint.
+- Inspection Scope: top-level files, `.aios/`, `aios_control/`, `context/`, `skills/`, `tests/`, `scripts/`, templates, package resources, git state/history, and validation tooling; Planner/Executor access and evidence-transport guidance; Git authorship and push policies.
+- Confidence Summary: High. The packet/capability architecture, absolute Planner repository boundary, human-transported Evidence Request flow, provider-neutral executor guidance, owner-default Git authorship, task-bound approval gate, exact task identity and scope checks, evidence classifications, runtime freshness diagnostic, and regression coverage have been validated. This truth-only synchronization records the committed implementation checkpoint.
 
 ## Truth Freshness
 
-- Snapshot status: Fresh at implementation checkpoint `2a30b7387fb4074e42c015b1943eb4f1655c57ce`, layout signature `eeebfec9f31772a3`. The subsequent closure commit changes only this canonical truth snapshot and remains an authorized synchronization artifact.
+- Snapshot status: Fresh at implementation checkpoint `b4e5d2b27dde1f37750d32bd58ed5a43d593cbd0`, layout signature `eeebfec9f31772a3`. The subsequent closure commit changes only this canonical truth snapshot and remains an authorized synchronization artifact.
 - Live status: `python3 -m aios_control inspect-truth --live`.
 
 ## Repository Shape
