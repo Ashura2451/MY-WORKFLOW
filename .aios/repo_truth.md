@@ -5,20 +5,20 @@
 ## Snapshot Metadata
 
 - Repository: ORCHESTRA
-- Architecture baseline checkpoint: `b4e5d2b27dde1f37750d32bd58ed5a43d593cbd0`
-- Observed HEAD: `b4e5d2b27dde1f37750d32bd58ed5a43d593cbd0`
-- Recorded baseline: `b4e5d2b27dde1f37750d32bd58ed5a43d593cbd0`
-- Commit: `b4e5d2b`
+- Architecture baseline checkpoint: `51f0fb45d5bb9bd14a24eb11991660b5aeb35f1c`
+- Observed HEAD: `51f0fb45d5bb9bd14a24eb11991660b5aeb35f1c`
+- Recorded baseline: `51f0fb45d5bb9bd14a24eb11991660b5aeb35f1c`
+- Commit: `51f0fb4`
 - Layout signature: `eeebfec9f31772a3`
 - Generated context revision: `de2177398a75b4c868bc077fb6c8feb5c7d8c34ee1c3a48e76899beaf59c947e`
 - Inspection Date: 2026-10-05
 - Inspector: Executor (repository inspector role)
-- Inspection Scope: top-level files, `.aios/`, `aios_control/`, `context/`, `skills/`, `tests/`, `scripts/`, templates, package resources, git state/history, and validation tooling; Planner/Executor access and evidence-transport guidance; Git authorship and push policies.
-- Confidence Summary: High. The packet/capability architecture, absolute Planner repository boundary, human-transported Evidence Request flow, provider-neutral executor guidance, owner-default Git authorship, task-bound approval gate, exact task identity and scope checks, evidence classifications, runtime freshness diagnostic, and regression coverage have been validated. This truth-only synchronization records the committed implementation checkpoint.
+- Inspection Scope: top-level files, `.aios/`, `aios_control/`, `context/`, `skills/`, `tests/`, `scripts/`, templates, package resources, git state/history, and validation tooling; absolute Planner repository/tool boundary; transported Evidence Request flow; fresh-project and packaged Planner guidance; Git authorship and push policies.
+- Confidence Summary: High. The packet/capability architecture, absolute Planner repository and operation prohibitions, human-transported Evidence Request flow, distinction between external research and repository evidence, generated/package source parity, provider-neutral executor guidance, owner-default Git authorship, task-bound approval gate, exact task identity and scope checks, evidence classifications, runtime freshness diagnostic, and regression coverage have been validated. This truth-only synchronization records the committed implementation checkpoint.
 
 ## Truth Freshness
 
-- Snapshot status: Fresh at implementation checkpoint `b4e5d2b27dde1f37750d32bd58ed5a43d593cbd0`, layout signature `eeebfec9f31772a3`. The subsequent closure commit changes only this canonical truth snapshot and remains an authorized synchronization artifact.
+- Snapshot status: Fresh at implementation checkpoint `51f0fb45d5bb9bd14a24eb11991660b5aeb35f1c`, layout signature `eeebfec9f31772a3`. The subsequent closure commit changes only this canonical truth snapshot and remains an authorized synchronization artifact.
 - Live status: `python3 -m aios_control inspect-truth --live`.
 
 ## Repository Shape
