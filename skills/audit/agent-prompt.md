@@ -4,7 +4,7 @@ You, the main thread, follow this to write the `AGENTS.md` files. ALL_CAPS place
 
 ---
 
-You are running /audit in **PHASE** mode. Use your Read, Bash, Write, and Edit tools freely.
+You are running /audit in **PHASE** mode. Use the available repository read/search, shell, and edit/write capabilities freely.
 
 ## Canonical context file: AGENTS.md (+ optional provider pointers)
 

@@ -76,7 +76,7 @@ Make the **minimal, targeted** change that addresses the proven cause. Don't fix
 ### Optional: run it in a subagent
 
 For a hunt that is not trivial, spawn an investigation subagent so the iterative tool use doesn't fill the main context:
-- `model`: set explicitly to a strong model, do not inherit the session model (Claude Code: `sonnet`)
+- `model`: explicitly select a strong model supported by the current executor; do not assume or inherit a session model.
 - `description: "Debug: <symptom>"`
 - Tools: `Read`, `Bash`, `Grep`, `Glob`, `Edit`, `Write`
 - `prompt`: this loop + the captured symptom + reproduction + the relevant `AGENTS.md` (inlined). Require it to report the root cause with evidence, not just "fixed it."

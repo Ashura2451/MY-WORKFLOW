@@ -8,10 +8,11 @@ creates project truth and a generated, versioned ORCHESTRA working context.
 
 Planner -> Execution Packet -> Executor -> Result Packet -> Planner / Auditor
 
-The Planner is a chat-based reasoning model and may have no repository access.
-The Executor is the repository-capable IDE or coding agent. The human carries
-one Execution Packet to the Executor and returns one Result Packet to the
-Planner.
+The Planner is a chat-based reasoning role and has no direct consumer-repository
+access. Repository inspection and operations belong to the Executor. The human
+carries one Execution Packet to the Executor and returns the ResultPacket and
+other requested EvidencePackets to the Planner. A chat connector or mounted
+workspace does not change the Planner's role.
 
 ## Install once
 
@@ -71,8 +72,9 @@ them. It does not edit `.aios/vision.md` or any other project truth.
 ## Use the workflow
 
 1. Give the Planner `.aios/vision.md`, `.aios/architecture.md`,
-   `.aios/repo_truth.md`, and the objective. Provide bounded Evidence Packets
-   from the Executor when repository facts are needed.
+   `.aios/repo_truth.md`, and the objective. When repository facts are needed,
+   transport the Planner's bounded Evidence Request to the Executor, then
+   return the Executor's EvidencePacket to the Planner.
 2. The Planner selects capabilities by name and produces one Execution Packet.
 3. Give the packet to the Executor. Its full capability instructions are
    available in the project's `.orchestra/skills/` tree.

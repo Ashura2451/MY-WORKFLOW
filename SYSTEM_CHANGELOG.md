@@ -4,6 +4,21 @@
 
 Canonical truth remains `.aios/vision.md`, `.aios/architecture.md`, and `.aios/repo_truth.md`.
 
+## 2026-10-05 — Planner access and Git authorship boundaries
+
+- Made the Planner's lack of direct consumer-repository access an architectural
+  invariant; repository facts flow through supplied truth and transported
+  EvidencePackets/ResultPackets, with Evidence Requests relayed by the human to
+  the Executor.
+- Clarified Planner/Executor roles in the guide, architecture, governance,
+  contracts, and relevant skills; chat connectors and tools do not change the
+  Planner role.
+- Set Git authorship to the repository owner by default, disallowed automatic
+  AI/tool co-author attribution and Git identity changes, and required explicit
+  Business Owner authorization for alternate attribution or pushes.
+- Added Planner-boundary, evidence-routing, and authorship-policy regression
+  coverage; generalized provider-specific prompts in reusable skills.
+
 ## 2026-10-05 — Governance-boundary hardening
 
 - Preserved every field in the human-facing packet renderings and added explicit

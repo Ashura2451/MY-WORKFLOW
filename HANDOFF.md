@@ -10,7 +10,9 @@ Planner -> Execution Packet -> Executor -> Result Packet -> Planner / Auditor
 The internal Task Contract and Result Contract remain typed protocol objects.
 The human boundary is the packet. A Result Packet is the transport projection
 of the validated Result Contract; it preserves the fields the Planner needs to
-audit without repository access.
+audit without direct repository access. Repository access belongs to the
+Executor. The human transports project truth, Evidence Requests, EvidencePackets,
+and ResultPackets between the roles.
 
 ## Execution Packet
 
@@ -76,9 +78,11 @@ scope requires an assessment and supporting evidence.
 
 ## Evidence exchange
 
-If the Planner needs missing repository facts, ask for a focused Evidence
-Request. The Executor returns an Evidence Packet containing bounded facts,
-inspected paths, commands, and unknowns.
+When supplied project truth and evidence do not answer a repository question,
+the Planner issues a focused Evidence Request. The human gives it to the
+repository-capable Executor. The Executor inspects the bounded scope and returns
+an EvidencePacket containing facts, inspected paths, commands, and unknowns; the
+human then supplies that packet to the Planner for analysis.
 
 ```text
 Evidence Packet

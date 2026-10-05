@@ -2,8 +2,10 @@
 
 > Governance procedure. The executable mechanism is `aios_control`. This file is not canonical truth.
 
-1. Receive objective.
-2. Establish truth.
+1. Receive objective and supplied project truth.
+2. Assess supplied truth and transported evidence; when repository facts are
+   missing, the Planner sends a bounded Evidence Request through the human to
+   the Executor and reasons from the returned EvidencePacket.
 3. Classify work.
 4. Assess risk.
 5. Determine autonomy.
@@ -18,7 +20,9 @@
 10. Audit task identity, declared scope and its evidence, validation evidence
     and provenance, architecture, acceptance, and truth synchronization.
 11. Complete, remediate, replan, block, or escalate.
-12. Synchronize truth.
+12. The Planner specifies authorized truth updates in the Execution Packet;
+    the Executor makes and validates repository changes and reports them in
+    the ResultPacket.
 13. Select next objective.
 
 ## Executable Mechanism
@@ -28,6 +32,9 @@ python3 -m aios_control prove
 python3 -m aios_control inspect-truth --live
 python3 -m aios_control demo
 ```
+
+These are operator/control-plane commands, not Planner actions. The Planner
+does not run shell commands or inspect the live repository.
 
 `run_control_loop()` records stage evidence, forms the internal Task Contract,
 passes an Execution Packet to the generic adapter, verifies per-capability
@@ -47,7 +54,9 @@ Truth freshness:
 - Stale
 - Unknown
 
-Stale or Unknown truth stops implementation for inspection and refresh. Slightly Stale (commit moved, layout unchanged) may continue.
+Stale or Unknown status reported by supplied truth/evidence stops implementation
+for Executor inspection and refresh. Slightly Stale (commit moved, layout
+unchanged) may continue when that status is supplied and the task permits.
 
 Critical risk remains A0 and cannot cross the executor boundary without a
 task-bound Human Approval record whose fingerprint matches the objective.
@@ -91,10 +100,12 @@ A fourth autonomous attempt is prohibited.
 
 ## Synchronization
 
-The Planner identifies required canonical-truth changes and transports them as
-Truth Sync Instructions; it does not mutate repository files. The Executor
-applies authorized updates to `.aios/vision.md`, `.aios/architecture.md`, or
-`.aios/repo_truth.md`, validates the resulting diff, and reports the evidence.
+The Planner identifies required canonical-truth changes from supplied truth and
+transported evidence, then sends Truth Sync Instructions in the Execution
+Packet; it does not inspect or mutate repository files. The Executor applies
+authorized updates to `.aios/vision.md`, `.aios/architecture.md`, or
+`.aios/repo_truth.md`, validates the resulting diff, and reports evidence in
+the ResultPacket.
 Truth artifacts are updated only after PASS when architecture or repository
 reality changed materially. Documentation-only work does not rewrite canonical
 truth.

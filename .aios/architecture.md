@@ -20,11 +20,14 @@ BUSINESS OWNER
   -> CONVERGENCE
 ```
 
-The Planner is a chat-based, provider-neutral reasoning model and may not have
-repository access. The Executor is a repository-capable IDE or coding agent.
-The human transports one packet between them. The central ORCHESTRA runtime
-provides CLI/control-loop functionality; initialized projects receive a
-generated snapshot of reusable working context.
+The Planner is a chat-based, provider-neutral reasoning role and has no direct
+consumer-repository access. Repository inspection, commands, validation, and
+repository mutation belong to the Executor. This is invariant even when a chat
+platform exposes repository, shell, Git, or IDE tools. The Planner reasons from
+supplied truth and transported evidence only. The human transports packets and
+evidence between the roles. The central ORCHESTRA runtime provides
+CLI/control-loop functionality; initialized projects receive a generated
+snapshot of reusable working context.
 
 ## Capability Architecture Reset
 
@@ -49,13 +52,17 @@ contents. The Executor resolves those names against `.orchestra/skills/` and
 supporting local files. The internal `TaskContract` remains a central runtime
 governance record. `ResultContract` is the typed result consumed by audit;
 `ResultPacket` is its human-facing transport projection and preserves the
-audit-critical fields needed when the Planner lacks repository access.
+audit-critical fields needed because the Planner has no direct repository
+access.
 `EvidencePacket` carries bounded facts, paths, commands, and unknowns. The
 normal human bridge is one Execution Packet and one Result Packet.
 The Execution Packet also carries explicit included/excluded paths and, when
 applicable, task-bound approval evidence. The Result Packet preserves task
 identity, scope assessment evidence, and validation provenance for audit.
-Provenance is classified evidence, not cryptographic authentication.
+Provenance is classified evidence, not cryptographic authentication. When
+repository evidence is missing, the Planner sends an Evidence Request through
+the human; the Executor inspects the requested scope and returns an
+EvidencePacket; the human supplies it to the Planner.
 
 ## Canonical Truth Model
 
@@ -141,8 +148,9 @@ A completed checkpoint is perfectly `Fresh` because updating the truth and evide
 ## Authority Boundaries
 
 - Business Owner owns vision, priorities, product direction, commercial decisions, and business tradeoffs.
-- Planner / Architect / Expert / Auditor owns problem analysis, domain discovery, architecture, technical strategy, technical tradeoffs, system boundaries, sequencing, technical risk, Task Contract creation, and technical audit.
-- Executor / Coding Agent owns repository inspection, implementation, commands, tests, validation, cleanup, and implementation reporting.
+- Planner / Architect / Expert / Auditor owns problem analysis, domain discovery, architecture, technical strategy, technical tradeoffs, system boundaries, sequencing, technical risk, Task Contract creation, and audit of supplied ResultPackets and evidence. The Planner has no direct consumer-repository access and does not inspect files, run commands, or mutate the repository.
+- Executor / Coding Agent owns repository inspection, implementation, commands, tests, validation, cleanup, repository truth synchronization, and implementation reporting. It returns repository facts in EvidencePackets and results in ResultPackets.
+- Git authorship belongs to the human/project owner by default. The Executor uses the repository's existing identity and does not add AI/tool attribution or push without explicit Business Owner authorization; see `.aios/governance/authority.md`.
 - The Planner performs proportional domain discovery when the Business Owner is unfamiliar with a specialized, regulated, operationally complex, or high-consequence domain. It distinguishes facts, inferences, assumptions, business decisions, technical decisions, and open questions, and flags matters requiring qualified human review.
 - The Business Owner owns vision, priorities, product direction, commercial decisions, business tradeoffs, and final approval; objectively determinable technical choices remain with the Planner.
 
@@ -209,8 +217,9 @@ Collects validation results, implementation reports, drift findings, and review 
 
 ## Control Loop
 
-1. Receive objective.
-2. Establish truth.
+1. Receive objective and supplied project truth.
+2. Assess supplied truth and transported repository evidence; request an
+   EvidencePacket from the Executor when repository facts are missing.
 3. Classify work.
 4. Assess risk.
 5. Determine autonomy.
@@ -223,7 +232,9 @@ Collects validation results, implementation reports, drift findings, and review 
 10. Audit task identity, scope evidence, validation evidence, architecture,
     acceptance, and truth accuracy.
 11. Complete, remediate, replan, block, or escalate.
-12. Synchronize truth.
+12. The Planner specifies authorized truth updates in the Execution Packet;
+    the Executor performs and validates repository changes and reports them in
+    the ResultPacket.
 13. Select next objective.
 
 The loop is executable. Audit outcomes are PASS, REMEDIATE, or ESCALATE. Default remediation budget is three attempts.

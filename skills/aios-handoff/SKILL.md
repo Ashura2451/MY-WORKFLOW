@@ -43,7 +43,9 @@ control plane and its audit logic.
 - If an unresolved architecture question exists, surface it clearly.
 - Keep the summary factual and concise.
 - Never claim repository inspection or validation that was not actually provided
-  or performed.
+  in transported evidence or actually performed by the Executor. The Planner
+  has no direct repository access and must not claim to have run repository
+  commands.
 - Do not imply that provenance labels authenticate an identity or result.
 - Keep evidence requests bounded: state what is needed, why, where to inspect,
   and what response to return.

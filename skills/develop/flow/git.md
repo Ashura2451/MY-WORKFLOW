@@ -4,7 +4,7 @@ Read this only when the nearest `AGENTS.md` `## Git` block says `integration: on
 
 Read the setting: `integration`, `branch prefix` (default `feat/`), `commit` (`per-milestone` default, `end-of-build`, or `manual`). Local ops (branch, commit) are offers with a recommendation; **push and PR always confirm** (outward) and PR is `/document`'s job, not this skill's.
 
-**Ensure a repo exists first.** If integration is on and the project is not yet a git repo (`git rev-parse` fails), run `git init` before any branch or commit, and stage what is already there for the first commit. `/audit` normally does this the moment integration is turned on; this is the backup for a project that reached a build without it.
+**Ensure a repo exists first.** If integration is on and the project is not yet a git repo (`git rev-parse` fails), ask the engineer to authorize `git init` and confirm the intended initial commit scope before proceeding. Never stage the entire working tree by default.
 
 ## Branch (before building, in the freshness & collaboration check)
 
@@ -15,19 +15,19 @@ Read the setting: `integration`, `branch prefix` (default `feat/`), `commit` (`p
 
 ## Commit (as milestones land, per the `commit` setting)
 
-- `per-milestone` (default) → when a milestone lands and its typecheck is green, **offer to commit** just that milestone's files.
+- `per-milestone` (default) → when a milestone lands and its typecheck is green, **offer to commit** just that milestone's intended files.
 - `end-of-build` → one commit when the build lands.
 - `manual` → never commit; the engineer does.
 
-Message: a **one line Conventional Commit subject**, no prose body. Add a `Co-Authored-By` trailer only when the nearest `AGENTS.md` `## Git` block names the trailer identity or the engineer explicitly asks for one; never hardcode a provider or model identity. Type from the work (`feat`, `fix`, `refactor`, `test`, `chore`), optional scope from the feature, summary in the imperative:
+Before committing, inspect the final diff and stage only the intended milestone files; do not use `git add .` merely for convenience or include unrelated changes. Use the repository owner's existing author and committer identity. Never change `user.name`, `user.email`, author, or committer to identify an AI or tool. Do not add an AI/tool co-author trailer by default. Add any other identity or co-author attribution only when the Business Owner explicitly authorizes that specific attribution; this rule applies to every provider and tool.
+
+Message: a **one line Conventional Commit subject**, no prose body. Type from the work (`feat`, `fix`, `refactor`, `test`, `chore`), optional scope from the feature, summary in the imperative:
 
 ```
 feat(auth): add session persistence
-
-Co-Authored-By: <agent or pair name> <email>
 ```
 
-The why lives in the spec and the PR, never in the commit body (single source). Commit only what actually landed and typechecks; never commit a half done milestone. Never `git push` here (that is `/document` at PR time, confirmed).
+The why lives in the spec and the PR, never in the commit body (single source). Commit only what actually landed and typechecks; never commit a half done milestone. Never push unless the Business Owner explicitly authorizes the push; a later workflow stage does not authorize it by itself.
 
 ## Report
 

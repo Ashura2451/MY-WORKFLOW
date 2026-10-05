@@ -174,7 +174,7 @@ Then update the feature's **status**, in the `At-a-glance` table AND beside its 
 - **Attribution across features and workspaces.** Only tick a sub task when the file→feature mapping is **unambiguous** (the file lives in that feature's code area and matches that sub task). In a monorepo, a changed file's **workspace** (`apps/<x>/…`) selects the scope to update, `docs/scope/<x>/`; never tick a feature in the wrong workspace's scope. If an area maps to more than one feature, do not guess; note `ambiguous: <area> → <featureA> / <featureB>` under `SCOPE_RECONCILED`.
 - **Idempotent**: a box already `[x]` stays `[x]`; running it again changes nothing.
 - **Conservative**: tick only on clearly present evidence; when unsure, leave it.
-- **Git**: if root `AGENTS.md` `## Git` says `integration: on` and `commit` is not `manual`, offer to commit the reconciliation with a one line subject (`chore(sync): reconcile docs`); add a `Co-Authored-By` trailer only when the Git block names a trailer identity or the engineer explicitly asks for one. Never push.
+- **Git**: if root `AGENTS.md` `## Git` says `integration: on` and `commit` is not `manual`, offer to commit only the intended reconciliation changes with a one line subject (`chore(sync): reconcile docs`). Inspect the final diff, stage only those files, and use the repository owner's existing identity. Do not change Git identity or add an AI/tool co-author attribution unless the Business Owner explicitly authorizes that specific attribution; this applies to every provider and tool. Never push without explicit Business Owner authorization.
 
 ### 7. Report
 

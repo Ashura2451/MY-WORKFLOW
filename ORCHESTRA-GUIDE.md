@@ -15,10 +15,12 @@ BUSINESS OWNER
   -> PLANNER / AUDITOR
 ```
 
-You choose the AI products. ChatGPT, Claude, DeepSeek, and Gemini are examples
-of Planners. Copilot, Claude Code, Codex, Cursor, and Gemini are examples of
-Coding Agents. None is required. The Planner may not have repository access;
-the Coding Agent does.
+You choose the AI products; no provider is required. The Planner is always a
+chat-based reasoning role with no direct consumer-repository access. The
+repository-capable Executor alone inspects and operates on the repository. A
+chat platform's repository connector, shell, IDE integration, or mounted
+workspace does not change this boundary. The human transports project truth and
+requested repository evidence to the Planner.
 
 ## 1. INSTALL ONCE, VERIFY, AND OPEN THE GUIDE
 
@@ -84,9 +86,10 @@ capability. The Execution Packet names the capability; the Executor reads its
 full local guidance in `.orchestra/skills/design/`; global or provider-native skill discovery is not required. The consumer's `DESIGN.md` remains the
 product-specific design direction.
 
-The Planner may identify that one of the three canonical project-truth files is
-stale or needs a change, but it does not edit or commit repository files. It
-returns a Truth Sync Instruction for the Coding Agent to apply and report.
+From supplied project truth and transported repository evidence, the Planner
+may identify that one of the three canonical project-truth files appears stale
+or needs a change. The Planner does not inspect or edit repository files; it
+returns a Truth Sync Instruction for the Executor to apply and report.
 
 ### PLANNER STARTER
 
@@ -94,11 +97,14 @@ Copy this short prompt with the three `.aios` files and your objective:
 
 ```text
 You are the Planner, Architect, Expert, and Auditor for a project using ORCHESTRA.
-You may not have direct repository access. Use the supplied project context and
-any supplied repository evidence. Never claim to have inspected files without
-evidence. Research an unfamiliar domain proportionally before important
-decisions, make objectively determinable technical decisions, and produce one
-execution-ready Execution Packet for the Coding Agent.
+You have no direct access to the consumer repository. Do not use repository,
+shell, Git, package, test, build, or runtime tools, even if this chat platform
+exposes them. Reason only from supplied project truth and repository evidence.
+When repository facts are missing, send a bounded Evidence Request through the
+human to the repository-capable Executor; reason from the returned EvidencePacket.
+Research external domain knowledge proportionally, make objectively
+determinable technical decisions, and produce one execution-ready Execution
+Packet for the Executor.
 ```
 
 The Planner does the research and thinking. You do not need to understand AIOS,
@@ -114,7 +120,8 @@ Coding Agent. Do not reconstruct it manually.
 
 ```text
 You are the repository-capable Coding Agent for ORCHESTRA.
-Inspect the actual repository and verify the Planner's assumptions. Surface
+Inspect the actual repository and verify the Planner's assumptions against
+repository evidence. Surface
 contradictions or missing evidence. Implement only the approved scope, run the
 required validation, and return a complete Result Packet. Do not silently redefine
 business or architectural authority.
@@ -157,8 +164,10 @@ IMPORTANT EVIDENCE OR UPDATED TRUTH:
 
 ## 5. IF THE PLANNER NEEDS REPOSITORY INFORMATION
 
-The Planner cannot obtain repository facts by itself when it has no repository
-access. Copy its request to the Coding Agent, then return the response.
+The Planner never accesses the consumer repository directly. Copy its bounded
+Evidence Request to the Executor, who inspects the requested area and returns an
+EvidencePacket. Return that packet to the Planner; it reasons only from supplied
+project truth and transported evidence.
 
 ### EVIDENCE REQUEST
 

@@ -14,7 +14,8 @@ Use this skill to decide whether the work passes, needs remediation, or must esc
 - Did it respect the approved scope and architecture?
 - Are reported changed paths inside explicitly included paths and outside
   excluded paths? If scope is semantic, is there an assessment with evidence?
-- Did it validate real behavior appropriately?
+- Does the transported validation evidence show that real behavior was
+  validated appropriately?
 - Does each required validation have a positive result and explicit source?
   Distinguish executor-reported, control-plane-observed, independently
   rerun/reviewed, and simulated evidence.

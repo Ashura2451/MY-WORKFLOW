@@ -90,3 +90,21 @@ simulation; do not claim independent verification unless it occurred.
 
 The Result Packet is evidence for the Planner / Auditor. It does not ratify
 architecture or business policy.
+
+## Git Identity, Commits, and Pushes
+
+Commit identity belongs to the human/project owner by default. When a commit is
+authorized, inspect the final diff, stage only the intended files, and use the
+repository's existing author and committer identity. Do not use broad staging
+such as `git add .` merely for convenience or sweep unrelated changes into a
+commit.
+
+Do not change `user.name`, `user.email`, commit author, or committer to identify
+an AI agent or tool. Do not add an AI/tool co-author trailer by default. Add
+another identity or co-author attribution only when the Business Owner
+explicitly authorizes that specific attribution. This rule is provider-neutral
+and applies to every AI agent or tool.
+
+Do not push unless the Business Owner explicitly authorizes the push. A
+repository setting or a later workflow stage is not, by itself, that
+authorization.

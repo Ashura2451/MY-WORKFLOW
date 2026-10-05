@@ -39,7 +39,7 @@ Which check do you want to run? Type one:
   • both    verify first, then review
 ```
 
-No interactive picker or modal: a typed choice shown inline behaves the same in every AI tool. (The `argument-hint` frontmatter also surfaces `verify | review` in Claude Code autocomplete; other tools ignore it, which is why this inline panel is the portable path.)
+No interactive picker or modal is required: a typed choice shown inline behaves the same across AI tools. Some clients may surface the `argument-hint` frontmatter; the inline panel remains the portable path.
 
 If a feature name came with no mode (`/check auth`), carry it as the target once they pick; still ask the mode.
 

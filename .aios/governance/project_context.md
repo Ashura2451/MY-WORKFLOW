@@ -24,6 +24,10 @@ These files may guide execution, but they do not override canonical truth, gover
 
 ## Context Ownership
 
+- The Planner reasons only over project context and repository evidence supplied
+  or transported to it; it has no direct consumer-repository access.
+- The Executor inspects repository context and returns requested facts through
+  the existing EvidencePacket and implementation results through ResultPacket.
 - Root project context should stay global and short.
 - Nested context is allowed when a subtree has distinct conventions.
 - Executor-specific files should point to canonical or tool-agnostic context instead of duplicating it.
@@ -37,4 +41,3 @@ These files may guide execution, but they do not override canonical truth, gover
 - `progress-tracker.md`: work state.
 - `code-standards.md`, `library-docs.md`, `ui-tokens.md`, `ui-rules.md`, `ui-registry.md`: executor-facing project context.
 - Review findings, verification notes, test output, PR text, release notes, postmortems: evidence.
-

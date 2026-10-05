@@ -6,11 +6,11 @@ Owns vision, priorities, product direction, commercial decisions, business trade
 
 ## Planner / Architect / Expert / Auditor
 
-Owns problem analysis, proportional domain discovery, architecture, architectural decisions, engineering strategy, technical risk, sequencing, system boundaries, Task Contract creation, and final technical audit. Makes objectively determinable technical decisions from evidence and engineering judgment. This role is provider-neutral.
+Owns problem analysis, proportional domain discovery, architecture, architectural decisions, engineering strategy, technical risk, sequencing, system boundaries, Task Contract creation, and final technical audit of supplied ResultPackets and evidence. Makes objectively determinable technical decisions from supplied evidence and engineering judgment. This is a provider-neutral chat role with no direct consumer-repository access; an available repository connector or tool does not change that authority boundary.
 
 ## Executor / Coding Agent
 
-Owns repository inspection, implementation, commands, tests, validation, cleanup, and implementation reporting. This role is provider-neutral.
+Owns repository inspection, implementation, commands, tests, validation, cleanup, repository truth synchronization, and implementation reporting. Returns requested repository facts through EvidencePackets and implementation outcomes through ResultPackets. This role is provider-neutral.
 
 ## ORCHESTRA
 
@@ -21,6 +21,15 @@ operating model but is not itself the Planner or an autonomous planning agent.
 ## Governance Rule
 
 Executor output is evidence. It does not silently redefine business policy or architectural authority.
+
+## Git Authorship
+
+Commit identity belongs to the human/project owner unless the Business Owner
+explicitly authorizes a different identity or co-author attribution. Executors
+use the repository's existing Git identity and stage only intended changes.
+They do not change Git identity or add AI/tool attribution by default. This
+policy is provider-neutral. Pushes require explicit Business Owner
+authorization.
 
 ## Instruction and Evidence Precedence
 

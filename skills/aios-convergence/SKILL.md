@@ -5,7 +5,10 @@ description: Reduce drift between current repository reality and the authoritati
 
 # AIOS Convergence
 
-Use this skill when the repo or state is drifting away from the canonical truth model.
+This Executor-facing capability reconciles repository state with the canonical
+truth model. The Planner may identify apparent drift from supplied truth or
+transported evidence and issue an Evidence Request or Truth Sync Instruction;
+the Planner itself does not inspect, refresh, or repair repository files.
 
 ## Trigger
 
@@ -16,10 +19,15 @@ Use this skill when the repo or state is drifting away from the canonical truth 
 
 ## Procedure
 
-1. Identify which truth or state artifact is out of alignment.
-2. Determine whether this is a real repo change, a sync-only change, or a stale context artifact.
-3. Refresh or repair the correct artifacts without rewriting unrelated material.
-4. Re-run the relevant validation if the convergence changes behavior or structure.
+1. The Executor inspects the bounded repository area and identifies which truth
+   or state artifact is out of alignment.
+2. Determine from inspected evidence whether this is a real repo change, a
+   sync-only change, or a stale context artifact.
+3. The Executor refreshes or repairs the correct artifacts without rewriting
+   unrelated material.
+4. The Executor re-runs relevant validation if convergence changes behavior or
+   structure, then returns the evidence to the Planner in the existing
+   ResultPacket.
 
 ## Guardrails
 
