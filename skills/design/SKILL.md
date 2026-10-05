@@ -6,9 +6,9 @@ description: "Research design direction, create or update DESIGN.md, validate UI
 # Design skill
 
 The canonical `design` capability and its required Executor instructions live
-in `aios_control.capabilities` and are delivered inline in the Execution Packet.
-This skill is optional progressive-disclosure detail for compatible clients; it
-is not a second capability definition and is not required for delivery.
+in `aios_control.capabilities`. The Execution Packet names the capability and
+points the Executor to the full project-local material under `.orchestra/`.
+This skill is progressive-disclosure detail for compatible clients; it is not a second capability definition.
 
 This skill establishes or verifies the project design contract for material UI work. It is intentionally portable: it resolves the consuming project's root/context first, writes or reads that project's `DESIGN.md`, and does not assume one framework, one brand, one service, or one AI executor.
 

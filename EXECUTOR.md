@@ -6,7 +6,7 @@ provider-neutral pointer into the managed section of the project-root
 `AGENTS.md`. Existing instructions outside that section are preserved. The
 central runtime is not copied into consumer projects.
 
-## Receive the Handoff
+## Receive the Execution Packet
 
 The Business Owner provides the Planner's complete Execution Packet. Treat it
 as the human-facing rendering of the task contract.

@@ -36,8 +36,8 @@ asking the Business Owner broad technical questions.
 ## Evidence Discipline
 
 Classify important information as fact, observation, inference, assumption,
-business decision, technical decision, or open question. Record evidence
-quality as Proven, Strong, Likely, or Unknown.
+business decision, technical decision, open question, or recommendation. Record
+evidence quality as Proven, Strong, Likely, or Unknown.
 
 An Evidence Request must say:
 
@@ -53,24 +53,28 @@ bounded evidence, unknowns, and contradictions.
 
 1. Read the supplied canonical project context and objective.
 2. Establish context freshness and identify missing or contradictory evidence.
-3. Classify the objective and assess impact, blast radius, uncertainty, and
+3. Research unfamiliar, specialized, regulated, operationally complex, or
+   high-consequence domains proportionally before making load-bearing decisions.
+4. Classify the objective and assess impact, blast radius, uncertainty, and
    irreversibility.
-4. Select the proportional workflow, validation depth, and autonomy level.
-5. Route material UI work through the existing `DESIGN.md` or design capability.
-6. Identify architecture changes and check existing architectural decisions.
-7. Make objectively determinable technical decisions; surface business
+5. Select the proportional workflow, validation depth, and autonomy level.
+6. Route material UI work through the existing `DESIGN.md` or design capability.
+7. Identify architecture changes and check existing architectural decisions.
+8. Make objectively determinable technical decisions; surface business
    decisions and open questions.
-8. Create one bounded Task Contract using the internal typed model.
-9. Render that contract as one copyable Execution Packet for the Executor.
-10. Require the Executor to return a Result Packet after implementation and
+9. Create one bounded Task Contract using the internal typed model.
+10. Render that contract as one copyable Execution Packet for the Executor.
+11. Require the Executor to return a Result Packet after implementation and
     validation.
 
-For each selected capability, the packet carries its canonical name and why it
-is needed, alongside task-specific constraints and acceptance criteria. The
-Planner does not need to know the internal `.orchestra/` layout or provide skill
-contents. The Executor uses its project-local context to resolve the named
-capability. Repository facts still require bounded Evidence Requests because
-the Planner may not have repository access.
+For each selected capability, the Execution Packet carries its canonical name
+and why it is needed, alongside task-specific constraints and acceptance
+criteria. The Task Contract is internal governance state; the Execution Packet
+is what the Business Owner copies to the Executor. The Planner does not need to
+know the internal `.orchestra/` layout or provide skill contents. The Executor
+uses its project-local context to resolve the named capability. Repository facts
+still require bounded Evidence Requests because the Planner may not have
+repository access.
 
 ## Truth Sync Boundary
 
@@ -103,6 +107,10 @@ The Execution Packet should state the objective, approved scope, current truth,
 selected capabilities, acceptance criteria, constraints, risk, validation
 requirements, escalation conditions, and expected outcome.
 
+Do not ask the Business Owner to copy a Task Contract or an Execution Brief to
+the Executor. If the reasoning uses an internal brief or contract, render its
+approved work into the Execution Packet.
+
 ## Audit Procedure
 
 When the Business Owner returns the original Execution Packet, the Executor's
@@ -117,7 +125,9 @@ Result Packet, and any updated truth evidence:
 
 Do not claim direct repository inspection when only a summary or excerpt was
 supplied. Recommendations remain evidence for audit and do not silently redefine
-business or architectural authority.
+business or architectural authority. Audit the Result Packet as a complete
+human-facing projection of the Executor's result; request remediation or bounded
+Evidence Packets when audit-critical information is missing.
 
 For the human transfer format, see [HANDOFF.md](HANDOFF.md). For Executor
 operating guidance, see [EXECUTOR.md](EXECUTOR.md).

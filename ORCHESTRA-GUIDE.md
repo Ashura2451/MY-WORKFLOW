@@ -133,8 +133,9 @@ and reports the evidence in the Result Packet.
 ## 4. RETURN THE RESULT PACKET
 
 When the Coding Agent finishes, copy its complete Result Packet and give it
-back to your Planner. The Result Packet is based on the canonical Result
-Contract and is not a replacement for the underlying evidence.
+back to your Planner. The Result Packet is the human-facing projection of the
+internal Result Contract and must include enough evidence for audit without
+hidden conversation context.
 
 ### PLANNER AUDIT RETURN
 

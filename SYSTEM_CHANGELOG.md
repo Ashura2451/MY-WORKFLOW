@@ -4,6 +4,18 @@
 
 Canonical truth remains `.aios/vision.md`, `.aios/architecture.md`, and `.aios/repo_truth.md`.
 
+## 2026-10-05 — Planner packet documentation convergence
+
+- Aligned Planner-facing documentation with the accepted packet boundary:
+  Planner reasoning forms internal Task Contracts but gives the user one
+  Execution Packet to copy to the Executor.
+- Clarified that the Executor returns one Result Packet, projected from the
+  internal Result Contract with sufficient audit evidence and no hidden
+  conversation dependency.
+- Removed stale wording that implied capability instructions are delivered
+  inline in the packet rather than resolved from project-local `.orchestra/`
+  context.
+
 ## 2026-10-05 — Architecture baseline closure
 
 - Accepted the packet/capability architecture baseline after dedicated-runtime reinstall, Vet consumer propagation, idempotent sync, fresh-consumer initialization, and provider-neutral generated-context verification.
