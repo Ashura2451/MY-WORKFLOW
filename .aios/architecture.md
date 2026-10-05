@@ -21,13 +21,15 @@ BUSINESS OWNER
 ```
 
 The Planner is a chat-based, provider-neutral reasoning role and has no direct
-consumer-repository access. Repository inspection, commands, validation, and
-repository mutation belong to the Executor. This is invariant even when a chat
-platform exposes repository, shell, Git, or IDE tools. The Planner reasons from
-supplied truth and transported evidence only. The human transports packets and
-evidence between the roles. The central ORCHESTRA runtime provides
-CLI/control-loop functionality; initialized projects receive a generated
-snapshot of reusable working context.
+consumer-repository access. It does not use repository connectors, shell, Git,
+package, build, test, runtime, filesystem, IDE, or coding-agent tools to inspect
+or operate on the repository, and never directly changes repository files or
+`.aios` truth. This is invariant regardless of tools exposed by a chat platform.
+The Planner reasons from supplied truth, explicitly supplied repository
+evidence, and external non-repository research only. The human transports
+Evidence Requests to the Executor and returns EvidencePackets. The central
+ORCHESTRA runtime provides CLI/control-loop functionality; initialized projects
+receive a generated snapshot of reusable working context.
 
 ## Capability Architecture Reset
 

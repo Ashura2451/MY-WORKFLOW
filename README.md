@@ -9,10 +9,12 @@ creates project truth and a generated, versioned ORCHESTRA working context.
 Planner -> Execution Packet -> Executor -> Result Packet -> Planner / Auditor
 
 The Planner is a chat-based reasoning role and has no direct consumer-repository
-access. Repository inspection and operations belong to the Executor. The human
-carries one Execution Packet to the Executor and returns the ResultPacket and
-other requested EvidencePackets to the Planner. A chat connector or mounted
-workspace does not change the Planner's role.
+access. It does not use repository tools or directly modify repository files;
+tool availability does not change that boundary. Repository inspection and
+operations belong to the Executor. The human carries one Execution Packet to
+the Executor and returns the ResultPacket and other requested EvidencePackets
+to the Planner. A chat connector or mounted workspace does not change the
+Planner's role.
 
 ## Install once
 

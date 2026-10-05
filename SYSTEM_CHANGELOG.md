@@ -6,18 +6,33 @@ Canonical truth remains `.aios/vision.md`, `.aios/architecture.md`, and `.aios/r
 
 ## 2026-10-05 — Planner access and Git authorship boundaries
 
-- Made the Planner's lack of direct consumer-repository access an architectural
-  invariant; repository facts flow through supplied truth and transported
-  EvidencePackets/ResultPackets, with Evidence Requests relayed by the human to
-  the Executor.
+- Corrected the Planner contract's architectural ambiguity: it previously
+  allowed repository access when a chat environment exposed tools, which could
+  make the Planner the repository-capable actor and bypass the Executor boundary.
+- Made the Planner's lack of direct consumer-repository access absolute across
+  repository, shell, Git, package, build, test, runtime, filesystem, IDE, and
+  coding-agent tools. It cannot directly mutate, commit, or synchronize
+  repository files or `.aios` truth.
+- Routed missing repository facts through a bounded Evidence Request carried by
+  the human to the Executor, then an EvidencePacket returned by the human to
+  the Planner. External research is explicitly not repository evidence.
 - Clarified Planner/Executor roles in the guide, architecture, governance,
-  contracts, and relevant skills; chat connectors and tools do not change the
-  Planner role.
+  fresh-project architecture template, CLI onboarding, and relevant skills;
+  chat connectors and tools do not change the Planner role.
 - Set Git authorship to the repository owner by default, disallowed automatic
   AI/tool co-author attribution and Git identity changes, and required explicit
   Business Owner authorization for alternate attribution or pushes.
-- Added Planner-boundary, evidence-routing, and authorship-policy regression
-  coverage; generalized provider-specific prompts in reusable skills.
+- Simulated a fresh Planner using only `PLANNER.md`, the three canonical truth
+  files, and a normal objective; verified the answers on repository access,
+  tool use, mutation, missing facts, Executor inspection, human transport, and
+  authority were unambiguous.
+- Added regression coverage for absolute access denial, prohibited conditional
+  exceptions, evidence routing, direct truth-write prohibition, Executor
+  authority, packaged Planner-source parity, provider neutrality, and Git
+  authorship; generalized provider-specific prompts in reusable skills.
+- Validation: `python3 -m unittest discover -v` (136 passed),
+  `bash scripts/validate_aios_v2.sh` (passed), `git diff --check` (passed),
+  and isolated wheel build/resource comparison (passed).
 
 ## 2026-10-05 — Governance-boundary hardening
 

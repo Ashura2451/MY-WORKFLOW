@@ -6,7 +6,7 @@ Owns vision, priorities, product direction, commercial decisions, business trade
 
 ## Planner / Architect / Expert / Auditor
 
-Owns problem analysis, proportional domain discovery, architecture, architectural decisions, engineering strategy, technical risk, sequencing, system boundaries, Task Contract creation, and final technical audit of supplied ResultPackets and evidence. Makes objectively determinable technical decisions from supplied evidence and engineering judgment. This is a provider-neutral chat role with no direct consumer-repository access; an available repository connector or tool does not change that authority boundary.
+Owns problem analysis, proportional domain discovery, architecture, architectural decisions, engineering strategy, technical risk, sequencing, system boundaries, Task Contract creation, and final technical audit of supplied ResultPackets and evidence. Makes objectively determinable technical decisions from supplied evidence and engineering judgment. This is a provider-neutral chat role with no direct consumer-repository access: it does not use repository, shell, Git, package, build, test, runtime, filesystem, IDE, or coding-agent tools and does not directly modify repository files or `.aios` truth. Available tools do not change that authority boundary; missing repository facts travel through a human-transported Evidence Request and EvidencePacket.
 
 ## Executor / Coding Agent
 

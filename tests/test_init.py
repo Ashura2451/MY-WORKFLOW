@@ -19,6 +19,7 @@ from aios_control.loop import fresh_truth, run_control_loop
 
 ROOT_BEGIN = b"<!-- ORCHESTRA:BEGIN -->"
 ROOT_END = b"<!-- ORCHESTRA:END -->"
+ROOT = Path(__file__).resolve().parents[1]
 
 
 class TestInit(unittest.TestCase):
@@ -250,6 +251,21 @@ class TestInit(unittest.TestCase):
     def test_installed_docs_are_available(self):
         for name in ["ORCHESTRA-GUIDE.md", "PLANNER.md", "EXECUTOR.md", "HANDOFF.md"]:
             self.assertTrue((installed_docs_root() / name).is_file(), name)
+
+    def test_installed_planner_document_matches_canonical_source(self):
+        canonical = ROOT / "PLANNER.md"
+        distributed = installed_docs_root() / "PLANNER.md"
+        self.assertEqual(distributed.read_bytes(), canonical.read_bytes())
+
+    def test_project_context_does_not_generate_a_second_planner_contract(self):
+        with tempfile.TemporaryDirectory() as td:
+            repo = Path(td) / "consumer"
+            repo.mkdir()
+            init_aios(root=repo)
+
+            generated = canonical_context_files()
+            self.assertFalse(any(Path(path).name.lower() == "planner.md" for path in generated))
+            self.assertFalse((repo / ".orchestra" / "roles" / "PLANNER.md").exists())
 
     def test_missing_canonical_template_fails_without_placeholder(self):
         with tempfile.TemporaryDirectory() as td:

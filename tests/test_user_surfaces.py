@@ -1,3 +1,4 @@
+import re
 import unittest
 from pathlib import Path
 
@@ -15,9 +16,9 @@ class UserSurfaceTest(unittest.TestCase):
 
         self.assertIn("has no direct access to the consumer repository", planner)
         self.assertIn("Do not inspect the consumer repository directly", planner)
-        self.assertIn("even when the chat environment exposes", planner)
+        self.assertIn("Tool availability in the chat platform never grants", planner)
         self.assertIn("does not turn the Planner into an Executor", planner)
-        self.assertIn("the Executor inspects the requested repository area", planner)
+        self.assertIn("Executor inspects the requested repository area", planner)
         self.assertIn("human supplies that packet to you", planner)
         self.assertNotIn("You may not have direct access", planner)
         self.assertNotIn("your specific environment genuinely has repository access", planner)
@@ -28,6 +29,70 @@ class UserSurfaceTest(unittest.TestCase):
         self.assertIn("does not inspect files, run commands, or mutate the repository", architecture)
         self.assertIn("no direct consumer-repository access", authority)
 
+    def test_planner_contract_prohibits_conditional_access_and_repository_operations(self):
+        planner = " ".join((ROOT / "PLANNER.md").read_text().split())
+
+        forbidden_exceptions = [
+            r"\bmay not have direct access\b",
+            r"\byour specific environment\b",
+            r"\bunless\b.{0,80}\brepository access\b",
+            r"\bif\b.{0,80}\brepository access\b",
+            r"\bwhen\b.{0,80}\btool access\b",
+        ]
+        for pattern in forbidden_exceptions:
+            self.assertIsNone(re.search(pattern, planner, re.IGNORECASE), pattern)
+
+        for tool in [
+            "repository connectors",
+            "shell",
+            "Git",
+            "package-manager",
+            "build",
+            "test",
+            "runtime",
+            "filesystem",
+            "IDE",
+            "coding-agent",
+        ]:
+            self.assertIn(tool, planner)
+        self.assertIn("Tool availability in the chat platform never grants", planner)
+        self.assertIn("Do not directly create, modify, delete, commit, push, or synchronize", planner)
+        self.assertIn("including any `.aios/*` truth file", planner)
+        for provider in ("ChatGPT", "Gemini", "Claude", "DeepSeek"):
+            self.assertNotIn(provider, planner)
+
+    def test_planner_evidence_sources_and_external_research_are_distinct(self):
+        planner = " ".join((ROOT / "PLANNER.md").read_text().split())
+
+        for source in [
+            "canonical `.aios` truth supplied to you",
+            "repository evidence explicitly supplied to you",
+            "EvidencePackets and ResultPackets",
+            "External research is allowed",
+            "It is not repository evidence",
+            "Never silently promote an inference or assumption into a repository fact",
+        ]:
+            self.assertIn(source, planner)
+
+    def test_new_project_architecture_template_preserves_the_planner_boundary(self):
+        architecture_template = " ".join((ROOT / "templates" / "architecture.md").read_text().split())
+
+        self.assertIn("The Planner is a chat-based reasoning role with no direct consumer-repository access", architecture_template)
+        self.assertIn("Tool availability never changes this boundary", architecture_template)
+        self.assertIn("The human transports bounded Evidence Requests", architecture_template)
+        self.assertIn("The Planner never directly modifies or synchronizes `.aios` truth", architecture_template)
+
+    def test_executor_remains_the_only_repository_inspection_and_mutation_role(self):
+        planner = " ".join((ROOT / "PLANNER.md").read_text().split())
+        executor = " ".join((ROOT / "EXECUTOR.md").read_text().split())
+
+        self.assertIn("The Executor owns repository inspection", planner)
+        self.assertIn("The Executor inspects the requested repository area", planner)
+        self.assertIn("Read the actual repository and supplied `.aios` context", executor)
+        self.assertIn("The Executor is responsible for inspecting the repository", executor)
+        self.assertIn("applying required canonical-truth updates within approved scope", executor)
+        self.assertNotIn("Tool availability", executor)
+
     def test_planner_missing_repository_facts_use_the_transported_evidence_flow(self):
         planner = " ".join((ROOT / "PLANNER.md").read_text().split())
         guide = " ".join((ROOT / "ORCHESTRA-GUIDE.md").read_text().split())
@@ -37,8 +102,8 @@ class UserSurfaceTest(unittest.TestCase):
             self.assertIn("Evidence Request", surface)
             self.assertIn("EvidencePacket", surface)
             self.assertIn("Executor", surface)
-        self.assertIn("The human transports it to the Executor", planner)
-        self.assertIn("the Executor inspects the requested repository area", planner)
+        self.assertIn("Evidence Request for the human to transport to the Executor", planner)
+        self.assertIn("Executor inspects the requested repository area", planner)
         self.assertIn("the human supplies that packet to you", planner)
         self.assertIn("The Planner never accesses the consumer repository directly", guide)
         self.assertIn("human then supplies that packet to the Planner", handoff)
@@ -72,7 +137,8 @@ class UserSurfaceTest(unittest.TestCase):
         self.assertIn("Result Packet", (ROOT / "HANDOFF.md").read_text())
         planner = " ".join((ROOT / "PLANNER.md").read_text().split())
         self.assertIn("Truth Sync Boundary", planner)
-        self.assertIn("does not write, commit, or directly synchronize", planner)
+        self.assertIn("never writes, commits, or directly synchronizes", planner)
+        self.assertIn("The Executor applies and validates an authorized Truth Sync Instruction", planner)
 
     def test_planner_modernization_review_is_proportional_and_non_prescriptive(self):
         planner = (ROOT / "PLANNER.md").read_text()

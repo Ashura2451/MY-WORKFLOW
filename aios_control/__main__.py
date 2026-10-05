@@ -69,6 +69,7 @@ def main(argv: list[str] | None = None) -> int:
             "\nNext:\n"
             "  .aios/ contains project truth; .orchestra/ contains generated ORCHESTRA working context.\n"
             "  Give .aios/vision.md, .aios/architecture.md, .aios/repo_truth.md, and your objective to your Planner.\n"
+            "  If repository facts are missing, carry the Planner's Evidence Request to the Coding Agent and return its EvidencePacket.\n"
             "  Give the Planner's Execution Packet to your Coding Agent, then return its Result Packet to the Planner.\n"
             "  The Executor starts from the project-root AGENTS.md entrypoint and reads only required local skills; refresh with `orchestra sync`.\n"
             "  For UI work, .orchestra/skills/design/ explains the work; the consumer's DESIGN.md defines that product's direction."

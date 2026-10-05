@@ -35,7 +35,16 @@ Classify optional project context such as `AGENTS.md`, build plans, progress tra
 
 ## Authority Boundaries
 
-Define Business Owner, Architect + Auditor, and Executor authority.
+Define Business Owner, Architect + Auditor, and Executor authority. The Planner
+is a chat-based reasoning role with no direct consumer-repository access and
+must not use repository, shell, Git, package, build, test, runtime, filesystem,
+IDE, or coding-agent tools to inspect or operate on the repository. Tool
+availability never changes this boundary. The human transports bounded
+Evidence Requests to the repository-capable Executor and returns its
+EvidencePackets to the Planner. The Executor alone inspects and changes
+repository files, including applying and validating authorized Truth Sync
+Instructions. The Planner never directly modifies or synchronizes `.aios`
+truth.
 
 ## Core Domains
 
