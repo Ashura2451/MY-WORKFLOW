@@ -139,12 +139,6 @@ def _read_source_files() -> dict[str, bytes]:
     }
     generated.update(
         {
-            f"templates/{path}": content
-            for path, content in _walk_files(_join(resources_root, "templates")).items()
-        }
-    )
-    generated.update(
-        {
             f"contracts/{path}": content
             for path, content in _walk_files(contract_root).items()
         }

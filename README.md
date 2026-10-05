@@ -46,7 +46,7 @@ This creates:
   truth files are preserved.
 - `.orchestra/`: a versioned generated snapshot of the full reusable Executor
   context, including skills and their support files, role guidance, protocols,
-  contracts, and templates.
+  and contract references.
 - `AGENTS.md`: a provider-neutral Executor entrypoint. If it already exists,
   init adds a marked ORCHESTRA section while preserving all bytes outside that
   section; sync updates only the marked section. Unsafe files or malformed

@@ -44,7 +44,9 @@ class TestInit(unittest.TestCase):
             self.assertTrue((repo / ".orchestra" / "roles" / "EXECUTOR.md").is_file())
             self.assertTrue((repo / ".orchestra" / "protocols" / "packets.md").is_file())
             self.assertTrue((repo / ".orchestra" / "contracts" / "task_contract.md").is_file())
-            self.assertTrue((repo / ".orchestra" / "templates" / "architecture.md").is_file())
+            self.assertFalse((repo / ".orchestra" / "templates" / "vision.md").exists())
+            self.assertFalse((repo / ".orchestra" / "templates" / "architecture.md").exists())
+            self.assertFalse((repo / ".orchestra" / "templates").exists())
             self.assertTrue((repo / "AGENTS.md").is_file())
             entrypoint = (repo / "AGENTS.md").read_bytes()
             self.assertEqual(entrypoint.count(ROOT_BEGIN), 1)
@@ -58,6 +60,8 @@ class TestInit(unittest.TestCase):
             self.assertEqual(manifest["context_schema_version"], 1)
             self.assertTrue(manifest["source_revision"])
             self.assertTrue(manifest["capability_registry_sha256"])
+            self.assertNotIn("templates/vision.md", manifest["source_files"])
+            self.assertNotIn("templates/architecture.md", manifest["source_files"])
             self.assert_uninitialized_truth_template(repo / ".aios" / "vision.md")
             self.assert_uninitialized_truth_template(repo / ".aios" / "architecture.md")
 
@@ -176,6 +180,7 @@ class TestInit(unittest.TestCase):
             repo.mkdir()
             init_aios(root=repo)
 
+            self.assertFalse(any(path.startswith("templates/") for path in canonical_context_files()))
             for relative, content in canonical_context_files().items():
                 destination = repo / "AGENTS.md" if relative == "@root/AGENTS.md" else repo / ".orchestra" / relative
                 self.assertEqual(destination.read_bytes(), content, relative)
@@ -301,6 +306,76 @@ class TestInit(unittest.TestCase):
             self.assertEqual(target.read_bytes(), b"design\n")
             self.assertIn("skills/design/SKILL.md", restored.created)
             self.assertEqual(unchanged.status, "current")
+
+    def test_sync_removes_obsolete_unmodified_truth_templates_from_context(self):
+        with tempfile.TemporaryDirectory() as td:
+            repo = Path(td) / "consumer-old-context"
+            repo.mkdir()
+            old_source = {
+                "roles/EXECUTOR.md": b"executor\n",
+                "templates/vision.md": b"old generated vision template\n",
+                "templates/architecture.md": b"old generated architecture template\n",
+                "templates/repo_truth.md": b"old generated repo truth template\n",
+            }
+            sync_orchestra_context(repo, source_files=old_source)
+
+            result = sync_orchestra_context(repo, source_files={"roles/EXECUTOR.md": b"executor\n"})
+            again = sync_orchestra_context(repo, source_files={"roles/EXECUTOR.md": b"executor\n"})
+            manifest = json.loads((repo / ".orchestra" / "manifest.json").read_text(encoding="utf-8"))
+
+            self.assertEqual(result.status, "updated")
+            self.assertIn("templates/vision.md", result.removed)
+            self.assertIn("templates/architecture.md", result.removed)
+            self.assertIn("templates/repo_truth.md", result.removed)
+            self.assertFalse((repo / ".orchestra/templates/vision.md").exists())
+            self.assertFalse((repo / ".orchestra/templates/architecture.md").exists())
+            self.assertFalse((repo / ".orchestra/templates/repo_truth.md").exists())
+            self.assertFalse((repo / ".orchestra/templates").exists())
+            self.assertNotIn("templates/vision.md", manifest["source_files"])
+            self.assertNotIn("templates/architecture.md", manifest["source_files"])
+            self.assertNotIn("templates/repo_truth.md", manifest["source_files"])
+            self.assertEqual(again.status, "current")
+
+    def test_sync_reports_conflict_for_modified_obsolete_truth_template(self):
+        with tempfile.TemporaryDirectory() as td:
+            repo = Path(td) / "consumer-modified-old-context"
+            repo.mkdir()
+            old_source = {
+                "roles/EXECUTOR.md": b"executor\n",
+                "templates/vision.md": b"old generated vision template\n",
+                "templates/architecture.md": b"old generated architecture template\n",
+                "templates/repo_truth.md": b"old generated repo truth template\n",
+            }
+            sync_orchestra_context(repo, source_files=old_source)
+            modified = repo / ".orchestra/templates/vision.md"
+            modified.write_bytes(b"user modified obsolete template\n")
+
+            result = sync_orchestra_context(repo, source_files={"roles/EXECUTOR.md": b"executor\n"})
+
+            self.assertEqual(result.status, "conflicts")
+            self.assertIn("templates/vision.md", result.conflicts)
+            self.assertIn("templates/architecture.md", result.removed)
+            self.assertIn("templates/repo_truth.md", result.removed)
+            self.assertEqual(modified.read_bytes(), b"user modified obsolete template\n")
+            self.assertFalse((repo / ".orchestra/templates/architecture.md").exists())
+            self.assertFalse((repo / ".orchestra/templates/repo_truth.md").exists())
+
+    def test_orchestra_sync_does_not_touch_project_truth_files(self):
+        with tempfile.TemporaryDirectory() as td:
+            repo = Path(td) / "consumer-truth-protection"
+            repo.mkdir()
+            init_aios(root=repo)
+            truth_files = [
+                repo / ".aios/vision.md",
+                repo / ".aios/architecture.md",
+                repo / ".aios/repo_truth.md",
+            ]
+            before = {path: path.read_bytes() for path in truth_files}
+
+            result = sync_orchestra_context(repo)
+
+            self.assertEqual(result.status, "current")
+            self.assertEqual({path: path.read_bytes() for path in truth_files}, before)
 
     def test_sync_detects_manifest_modification_without_overwriting_it(self):
         with tempfile.TemporaryDirectory() as td:

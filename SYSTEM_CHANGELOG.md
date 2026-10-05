@@ -4,6 +4,17 @@
 
 Canonical truth remains `.aios/vision.md`, `.aios/architecture.md`, and `.aios/repo_truth.md`.
 
+## 2026-10-05 — Project context truth-template cleanup
+
+- Removed central bootstrap truth templates from generated `.orchestra`
+  context so consumer project truth lives only under `.aios/`.
+- Kept central `templates/vision.md`, `templates/architecture.md`, and
+  `templates/repo_truth.md` as `orchestra init` bootstrap resources for missing
+  `.aios` scaffolding.
+- Added sync coverage proving old unchanged generated `.orchestra/templates/`
+  files are safely removed, modified obsolete copies are reported as conflicts,
+  and `.aios` truth files remain untouched.
+
 ## 2026-10-05 — Planner packet documentation convergence
 
 - Aligned Planner-facing documentation with the accepted packet boundary:

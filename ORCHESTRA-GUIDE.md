@@ -57,8 +57,9 @@ snapshot of the complete reusable Executor working context. Missing
 `vision.md` and `architecture.md` start as clearly marked uninitialized
 templates; replace their placeholders with approved project truth before
 treating them as authoritative. Existing truth files are preserved. The snapshot
-contains skills and support files, role guidance, protocols, contracts, and
-templates, but not runtime source, tests, release tooling, or maintainer files.
+contains skills and support files, role guidance, protocols, and contracts, but
+not project-truth templates, runtime source, tests, release tooling, or
+maintainer files.
 Init creates a provider-neutral root `AGENTS.md` entrypoint. If one already
 exists, it preserves the user-authored content and adds a clearly marked
 ORCHESTRA section; `orchestra sync` updates only that section. If the file or

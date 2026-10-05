@@ -71,15 +71,17 @@ Other files may hold state, governance, contracts, evidence, prompts, decisions,
 - **ORCHESTRA project context:** `orchestra init` generates `.orchestra/` from
   canonical repository resources. It contains the complete skill tree and
   supporting material, Executor role guidance and entrypoint, protocols,
-  contract references, and project-usable templates. It is a versioned snapshot,
-  not a separately installed package and not business or architecture truth.
+  and contract references. It is a versioned snapshot, not a separately
+  installed package and not business or architecture truth.
 - **Project truth:** `.aios/` contains exactly `.aios/vision.md`,
   `.aios/architecture.md`, `.aios/repo_truth.md`, `.aios/decisions/`, and
   `.aios/evidence/`. No `.orchestra/` artifact can override this authority.
   During initialization, missing vision and architecture files are materialized
-  as explicitly uninitialized templates; they are placeholders, not established
-  project truth, until their prompts are replaced with approved project-specific
-  content. Existing truth files are preserved byte-for-byte.
+  from central bootstrap templates as explicitly uninitialized `.aios/`
+  placeholders; the templates are not copied into `.orchestra/`. The
+  placeholders are not established project truth until their prompts are
+  replaced with approved project-specific content. Existing truth files are
+  preserved byte-for-byte.
 
 The generated `.orchestra/manifest.json` records package version, context schema
 version, deterministic source-content revision, capability-registry digest,
