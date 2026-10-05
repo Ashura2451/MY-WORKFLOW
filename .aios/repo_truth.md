@@ -5,19 +5,20 @@
 ## Snapshot Metadata
 
 - Repository: ORCHESTRA
-- Current HEAD: `042c32f8c50ff8486def187913f1a71b17037505`
-- Observed HEAD: `042c32f8c50ff8486def187913f1a71b17037505`
-- Recorded baseline: `042c32f8c50ff8486def187913f1a71b17037505`
-- Commit: `042c32f8c50ff8486def187913f1a71b17037505`
-- Layout signature: `42ecfba3e103f3c5`
-- Inspection Date: 2026-10-04
+- Architecture baseline checkpoint: `407251d5e26f8443fa2bace7cef74cd7ba23d940`
+- Observed HEAD: `407251d5e26f8443fa2bace7cef74cd7ba23d940`
+- Recorded baseline: `407251d5e26f8443fa2bace7cef74cd7ba23d940`
+- Commit: `407251d`
+- Layout signature: `356e0ef6a26907b2`
+- Generated context revision: `bd734ee2cdcfc54ff4614b594a9bbe598c96bc147b00536055937d0eef7ce07d`
+- Inspection Date: 2026-10-05
 - Inspector: Executor (repository inspector role)
 - Inspection Scope: top-level files, `.aios/`, `aios_control/`, `context/`, `skills/`, `tests/`, `scripts/`, templates, package resources, git state/history, and validation tooling.
-- Confidence Summary: High. The project-context reset is committed and the observed layout signature matches. This truth-only synchronization records that checkpoint as the baseline.
+- Confidence Summary: High. The packet/capability architecture, provider-neutral generated context, runtime freshness diagnostic, and Vet consumer propagation have been validated. This truth-only synchronization records that architecture baseline as the observed repository checkpoint.
 
 ## Truth Freshness
 
-- Snapshot status: Fresh at the committed implementation checkpoint `042c32f8c50ff8486def187913f1a71b17037505`, layout signature `42ecfba3e103f3c5`. The subsequent synchronization commit changes only `.aios/repo_truth.md`, an authorized truth artifact.
+- Snapshot status: Fresh at the committed architecture baseline checkpoint `407251d5e26f8443fa2bace7cef74cd7ba23d940`, layout signature `356e0ef6a26907b2`. A subsequent closure commit that changes only canonical truth and operational evidence remains an authorized synchronization artifact.
 - Live status: `python3 -m aios_control inspect-truth --live`.
 
 ## Repository Shape
@@ -36,6 +37,7 @@
 - Module ownership: capability and packet definitions live only in `aios_control/capabilities.py` and are exported from the package root. Redundant wrapper modules introduced during this reset were removed because no existing consumer API depended on them.
 - Migration decisions: TaskContract and ResultContract remain internal typed protocol objects; Execution Brief and ORCHESTRA Session are deleted; HANDOFF is consolidated around packets; Evidence Responses render as EvidencePacket; full canonical skills are generated locally as reusable context; routing uses typed objective fields and canonical capability lookup.
 - Design delivery: typed `Objective.material_ui` work explicitly selects the canonical `design` capability without keyword matching. The Execution Packet points to its full local skill and support files under `.orchestra/skills/design/`; project `DESIGN.md` remains product truth. No global or provider-native skill discovery is required.
+- Runtime freshness: `orchestra context-revision` reports the installed generated-context revision. The installed runtime and canonical source both report `bd734ee2cdcfc54ff4614b594a9bbe598c96bc147b00536055937d0eef7ce07d`.
 - Capability delivery: Agent Skills package guidance for compatible clients; `.aios/capabilities/catalog.md` documents the boundary and does not define a second routing registry.
 
 ## Active Operator Entry Points
@@ -47,6 +49,7 @@
 | `python3 -m aios_control prove`                          | Same proof harness via CLI                                                     | Active          | aios_control/**main**.py    |
 | `python3 -m aios_control init`                           | Create `.aios/` and generated `.orchestra/` project context                    | Active          | aios_control/init.py        |
 | `python3 -m aios_control sync`                           | Safely refresh generated context and the marked root entrypoint                | Active          | aios_control/context.py     |
+| `python3 -m aios_control context-revision`               | Print the installed generated-context source revision                          | Active          | aios_control/**main**.py    |
 | `python3 -m aios_control inspect-truth --live`           | Classify repository truth freshness (outputs `Fresh`/`Stale`/etc.)             | Active          | aios_control/repo.py        |
 | `python3 -m aios_control inspect-truth --live --verbose` | Full JSON truth diagnostic snapshot                                            | Active          | aios_control/**main**.py    |
 | `python3 -m aios_control demo`                           | Local low-risk reference loop                                                  | Active          | aios_control/**main**.py    |
@@ -88,7 +91,7 @@
 ## Validation Truth
 
 - Available Validation: `scripts/validate_aios_v2.sh`, `python3 scripts/validate_skill_references.py`, `python3 -m unittest discover -v`, wheel installation proof, and `git diff --check`.
-- Executed Validation: `python -m unittest discover -v` (83 tests); `bash scripts/validate_aios_v2.sh` (39 proof tests and skill-reference validation); Python compileall; `git diff --check`; wheel build SHA-256 `70ede1fbb9f67b13f3ea567a90ca8eeea51afabde062af1b8b273e227e448d3c`; `.aios/evidence/control_loop_execution_proof.md`; `.aios/evidence/control_loop_execution_proof_cp2.md`.
+- Executed Validation: `python3 -m unittest discover -v` (111 tests); `bash scripts/validate_aios_v2.sh` (43 proof tests and skill-reference validation); `git diff --check`; wheel build and dedicated-runtime reinstall; installed `orchestra context-revision`; Vet consumer `orchestra sync` propagation and idempotence; disposable fresh-consumer `orchestra init`.
 - Missing Validation: no package-managed lint or typecheck suite exists.
 
 ## Architectural Risks
@@ -105,8 +108,10 @@
 
 ## Highest-Leverage Opportunities
 
-- Exercise the control plane on a real consuming-repository objective before adding skills or vendor adapters.
-- Local branch `main` is expected to be two commits ahead of configured remote `aios/main`; no push was performed in this task.
+- Future hardening: exercise additional consumer repositories with different layouts and executor conventions before adding vendor adapters.
+- Future hardening: add malformed packet ingestion tests if external packet parsing becomes a supported input surface.
+- Deliberately out of scope: provider-specific adapter implementations until a target executor is in actual use.
+- Local branch `main` is expected to be ahead of configured remote `aios/main`; no push was performed in this task.
 
 ## Unknowns
 
