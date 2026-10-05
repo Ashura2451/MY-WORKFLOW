@@ -137,6 +137,8 @@ def route_capabilities(
     capabilities: list[str] = ["governance"]
     if objective.required_capability:
         capabilities.append(objective.required_capability)
+    if objective.material_ui:
+        capabilities.append("design")
     canonicalized: list[str] = []
 
     def _capability_name(name: str) -> str | None:
@@ -341,4 +343,5 @@ def form_task_contract(
         work_kind=classification,
         architecture_authorized=objective.architecture_authorized,
         security_sensitive=objective.security_sensitive,
+        material_ui=objective.material_ui,
     )

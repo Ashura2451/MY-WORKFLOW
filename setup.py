@@ -60,5 +60,7 @@ class build_py_with_bundle(build_py):
                 raise FileNotFoundError(f"distribution notice is missing: {source}")
             shutil.copyfile(source, package_root / name)
 
-
-setup(cmdclass={"build_py": build_py_with_bundle})
+setup(
+    cmdclass={"build_py": build_py_with_bundle},
+    options={"build": {"build_base": ".setuptools-build"}},
+)

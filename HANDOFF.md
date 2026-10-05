@@ -8,7 +8,9 @@ The workflow is intentionally simple:
 Planner -> Execution Packet -> Executor -> Result Packet -> Planner / Auditor
 
 The internal Task Contract and Result Contract remain typed protocol objects.
-The human boundary is the packet.
+The human boundary is the packet. A Result Packet is the transport projection
+of the validated Result Contract; it preserves the fields the Planner needs to
+audit without repository access.
 
 ## Execution Packet
 
@@ -33,15 +35,32 @@ Security-sensitive:
 ## Result Packet
 
 When the Executor finishes, return one Result Packet. It states what actually
-happened, which files changed, what validation ran, and what remains open.
+happened, which files changed, what validation ran, what remains open, and
+what follow-up or truth synchronization is required.
 
 ```text
 Result Packet
 Task ID:
 Status:
 Summary:
+Actual scope:
 Files changed:
+Architecture impact:
+Runtime impact:
 Validation evidence:
+Failures:
+Risks:
+Unknowns:
+Technical debt created:
+Technical debt removed:
+Architectural drift:
+Decisions required:
+Recommendation:
+AIOS handoff / next action:
+Architecture changed:
+Repo truth materially changed:
+Truth synchronized:
+Validation passed:
 Actual result:
 ```
 

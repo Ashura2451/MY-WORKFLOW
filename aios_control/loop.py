@@ -53,6 +53,10 @@ def _execution_packet(
     )
 
 
+def _result_packet(result):
+    return build_result_packet(result_contract=result)
+
+
 def run_control_loop(
     objective: Objective,
     truth: TruthSnapshot,
@@ -137,17 +141,7 @@ def run_control_loop(
                     + ", ".join(unacknowledged)
                 )
                 result = _failed_executor_result(task, error)
-                result_packet = build_result_packet(
-                    task_id=result.task_id,
-                    status=result.status,
-                    summary=result.summary,
-                    files_changed=result.files_changed,
-                    validation_evidence=[
-                        entry.get("command", "")
-                        for entry in result.validation_evidence or []
-                    ],
-                    actual_result=result.summary,
-                )
+                result_packet = _result_packet(result)
                 stages.append(
                     StageRecord(
                         "Capability Delivery",
@@ -189,14 +183,7 @@ def run_control_loop(
             result = _failed_executor_result(task, exc)
             stages.append(StageRecord("Execution", f"attempt-{attempts}", "Executor boundary failure"))
             stages.append(StageRecord("Result Contract", result.status, result.summary))
-            result_packet = build_result_packet(
-                task_id=result.task_id,
-                status=result.status,
-                summary=result.summary,
-                files_changed=result.files_changed,
-                validation_evidence=[entry.get("command", "") for entry in result.validation_evidence or []],
-                actual_result=result.summary,
-            )
+            result_packet = _result_packet(result)
             stages.append(StageRecord("Result Packet", result.status, result_packet.render_human().splitlines()[0]))
             audit = audit_result(task, result)
             last_audit = audit
@@ -252,14 +239,7 @@ def run_control_loop(
             continue
 
         last_result = result
-        result_packet = build_result_packet(
-            task_id=result.task_id,
-            status=result.status,
-            summary=result.summary,
-            files_changed=result.files_changed,
-            validation_evidence=[entry.get("command", "") for entry in result.validation_evidence or []],
-            actual_result=result.summary,
-        )
+        result_packet = _result_packet(result)
         stages.append(
             StageRecord(
                 "Execution",
@@ -277,6 +257,7 @@ def run_control_loop(
             synchronized = False
             if should_synchronize(task, result, audit):
                 apply_sync(result)
+                result_packet = _result_packet(result)
                 if result.truth_synchronized:
                     synchronized = True
                     stages.append(StageRecord("Synchronization", "applied", "material truth update verified"))
@@ -367,14 +348,7 @@ def run_control_loop(
         task=task,
         result=last_result,
         execution_packet=execution_packet,
-        result_packet=build_result_packet(
-            task_id=last_result.task_id if last_result else task.task_id,
-            status=last_result.status if last_result else "FAILED",
-            summary=last_result.summary if last_result else "No result contract was produced.",
-            files_changed=last_result.files_changed if last_result else [],
-            validation_evidence=[entry.get("command", "") for entry in (last_result.validation_evidence if last_result else [])],
-            actual_result=(last_result.summary if last_result else "No result contract was produced."),
-        ) if last_result else None,
+        result_packet=_result_packet(last_result) if last_result else None,
         audit=last_audit,
         attempts=attempts,
         stages=stages,

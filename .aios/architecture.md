@@ -44,9 +44,10 @@ criteria, and required capability identifiers; it does not duplicate full skill
 contents. The Executor resolves those names against `.orchestra/skills/` and
 supporting local files. The internal `TaskContract` remains a central runtime
 governance record. `ResultContract` is the typed result consumed by audit;
-`ResultPacket` is its human-facing return. `EvidencePacket` carries bounded
-facts, paths, commands, and unknowns. The normal human bridge is one Execution
-Packet and one Result Packet.
+`ResultPacket` is its human-facing transport projection and preserves the
+audit-critical fields needed when the Planner lacks repository access.
+`EvidencePacket` carries bounded facts, paths, commands, and unknowns. The
+normal human bridge is one Execution Packet and one Result Packet.
 
 ## Canonical Truth Model
 
@@ -153,7 +154,10 @@ Defines the internal Task Contract, Result Contract, and Architectural Decision
 Contract. These typed contracts remain the control plane protocol and are not
 the user's copy/paste transport format. The control plane renders an
 ExecutionPacket from the Task Contract, sends that packet to the adapter, and
-renders a ResultPacket from the Result Contract for return to the Planner.
+renders a ResultPacket from the validated Result Contract for return to the
+Planner. Completed results must carry substantive actual scope, validation
+evidence, and AIOS handoff; implementation/documentation work must report
+changed files unless task semantics explicitly allow no repository changes.
 Optional scope, build plan, workflow depth, delivery strategy, and project
 context artifacts do not replace either the contract or packet boundary.
 
@@ -261,7 +265,7 @@ When the retry budget is exhausted, the workflow blocks or escalates. Uncontroll
 
 ## Adaptive Workflow
 
-Low-risk work may use a minimal route. Normal work may use scope, audit, architect, develop, verify, test, and sync. High-risk work adds stronger gates and independent review. Independent review is required only when risk or blast radius justifies it.
+Low-risk work may use a minimal route. Normal work may use scope, audit, architect, develop, verify, test, and sync. High-risk work adds stronger gates and independent review. Independent review is required only when risk or blast radius justifies it. A typed material-UI objective routes through the canonical `design` capability before implementation; routing does not depend on keyword matching or a provider-specific executor.
 
 Workflow depth may be recorded as Prototype, Alpha, Beta, or GA to suggest the post-development verification tail. Delivery strategy may be recorded as Tracer Bullet, Skateboard, Facade, or Journey to shape task order. Both are routing aids subordinate to risk, autonomy, and authority policy.
 

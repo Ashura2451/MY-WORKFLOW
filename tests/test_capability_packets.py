@@ -11,6 +11,7 @@ from aios_control.capabilities import (
     ResultPacket,
     available_capabilities,
     build_execution_packet,
+    build_result_packet,
     canonical_capability,
     resolve_capability,
 )
@@ -106,6 +107,63 @@ class CapabilityPacketModelTest(unittest.TestCase):
         self.assertEqual(packet.status, "COMPLETE")
         self.assertIn("settings.py", packet.files_changed[0])
 
+    def test_result_packet_projects_audit_critical_result_contract_fields(self):
+        result = successful_result("task-8", ["src/app/settings.py"], ["check"])
+        result.risks = ["None identified"]
+        result.unknowns = ["None identified"]
+        result.decisions_required = ["None"]
+        result.architecture_changed = True
+        result.repo_truth_materially_changed = True
+        result.truth_synchronized = True
+        result.validation_passed = False
+
+        packet = build_result_packet(result_contract=result)
+        payload = packet.to_dict()
+        round_trip = ResultPacket(**payload)
+
+        for field in (
+            "task_id",
+            "status",
+            "summary",
+            "actual_scope",
+            "files_changed",
+            "architecture_impact",
+            "runtime_impact",
+            "validation_evidence",
+            "failures",
+            "risks",
+            "unknowns",
+            "technical_debt_created",
+            "technical_debt_removed",
+            "architectural_drift",
+            "decisions_required",
+            "recommendation",
+            "aios_handoff",
+            "architecture_changed",
+            "repo_truth_materially_changed",
+            "truth_synchronized",
+            "validation_passed",
+        ):
+            self.assertEqual(payload[field], round_trip.to_dict()[field], field)
+        self.assertEqual(packet.files_changed, result.files_changed)
+        self.assertEqual(packet.validation_evidence, result.validation_evidence)
+        self.assertEqual(packet.aios_handoff, result.aios_handoff)
+        self.assertTrue(packet.repo_truth_materially_changed)
+        self.assertTrue(packet.truth_synchronized)
+        self.assertFalse(packet.validation_passed)
+
+    def test_thin_completed_result_packet_reports_missing_audit_fields(self):
+        packet = ResultPacket(
+            task_id="thin",
+            status="Completed",
+            summary="Done",
+            files_changed=["src.py"],
+        )
+
+        self.assertIn("actual_scope", packet.missing_fields())
+        self.assertIn("validation_evidence", packet.missing_fields())
+        self.assertIn("aios_handoff", packet.missing_fields())
+
     def test_evidence_packet_keeps_repository_evidence_bounded(self):
         packet = EvidencePacket(
             scope="settings feature",
@@ -152,6 +210,59 @@ class CapabilityPacketModelTest(unittest.TestCase):
         capabilities = route_capabilities(objective, "implementation", "Low", "Fresh")
 
         self.assertIn("design", capabilities)
+
+    def test_material_ui_objective_selects_design_without_keywords(self):
+        objective = Objective(
+            id="material-ui",
+            statement="Adjust the consumer interface",
+            kind="implementation",
+            material_ui=True,
+            impact="low",
+            blast_radius="isolated",
+            uncertainty="low",
+            irreversibility="reversible",
+            architectural_decision_state="Decided",
+        )
+
+        capabilities = route_capabilities(objective, "implementation", "Low", "Fresh")
+
+        self.assertIn("design", capabilities)
+        self.assertEqual(capabilities.count("design"), 1)
+
+    def test_material_ui_and_explicit_design_do_not_duplicate_capability(self):
+        objective = Objective(
+            id="material-ui-explicit",
+            statement="Adjust the consumer interface",
+            kind="implementation",
+            required_capability="design",
+            material_ui=True,
+            impact="low",
+            blast_radius="isolated",
+            uncertainty="low",
+            irreversibility="reversible",
+            architectural_decision_state="Decided",
+        )
+
+        capabilities = route_capabilities(objective, "implementation", "Low", "Fresh")
+
+        self.assertEqual(capabilities.count("design"), 1)
+
+    def test_non_ui_objective_routing_does_not_add_design(self):
+        objective = Objective(
+            id="non-ui",
+            statement="Update service behavior",
+            kind="implementation",
+            material_ui=False,
+            impact="low",
+            blast_radius="isolated",
+            uncertainty="low",
+            irreversibility="reversible",
+            architectural_decision_state="Decided",
+        )
+
+        capabilities = route_capabilities(objective, "implementation", "Low", "Fresh")
+
+        self.assertNotIn("design", capabilities)
 
     def test_core_control_plane_does_not_hardcode_provider_branches(self):
         root = Path(__file__).resolve().parents[1]

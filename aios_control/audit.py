@@ -8,7 +8,7 @@ from .policy import validation_for_risk
 
 def audit_result(task: TaskContract, result: ResultContract) -> AuditFinding:
     reasons: list[str] = []
-    missing = result.missing_fields()
+    missing = result.missing_fields(require_files_changed=_requires_changed_files(task, result))
     if missing:
         reasons.append(f"incomplete Result Contract: {', '.join(missing)}")
 
@@ -47,6 +47,7 @@ def audit_result(task: TaskContract, result: ResultContract) -> AuditFinding:
         and validation_ok
         and not drift
         and scope_respected
+        and not missing
     )
     if not objective_satisfied and "validation failed" not in reasons and not drift:
         reasons.append("objective not satisfied")
@@ -127,6 +128,18 @@ def _scope_respected(task: TaskContract, result: ResultContract) -> bool:
             return False
     excluded = set(task.excluded_scope)
     return changed.isdisjoint(excluded)
+
+
+def _requires_changed_files(task: TaskContract, result: ResultContract) -> bool:
+    if result.status not in {"Completed", "Completed with Follow-up Required"}:
+        return False
+    if task.work_kind in {"implementation", "documentation", "mixed"}:
+        return True
+    explicit_file_scope = any(
+        isinstance(item, str) and ("/" in item or item.endswith((".md", ".py", ".js", ".ts", ".tsx", ".jsx", ".json", ".toml", ".yml", ".yaml", ".sh")))
+        for item in task.included_scope
+    )
+    return explicit_file_scope and task.work_kind not in {"inspection", "validation"}
 
 
 def _validation_passed_records(item: dict[str, object]) -> bool:

@@ -9,7 +9,7 @@ from unittest.mock import patch
 from pathlib import Path
 
 from aios_control.audit import audit_result, expected_validation_depth
-from aios_control.contracts import Objective, TruthSnapshot
+from aios_control.contracts import Objective, ResultContract, TruthSnapshot
 from aios_control.executor import ReferenceExecutor, successful_result
 from aios_control.loop import MAX_REMEDIATION_ATTEMPTS, fresh_truth, run_control_loop
 from aios_control.policy import assess_risk, assess_truth, classify, evaluate_gates, form_task_contract, route_capabilities, validation_for_risk
@@ -393,6 +393,111 @@ class ProofHarnessTest(unittest.TestCase):
                 ),
             ).task.validation_requirements),
         )
+
+    def test_completed_implementation_with_empty_required_result_fields_remediates(self):
+        objective = Objective(
+            id="empty-result",
+            statement="Update implementation",
+            kind="implementation",
+            included_scope=["src.py"],
+            functional_acceptance_criteria=["behavior updated"],
+            impact="low",
+            blast_radius="isolated",
+            uncertainty="low",
+            irreversibility="reversible",
+            architectural_decision_state="Decided",
+        )
+        result = ResultContract(
+            task_id="empty-result",
+            status="Completed",
+            summary="No-op claimed complete",
+            actual_scope=[],
+            files_changed=[],
+            architecture_impact="none",
+            runtime_impact="none",
+            validation_evidence=[],
+            failures=[],
+            risks=[],
+            unknowns=[],
+            technical_debt_created="None",
+            technical_debt_removed="None",
+            architectural_drift="NONE",
+            decisions_required=[],
+            recommendation="Accept",
+            aios_handoff={},
+        )
+
+        outcome = run_control_loop(objective, fresh_truth(), ReferenceExecutor([result]), max_remediation=1)
+
+        self.assertEqual(outcome.status, "ESCALATED")
+        self.assertEqual(outcome.audit_outcome, "ESCALATE")
+        self.assertIn("incomplete Result Contract", "; ".join(outcome.audit.reasons))
+
+    def test_completed_implementation_without_files_changed_remediates(self):
+        objective = Objective(
+            id="no-files",
+            statement="Change implementation behavior",
+            kind="implementation",
+            included_scope=["src.py"],
+            functional_acceptance_criteria=["behavior updated"],
+            impact="low",
+            blast_radius="isolated",
+            uncertainty="low",
+            irreversibility="reversible",
+            architectural_decision_state="Decided",
+        )
+        result = successful_result("no-files", ["src.py"], ["check"])
+        result.actual_scope = ["Implemented behavior update"]
+        result.files_changed = []
+
+        outcome = run_control_loop(objective, fresh_truth(), ReferenceExecutor([result]), max_remediation=1)
+
+        self.assertEqual(outcome.status, "ESCALATED")
+        self.assertEqual(outcome.audit_outcome, "ESCALATE")
+        self.assertIn("files_changed", "; ".join(outcome.audit.reasons))
+
+    def test_legitimate_no_code_inspection_result_can_pass_without_files_changed(self):
+        objective = Objective(
+            id="inspect-only",
+            statement="Inspect repository state",
+            kind="inspection",
+            included_scope=["repository inspection"],
+            functional_acceptance_criteria=["inspection completed"],
+            impact="low",
+            blast_radius="isolated",
+            uncertainty="low",
+            irreversibility="reversible",
+            architectural_decision_state="Decided",
+        )
+        result = successful_result("inspect-only", ["evidence.md"], ["check"])
+        result.actual_scope = ["Inspected repository state; no repository changes required"]
+        result.files_changed = []
+        result.aios_handoff["next_action"] = "No changes required"
+
+        outcome = run_control_loop(objective, fresh_truth(), ReferenceExecutor([result]))
+
+        self.assertEqual(outcome.status, "COMPLETE")
+        self.assertEqual(outcome.audit_outcome, "PASS")
+
+    def test_missing_validation_evidence_or_handoff_remediates(self):
+        objective = _low_risk_doc("missing-evidence")
+        no_evidence = successful_result("missing-evidence", ["docs/note.md"], ["check"])
+        no_evidence.validation_evidence = []
+
+        evidence_outcome = run_control_loop(objective, fresh_truth(), ReferenceExecutor([no_evidence]), max_remediation=1)
+
+        self.assertEqual(evidence_outcome.status, "ESCALATED")
+        self.assertEqual(evidence_outcome.audit_outcome, "ESCALATE")
+        self.assertIn("validation_evidence", "; ".join(evidence_outcome.audit.reasons))
+
+        no_handoff = successful_result("missing-evidence", ["docs/note.md"], ["check"])
+        no_handoff.aios_handoff = {}
+
+        handoff_outcome = run_control_loop(objective, fresh_truth(), ReferenceExecutor([no_handoff]), max_remediation=1)
+
+        self.assertEqual(handoff_outcome.status, "ESCALATED")
+        self.assertEqual(handoff_outcome.audit_outcome, "ESCALATE")
+        self.assertIn("aios_handoff", "; ".join(handoff_outcome.audit.reasons))
 
     def test_truth_semantics_pure_sync_is_fresh(self):
         from aios_control.policy import assess_truth

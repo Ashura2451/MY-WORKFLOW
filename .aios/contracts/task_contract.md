@@ -63,4 +63,6 @@ The executable Task Contract lives in `aios_control/contracts.py`. It is a proto
 - Risk determines autonomy and validation strength.
 - The control plane renders the Execution Packet from this contract.
 - The Executor resolves selected capability names from its project-local `.orchestra/` context.
+- A typed material-UI objective routes through the canonical `design`
+  capability; routing must not depend on objective keyword matching.
 - Adapters and provider-specific entrypoints must not redefine business or architectural authority.

@@ -4,6 +4,13 @@
 
 Canonical truth remains `.aios/vision.md`, `.aios/architecture.md`, and `.aios/repo_truth.md`.
 
+## 2026-10-04 — Result packet and audit hardening
+
+- Strengthened completed-result validation so empty actual scope, missing validation evidence, missing AIOS handoff, and missing implementation file changes cannot pass as successful work.
+- Made `ResultPacket` a faithful human-facing projection of `ResultContract`, preserving audit-critical fields for Planner review without repository access.
+- Added typed `material_ui` routing so material UI work selects the canonical `design` capability without keyword matching.
+- Ignored and removed generated `build/` output so it cannot shadow Python's standard build frontend module.
+
 ## 2026-10-04 — Managed Executor discovery entrypoint
 
 - Added a thin canonical root `AGENTS.md` projection that points to the local `.orchestra/AGENTS.md` context.

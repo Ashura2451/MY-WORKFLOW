@@ -65,9 +65,10 @@ skill/support files named by the packet. Do not depend on global or
 provider-specific skill discovery. The packet identifies required capabilities;
 the local context provides their complete instructions.
 
-Return one complete Result Packet containing status, summary, actual scope,
-files changed, validation evidence, risks, unknowns, and the truth-sync
-outcome when applicable.
+Return one complete Result Packet projected from the Result Contract:
+completion status, summary, actual scope, files changed, architecture and
+runtime impact, validation evidence, failures, risks, unknowns, debt, drift,
+decisions required, recommendation, and the truth-sync or next-action handoff.
 
 The Result Packet is evidence for the Planner / Auditor. It does not ratify
 architecture or business policy.

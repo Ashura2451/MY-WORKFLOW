@@ -38,6 +38,12 @@ machine-facing contract is the authority for executor results.
 
 ## Evidence Rules
 
+- Completed results must contain substantive Actual Scope, Validation Evidence,
+  and AIOS Handoff content.
+- Files Changed is required for implementation/documentation work unless task
+  semantics explicitly allow a no-code result.
+- Risks and Unknowns must either list real issues or explicitly state none
+  identified; empty lists are not enough for completed work.
 - Validation evidence must list only commands actually executed.
 - Each validation record must include `observed: true` and an `observed_by` provenance value from `reference-simulation`, `control-plane`, or `executor`; an executor assertion without provenance does not count as observed evidence.
 - Failed or skipped validation must be explicit.

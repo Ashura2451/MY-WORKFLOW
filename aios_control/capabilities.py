@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import Iterable
+from typing import Any, Iterable, Mapping
 
 
 class CapabilityStatus(str, Enum):
@@ -491,13 +491,38 @@ class ResultPacket:
     task_id: str = ""
     status: str = "PENDING"
     summary: str = ""
+    actual_scope: list[str] = field(default_factory=list)
     files_changed: list[str] = field(default_factory=list)
-    validation_evidence: list[str] = field(default_factory=list)
+    architecture_impact: str = ""
+    runtime_impact: str = ""
+    validation_evidence: list[dict[str, Any]] = field(default_factory=list)
+    failures: list[str] = field(default_factory=list)
+    risks: list[str] = field(default_factory=list)
+    unknowns: list[str] = field(default_factory=list)
+    technical_debt_created: str = ""
+    technical_debt_removed: str = ""
+    architectural_drift: str = ""
+    decisions_required: list[str] = field(default_factory=list)
+    recommendation: str = ""
+    aios_handoff: dict[str, Any] = field(default_factory=dict)
+    architecture_changed: bool = False
+    repo_truth_materially_changed: bool = False
+    truth_synchronized: bool = False
+    validation_passed: bool = True
     actual_result: str = ""
 
     def __post_init__(self) -> None:
+        self.actual_scope = list(self.actual_scope or [])
         self.files_changed = list(self.files_changed or [])
-        self.validation_evidence = list(self.validation_evidence or [])
+        self.validation_evidence = [
+            dict(item) if isinstance(item, Mapping) else {"evidence": item}
+            for item in (self.validation_evidence or [])
+        ]
+        self.failures = list(self.failures or [])
+        self.risks = list(self.risks or [])
+        self.unknowns = list(self.unknowns or [])
+        self.decisions_required = list(self.decisions_required or [])
+        self.aios_handoff = dict(self.aios_handoff or {})
         if not self.actual_result:
             self.actual_result = self.summary
 
@@ -506,20 +531,115 @@ class ResultPacket:
         return self.status
 
     def render_human(self) -> str:
-        return f"Result Packet\nTask ID: {self.task_id}\nStatus: {self.status}\nSummary: {self.summary}"
+        return "\n".join(
+            [
+                "Result Packet",
+                f"Task ID: {self.task_id}",
+                f"Status: {self.status}",
+                f"Summary: {self.summary}",
+                f"Actual scope: {', '.join(self.actual_scope) if self.actual_scope else 'none reported'}",
+                f"Files changed: {', '.join(self.files_changed) if self.files_changed else 'none'}",
+                f"Validation evidence: {len(self.validation_evidence)} record(s)",
+                f"Risks: {', '.join(self.risks) if self.risks else 'not reported'}",
+                f"Unknowns: {', '.join(self.unknowns) if self.unknowns else 'not reported'}",
+                f"Technical debt created: {self.technical_debt_created or 'not reported'}",
+                f"Technical debt removed: {self.technical_debt_removed or 'not reported'}",
+                f"Architectural drift: {self.architectural_drift or 'not reported'}",
+                f"Decisions required: {', '.join(self.decisions_required) if self.decisions_required else 'none'}",
+                f"Recommendation: {self.recommendation or 'not reported'}",
+                f"AIOS handoff: {self.aios_handoff if self.aios_handoff else 'not reported'}",
+                f"Truth synchronized: {self.truth_synchronized}",
+            ]
+        )
+
+    def missing_fields(self) -> list[str]:
+        required = (
+            "task_id",
+            "status",
+            "summary",
+            "actual_scope",
+            "validation_evidence",
+            "risks",
+            "unknowns",
+            "architecture_impact",
+            "runtime_impact",
+            "technical_debt_created",
+            "technical_debt_removed",
+            "architectural_drift",
+            "recommendation",
+            "aios_handoff",
+        )
+        payload = self.to_dict()
+        missing: list[str] = []
+        for name in required:
+            value = payload.get(name)
+            if value in (None, "", [], {}):
+                missing.append(name)
+        return missing
+
+    @classmethod
+    def from_result_contract(cls, result: object) -> "ResultPacket":
+        return cls(
+            task_id=str(getattr(result, "task_id", "")),
+            status=str(getattr(result, "status", "")),
+            summary=str(getattr(result, "summary", "")),
+            actual_scope=list(getattr(result, "actual_scope", []) or []),
+            files_changed=list(getattr(result, "files_changed", []) or []),
+            architecture_impact=str(getattr(result, "architecture_impact", "")),
+            runtime_impact=str(getattr(result, "runtime_impact", "")),
+            validation_evidence=[
+                dict(item) if isinstance(item, Mapping) else {"evidence": item}
+                for item in (getattr(result, "validation_evidence", []) or [])
+            ],
+            failures=list(getattr(result, "failures", []) or []),
+            risks=list(getattr(result, "risks", []) or []),
+            unknowns=list(getattr(result, "unknowns", []) or []),
+            technical_debt_created=str(getattr(result, "technical_debt_created", "")),
+            technical_debt_removed=str(getattr(result, "technical_debt_removed", "")),
+            architectural_drift=str(getattr(result, "architectural_drift", "")),
+            decisions_required=list(getattr(result, "decisions_required", []) or []),
+            recommendation=str(getattr(result, "recommendation", "")),
+            aios_handoff=dict(getattr(result, "aios_handoff", {}) or {}),
+            architecture_changed=bool(getattr(result, "architecture_changed", False)),
+            repo_truth_materially_changed=bool(getattr(result, "repo_truth_materially_changed", False)),
+            truth_synchronized=bool(getattr(result, "truth_synchronized", False)),
+            validation_passed=bool(getattr(result, "validation_passed", True)),
+            actual_result=str(getattr(result, "summary", "")),
+        )
 
     def to_dict(self) -> dict[str, object]:
         return {
             "task_id": self.task_id,
             "status": self.status,
             "summary": self.summary,
+            "actual_scope": list(self.actual_scope),
             "files_changed": list(self.files_changed),
-            "validation_evidence": list(self.validation_evidence),
+            "architecture_impact": self.architecture_impact,
+            "runtime_impact": self.runtime_impact,
+            "validation_evidence": [dict(item) for item in self.validation_evidence],
+            "failures": list(self.failures),
+            "risks": list(self.risks),
+            "unknowns": list(self.unknowns),
+            "technical_debt_created": self.technical_debt_created,
+            "technical_debt_removed": self.technical_debt_removed,
+            "architectural_drift": self.architectural_drift,
+            "decisions_required": list(self.decisions_required),
+            "recommendation": self.recommendation,
+            "aios_handoff": dict(self.aios_handoff),
+            "architecture_changed": self.architecture_changed,
+            "repo_truth_materially_changed": self.repo_truth_materially_changed,
+            "truth_synchronized": self.truth_synchronized,
+            "validation_passed": self.validation_passed,
             "actual_result": self.actual_result,
         }
 
 
 def build_result_packet(**kwargs: object) -> ResultPacket:
+    result_contract = kwargs.pop("result_contract", None)
+    if result_contract is not None:
+        if kwargs:
+            raise TypeError("result_contract projection does not accept additional ResultPacket fields")
+        return ResultPacket.from_result_contract(result_contract)
     return ResultPacket(**kwargs)
 
 

@@ -117,6 +117,7 @@ class Objective:
     allow_remediation: bool = True
     input_coverage_complete: bool = True
     security_sensitive: bool = False
+    material_ui: bool = False
 
 
 @dataclass
@@ -171,6 +172,7 @@ class TaskContract:
     work_kind: str = "implementation"
     architecture_authorized: bool = False
     security_sensitive: bool = False
+    material_ui: bool = False
 
     def missing_fields(self) -> list[str]:
         payload = asdict(self)
@@ -209,17 +211,52 @@ class ResultContract:
     truth_synchronized: bool = False
     validation_passed: bool = True
 
-    def missing_fields(self) -> list[str]:
+    def missing_fields(self, *, require_files_changed: bool = False) -> list[str]:
         payload = asdict(self)
         missing = []
         for name in RESULT_REQUIRED_FIELDS:
             value = payload.get(name)
             if value is None or value == "":
                 missing.append(name)
-        return missing
+        if self.status in {"Completed", "Completed with Follow-up Required"}:
+            for name in ("actual_scope", "validation_evidence", "risks", "unknowns"):
+                value = payload.get(name)
+                if not _substantive_sequence(value):
+                    missing.append(name)
+            if not _substantive_mapping(payload.get("aios_handoff")):
+                missing.append("aios_handoff")
+            if require_files_changed and not _substantive_sequence(payload.get("files_changed")):
+                missing.append("files_changed")
+            for name in ("technical_debt_created", "technical_debt_removed", "architectural_drift", "recommendation"):
+                if not _substantive_text(payload.get(name)):
+                    missing.append(name)
+        return list(dict.fromkeys(missing))
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
+
+
+def _substantive_text(value: object) -> bool:
+    return isinstance(value, str) and bool(value.strip())
+
+
+def _substantive_sequence(value: object) -> bool:
+    if not isinstance(value, list) or not value:
+        return False
+    for item in value:
+        if isinstance(item, str) and item.strip():
+            return True
+        if isinstance(item, dict) and _substantive_mapping(item):
+            return True
+        if item not in (None, "", [], {}):
+            return True
+    return False
+
+
+def _substantive_mapping(value: object) -> bool:
+    if not isinstance(value, dict) or not value:
+        return False
+    return any(item not in (None, "", [], {}) for item in value.values())
 
 
 @dataclass
