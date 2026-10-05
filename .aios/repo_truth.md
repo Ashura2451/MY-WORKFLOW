@@ -5,20 +5,20 @@
 ## Snapshot Metadata
 
 - Repository: ORCHESTRA
-- Architecture baseline checkpoint: `407251d5e26f8443fa2bace7cef74cd7ba23d940`
-- Observed HEAD: `407251d5e26f8443fa2bace7cef74cd7ba23d940`
-- Recorded baseline: `407251d5e26f8443fa2bace7cef74cd7ba23d940`
-- Commit: `407251d`
-- Layout signature: `356e0ef6a26907b2`
-- Generated context revision: `e2addf15a2fa20868442eefb54cc9d92b0efe3f3a0be1ed9409579f1e24c36f8`
+- Architecture baseline checkpoint: `2a30b7387fb4074e42c015b1943eb4f1655c57ce`
+- Observed HEAD: `2a30b7387fb4074e42c015b1943eb4f1655c57ce`
+- Recorded baseline: `2a30b7387fb4074e42c015b1943eb4f1655c57ce`
+- Commit: `2a30b73`
+- Layout signature: `eeebfec9f31772a3`
+- Generated context revision: `6ee46c8db554a57e8dbe35958cf8e6b93053424911b36c844387b1202d5a506f`
 - Inspection Date: 2026-10-05
 - Inspector: Executor (repository inspector role)
 - Inspection Scope: top-level files, `.aios/`, `aios_control/`, `context/`, `skills/`, `tests/`, `scripts/`, templates, package resources, git state/history, and validation tooling.
-- Confidence Summary: High. The packet/capability architecture, provider-neutral generated context, runtime freshness diagnostic, and Vet consumer propagation have been validated. This truth-only synchronization records that architecture baseline as the observed repository checkpoint.
+- Confidence Summary: High. The packet/capability architecture, provider-neutral generated context, task-bound approval gate, exact task identity and scope checks, evidence classifications, runtime freshness diagnostic, and prior Vet consumer propagation have been validated. This truth-only synchronization records the committed implementation checkpoint.
 
 ## Truth Freshness
 
-- Snapshot status: Fresh at the committed architecture baseline checkpoint `407251d5e26f8443fa2bace7cef74cd7ba23d940`, layout signature `356e0ef6a26907b2`. A subsequent closure commit that changes only canonical truth and operational evidence remains an authorized synchronization artifact.
+- Snapshot status: Fresh at implementation checkpoint `2a30b7387fb4074e42c015b1943eb4f1655c57ce`, layout signature `eeebfec9f31772a3`. The subsequent closure commit changes only this canonical truth snapshot and remains an authorized synchronization artifact.
 - Live status: `python3 -m aios_control inspect-truth --live`.
 
 ## Repository Shape
@@ -34,11 +34,11 @@
 - Existing-project initialization: `orchestra init` preserves existing `.aios` truth files byte-for-byte. Missing `vision.md` and `architecture.md` are created as explicitly uninitialized templates from central bootstrap resources so their existence is not mistaken for authored project truth. Missing `repo_truth.md` is seeded from repository observation. Generated `.orchestra` context does not include duplicate project-truth templates.
 - Capability source: `aios_control/capabilities.py` owns `CANONICAL_CAPABILITIES`, routing metadata, and packet types. Each capability names canonical project-local paths; full skills remain centrally sourced under `skills/` and are generated into `.orchestra/skills/`.
 - Provider neutrality: generic skill instructions under `skills/` are expected to execute from project-local `.orchestra` context without hidden provider, IDE, model-family, or agent-mode defaults. Provider-specific metadata remains isolated under explicit adapter/projection files such as `skills/*/agents/openai.yaml`.
-- Packet boundary: the control loop passes an `ExecutionPacket` containing task-specific scope and selected capability names/paths to the adapter. Full skill contents are not repeated in the packet. Per-capability status advances from AVAILABLE to DELIVERED to ACKNOWLEDGED only on adapter receipt; missing receipts cancel and escalate. The loop consumes a typed `ResultContract` for audit and exposes a `ResultPacket` as the human-facing transport projection, preserving audit-critical fields for Planner review. Completed results require substantive actual scope, validation evidence, handoff, risks, unknowns, debt, drift, and recommendation fields; implementation and documentation work also requires changed files unless task semantics explicitly allow no repository changes. `EvidencePacket` bounds facts and records inspected paths, commands, and unknowns.
-- Module ownership: capability and packet definitions live only in `aios_control/capabilities.py` and are exported from the package root. Redundant wrapper modules introduced during this reset were removed because no existing consumer API depended on them.
+- Packet boundary: the control loop passes an `ExecutionPacket` containing task identity, objective, included/excluded semantic scope and paths, approval evidence when applicable, selected capability names/paths, constraints, and validation requirements to the adapter. Full skill contents are not repeated in the packet. Per-capability status advances from AVAILABLE to DELIVERED to ACKNOWLEDGED only on adapter receipt; missing receipts cancel and escalate. The loop consumes a typed `ResultContract` for audit and exposes a complete JSON `ResultPacket` projection preserving task identity, scope assessment, validation evidence/provenance, and other audit fields. Audit requires exact task-ID correspondence, checks declared changed paths against explicit scope, and requires supported scope evidence for semantic scope. Validation records need explicit positive outcomes and strict boolean observation. Provenance labels are source classifications, not authenticated identity or independent verification. Completed results require substantive actual scope, validation evidence, handoff, risks, unknowns, debt, drift, and recommendation fields; implementation and documentation work also requires changed files unless task semantics explicitly allow no repository changes. `EvidencePacket` bounds facts and records inspected paths, commands, and unknowns.
+- Module ownership: capability and packet definitions live only in `aios_control/capabilities.py` and are exported from the package root. Redundant wrapper modules introduced during this reset were removed because no existing consumer API depended on them. `aios_control/executor.py` provides the generic adapter protocol and deterministic `ReferenceExecutor`; the unused hard-coded real executor was removed, and no real coding-agent adapter is bundled.
 - Migration decisions: TaskContract and ResultContract remain internal typed protocol objects; Execution Brief and ORCHESTRA Session are deleted; HANDOFF is consolidated around packets; Evidence Responses render as EvidencePacket; full canonical skills are generated locally as reusable context; routing uses typed objective fields and canonical capability lookup.
 - Design delivery: typed `Objective.material_ui` work explicitly selects the canonical `design` capability without keyword matching. The Execution Packet points to its full local skill and support files under `.orchestra/skills/design/`; project `DESIGN.md` remains product truth. No global or provider-native skill discovery is required.
-- Runtime freshness: `orchestra context-revision` reports the installed generated-context revision. The installed runtime and canonical source both report `e2addf15a2fa20868442eefb54cc9d92b0efe3f3a0be1ed9409579f1e24c36f8`.
+- Runtime freshness: `orchestra context-revision` reports the generated-context source revision `6ee46c8db554a57e8dbe35958cf8e6b93053424911b36c844387b1202d5a506f`.
 - Capability delivery: Agent Skills package guidance for compatible clients; `.aios/capabilities/catalog.md` documents the boundary and does not define a second routing registry.
 
 ## Active Operator Entry Points
@@ -92,14 +92,14 @@
 ## Validation Truth
 
 - Available Validation: `scripts/validate_aios_v2.sh`, `python3 scripts/validate_skill_references.py`, `python3 -m unittest discover -v`, wheel installation proof, and `git diff --check`.
-- Executed Validation: `python3 -m unittest discover -v` (114 tests); `bash scripts/validate_aios_v2.sh` (43 proof tests and skill-reference validation); `git diff --check`; wheel build and dedicated-runtime reinstall; installed `orchestra context-revision`; Vet consumer `orchestra sync` propagation and idempotence; disposable fresh-consumer `orchestra init`; focused partial-`.aios` initialization coverage.
+- Executed Validation: `python3 -m unittest discover -v` (127 tests); `bash scripts/validate_aios_v2.sh` (50 proof-harness tests and skill-reference validation); `git diff --check`; prior wheel build and dedicated-runtime reinstall; generated-context source revision check; prior Vet consumer `orchestra sync` propagation and idempotence; disposable fresh-consumer `orchestra init`; focused partial-`.aios` initialization coverage.
 - Missing Validation: no package-managed lint or typecheck suite exists.
 
 ## Architectural Risks
 
-- Risk: Reference adapter proves control-plane behaviour, not live coding-agent compliance.
+- Risk: Reference adapter proves control-plane behaviour, not live coding-agent compliance. Result provenance and semantic-scope assessments are claims whose declared sources are classified by audit, not cryptographically authenticated facts.
   - Affected Domains: executor adapters, audit confidence.
-  - Business Impact: a vendor agent can still ignore contracts unless adapters and reviews remain in force.
+  - Business Impact: an executor can misreport changes or validation; production adapters or independent reviews must obtain stronger evidence where risk requires it.
   - Confidence: High.
 
 - Risk: Future optional context files could drift into competing truth if authority is not explicit.
@@ -112,7 +112,7 @@
 - Future hardening: exercise additional consumer repositories with different layouts and executor conventions before adding vendor adapters.
 - Future hardening: add malformed packet ingestion tests if external packet parsing becomes a supported input surface.
 - Deliberately out of scope: provider-specific adapter implementations until a target executor is in actual use.
-- Local branch `main` is expected to be ahead of configured remote `aios/main`; no push was performed in this task.
+- Local branch `main` is expected to be ahead of configured remote `aios/main` by two local commits after truth synchronization; no push was performed in this task.
 
 ## Unknowns
 
