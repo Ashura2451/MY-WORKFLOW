@@ -22,6 +22,7 @@ mkdir -p ~/.local/bin
 ln -sfn ~/.orchestra/venv/bin/orchestra ~/.local/bin/orchestra
 orchestra --help
 orchestra --version
+orchestra context-revision
 ```
 
 The runtime, CLI, adapters, tests, and release tooling remain in the central

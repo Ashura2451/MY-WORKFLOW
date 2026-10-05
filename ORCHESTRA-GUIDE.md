@@ -32,6 +32,7 @@ mkdir -p ~/.local/bin
 ln -sfn ~/.orchestra/venv/bin/orchestra ~/.local/bin/orchestra
 orchestra --help
 orchestra --version
+orchestra context-revision
 orchestra docs-path
 ```
 

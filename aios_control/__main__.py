@@ -28,6 +28,7 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("init", help="initialize a project with .aios truth and generated .orchestra working context")
     sub.add_parser("sync", help="safely refresh generated .orchestra context from this ORCHESTRA installation")
+    sub.add_parser("context-revision", help="show the installed generated-context source revision")
     sub.add_parser("skills-path", help="show canonical skill sources used to generate project-local .orchestra/ context")
     sub.add_parser("docs-path", help="show the installed ORCHESTRA guide and role documentation")
     inspect = sub.add_parser("inspect-truth", help="[maintainer] classify a truth snapshot")
@@ -103,6 +104,12 @@ def main(argv: list[str] | None = None) -> int:
         if result.conflicts:
             print("Local modifications were preserved; resolve conflicts before retrying sync.", file=sys.stderr)
             return 1
+        return 0
+
+    if args.command == "context-revision":
+        from .context import _source_revision, canonical_context_files
+
+        print(_source_revision(canonical_context_files()))
         return 0
 
     if args.command == "skills-path":

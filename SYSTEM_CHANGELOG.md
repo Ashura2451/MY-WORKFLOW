@@ -9,6 +9,7 @@ Canonical truth remains `.aios/vision.md`, `.aios/architecture.md`, and `.aios/r
 - Removed hidden Claude-specific defaults from generic audit, sync, check, develop, and test skill instructions.
 - Kept provider-specific OpenAI/Codex skill metadata isolated under explicit `agents/openai.yaml` adapter projection files.
 - Added generated-context coverage preventing generic `.orchestra` skills from reintroducing the audited provider-coupling phrases.
+- Added `orchestra context-revision` so maintainers and consumers can verify the installed generated-context resource revision directly, not only the package version.
 
 ## 2026-10-04 — Result packet and audit hardening
 

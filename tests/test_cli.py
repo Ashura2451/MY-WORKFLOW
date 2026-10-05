@@ -23,9 +23,14 @@ class CliTest(unittest.TestCase):
         result = self.run_cli("--help")
         self.assertIn("initialize a project", result.stdout)
         self.assertIn("[maintainer]", result.stdout)
+        self.assertIn("context-revision", result.stdout)
         self.assertIn("skills-path", result.stdout)
         self.assertIn("docs-path", result.stdout)
         self.assertIn("sync", result.stdout)
+
+    def test_context_revision_reports_installed_context_digest(self):
+        result = self.run_cli("context-revision")
+        self.assertRegex(result.stdout.strip(), r"^[0-9a-f]{64}$")
 
     def test_docs_path_points_to_human_documentation(self):
         result = self.run_cli("docs-path")
