@@ -37,6 +37,15 @@ the Executor and returns the ResultPacket and other requested EvidencePackets
 to the Planner. A chat connector or mounted workspace does not change the
 Planner's role.
 
+The Planner's core job is to interpret the current project state and select the
+next justified objective from the business intent, known evidence, and missing
+facts. It decides what must happen next, not just what a human asks for next.
+Give it business intent to start, or say `continue` after a result; do not
+invent technical tasks on its behalf. It researches material domain gaps,
+returns a focused decision request when Business Owner authority is required,
+and produces a copy/paste-ready `EXECUTOR INPUT` block when the next objective
+is ready.
+
 ## Install once
 
 ```bash

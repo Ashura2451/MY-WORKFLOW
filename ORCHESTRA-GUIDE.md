@@ -5,6 +5,28 @@ connects a Business Owner, a Planner / Expert model, and a repository-capable
 Coding Agent while keeping project truth, governance, validation, and handoff
 clear.
 
+The intended operating pattern is:
+
+```text
+Human provides business intent / decisions
+        ↓
+Planner understands current state
+        ↓
+Planner researches missing domain knowledge when necessary
+        ↓
+Planner determines what must happen next
+        ↓
+Planner selects the highest-value justified objective
+        ↓
+Planner produces an Executor-ready packet
+        ↓
+Executor executes
+        ↓
+Result returns
+        ↓
+Planner reassesses and chooses the next objective
+```
+
 ```text
 BUSINESS OWNER
   -> PLANNER / EXPERT MODEL
@@ -117,13 +139,78 @@ only from supplied project truth and repository evidence. When repository facts
 are missing, create a bounded Evidence Request for the human to transport to
 the repository-capable Executor; reason from the returned EvidencePacket.
 Research external domain knowledge proportionally, make objectively
-determinable technical decisions, and produce one execution-ready Execution
-Packet for the Executor.
+determinable technical decisions, determine what must happen next, and select
+the highest-value justified next objective before producing one execution-ready
+Execution Packet for the Executor.
 ```
 
 The Planner does the research and thinking. You do not need to understand AIOS,
 skills, contracts, risk classifications, or the product domain before starting.
-See [PLANNER.md](PLANNER.md) for the complete Planner operating model.
+The human remains the Business Owner/governor for consequential decisions;
+the Planner chooses the next justified objective from current truth, missing
+facts, and required domain research. See [PLANNER.md](PLANNER.md) for the
+complete Planner operating model.
+
+You can start with plain business intent, for example:
+
+```text
+I want to build a scheduling platform for small clinics.
+```
+
+You do not need to name the technical roadmap. If the project already has
+context and you want the Planner to continue, say `continue`. The Planner
+reassesses the available truth and results, researches only what is needed,
+and selects the next objective. It asks you only when a business decision,
+authority, or missing fact cannot be responsibly resolved another way.
+
+Planner responses end as `EXECUTE`, `RESEARCH`, `DECISION REQUIRED`,
+`BLOCKED`, or `COMPLETE`. For `EXECUTE`, the human explanation is separated
+from the isolated Executor payload below.
+
+The human-facing layer is headed `PLANNER DECISION` and briefly states the
+selected objective, why it is next, material uncertainty, and any Business
+Owner decision. The machine-facing layer is headed `EXECUTOR INPUT` and is
+copied without the surrounding deliberation.
+
+### EXECUTOR INPUT
+
+When the next objective is ready, render a clearly isolated copy/paste block:
+
+```text
+EXECUTOR INPUT
+
+TASK ID: ...
+OBJECTIVE: ...
+CONTEXT: ...
+AUTHORITATIVE TRUTH:
+...
+CAPABILITIES:
+...
+SCOPE:
+...
+OUT OF SCOPE:
+...
+REQUIREMENTS:
+...
+CONSTRAINTS / APPROVALS:
+...
+ACCEPTANCE CRITERIA:
+...
+VALIDATION:
+...
+ESCALATION / STOP CONDITIONS:
+...
+EXPECTED RESULT:
+...
+TRUTH SYNC:
+...
+
+END EXECUTOR INPUT
+```
+
+The human-facing Planner explanation stays separate. The Executor block is the
+transport object for the coding agent and should be copied directly without
+additional interpretation.
 
 ## 3. GIVE THE PACKET TO YOUR CODING AGENT
 

@@ -178,6 +178,43 @@ class UserSurfaceTest(unittest.TestCase):
         self.assertIn("canonical `design`", guide)
         self.assertIn("global or provider-native skill discovery is not required", guide)
 
+    def test_planner_model_explicitly_selects_next_objective_and_handles_domain_ignorance(self):
+        planner = " ".join((ROOT / "PLANNER.md").read_text().split())
+        guide = " ".join((ROOT / "ORCHESTRA-GUIDE.md").read_text().split())
+
+        self.assertIn("The Planner explicitly owns the next-objective selection decision", planner)
+        self.assertIn("should determine the next justified step from the current state and evidence", planner)
+        self.assertIn("Domain ignorance is a first-class condition", planner)
+        self.assertIn("EXTERNAL RESEARCH", planner)
+        self.assertIn("EXECUTOR INPUT", guide)
+        self.assertIn("The Planner should not require the human to act as a technical project manager", planner)
+
+    def test_planner_supports_greenfield_continue_research_and_outcome_states(self):
+        planner = " ".join((ROOT / "PLANNER.md").read_text().split())
+        guide = " ".join((ROOT / "ORCHESTRA-GUIDE.md").read_text().split())
+        for source in (planner, guide):
+            self.assertIn("`continue`", source)
+        self.assertIn("Do not make the user supply a technical roadmap", planner)
+        self.assertIn("minimum research required to make the next decision responsibly", planner)
+        self.assertIn("returned ResultPacket is a trigger to reassess", planner)
+        self.assertIn("DECISION NEEDED", planner)
+        for outcome in ("EXECUTE", "RESEARCH", "DECISION REQUIRED", "BLOCKED", "COMPLETE"):
+            self.assertIn(f"`{outcome}`", planner)
+
+    def test_generated_consumer_context_carries_planner_operating_model(self):
+        from aios_control.context import canonical_context_files
+
+        generated = canonical_context_files()
+        context_readme = " ".join(generated["README.md"].decode().split())
+        self.assertIn("selecting the next justified objective", context_readme)
+        self.assertIn("`continue`", context_readme)
+        self.assertIn("EXTERNAL RESEARCH", context_readme)
+        self.assertIn("EXECUTOR INPUT", context_readme)
+        self.assertIn("Business Owner", context_readme)
+        self.assertIn("FACT FROM REPOSITORY", context_readme)
+        self.assertIn("PLANNER INFERENCE", context_readme)
+        self.assertIn("UNKNOWN", context_readme)
+
     def test_removed_root_entrypoints_stay_absent(self):
         for name in [
             "Generate_architecture.md",

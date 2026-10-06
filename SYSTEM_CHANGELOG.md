@@ -6,19 +6,24 @@ Consumer-project canonical truth remains `.aios/vision.md`,
 `.aios/architecture.md`, and `.aios/repo_truth.md`; this framework checkout
 does not maintain those files.
 
-## 2026-10-06 — Clarify Markdown-first architecture
+## 2026-10-06 — Planner self-sequencing, novice onboarding, and executor handoff clarity
 
-- Documented Markdown as ORCHESTRA's canonical AI-facing operating model and
-  distinguished the consumer-facing deterministic Python tools from Python
-  reference, governance, and proof implementations.
-- Clarified that consumer projects use project truth in `.aios/` and generated
-  execution context in `.orchestra/`, and do not require the ORCHESTRA package
-  as an application runtime. Corrected the framework `AGENTS.md` description
-  so it no longer implies this checkout has consumer canonical truth files.
-- Validation: 147 unittest tests passed; the AIOS v2 validator passed with 52
-  proof-harness tests; `git diff --check` passed; a setuptools wheel build
-  produced `orchestra-0.1.0-py3-none-any.whl`; the repository virtualenv CLI
-  reported version `0.1.0`.
+- Clarified that the Planner explicitly owns the next-objective selection where
+  authority and evidence permit, rather than repeatedly asking the user to name
+  the next technical task.
+- Added explicit domain-ignorance handling so the Planner researches missing
+  domain knowledge before making domain-dependent assumptions, while keeping
+  external research distinctly separate from repository truth.
+- Documented novice-friendly onboarding and the required copy/paste-ready
+  `EXECUTOR INPUT` structure for direct handoff to the repository-capable
+  Executor.
+- Preserved the Business Owner as the authority for consequential decisions,
+  strategic direction, and acceptance of material risk.
+- Validation: `python3 -m unittest discover -v` passed with 150 tests; `bash
+  scripts/validate_aios_v2.sh` passed with 52 proof-harness tests;
+  `git diff --check` passed; a temporary `orchestra init` consumer inspection
+  confirmed the generated Planner/Executor-facing context; the `.venv` wheel
+  build produced `orchestra-0.1.0-py3-none-any.whl`.
 
 ## 2026-10-06 — Fail-closed validation and attempt-scoped capability acknowledgements
 
