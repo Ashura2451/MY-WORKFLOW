@@ -292,7 +292,7 @@ class ResultContract:
     architecture_changed: bool = False
     repo_truth_materially_changed: bool = False
     truth_synchronized: bool = False
-    validation_passed: bool = True
+    validation_passed: bool = False
     scope_assessment: str = "unassessed"
     scope_assessment_source: str = "unsupported"
     scope_assessment_evidence: list[str] = field(default_factory=list)

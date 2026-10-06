@@ -486,16 +486,18 @@ class ExecutionPacket:
     def acknowledge_capabilities(self, names: Iterable[str]) -> list[str]:
         acknowledged = {_normalize_name(name) for name in names}
         for delivery in self.capability_deliveries:
-            if (
-                delivery.capability_name in acknowledged
-                and delivery.status == CapabilityStatus.DELIVERED
-            ):
+            if delivery.status == CapabilityStatus.DELIVERED and delivery.capability_name in acknowledged:
                 delivery.status = CapabilityStatus.ACKNOWLEDGED
         return [
             delivery.capability_name
             for delivery in self.capability_deliveries
-            if delivery.status != CapabilityStatus.ACKNOWLEDGED
+            if delivery.status not in {CapabilityStatus.ACKNOWLEDGED}
         ]
+
+    def reset_capability_state(self) -> None:
+        for delivery in self.capability_deliveries:
+            if delivery.status in {CapabilityStatus.DELIVERED, CapabilityStatus.ACKNOWLEDGED}:
+                delivery.status = CapabilityStatus.AVAILABLE
 
     def render_human(self) -> str:
         return "Execution Packet\n" + json.dumps(
@@ -558,7 +560,7 @@ class ResultPacket:
     architecture_changed: bool = False
     repo_truth_materially_changed: bool = False
     truth_synchronized: bool = False
-    validation_passed: bool = True
+    validation_passed: bool = False
     actual_result: str = ""
     scope_assessment: str = "unassessed"
     scope_assessment_source: str = "unsupported"
@@ -655,7 +657,7 @@ class ResultPacket:
             architecture_changed=bool(getattr(result, "architecture_changed", False)),
             repo_truth_materially_changed=bool(getattr(result, "repo_truth_materially_changed", False)),
             truth_synchronized=bool(getattr(result, "truth_synchronized", False)),
-            validation_passed=bool(getattr(result, "validation_passed", True)),
+            validation_passed=bool(getattr(result, "validation_passed", False)),
             actual_result=str(getattr(result, "summary", "")),
             scope_assessment=str(getattr(result, "scope_assessment", "unassessed")),
             scope_assessment_source=str(

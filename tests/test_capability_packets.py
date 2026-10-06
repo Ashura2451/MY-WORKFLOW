@@ -108,6 +108,22 @@ class CapabilityPacketModelTest(unittest.TestCase):
         self.assertIn("design", packet.selected_capabilities)
         self.assertIn("execution packet", packet.render_human().lower())
 
+    def test_default_validation_status_is_fail_closed(self):
+        packet = ResultPacket(task_id="task-closed", status="Failed", summary="Validation pending")
+        self.assertFalse(packet.validation_passed)
+
+    def test_execution_packet_resets_acknowledgements_per_attempt(self):
+        packet = ExecutionPacket(
+            objective="Remediate validation issue",
+            selected_capabilities=["check", "develop"],
+        )
+        packet.mark_delivered()
+        self.assertEqual(packet.acknowledge_capabilities(["check"]), ["develop"])
+        packet.reset_capability_state()
+        self.assertTrue(all(delivery.status == CapabilityStatus.AVAILABLE for delivery in packet.capability_deliveries))
+        packet.mark_delivered()
+        self.assertEqual(packet.acknowledge_capabilities(["check"]), ["develop"])
+
     def test_execution_packet_human_render_is_complete_and_round_trips(self):
         packet = ExecutionPacket(
             task_id="render-task-71",

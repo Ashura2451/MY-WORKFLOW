@@ -1,9 +1,29 @@
 # ORCHESTRA
 
-ORCHESTRA is the framework for AI-assisted software engineering. Install its
-runtime once per machine. For each project it manages, `orchestra init`
-establishes project-truth scaffolding and a generated, versioned Executor
-working context.
+ORCHESTRA is a Markdown-first operating system for AI-assisted software
+engineering, supported by a small deterministic Python control layer. Install
+its supporting command-line tools once per machine. For each project it
+manages, `orchestra init` establishes project-truth scaffolding and a generated,
+versioned Executor working context.
+
+## Architecture model
+
+- **Operating model — Markdown.** Roles, contracts, governance, protocols,
+  capabilities, and generated consumer context define ORCHESTRA's canonical
+  AI-facing behavior. Python tooling does not replace that authority.
+- **Consumer-facing kernel — deterministic Python tools.** The installed CLI
+  handles initialization, context generation and synchronization, repository
+  observation, manifests, and filesystem safeguards that should not depend
+  solely on an agent following instructions correctly.
+- **Reference and proof implementation — Python.** Machine-readable contracts,
+  capabilities, policy, audit, control-loop behavior, executor adapters, and
+  proof tests exercise and verify parts of the governance model. They do not
+  make a Python ORCHESTRA runtime a dependency of each consumer project.
+
+Consumer projects primarily use their `.aios/` project truth and generated
+`.orchestra/` execution context with a provider-neutral, replaceable Executor.
+The project-root `AGENTS.md` is an entrypoint into that generated context, not
+canonical truth.
 
 ## Normal workflow
 
@@ -29,9 +49,9 @@ orchestra --version
 orchestra context-revision
 ```
 
-The runtime, CLI, adapters, tests, and release tooling remain in the central
-machine installation. A consumer project does not need an ORCHESTRA Python
-environment or package dependency.
+The CLI, adapters, tests, and release tooling remain in the central machine
+installation. A consumer project does not need the ORCHESTRA Python package as
+an application runtime or package dependency.
 
 ## Prepare a project
 

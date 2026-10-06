@@ -6,6 +6,32 @@ Consumer-project canonical truth remains `.aios/vision.md`,
 `.aios/architecture.md`, and `.aios/repo_truth.md`; this framework checkout
 does not maintain those files.
 
+## 2026-10-06 — Clarify Markdown-first architecture
+
+- Documented Markdown as ORCHESTRA's canonical AI-facing operating model and
+  distinguished the consumer-facing deterministic Python tools from Python
+  reference, governance, and proof implementations.
+- Clarified that consumer projects use project truth in `.aios/` and generated
+  execution context in `.orchestra/`, and do not require the ORCHESTRA package
+  as an application runtime. Corrected the framework `AGENTS.md` description
+  so it no longer implies this checkout has consumer canonical truth files.
+- Validation: 147 unittest tests passed; the AIOS v2 validator passed with 52
+  proof-harness tests; `git diff --check` passed; a setuptools wheel build
+  produced `orchestra-0.1.0-py3-none-any.whl`; the repository virtualenv CLI
+  reported version `0.1.0`.
+
+## 2026-10-06 — Fail-closed validation and attempt-scoped capability acknowledgements
+
+- Changed the default result validation state to fail-closed: `validation_passed`
+  now defaults to `False` unless an explicit positive validation outcome is
+  recorded. This prevents missing validation evidence from being treated as a
+  successful pass.
+- Reset capability delivery state at the start of each remediation attempt so
+  prior `DELIVERED`/`ACKNOWLEDGED` states do not leak into subsequent retries.
+- Added regression coverage for both the validation default and the
+  per-attempt capability reset, preserving the packet boundary and planner/
+  executor separation.
+
 ## 2026-10-05 — Remove framework checkout project truth
 
 - Deleted the repository-root `.aios/` directory from the ORCHESTRA framework

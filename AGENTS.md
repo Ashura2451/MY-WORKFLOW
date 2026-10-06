@@ -31,6 +31,9 @@ The workflow remains adaptive; not every task requires every step. UI work requi
 
 ## Current state
 
-This repo currently contains the AIOS control plane, canonical truth artifacts, governance docs, and real Agent Skills under `skills/`.
+This framework repo contains generic consumer-truth templates, generated
+Executor context sources, governance docs, proof tooling, and Agent Skills
+under `skills/`. It does not maintain a consumer-style `.aios/`; consumer
+projects own their canonical truth files.
 
 - Design system: build all UI to `DESIGN.md` (art direction and the product build mandate); token values live in the project styling system.

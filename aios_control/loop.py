@@ -164,6 +164,7 @@ def run_control_loop(
     attempts = 0
     while attempts < max_remediation:
         attempts += 1
+        execution_packet.reset_capability_state()
         try:
             handle = executor.start(execution_packet)
             execution_packet.mark_delivered()
