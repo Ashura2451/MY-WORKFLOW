@@ -54,9 +54,12 @@ Truth freshness:
 - Stale
 - Unknown
 
-Stale or Unknown status reported by supplied truth/evidence stops implementation
-for Executor inspection and refresh. Slightly Stale (commit moved, layout
-unchanged) may continue when that status is supplied and the task permits.
+Truth completeness is reported separately as Established, Partial,
+Uninitialized, or Unknown. Missing or explicitly uninitialized truth is not
+Fresh: the control plane blocks execution until the project truth is
+established. Stale or Unknown freshness stops implementation for Executor
+inspection and refresh. Slightly Stale (commit moved, layout unchanged) may
+continue when that status is supplied and the task permits.
 
 Critical risk remains A0 and cannot cross the executor boundary without a
 task-bound Human Approval record whose fingerprint matches the objective.

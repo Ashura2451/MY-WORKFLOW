@@ -4,7 +4,9 @@ This directory is the canonical source material for the generated `.orchestra/`
 working context. It is not the ORCHESTRA runtime and is not project truth.
 
 The installed CLI materializes this source together with the canonical skill,
-contract, protocol, and template resources. The generated manifest identifies the
+contract, and protocol resources. Truth templates are used only to initialize
+the consumer project's `.aios/`; they are not copied into `.orchestra/`. The
+generated manifest identifies the
 ORCHESTRA version, context schema, source content digest, and hashes of generated
 files. Edit reusable context here in the ORCHESTRA source repository, then
 release a new wheel and run `orchestra sync` in consumer projects.

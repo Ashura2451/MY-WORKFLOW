@@ -803,6 +803,42 @@ class ProofHarnessTest(unittest.TestCase):
         )
         self.assertEqual(assess_truth(snapshot), "Unknown")
 
+    def test_truth_semantics_uninitialized_project_truth_is_not_fresh(self):
+        from aios_control.policy import assess_truth
+
+        snapshot = TruthSnapshot(
+            commit="same",
+            layout_signature="same-layout",
+            recorded_commit="same",
+            recorded_layout_signature="same-layout",
+            project_truth_state="Uninitialized",
+        )
+        self.assertEqual(assess_truth(snapshot), "Unknown")
+
+    def test_uninitialized_project_truth_blocks_executor_start(self):
+        class RecordingExecutor(ReferenceExecutor):
+            def start(self, task):
+                self.started = True
+                return super().start(task)
+
+        objective = _low_risk_doc("uninitialized-truth")
+        executor = RecordingExecutor()
+        executor.started = False
+        truth = TruthSnapshot(
+            commit="same",
+            layout_signature="same-layout",
+            recorded_commit="same",
+            recorded_layout_signature="same-layout",
+            project_truth_state="Uninitialized",
+        )
+
+        outcome = run_control_loop(objective, truth, executor)
+
+        self.assertEqual(outcome.status, "BLOCKED")
+        self.assertEqual(outcome.gate, "stale-truth")
+        self.assertFalse(executor.started)
+        self.assertIn("project truth is Uninitialized", outcome.stages[1].evidence)
+
     def test_slightly_stale_truth_does_not_block_low_risk(self):
         objective = _low_risk_doc("fresh-enough")
         truth = TruthSnapshot(

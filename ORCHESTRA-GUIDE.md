@@ -54,11 +54,14 @@ cd /path/to/your-project
 orchestra init
 ```
 
-Initialization creates `.aios/` project truth and `.orchestra/`, a versioned
-snapshot of the complete reusable Executor working context. Missing
+Initialization creates `.aios/` project-truth scaffolding and `.orchestra/`, a
+versioned snapshot of the complete reusable Executor working context. Missing
 `vision.md` and `architecture.md` start as clearly marked uninitialized
 templates; replace their placeholders with approved project truth before
-treating them as authoritative. Existing truth files are preserved. The snapshot
+treating them as authoritative. Missing `repo_truth.md` starts as a partial
+observation containing only the inspected commit and layout signature; the
+Executor must complete repository inspection before it is treated as
+established truth. Existing truth files are preserved. The snapshot
 contains skills and support files, role guidance, protocols, and contracts, but
 not project-truth templates, runtime source, tests, release tooling, or
 maintainer files.
@@ -71,12 +74,21 @@ central runtime with multiple projects. Refresh generated context with
 `orchestra sync`; other locally modified generated files are preserved and
 reported as conflicts.
 
+The ORCHESTRA framework checkout does not maintain a consumer-style `.aios/`.
+Central `templates/` provide generic consumer-project scaffolding;
+`orchestra init` creates the consuming project's `.aios/`, while `.orchestra/`
+is generated Executor guidance, not another project-truth store.
+
 Give your Planner:
 
 - `.aios/vision.md`
 - `.aios/architecture.md`
 - `.aios/repo_truth.md`
 - `USER OBJECTIVE`: what you want to achieve
+
+Files marked `UNINITIALIZED TEMPLATE` or `PARTIAL OBSERVATION` are scaffolding
+or limited metadata, not established project facts. The Planner must account
+for those markers and request transported repository evidence when needed.
 
 For a UI task, add `DESIGN.md`. Add screenshots, specific repository evidence,
 or a previous Result only when relevant.
@@ -192,7 +204,7 @@ Unknowns:
 ```
 
 This is an ordinary copy/paste exchange. Durable evidence, when needed, uses
-ORCHESTRA's existing `.aios/evidence/` mechanism.
+the consumer project's existing `.aios/evidence/` mechanism.
 
 ## 6. IF YOU KNOW NOTHING ABOUT THE DOMAIN
 

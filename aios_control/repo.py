@@ -22,6 +22,7 @@ def observe_repository(root: str | Path | None = None) -> TruthSnapshot:
     commit = _git_commit(repo)
     layout = _layout_signature(repo)
     recorded_commit, recorded_layout = _recorded_truth(repo / ".aios" / "repo_truth.md")
+    project_truth_state, truth_artifact_states = _project_truth_state(repo)
     is_pure_sync = False
     if recorded_commit and commit and recorded_commit != commit:
         is_pure_sync = _is_pure_sync(repo, recorded_commit, commit)
@@ -33,6 +34,8 @@ def observe_repository(root: str | Path | None = None) -> TruthSnapshot:
         layout_signature=layout,
         recorded_commit=recorded_commit,
         recorded_layout_signature=recorded_layout,
+        project_truth_state=project_truth_state,
+        truth_artifact_states=truth_artifact_states,
         vision_present=(repo / ".aios" / "vision.md").is_file(),
         architecture_present=(repo / ".aios" / "architecture.md").is_file(),
         repo_truth_present=(repo / ".aios" / "repo_truth.md").is_file(),
@@ -42,6 +45,54 @@ def observe_repository(root: str | Path | None = None) -> TruthSnapshot:
         has_uncommitted_reality_changes=working_tree.has_reality_changes,
         has_uncommitted_structural_changes=working_tree.has_structural_changes,
     )
+
+
+def _project_truth_state(repo: Path) -> tuple[str, dict[str, str]]:
+    paths = {
+        "vision": repo / ".aios" / "vision.md",
+        "architecture": repo / ".aios" / "architecture.md",
+        "repo_truth": repo / ".aios" / "repo_truth.md",
+    }
+    states = {name: _truth_artifact_state(path) for name, path in paths.items()}
+    present = [state for state in states.values() if state != "missing"]
+    if not present:
+        return "Unknown", states
+    if "missing" in states.values():
+        return "Partial", states
+    if "unknown" in states.values():
+        if all(state == "unknown" for state in states.values()):
+            return "Unknown", states
+        return "Partial", states
+    if all(state in {"uninitialized", "partial"} for state in states.values()):
+        return "Uninitialized", states
+    if any(state in {"uninitialized", "partial"} for state in states.values()):
+        return "Partial", states
+    return "Established", states
+
+
+def _truth_artifact_state(path: Path) -> str:
+    if not path.is_file():
+        return "missing"
+    lines = path.read_text(encoding="utf-8").splitlines()
+    for line in lines:
+        normalized = line.strip().lstrip("> ").strip().lower().rstrip(".")
+        if not normalized.startswith("initialization status:"):
+            continue
+        status = normalized.split(":", 1)[1].strip()
+        if "uninitialized template" in status:
+            return "uninitialized"
+        if "partial observation" in status:
+            return "partial"
+        if status in {"unknown", "not assessed"}:
+            return "unknown"
+    substantive_lines = [
+        line.strip()
+        for line in lines
+        if line.strip() and not line.lstrip().startswith("#")
+    ]
+    if not substantive_lines:
+        return "unknown"
+    return "established"
 
 
 def _git_commit(repo: Path) -> str | None:

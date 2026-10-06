@@ -58,6 +58,10 @@ def should_resolve(reference: str) -> bool:
         return False
     if reference.startswith("<"):
         return False
+    # `.aios/` paths are consumer-project routes, never framework-source files.
+    # The framework checkout intentionally does not materialize that directory.
+    if reference.startswith(".aios/"):
+        return False
     if "0001-x" in reference or reference.endswith("AGENTS.md"):
         return False
     if any(marker in reference for marker in ("<", ">", "$", "NNNN", "YYYY", "DATE", "…")):

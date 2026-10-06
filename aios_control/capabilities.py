@@ -35,7 +35,10 @@ class Capability:
     name: str
     title: str
     purpose: str
-    actor: str = "both"
+    # Ownership is semantic metadata, not a second routing system.  A
+    # capability may be delivered to an Executor as a named instruction even
+    # when the reasoning that selected it belongs to the Planner.
+    actor: str = "shared"
     when_applicable: str = ""
     inputs: list[str] = field(default_factory=list)
     outputs: list[str] = field(default_factory=list)
@@ -47,7 +50,13 @@ class Capability:
 
     def __post_init__(self) -> None:
         self.name = _normalize_name(self.name)
-        self.actor = (self.actor or "both").lower()
+        self.actor = (self.actor or "shared").lower()
+        if self.actor == "both":
+            self.actor = "shared"
+        if self.actor not in {"planner", "executor", "shared"}:
+            raise ValueError(
+                "capability actor must be planner, executor, or shared"
+            )
         self.inputs = list(self.inputs or [])
         self.outputs = list(self.outputs or [])
         self.validation = list(self.validation or [])
@@ -90,7 +99,7 @@ def _capability(
     title: str,
     purpose: str,
     *,
-    actor: str = "both",
+    actor: str = "shared",
     when_applicable: str,
     inputs: Iterable[str] | None = None,
     outputs: Iterable[str] | None = None,
@@ -121,6 +130,7 @@ CANONICAL_CAPABILITIES: dict[str, Capability] = {
         "scope",
         "Scope",
         "Bound the objective and acceptance criteria before implementation.",
+        actor="planner",
         when_applicable="the objective is unclear, broad, or requires explicit approval boundaries",
         inputs=["objective", "project truth"],
         outputs=["approved scope", "acceptance criteria"],
@@ -132,6 +142,7 @@ CANONICAL_CAPABILITIES: dict[str, Capability] = {
         "audit",
         "Audit",
         "Evaluate evidence and drift against the contract and repository truth.",
+        actor="planner",
         when_applicable="the result must be reviewed or uncertainty is high",
         inputs=["result packet", " repository evidence"],
         outputs=["audit outcome"],
@@ -143,6 +154,7 @@ CANONICAL_CAPABILITIES: dict[str, Capability] = {
         "architect",
         "Architect",
         "Resolve load-bearing technical decisions and record the decision basis.",
+        actor="planner",
         when_applicable="a design decision affects architecture, interfaces, or boundaries",
         inputs=["objective", "truth", "decision context"],
         outputs=["approved architecture decision"],
@@ -155,7 +167,7 @@ CANONICAL_CAPABILITIES: dict[str, Capability] = {
         "design",
         "Design",
         "Establish product-specific visual and interaction guidance before implementation.",
-        actor="both",
+        actor="shared",
         when_applicable="material UI work or product presentation changes need explicit design direction",
         inputs=["project DESIGN.md", "product context"],
         outputs=["design guidance", "UI acceptance criteria"],
@@ -168,6 +180,7 @@ CANONICAL_CAPABILITIES: dict[str, Capability] = {
         "develop",
         "Develop",
         "Implement the approved change in the repository.",
+        actor="executor",
         when_applicable="the task has an approved scope and implementation path",
         inputs=["execution packet", "repository reality"],
         outputs=["repository changes"],
@@ -180,6 +193,7 @@ CANONICAL_CAPABILITIES: dict[str, Capability] = {
         "check",
         "Check",
         "Perform fast static or structural validation after changes.",
+        actor="executor",
         when_applicable="a code change needs immediate validation",
         inputs=["changed files"],
         outputs=["validation result"],
@@ -192,6 +206,7 @@ CANONICAL_CAPABILITIES: dict[str, Capability] = {
         "verify",
         "Verify",
         "Prove the real system behavior satisfies the acceptance criteria.",
+        actor="executor",
         when_applicable="runtime proof is required for the feature or change",
         inputs=["running behavior", "acceptance criteria"],
         outputs=["verification evidence"],
@@ -204,6 +219,7 @@ CANONICAL_CAPABILITIES: dict[str, Capability] = {
         "review",
         "Review",
         "Independently inspect implementation quality and risk-sensitive changes.",
+        actor="executor",
         when_applicable="the risk policy requires independent implementation review",
         inputs=["repository changes", "acceptance criteria"],
         outputs=["review findings"],
@@ -216,6 +232,7 @@ CANONICAL_CAPABILITIES: dict[str, Capability] = {
         "test",
         "Test",
         "Exercise the relevant behavior with deterministic validation.",
+        actor="executor",
         when_applicable="a behavioral change must be preserved or verified",
         inputs=["test suite", "objective"],
         outputs=["test evidence"],
@@ -228,6 +245,7 @@ CANONICAL_CAPABILITIES: dict[str, Capability] = {
         "debug",
         "Debug",
         "Diagnose a failure and narrow the root cause before remediating.",
+        actor="executor",
         when_applicable="runtime or validation fails and the cause is not yet known",
         inputs=["failure evidence"],
         outputs=["root cause", "remediation plan"],
@@ -240,6 +258,7 @@ CANONICAL_CAPABILITIES: dict[str, Capability] = {
         "document",
         "Document",
         "Keep the authoritative documentation aligned with the implemented change.",
+        actor="executor",
         when_applicable="behavior, architecture, or operating guidance changed",
         inputs=["result packet"],
         outputs=["updated docs"],
@@ -252,6 +271,7 @@ CANONICAL_CAPABILITIES: dict[str, Capability] = {
         "sync",
         "Sync",
         "Align repository truth with the authorized outcome.",
+        actor="executor",
         when_applicable="a material truth update is required and approved",
         inputs=["result packet", "truth snapshot"],
         outputs=["truth sync result"],
@@ -264,6 +284,7 @@ CANONICAL_CAPABILITIES: dict[str, Capability] = {
         "governance",
         "Governance",
         "Apply authority, risk, autonomy, approval, and escalation policy.",
+        actor="shared",
         when_applicable="every objective needs policy gate enforcement",
         inputs=["objective", "risk factors"],
         outputs=["autonomy decision", "gates"],
@@ -276,6 +297,7 @@ CANONICAL_CAPABILITIES: dict[str, Capability] = {
         "aios-audit",
         "AIOS Audit",
         "Audit the result against contract completeness and workflow requirements.",
+        actor="planner",
         when_applicable="a result packet is ready for formal review",
         inputs=["task contract", "result packet"],
         outputs=["audit decision"],
@@ -288,6 +310,7 @@ CANONICAL_CAPABILITIES: dict[str, Capability] = {
         "handoff",
         "Handoff",
         "Transfer a bounded packet between Planner and Executor without losing context.",
+        actor="shared",
         when_applicable="a human boundary requires a clean transfer between actors",
         inputs=["objective", "evidence"],
         outputs=["packet transfer"],
@@ -300,6 +323,7 @@ CANONICAL_CAPABILITIES: dict[str, Capability] = {
         "convergence",
         "Convergence",
         "Reduce drift between repository reality and canonical truth.",
+        actor="executor",
         when_applicable="truth, drift, or architecture has diverged",
         inputs=["repo truth", "evidence"],
         outputs=["reconciliation plan"],
@@ -312,6 +336,7 @@ CANONICAL_CAPABILITIES: dict[str, Capability] = {
         "bounded-remediation",
         "Bounded Remediation",
         "Retry the failed validation within a bounded, governed budget.",
+        actor="executor",
         when_applicable="the validation failed but the task remains salvageable within guardrails",
         inputs=["failure evidence", "retry budget"],
         outputs=["remediation result"],
@@ -391,6 +416,14 @@ class ExecutionPacket:
     implementation_constraints: list[str] = field(default_factory=list)
     security_sensitive: bool = False
     approval_evidence: dict[str, str] | None = None
+    planning_basis: list[str] = field(default_factory=list)
+    requirements: dict[str, list[str]] = field(default_factory=dict)
+    alternatives_considered: list[dict[str, str]] = field(default_factory=list)
+    failure_modes: list[str] = field(default_factory=list)
+    implementation_strategy: list[str] = field(default_factory=list)
+    rollout_strategy: list[str] = field(default_factory=list)
+    business_decisions_required: list[str] = field(default_factory=list)
+    unresolved_blockers: list[str] = field(default_factory=list)
 
     @property
     def capabilities(self) -> list[str]:
@@ -430,6 +463,17 @@ class ExecutionPacket:
         self.truth_sync_instructions = list(self.truth_sync_instructions or [])
         self.implementation_constraints = list(self.implementation_constraints or [])
         self.approval_evidence = dict(self.approval_evidence or {}) or None
+        self.planning_basis = list(self.planning_basis or [])
+        self.requirements = {
+            str(name): list(values or [])
+            for name, values in (self.requirements or {}).items()
+        }
+        self.alternatives_considered = [dict(item) for item in (self.alternatives_considered or [])]
+        self.failure_modes = list(self.failure_modes or [])
+        self.implementation_strategy = list(self.implementation_strategy or [])
+        self.rollout_strategy = list(self.rollout_strategy or [])
+        self.business_decisions_required = list(self.business_decisions_required or [])
+        self.unresolved_blockers = list(self.unresolved_blockers or [])
         if not self.task_id and self.objective:
             base = "".join(ch if ch.isalnum() else "-" for ch in self.objective.lower()).strip("-")
             self.task_id = (base or "execution-packet")[:24]
@@ -477,6 +521,14 @@ class ExecutionPacket:
             "implementation_constraints": list(self.implementation_constraints),
             "security_sensitive": self.security_sensitive,
             "approval_evidence": dict(self.approval_evidence) if self.approval_evidence else None,
+            "planning_basis": list(self.planning_basis),
+            "requirements": {name: list(values) for name, values in self.requirements.items()},
+            "alternatives_considered": [dict(item) for item in self.alternatives_considered],
+            "failure_modes": list(self.failure_modes),
+            "implementation_strategy": list(self.implementation_strategy),
+            "rollout_strategy": list(self.rollout_strategy),
+            "business_decisions_required": list(self.business_decisions_required),
+            "unresolved_blockers": list(self.unresolved_blockers),
         }
 
 
@@ -511,6 +563,12 @@ class ResultPacket:
     scope_assessment: str = "unassessed"
     scope_assessment_source: str = "unsupported"
     scope_assessment_evidence: list[str] = field(default_factory=list)
+    learned: list[str] = field(default_factory=list)
+    assumptions_validated: list[str] = field(default_factory=list)
+    assumptions_invalidated: list[str] = field(default_factory=list)
+    truth_changes_proposed: list[str] = field(default_factory=list)
+    follow_up_actions: list[str] = field(default_factory=list)
+    contradictions: list[str] = field(default_factory=list)
 
     def __post_init__(self) -> None:
         self.actual_scope = list(self.actual_scope or [])
@@ -525,6 +583,12 @@ class ResultPacket:
         self.decisions_required = list(self.decisions_required or [])
         self.aios_handoff = dict(self.aios_handoff or {})
         self.scope_assessment_evidence = list(self.scope_assessment_evidence or [])
+        self.learned = list(self.learned or [])
+        self.assumptions_validated = list(self.assumptions_validated or [])
+        self.assumptions_invalidated = list(self.assumptions_invalidated or [])
+        self.truth_changes_proposed = list(self.truth_changes_proposed or [])
+        self.follow_up_actions = list(self.follow_up_actions or [])
+        self.contradictions = list(self.contradictions or [])
         if not self.actual_result:
             self.actual_result = self.summary
 
@@ -600,6 +664,12 @@ class ResultPacket:
             scope_assessment_evidence=list(
                 getattr(result, "scope_assessment_evidence", []) or []
             ),
+            learned=list(getattr(result, "learned", []) or []),
+            assumptions_validated=list(getattr(result, "assumptions_validated", []) or []),
+            assumptions_invalidated=list(getattr(result, "assumptions_invalidated", []) or []),
+            truth_changes_proposed=list(getattr(result, "truth_changes_proposed", []) or []),
+            follow_up_actions=list(getattr(result, "follow_up_actions", []) or []),
+            contradictions=list(getattr(result, "contradictions", []) or []),
         )
 
     def to_dict(self) -> dict[str, object]:
@@ -629,6 +699,12 @@ class ResultPacket:
             "scope_assessment": self.scope_assessment,
             "scope_assessment_source": self.scope_assessment_source,
             "scope_assessment_evidence": list(self.scope_assessment_evidence),
+            "learned": list(self.learned),
+            "assumptions_validated": list(self.assumptions_validated),
+            "assumptions_invalidated": list(self.assumptions_invalidated),
+            "truth_changes_proposed": list(self.truth_changes_proposed),
+            "follow_up_actions": list(self.follow_up_actions),
+            "contradictions": list(self.contradictions),
         }
 
 

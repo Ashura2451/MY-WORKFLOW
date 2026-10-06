@@ -11,8 +11,7 @@ class UserSurfaceTest(unittest.TestCase):
         planner = " ".join((ROOT / "PLANNER.md").read_text().split())
         guide = " ".join((ROOT / "ORCHESTRA-GUIDE.md").read_text().split())
         readme = " ".join((ROOT / "README.md").read_text().split())
-        architecture = " ".join((ROOT / ".aios" / "architecture.md").read_text().split())
-        authority = " ".join((ROOT / ".aios" / "governance" / "authority.md").read_text().split())
+        authority = " ".join((ROOT / "governance" / "authority.md").read_text().split())
 
         self.assertIn("has no direct access to the consumer repository", planner)
         self.assertIn("Do not inspect the consumer repository directly", planner)
@@ -26,8 +25,8 @@ class UserSurfaceTest(unittest.TestCase):
         self.assertIn("You have no direct access to the consumer repository", guide)
         self.assertIn("does not change this boundary", guide)
         self.assertIn("no direct consumer-repository", readme)
-        self.assertIn("does not inspect files, run commands, or mutate the repository", architecture)
         self.assertIn("no direct consumer-repository access", authority)
+        self.assertFalse((ROOT / ".aios").exists())
 
     def test_planner_contract_prohibits_conditional_access_and_repository_operations(self):
         planner = " ".join((ROOT / "PLANNER.md").read_text().split())
@@ -74,13 +73,15 @@ class UserSurfaceTest(unittest.TestCase):
         ]:
             self.assertIn(source, planner)
 
-    def test_new_project_architecture_template_preserves_the_planner_boundary(self):
+    def test_new_project_architecture_template_is_consumer_generic(self):
         architecture_template = " ".join((ROOT / "templates" / "architecture.md").read_text().split())
 
-        self.assertIn("The Planner is a chat-based reasoning role with no direct consumer-repository access", architecture_template)
-        self.assertIn("Tool availability never changes this boundary", architecture_template)
-        self.assertIn("The human transports bounded Evidence Requests", architecture_template)
-        self.assertIn("The Planner never directly modifies or synchronizes `.aios` truth", architecture_template)
+        self.assertIn("Describe the architecture of this project", architecture_template)
+        self.assertIn("Data Ownership and Flow", architecture_template)
+        self.assertIn("Interfaces and Integrations", architecture_template)
+        self.assertIn("Invariants and Security Boundaries", architecture_template)
+        self.assertNotIn("ORCHESTRA", architecture_template)
+        self.assertNotIn("Planner", architecture_template)
 
     def test_executor_remains_the_only_repository_inspection_and_mutation_role(self):
         planner = " ".join((ROOT / "PLANNER.md").read_text().split())
@@ -109,7 +110,7 @@ class UserSurfaceTest(unittest.TestCase):
         self.assertIn("human then supplies that packet to the Planner", handoff)
 
     def test_git_authorship_policy_is_owner_default_and_explicitly_authorizable(self):
-        authority = (ROOT / ".aios" / "governance" / "authority.md").read_text()
+        authority = (ROOT / "governance" / "authority.md").read_text()
         executor = (ROOT / "EXECUTOR.md").read_text()
         git_skill = (ROOT / "skills" / "develop" / "flow" / "git.md").read_text()
         sync_prompt = (ROOT / "skills" / "sync" / "agent-prompt.md").read_text()

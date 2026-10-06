@@ -2,7 +2,10 @@
 
 ## Project overview
 
-ORCHESTRA is a portable AI engineering governance and workflow package. It keeps the canonical truth in `.aios/vision.md`, `.aios/architecture.md`, and `.aios/repo_truth.md` and routes work through risk-aware AIOS governance.
+ORCHESTRA is a portable AI engineering governance and workflow package. It
+provides generic truth templates and generated Executor context for consumer
+projects; consumer projects keep their canonical truth in their own `.aios/`
+directory.
 
 ## Engineering workflow
 

@@ -27,6 +27,8 @@ machine-facing contract is the authority for executor results.
 - Recommendation
 - AIOS Handoff
 - Scope Assessment, source, and supporting evidence when scope is semantic
+- Learning: assumptions proven or disproven, truth/architecture implications,
+  debt changes, and bounded follow-up actions
 
 ## Status Values
 

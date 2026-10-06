@@ -79,19 +79,33 @@ def init_aios(root: Path | str | None = None, templates_root: Path | None = None
         _create_from_template(fname)
 
     repo_truth = aios / "repo_truth.md"
+    repo_truth_created = False
     if repo_truth.exists():
         skipped.append(str(repo_truth.relative_to(repo)))
     else:
-        snapshot = observe_repository(repo)
         tpl = templates / "repo_truth.md"
         if not tpl.is_file():
             raise FileNotFoundError(f"bundled canonical template is missing: {tpl}")
         content = tpl.read_text(encoding="utf-8")
-        commit = snapshot.commit or "unknown"
-        layout = snapshot.layout_signature or "unknown"
-        content = content.rstrip() + "\n\n- Commit: `" + commit + "`\n- Layout signature: `" + layout + "`\n"
+        status_marker = "Initialization status: UNINITIALIZED TEMPLATE."
+        if content.count(status_marker) != 1:
+            raise ValueError(
+                "repository truth template must contain exactly one initialization status marker"
+            )
+        content = content.replace(
+            status_marker, "Initialization status: PARTIAL OBSERVATION.", 1
+        )
+        for marker in (
+            "- Commit: `[recorded during initialization]`",
+            "- Layout signature: `[recorded during initialization]`",
+        ):
+            if content.count(marker) != 1:
+                raise ValueError(
+                    f"repository truth template must contain exactly one {marker!r} marker"
+                )
         repo_truth.write_text(content, encoding="utf-8")
         created.append(str(repo_truth.relative_to(repo)))
+        repo_truth_created = True
 
     context_result = sync_orchestra_context(repo)
     created.extend(
@@ -117,4 +131,22 @@ def init_aios(root: Path | str | None = None, templates_root: Path | None = None
             + "\nRequired action: make project-root AGENTS.md a regular writable file and add or repair this section:\n"
             + (context_result.entrypoint_action or "")
         )
+    if repo_truth_created:
+        snapshot = observe_repository(repo)
+        content = repo_truth.read_text(encoding="utf-8")
+        expected_markers = (
+            "- Commit: `[recorded during initialization]`",
+            "- Layout signature: `[recorded during initialization]`",
+        )
+        replacements = (
+            f"- Commit: `{snapshot.commit or 'unknown'}`",
+            f"- Layout signature: `{snapshot.layout_signature}`",
+        )
+        for marker, replacement in zip(expected_markers, replacements):
+            if content.count(marker) != 1:
+                raise ValueError(
+                    f"repository truth template must contain exactly one {marker!r} marker"
+                )
+            content = content.replace(marker, replacement, 1)
+        repo_truth.write_text(content, encoding="utf-8")
     return created, skipped

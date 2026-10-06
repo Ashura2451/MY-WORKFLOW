@@ -114,11 +114,11 @@ def _read_source_files() -> dict[str, bytes]:
         checkout = Path(__file__).resolve().parents[1]
         resources_root = checkout
         context_root = checkout / "context"
-        contract_root = checkout / ".aios" / "contracts"
+        contract_root = checkout / "contracts"
         protocol_sources = {
             "protocols/packets.md": checkout / "HANDOFF.md",
-            "protocols/control-loop.md": checkout / ".aios" / "governance" / "control_loop.md",
-            "protocols/executor-adapters.md": checkout / ".aios" / "executors" / "adapters.md",
+            "protocols/control-loop.md": checkout / "governance" / "control_loop.md",
+            "protocols/executor-adapters.md": checkout / "executors" / "adapters.md",
         }
         executor_role = checkout / "EXECUTOR.md"
     else:

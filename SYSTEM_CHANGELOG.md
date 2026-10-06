@@ -2,7 +2,48 @@
 
 > Operational evidence. This file is not canonical truth.
 
-Canonical truth remains `.aios/vision.md`, `.aios/architecture.md`, and `.aios/repo_truth.md`.
+Consumer-project canonical truth remains `.aios/vision.md`,
+`.aios/architecture.md`, and `.aios/repo_truth.md`; this framework checkout
+does not maintain those files.
+
+## 2026-10-05 — Remove framework checkout project truth
+
+- Deleted the repository-root `.aios/` directory from the ORCHESTRA framework
+  checkout. Framework-owned contracts, governance, protocols, decisions,
+  evidence, state, and capability references now live in ordinary framework
+  source directories; `templates/` remains the only truth scaffolding source.
+- Updated packaging, generated-context sourcing, validation, tests, and
+  documentation so only consumer projects create and own `.aios/`.
+- No consumer project was modified.
+
+## 2026-10-05 — Separate framework sources from project truth
+
+- Clarified that ORCHESTRA source owns generic templates, Planner guidance,
+  Executor capabilities, contracts, governance, and generation tooling; each
+  project's `.aios/` owns its project-specific vision, intended architecture,
+  and observed repository reality.
+- Replaced the architecture bootstrap's ORCHESTRA control-plane flow and
+  governance content with generic project architecture prompts. Generalized the
+  vision template's authority guidance and made repository-truth scaffolding
+  explicitly evidence-oriented.
+- `orchestra init` now labels generated repository truth as a partial
+  metadata-only observation, fills commit and layout metadata after context
+  generation, and preserves all existing project truth. It never promotes
+  templates to established truth.
+- Added explicit per-artifact and aggregate truth initialization states. Missing,
+  empty, partial, and uninitialized truth cannot be reported as fresh or cross
+  the execution gate; freshness remains a separate assessment for established
+  truth.
+- Clarified that `templates/` are consumer-project bootstrap resources and are
+  not copied into `.orchestra/`. `.orchestra/` remains generated Executor
+  context; obsolete unmodified template copies are removed on sync, while local
+  edits remain conflicts.
+- Added deterministic tests for generic initialized templates, unknown/partial/
+  uninitialized/established states, execution blocking, source-template parity,
+  and preservation of existing truth. No consumer project was modified.
+- Validation: full unittest discovery passed (144 tests); the AIOS v2 validator
+  passed (including 52 proof-harness tests); `git diff --check` passed; a wheel
+  build confirmed all three packaged templates match their canonical sources.
 
 ## 2026-10-05 — Planner access and Git authorship boundaries
 

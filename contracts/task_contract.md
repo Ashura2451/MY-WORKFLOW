@@ -35,6 +35,22 @@
 - Escalation Conditions
 - Expected Result
 
+## Adaptive Reasoning Record
+
+For meaningful work, the Planner records these fields when applicable rather
+than treating them as a universal checklist:
+
+- Problem Statement and Do-Nothing Consequence
+- Epistemic Notes and Applicability Classification
+- Requirements by dimension
+- Alternatives Considered and Decision Criteria
+- Research Questions, Business Decisions, and Unresolved Blockers
+- Failure Modes
+- Implementation Strategy and Rollout/Rollback Strategy
+
+An explicit `not applicable` classification is valid. An empty field without
+that classification is an evidence gap, not permission to invent an answer.
+
 ## Architectural Decision State
 
 Where architectural uncertainty matters, the Task Contract records one of:
@@ -44,7 +60,7 @@ Where architectural uncertainty matters, the Task Contract records one of:
 - `Unknown`: a load-bearing decision is missing.
 - `Conflicted`: competing or rejected decisions block implementation.
 
-These states map to `.aios/contracts/architectural_decision_contract.md`:
+These states map to `contracts/architectural_decision_contract.md`:
 
 | Task Contract state | Decision Contract status             |
 | ------------------- | ------------------------------------ |

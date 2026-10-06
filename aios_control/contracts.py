@@ -1,7 +1,7 @@
 """Executable Task Contract and Result Contract.
 
 These structures are the machine-readable form of
-`.aios/contracts/task_contract.md` and `.aios/contracts/result_contract.md`.
+`contracts/task_contract.md` and `contracts/result_contract.md`.
 They are protocol instances, not additional canonical truth.
 """
 
@@ -166,6 +166,22 @@ class Objective:
     included_paths: list[str] = field(default_factory=list)
     excluded_paths: list[str] = field(default_factory=list)
     human_approval: HumanApproval | None = None
+    # Adaptive planning record. Empty means "not applicable", not "forgotten";
+    # the Planner classifies applicability before deciding whether to populate
+    # each dimension.
+    problem_statement: str = ""
+    do_nothing_consequence: str = ""
+    epistemic_notes: list[str] = field(default_factory=list)
+    applicable_dimensions: dict[str, str] = field(default_factory=dict)
+    requirements: dict[str, list[str]] = field(default_factory=dict)
+    alternatives_considered: list[dict[str, str]] = field(default_factory=list)
+    decision_criteria: list[str] = field(default_factory=list)
+    research_questions: list[str] = field(default_factory=list)
+    business_decisions: list[str] = field(default_factory=list)
+    unresolved_blockers: list[str] = field(default_factory=list)
+    failure_modes: list[str] = field(default_factory=list)
+    implementation_strategy: list[str] = field(default_factory=list)
+    rollout_strategy: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -174,6 +190,8 @@ class TruthSnapshot:
     layout_signature: str
     recorded_commit: str | None = None
     recorded_layout_signature: str | None = None
+    project_truth_state: str = "Unspecified"
+    truth_artifact_states: dict[str, str] = field(default_factory=dict)
     vision_present: bool = True
     architecture_present: bool = True
     repo_truth_present: bool = True
@@ -225,6 +243,19 @@ class TaskContract:
     excluded_paths: list[str] = field(default_factory=list)
     semantic_scope: list[str] = field(default_factory=list)
     human_approval: HumanApproval | None = None
+    problem_statement: str = ""
+    do_nothing_consequence: str = ""
+    epistemic_notes: list[str] = field(default_factory=list)
+    applicable_dimensions: dict[str, str] = field(default_factory=dict)
+    requirements: dict[str, list[str]] = field(default_factory=dict)
+    alternatives_considered: list[dict[str, str]] = field(default_factory=list)
+    decision_criteria: list[str] = field(default_factory=list)
+    research_questions: list[str] = field(default_factory=list)
+    business_decisions: list[str] = field(default_factory=list)
+    unresolved_blockers: list[str] = field(default_factory=list)
+    failure_modes: list[str] = field(default_factory=list)
+    implementation_strategy: list[str] = field(default_factory=list)
+    rollout_strategy: list[str] = field(default_factory=list)
 
     def missing_fields(self) -> list[str]:
         payload = asdict(self)
@@ -265,6 +296,12 @@ class ResultContract:
     scope_assessment: str = "unassessed"
     scope_assessment_source: str = "unsupported"
     scope_assessment_evidence: list[str] = field(default_factory=list)
+    learned: list[str] = field(default_factory=list)
+    assumptions_validated: list[str] = field(default_factory=list)
+    assumptions_invalidated: list[str] = field(default_factory=list)
+    truth_changes_proposed: list[str] = field(default_factory=list)
+    follow_up_actions: list[str] = field(default_factory=list)
+    contradictions: list[str] = field(default_factory=list)
 
     def missing_fields(self, *, require_files_changed: bool = False) -> list[str]:
         payload = asdict(self)

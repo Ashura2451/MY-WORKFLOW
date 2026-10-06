@@ -1,8 +1,9 @@
 # ORCHESTRA
 
-ORCHESTRA is the operating system for AI-assisted software engineering. Install
-its runtime once per machine. For each consumer project, `orchestra init`
-creates project truth and a generated, versioned ORCHESTRA working context.
+ORCHESTRA is the framework for AI-assisted software engineering. Install its
+runtime once per machine. For each project it manages, `orchestra init`
+establishes project-truth scaffolding and a generated, versioned Executor
+working context.
 
 ## Normal workflow
 
@@ -45,8 +46,10 @@ This creates:
   `repo_truth.md`, `decisions/`, and `evidence/`.
   Missing `vision.md` and `architecture.md` are created as clearly marked
   uninitialized templates; they become authoritative only after their
-  placeholders are replaced with project-specific approved truth. Existing
-  truth files are preserved.
+  placeholders are replaced with project-specific approved truth. Missing
+  `repo_truth.md` records only an initialization-time commit and layout
+  signature and remains marked as a partial observation until the Executor
+  completes a repository inspection. Existing truth files are preserved.
 - `.orchestra/`: a versioned generated snapshot of the full reusable Executor
   context, including skills and their support files, role guidance, protocols,
   and contract references.
@@ -71,12 +74,18 @@ Sync updates unchanged generated files and adds missing files. It preserves
 locally modified generated files and reports conflicts rather than overwriting
 them. It does not edit `.aios/vision.md` or any other project truth.
 
+The `templates/` shipped by ORCHESTRA are generic consumer-project scaffolding,
+not ORCHESTRA's own mission or architecture. The ORCHESTRA framework checkout
+does not maintain a consumer-style `.aios/`; `orchestra init` creates that
+directory only in the consuming project.
+
 ## Use the workflow
 
 1. Give the Planner `.aios/vision.md`, `.aios/architecture.md`,
-   `.aios/repo_truth.md`, and the objective. When repository facts are needed,
-   transport the Planner's bounded Evidence Request to the Executor, then
-   return the Executor's EvidencePacket to the Planner.
+   `.aios/repo_truth.md`, and the objective. Treat initialization markers as
+   unknown or partial truth, not established facts. When repository facts are
+   needed, transport the Planner's bounded Evidence Request to the Executor,
+   then return the Executor's EvidencePacket to the Planner.
 2. The Planner selects capabilities by name and produces one Execution Packet.
 3. Give the packet to the Executor. Its full capability instructions are
    available in the project's `.orchestra/skills/` tree.

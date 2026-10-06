@@ -1,7 +1,8 @@
 """AIOS executable control plane.
 
-Operational mechanism, not canonical truth. Canonical truth remains:
-`.aios/vision.md`, `.aios/architecture.md`, `.aios/repo_truth.md`.
+Operational mechanism, not consumer-project truth. Consumer projects own
+their canonical `.aios/vision.md`, `.aios/architecture.md`, and
+`.aios/repo_truth.md`; this framework repository owns only generic templates.
 """
 
 from .capabilities import (

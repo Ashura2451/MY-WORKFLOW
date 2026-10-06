@@ -15,7 +15,9 @@ from aios_control.capabilities import CapabilityStatus, ExecutionPacket
 from aios_control.contracts import Objective
 from aios_control.context import canonical_context_files
 from aios_control.executor import ReferenceExecutor, successful_result
+from aios_control.init import _bundle_template_root
 from aios_control.loop import fresh_truth, run_control_loop
+from aios_control.repo import observe_repository
 
 ROOT_BEGIN = b"<!-- ORCHESTRA:BEGIN -->"
 ROOT_END = b"<!-- ORCHESTRA:END -->"
@@ -66,6 +68,43 @@ class TestInit(unittest.TestCase):
             self.assert_uninitialized_truth_template(repo / ".aios" / "vision.md")
             self.assert_uninitialized_truth_template(repo / ".aios" / "architecture.md")
 
+    def test_init_truth_scaffolding_is_project_generic_and_repo_truth_is_partial(self):
+        with tempfile.TemporaryDirectory() as td:
+            repo = Path(td) / "consumer-project"
+            repo.mkdir()
+            init_aios(root=repo)
+
+            vision = (repo / ".aios" / "vision.md").read_text(encoding="utf-8")
+            architecture = (repo / ".aios" / "architecture.md").read_text(encoding="utf-8")
+            repository_truth = (repo / ".aios" / "repo_truth.md").read_text(encoding="utf-8")
+            snapshot = observe_repository(repo)
+
+            self.assertNotIn("ORCHESTRA", vision)
+            self.assertNotIn("ORCHESTRA", architecture)
+            self.assertNotIn("ORCHESTRA", repository_truth)
+            self.assertNotIn("EXECUTION PACKET", architecture)
+            self.assertIn("Initialization status: PARTIAL OBSERVATION", repository_truth)
+            self.assertIn("project semantics", repository_truth)
+            self.assertIn(f"- Layout signature: `{snapshot.layout_signature}`", repository_truth)
+            self.assertEqual(snapshot.project_truth_state, "Uninitialized")
+            self.assertEqual(
+                snapshot.truth_artifact_states,
+                {
+                    "vision": "uninitialized",
+                    "architecture": "uninitialized",
+                    "repo_truth": "partial",
+                },
+            )
+
+    def test_template_loader_matches_canonical_sources(self):
+        loaded_templates = _bundle_template_root()
+        for name in ("vision.md", "architecture.md", "repo_truth.md"):
+            with self.subTest(template=name):
+                self.assertEqual(
+                    (loaded_templates / name).read_bytes(),
+                    (ROOT / "templates" / name).read_bytes(),
+                )
+
     def test_existing_files_preserved(self):
         with tempfile.TemporaryDirectory() as td:
             repo = Path(td) / "repo2"
@@ -75,6 +114,34 @@ class TestInit(unittest.TestCase):
             (aios / "vision.md").write_text("existing")
             created, skipped = init_aios(root=repo)
             self.assertEqual((aios / "vision.md").read_text(), "existing")
+
+    def test_project_truth_state_distinguishes_unknown_partial_and_established(self):
+        with tempfile.TemporaryDirectory() as td:
+            repo = Path(td) / "consumer-truth-state"
+            repo.mkdir()
+            self.assertEqual(observe_repository(repo).project_truth_state, "Unknown")
+
+            (repo / ".aios").mkdir()
+            for name in ("vision.md", "architecture.md", "repo_truth.md"):
+                (repo / ".aios" / name).write_text("", encoding="utf-8")
+            self.assertEqual(observe_repository(repo).project_truth_state, "Unknown")
+
+            (repo / ".aios" / "vision.md").write_text(
+                "# Project vision\n\nMission: help project users.\n",
+                encoding="utf-8",
+            )
+            self.assertEqual(observe_repository(repo).project_truth_state, "Partial")
+
+            init_aios(root=repo)
+            self.assertEqual(observe_repository(repo).project_truth_state, "Partial")
+
+            for name, content in (
+                ("vision.md", "# Project vision\n\nMission: help project users.\n"),
+                ("architecture.md", "# Project architecture\n\nThe service owns project data.\n"),
+                ("repo_truth.md", "# Observed repository facts\n\nInspected source tree.\n"),
+            ):
+                (repo / ".aios" / name).write_text(content, encoding="utf-8")
+            self.assertEqual(observe_repository(repo).project_truth_state, "Established")
 
     def test_existing_repo_truth_preserved_and_missing_truth_is_marked_uninitialized(self):
         with tempfile.TemporaryDirectory() as td:

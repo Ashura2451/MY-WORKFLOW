@@ -25,7 +25,7 @@ class build_py_with_bundle(build_py):
             dirs_exist_ok=True,
         )
         shutil.copytree(
-            Path(__file__).parent / ".aios" / "contracts",
+            Path(__file__).parent / "contracts",
             package_root / "contracts",
             dirs_exist_ok=True,
         )
@@ -33,8 +33,8 @@ class build_py_with_bundle(build_py):
         protocols.mkdir(parents=True, exist_ok=True)
         protocol_sources = {
             "packets.md": Path(__file__).parent / "HANDOFF.md",
-            "control-loop.md": Path(__file__).parent / ".aios" / "governance" / "control_loop.md",
-            "executor-adapters.md": Path(__file__).parent / ".aios" / "executors" / "adapters.md",
+            "control-loop.md": Path(__file__).parent / "governance" / "control_loop.md",
+            "executor-adapters.md": Path(__file__).parent / "executors" / "adapters.md",
         }
         for name, source in protocol_sources.items():
             if not source.is_file():

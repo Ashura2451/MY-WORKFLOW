@@ -12,6 +12,14 @@ Only these files are canonical truth:
 - `.aios/architecture.md`
 - `.aios/repo_truth.md`
 
+Central truth templates are generic initialization scaffolding, not project
+instances and not ORCHESTRA framework truth. `orchestra init` marks vision and
+architecture scaffolds as uninitialized and records only commit/layout metadata
+in a partial repository observation. The Executor must complete observations
+from repository evidence; the Planner must not treat placeholder headings as
+facts. Missing, empty, partial, or uninitialized truth is distinct from stale
+truth and cannot be treated as fresh.
+
 ## Optional Project Context
 
 Project context may include:
@@ -24,6 +32,10 @@ These files may guide execution, but they do not override canonical truth, gover
 
 ## Context Ownership
 
+- ORCHESTRA source owns the reusable framework, templates, and generated
+  context sources. A consumer project owns the substantive contents of its
+  `.aios/` truth. The `.orchestra/` snapshot contains Executor operating
+  guidance, not a second project-truth store.
 - The Planner reasons only over project context and repository evidence supplied
   or transported to it; it has no direct consumer-repository access.
 - The Executor inspects repository context and returns requested facts through

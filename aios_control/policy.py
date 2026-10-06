@@ -44,6 +44,8 @@ def _commit_match(recorded: str | None, observed: str | None) -> bool:
 
 
 def assess_truth(snapshot: TruthSnapshot) -> str:
+    if snapshot.project_truth_state in {"Partial", "Uninitialized", "Unknown"}:
+        return "Unknown"
     if not (
         snapshot.vision_present
         and snapshot.architecture_present
@@ -198,7 +200,8 @@ def evaluate_gates(
     if truth_status in {"Stale", "Unknown"}:
         return (
             "stale-truth",
-            "STOP: inspect and refresh `.aios/repo_truth.md` before implementation.",
+            "STOP: establish missing or uninitialized project truth and inspect or refresh "
+            "`.aios/repo_truth.md` before implementation.",
         )
     if objective.load_bearing and objective.architectural_decision_state not in {"Decided", "Assumed"}:
         return (
@@ -365,6 +368,19 @@ def form_task_contract(
         ),
         semantic_scope=semantic_scope,
         human_approval=objective.human_approval,
+        problem_statement=objective.problem_statement or objective.statement,
+        do_nothing_consequence=objective.do_nothing_consequence or "Not assessed",
+        epistemic_notes=list(objective.epistemic_notes),
+        applicable_dimensions=dict(objective.applicable_dimensions),
+        requirements={name: list(values) for name, values in objective.requirements.items()},
+        alternatives_considered=[dict(item) for item in objective.alternatives_considered],
+        decision_criteria=list(objective.decision_criteria),
+        research_questions=list(objective.research_questions),
+        business_decisions=list(objective.business_decisions),
+        unresolved_blockers=list(objective.unresolved_blockers),
+        failure_modes=list(objective.failure_modes),
+        implementation_strategy=list(objective.implementation_strategy),
+        rollout_strategy=list(objective.rollout_strategy),
     )
 
 

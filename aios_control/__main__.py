@@ -26,7 +26,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="ORCHESTRA: the operating system for AI-assisted software engineering")
     parser.add_argument("--version", action="version", version=f"ORCHESTRA {_package_version()}")
     sub = parser.add_subparsers(dest="command", required=True)
-    sub.add_parser("init", help="initialize a project with .aios truth and generated .orchestra working context")
+    sub.add_parser("init", help="initialize a project with truth scaffolding and generated .orchestra context")
     sub.add_parser("sync", help="safely refresh generated .orchestra context from this ORCHESTRA installation")
     sub.add_parser("context-revision", help="show the installed generated-context source revision")
     sub.add_parser("skills-path", help="show canonical skill sources used to generate project-local .orchestra/ context")
@@ -67,8 +67,9 @@ def main(argv: list[str] | None = None) -> int:
                 print("  ", s)
         print(
             "\nNext:\n"
-            "  .aios/ contains project truth; .orchestra/ contains generated ORCHESTRA working context.\n"
-            "  Give .aios/vision.md, .aios/architecture.md, .aios/repo_truth.md, and your objective to your Planner.\n"
+            "  .aios/ contains project truth; .orchestra/ contains generated ORCHESTRA Executor context.\n"
+            "  Init marks truth templates and the metadata-only repository snapshot as uninitialized or partial; establish them before relying on them.\n"
+            "  Give the project's .aios/vision.md, .aios/architecture.md, .aios/repo_truth.md, and your objective to your Planner.\n"
             "  If repository facts are missing, carry the Planner's Evidence Request to the Coding Agent and return its EvidencePacket.\n"
             "  Give the Planner's Execution Packet to your Coding Agent, then return its Result Packet to the Planner.\n"
             "  The Executor starts from the project-root AGENTS.md entrypoint and reads only required local skills; refresh with `orchestra sync`.\n"
@@ -149,6 +150,8 @@ def main(argv: list[str] | None = None) -> int:
                 "recorded_commit": snapshot.recorded_commit,
                 "observed_layout": snapshot.layout_signature,
                 "recorded_layout": snapshot.recorded_layout_signature,
+                "project_truth_state": snapshot.project_truth_state,
+                "truth_artifact_states": snapshot.truth_artifact_states,
                 "vision_present": snapshot.vision_present,
                 "architecture_present": snapshot.architecture_present,
                 "repo_truth_present": snapshot.repo_truth_present,

@@ -20,7 +20,7 @@ from aios_control.contracts import Objective
 from aios_control.context import canonical_context_files
 from aios_control.executor import ReferenceExecutor, successful_result
 from aios_control.loop import fresh_truth, run_control_loop
-from aios_control.policy import route_capabilities
+from aios_control.policy import form_task_contract, route_capabilities
 
 
 class CapabilityPacketModelTest(unittest.TestCase):
@@ -29,6 +29,17 @@ class CapabilityPacketModelTest(unittest.TestCase):
         self.assertIsInstance(capability, Capability)
         self.assertEqual(capability.name, "design")
         self.assertIn("design", capability.identifier)
+
+    def test_capability_ownership_is_explicit(self):
+        self.assertEqual(resolve_capability("scope").actor, "planner")
+        self.assertEqual(resolve_capability("architect").actor, "planner")
+        self.assertEqual(resolve_capability("audit").actor, "planner")
+        self.assertEqual(resolve_capability("develop").actor, "executor")
+        self.assertEqual(resolve_capability("design").actor, "shared")
+
+    def test_capability_rejects_ambiguous_actor_metadata(self):
+        with self.assertRaises(ValueError):
+            Capability("bad", "Bad", "bad", actor="anyone")
 
     def test_planner_selects_canonical_capability_reference(self):
         capability = resolve_capability("design")
@@ -135,6 +146,110 @@ class CapabilityPacketModelTest(unittest.TestCase):
             "owner-71",
         ):
             self.assertIn(value, rendered)
+
+    def test_execution_packet_preserves_planner_reasoning_record(self):
+        packet = ExecutionPacket(
+            objective="Improve recovery",
+            planning_basis=["problem: recovery is opaque", "do nothing: incidents persist"],
+            requirements={"operational": ["emit a recovery metric"]},
+            alternatives_considered=[{"name": "retry", "tradeoff": "simple but bounded"}],
+            failure_modes=["timeout"],
+            implementation_strategy=["vertical slice"],
+            rollout_strategy=["flag then observe"],
+            business_decisions_required=["choose support window"],
+        )
+        encoded = json.loads(packet.render_human().split("\n", 1)[1])
+        self.assertEqual(encoded["failure_modes"], ["timeout"])
+        self.assertEqual(encoded["alternatives_considered"][0]["name"], "retry")
+
+    def test_actual_task_contract_projection_preserves_machine_critical_planning_state(self):
+        objective = Objective(
+            id="task-contract-projection",
+            statement="Migrate the service to the approved storage contract.",
+            rationale="The current schema blocks safe rollout without compatibility checks.",
+            expected_outcome="Production-safe migration with rollback plan.",
+            impact="high",
+            blast_radius="production",
+            uncertainty="medium",
+            irreversibility="irreversible",
+            architectural_decision="Adopt the versioned storage contract with staged cutover.",
+            architectural_decision_state="Decided",
+            decision_rationale="Only a cautious staged migration preserves integrity and rollback.",
+            problem_statement="Data integrity and cutover timing are the true risk drivers.",
+            do_nothing_consequence="Users keep operating on the incompatible schema and rollback is impossible.",
+            epistemic_notes=["Compatibility is the dominant unknown.", "Cutover must be reversible."],
+            requirements={
+                "data": ["preserve existing records", "validate parity during rollout"],
+                "operations": ["measure error budget", "define rollback trigger"],
+            },
+            alternatives_considered=[
+                {"name": "big bang", "tradeoff": "faster but high risk"},
+                {"name": "staged migration", "tradeoff": "slower but reversible"},
+            ],
+            decision_criteria=["data integrity", "rollback safety", "operational observability"],
+            research_questions=["What compatibility window is acceptable?"],
+            business_decisions=["choose freeze window"],
+            unresolved_blockers=["pending cutover approval"],
+            failure_modes=["schema drift", "partial write", "rollback gap"],
+            implementation_strategy=["dual-write validation", "shadow reads", "cutover gate"],
+            rollout_strategy=["flag traffic", "observe", "promote in stages"],
+            included_scope=["storage migration"],
+            excluded_scope=["replatform the service"],
+            functional_acceptance_criteria=["migration preserves data integrity"],
+            architecture_authorized=True,
+            security_sensitive=True,
+            included_paths=["src/storage.py"],
+            excluded_paths=[".env"],
+            assumptions=["approved rollback procedure exists"],
+            constraints=["do not widen the migration beyond the approved storage contract"],
+        )
+
+        task = form_task_contract(
+            objective,
+            "implementation",
+            "Fresh",
+            "High",
+            "A1",
+            ["architect", "develop", "check", "test", "verify"],
+        )
+        packet = build_execution_packet(
+            task_id=task.task_id,
+            objective=task.objective,
+            approved_scope=task.included_scope,
+            approved_paths=task.included_paths,
+            excluded_paths=task.excluded_paths,
+            selected_capabilities=task.required_capabilities,
+            acceptance_criteria=task.functional_acceptance_criteria,
+            validation_requirements=task.validation_requirements,
+            escalation_rules=task.escalation_conditions,
+            truth_sync_instructions=[],
+            implementation_constraints=task.constraints,
+            security_sensitive=task.security_sensitive,
+            planning_basis=[
+                f"problem: {task.problem_statement}",
+                f"do nothing: {task.do_nothing_consequence}",
+                *task.epistemic_notes,
+            ],
+            requirements=task.requirements,
+            alternatives_considered=task.alternatives_considered,
+            failure_modes=task.failure_modes,
+            implementation_strategy=task.implementation_strategy,
+            rollout_strategy=task.rollout_strategy,
+            business_decisions_required=task.business_decisions,
+            unresolved_blockers=task.unresolved_blockers,
+        )
+
+        encoded = packet.to_dict()
+        self.assertEqual(encoded["planning_basis"][0], "problem: Data integrity and cutover timing are the true risk drivers.")
+        self.assertEqual(encoded["requirements"]["data"][0], "preserve existing records")
+        self.assertEqual(encoded["alternatives_considered"][1]["name"], "staged migration")
+        self.assertEqual(encoded["failure_modes"], ["schema drift", "partial write", "rollback gap"])
+        self.assertEqual(encoded["implementation_strategy"][0], "dual-write validation")
+        self.assertEqual(encoded["rollout_strategy"][0], "flag traffic")
+        self.assertEqual(encoded["business_decisions_required"], ["choose freeze window"])
+        self.assertEqual(encoded["unresolved_blockers"], ["pending cutover approval"])
+        self.assertIn("src/storage.py", encoded["approved_paths"])
+        self.assertIn(".env", encoded["excluded_paths"])
 
     def test_result_packet_represents_actual_result_state(self):
         packet = ResultPacket(

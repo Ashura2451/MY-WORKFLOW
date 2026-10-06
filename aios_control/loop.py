@@ -61,6 +61,18 @@ def _execution_packet(
         escalation_rules=task.escalation_conditions,
         implementation_constraints=task.constraints,
         security_sensitive=task.security_sensitive,
+        planning_basis=[
+            f"problem: {task.problem_statement}",
+            f"do nothing: {task.do_nothing_consequence}",
+            *task.epistemic_notes,
+        ],
+        requirements=task.requirements,
+        alternatives_considered=task.alternatives_considered,
+        failure_modes=task.failure_modes,
+        implementation_strategy=task.implementation_strategy,
+        rollout_strategy=task.rollout_strategy,
+        business_decisions_required=task.business_decisions,
+        unresolved_blockers=task.unresolved_blockers,
         approval_evidence=(
             asdict(task.human_approval)
             if isinstance(task.human_approval, HumanApproval)
@@ -84,7 +96,14 @@ def run_control_loop(
     ]
 
     truth_status = assess_truth(truth)
-    stages.append(StageRecord("Truth", truth_status, f"truth status is {truth_status}; canonical artifacts and repository metadata were evaluated"))
+    stages.append(
+        StageRecord(
+            "Truth",
+            truth_status,
+            f"truth status is {truth_status}; project truth is {truth.project_truth_state}; "
+            "canonical artifacts and repository metadata were evaluated",
+        )
+    )
 
     classification = classify(objective)
     stages.append(StageRecord("Classification", classification, classification))
@@ -428,6 +447,7 @@ def fresh_truth(commit: str = "abc123", layout: str = "layout-v1") -> TruthSnaps
         layout_signature=layout,
         recorded_commit=commit,
         recorded_layout_signature=layout,
+        project_truth_state="Established",
     )
 
 
