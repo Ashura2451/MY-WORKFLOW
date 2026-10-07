@@ -323,6 +323,30 @@ class TestInit(unittest.TestCase):
         canonical = ROOT / "PLANNER.md"
         distributed = installed_docs_root() / "PLANNER.md"
         self.assertEqual(distributed.read_bytes(), canonical.read_bytes())
+        planner = " ".join(distributed.read_text(encoding="utf-8").split())
+        self.assertIn("Every `EXECUTOR INPUT` must explicitly direct the Executor", planner)
+        self.assertIn("generated `.orchestra/` execution context before and during execution", planner)
+        self.assertIn("Do not assume the Executor will infer this", planner)
+        self.assertIn("relevant contract, protocol, and skill materials", planner)
+        self.assertIn("blindly enumerate or read the entire directory", planner)
+        self.assertIn("not project truth", planner)
+        self.assertIn("`.aios/` remains the project-truth boundary", planner)
+        self.assertIn("REQUIRED ORCHESTRA CONTEXT", planner)
+        self.assertIn("do not list or require unrelated files", planner)
+
+        with tempfile.TemporaryDirectory() as td:
+            consumer = Path(td) / "consumer"
+            consumer.mkdir()
+            init_aios(root=consumer)
+            self.assertIn(b".orchestra/AGENTS.md", (consumer / "AGENTS.md").read_bytes())
+            for relative in (
+                ".orchestra/AGENTS.md",
+                ".orchestra/roles/EXECUTOR.md",
+                ".orchestra/contracts/task_contract.md",
+                ".orchestra/protocols/packets.md",
+                ".orchestra/skills/scope/SKILL.md",
+            ):
+                self.assertTrue((consumer / relative).is_file(), relative)
 
     def test_project_context_does_not_generate_a_second_planner_contract(self):
         with tempfile.TemporaryDirectory() as td:

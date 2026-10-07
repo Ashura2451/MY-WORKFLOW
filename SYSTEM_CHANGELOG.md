@@ -6,6 +6,20 @@ Consumer-project canonical truth remains `.aios/vision.md`,
 `.aios/architecture.md`, and `.aios/repo_truth.md`; this framework checkout
 does not maintain those files.
 
+## 2026-10-07 — Explicit ORCHESTRA context in Planner handoffs
+
+- Closed the Planner handoff gap where an otherwise valid `EXECUTOR INPUT`
+  could omit any direction to use the consumer project's generated `.orchestra/`
+  context.
+- Canonical Planner behavior now requires an explicit `.orchestra/` instruction
+  and task-relevant context paths for the Executor, while keeping `.aios/` as
+  project truth and avoiding indiscriminate context loading.
+- Validation: all 150 unit tests, all 52 AIOS v2 validator tests, and
+  `git diff --check` passed. A built package's Planner document matched the
+  canonical source, and its supported CLI initialized a temporary consumer
+  whose generated entrypoint, role, contract, protocol, and skill context were
+  inspected.
+
 ## 2026-10-06 — Planner self-sequencing, novice onboarding, and executor handoff clarity
 
 - Clarified that the Planner explicitly owns the next-objective selection where

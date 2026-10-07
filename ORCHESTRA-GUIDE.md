@@ -117,7 +117,7 @@ or a previous Result only when relevant.
 
 For material UI work, the Planner should select the canonical `design`
 capability. The Execution Packet names the capability; the Executor reads its
-full local guidance in `.orchestra/skills/design/`; global or provider-native skill discovery is not required. The consumer's `DESIGN.md` remains the
+relevant full local guidance in `.orchestra/skills/design/`; global or provider-native skill discovery is not required. The consumer's `DESIGN.md` remains the
 product-specific design direction.
 
 From supplied project truth and transported repository evidence, the Planner

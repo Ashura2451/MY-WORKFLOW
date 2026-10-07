@@ -508,6 +508,19 @@ represent the exact next objective to execute.
 When the next objective is ready to execute, the Planner should render a
 clearly isolated block such as:
 
+Every `EXECUTOR INPUT` must explicitly direct the Executor to use the consumer
+project's generated `.orchestra/` execution context before and during
+execution. Do not assume the Executor will infer this from the directory
+existing. Identify the applicable `.orchestra/` files by path, including the
+Executor role and the relevant contract, protocol, and skill materials for
+the task. Identify only relevant files; neither the Planner's handoff nor the
+Executor's context loading should blindly enumerate or read the entire
+directory.
+
+`.orchestra/` is generated operational context, not project truth. `.aios/`
+remains the project-truth boundary for vision, intended architecture, and
+observed repository reality. Do not duplicate project truth into `.orchestra/`.
+
 ```text
 EXECUTOR INPUT
 
@@ -536,13 +549,25 @@ EXPECTED RESULT:
 ...
 TRUTH SYNC:
 ...
+ORCHESTRA CONTEXT:
+Before and during execution, use the consumer project's generated `.orchestra/`
+execution context. Consult only the relevant role, contract, protocol, and skill
+files named below. `.orchestra/` is generated operational context, not project
+truth; `.aios/` remains the project-truth boundary.
+REQUIRED ORCHESTRA CONTEXT:
+- `.orchestra/AGENTS.md`
+- `.orchestra/roles/EXECUTOR.md`
+- [exact relevant contract path]
+- [exact relevant protocol path]
+- [exact relevant skill path(s)]
 
 END EXECUTOR INPUT
 ```
 
 This block should contain only the information needed by the Executor. It must
 not include unnecessary Planner deliberation, and it must be directly usable
-for copy/paste into a repository-capable coding agent.
+for copy/paste into a repository-capable coding agent. Include only applicable
+paths in `REQUIRED ORCHESTRA CONTEXT`; do not list or require unrelated files.
 
 ## Truth Sync Boundary
 

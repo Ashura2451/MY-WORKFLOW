@@ -90,8 +90,8 @@ This creates:
 The project application remains separate. `DESIGN.md`, when present, describes
 that product's design direction; `.orchestra/skills/design/` explains how to
 perform design work without imposing ORCHESTRA's visual identity. The Executor
-reads the full local capability material in `.orchestra/skills/`; global or
-provider-native skill discovery is not required.
+reads the relevant local capability material in `.orchestra/skills/`; global
+or provider-native skill discovery is not required.
 
 Refresh from the installed canonical source with:
 
