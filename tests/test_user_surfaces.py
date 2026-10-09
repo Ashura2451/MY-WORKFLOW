@@ -1,6 +1,9 @@
 import re
+import tempfile
 import unittest
 from pathlib import Path
+
+from aios_control.init import init_aios
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -188,6 +191,51 @@ class UserSurfaceTest(unittest.TestCase):
         self.assertIn("EXTERNAL RESEARCH", planner)
         self.assertIn("EXECUTOR INPUT", guide)
         self.assertIn("The Planner should not require the human to act as a technical project manager", planner)
+
+    def test_frontend_content_quality_is_planned_and_scoped(self):
+        planner = " ".join((ROOT / "PLANNER.md").read_text().split())
+        executor = " ".join((ROOT / "EXECUTOR.md").read_text().split())
+        design = " ".join((ROOT / "skills" / "design" / "SKILL.md").read_text().split())
+        review = " ".join(
+            (ROOT / "skills" / "design" / "guides" / "review.md").read_text().split()
+        )
+
+        self.assertIn("do not make the Business Owner remember to request it separately", planner)
+        self.assertIn("include explicit requirements in `EXECUTOR INPUT`", planner)
+        self.assertIn("entire application frontend", planner)
+        self.assertIn("Do not add content-review requirements to non-UI objectives", planner)
+        self.assertIn("entire application frontend", executor)
+        self.assertIn("For an application-wide audit, use this sequence", executor)
+        self.assertIn("Inventory routes, screens, shared components", executor)
+        self.assertIn("Report inaccessible routes, untested states", executor)
+        self.assertIn("Before substantial rewriting, inspect the project's `DESIGN.md`", executor)
+        self.assertIn("Do not force first-person phrasing", executor)
+        self.assertIn("Do not claim application-wide coverage unless", executor)
+        self.assertIn("appropriate content voice and terminology", design)
+        self.assertIn("full frontend surface", review)
+
+    def test_generated_consumer_executor_context_includes_frontend_content_quality(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            consumer = Path(temp_dir) / "consumer"
+            consumer.mkdir()
+            init_aios(root=consumer)
+            generated = consumer / ".orchestra"
+            executor = " ".join(
+                (generated / "roles" / "EXECUTOR.md").read_text().split()
+            )
+            design = " ".join(
+                (generated / "skills" / "design" / "SKILL.md").read_text().split()
+            )
+            review = " ".join(
+                (generated / "skills" / "design" / "guides" / "review.md")
+                .read_text()
+                .split()
+            )
+
+            self.assertIn("Frontend Content Quality", executor)
+            self.assertIn("entire application frontend", executor)
+            self.assertIn("content voice and terminology", design)
+            self.assertIn("full frontend surface", review)
 
     def test_planner_supports_greenfield_continue_research_and_outcome_states(self):
         planner = " ".join((ROOT / "PLANNER.md").read_text().split())

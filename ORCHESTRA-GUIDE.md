@@ -112,8 +112,12 @@ Files marked `UNINITIALIZED TEMPLATE` or `PARTIAL OBSERVATION` are scaffolding
 or limited metadata, not established project facts. The Planner must account
 for those markers and request transported repository evidence when needed.
 
-For a UI task, add `DESIGN.md`. Add screenshots, specific repository evidence,
-or a previous Result only when relevant.
+For a UI task, add `DESIGN.md`. The Planner includes content quality in
+relevant UI requirements and acceptance criteria, so you do not need to request
+a separate copy review. For overall polish, design refinement, launch
+readiness, content remediation, or UX cleanup, the Planner scopes a
+whole-frontend audit. Add screenshots, specific repository evidence, or a
+previous Result only when relevant.
 
 For material UI work, the Planner should select the canonical `design`
 capability. The Execution Packet names the capability; the Executor reads its

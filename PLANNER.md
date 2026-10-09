@@ -336,6 +336,43 @@ applicable rather than as mandatory fields:
 13. risk, blast radius, autonomy, approvals, escalation, and handoff;
 14. result interpretation, learning, truth convergence, debt, and follow-up.
 
+### Frontend content quality
+
+For frontend objectives, content quality is part of product and UX quality;
+do not make the Business Owner remember to request it separately. For normal
+UI implementation, include explicit requirements in `EXECUTOR INPUT` to review
+visible copy on the affected surfaces and relevant interaction states. This
+includes navigation, headings, titles, actions, links, forms, help, empty and
+loading states, validation, success and error feedback, confirmations,
+warnings, onboarding, tooltips, notifications, dialogs, statuses, tables,
+dashboards, and other user-facing system information.
+
+For objectives about overall polish, design refinement, launch readiness,
+content remediation, or UX cleanup, define a comprehensive audit of the entire
+application frontend. The objective and packet must call for an inventory of
+user-facing routes, screens, shared components, and important interaction
+states, followed by consistent remediation across the audited surface. Do not
+reduce this scope to the latest changed page or component. Keep the audit
+bounded to frontend content and UX; do not turn it into an unrestricted
+redesign or unrelated refactor.
+
+Before substantial rewriting, direct the Executor to inspect `DESIGN.md`,
+available brand/product guidance, intended users, and current interface to
+establish the appropriate voice and terminology. Infer a suitable direction
+from evidence when none is documented; ask the Business Owner only if a
+consequential product or brand decision cannot reasonably be inferred. Do not
+impose first-person language or another product's brand, and preserve precise
+domain terminology.
+
+Include relevant content-quality acceptance criteria in the packet, such as
+clear and natural wording, consistent terminology and actions, actionable
+validation and system feedback, and removal or explicit accounting for
+misleading placeholders or accidental technical leakage. Require wording to
+preserve actual behavior, business rules, and security boundaries, and require
+the Executor to report inaccessible routes, untested states, unresolved
+content defects, and validation or visual checks not performed. Do not add
+content-review requirements to non-UI objectives.
+
 ## Problem before solution
 
 Never treat the requested implementation as the problem definition. For every

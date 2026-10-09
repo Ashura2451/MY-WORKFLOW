@@ -18,6 +18,8 @@ This skill establishes or verifies the project design contract for material UI w
 - Determine whether a valid project-root `DESIGN.md` already exists.
 - Inspect existing UI, styling, theme tokens, components, routes, and representative screens for brownfield projects.
 - Identify product type, users, platform, brand constraints, and UX requirements.
+- Establish the appropriate content voice and terminology from product
+  evidence before substantial UI copy changes; do not impose a universal voice.
 - Research multiple relevant external references when a new direction is required.
 - Compare references and synthesize a product-specific direction.
 - Create or update the consuming project's `DESIGN.md` as an implementation-ready contract.
@@ -34,6 +36,10 @@ This skill establishes or verifies the project design contract for material UI w
 6. If no `DESIGN.md` exists and the work is greenfield UI, research, establish direction, create `DESIGN.md`, then develop.
 7. If an existing `DESIGN.md` is invalid or stale, update it from project evidence and record why.
 8. Never overwrite an existing `DESIGN.md` blindly; preserve user-owned direction and edit only when the task requires it.
+9. For substantial copy changes, inspect existing product/brand guidance and
+   interface language. Infer a suitable voice when guidance is absent; ask the
+   Business Owner only for a consequential decision that evidence cannot
+   resolve. Do not force first-person phrasing or imitate another product.
 
 ## Required output
 
@@ -48,6 +54,8 @@ The design system should provide the following structure in the consuming projec
 - Interaction states
 - Components, navigation, forms, tables, and data display patterns
 - Empty, loading, and error states
+- Any established content voice, terminology, or user-facing language
+  conventions, when the project has them
 - Responsive behavior
 - Accessibility requirements
 - Iconography and imagery guidance
@@ -89,6 +97,8 @@ Before declaring a UI task complete, read `guides/review.md` and review:
 - states and interactions
 - accessibility
 - component consistency
+- content clarity, voice, terminology, and the usefulness of user-facing
+  instructions and feedback
 - compliance with project `DESIGN.md`
 - runtime rendering quality, not just source code
 

@@ -14,7 +14,14 @@ Verify that the implemented UI follows the consuming project's `DESIGN.md` and w
 4. Inspect the project styling/theme system named by `DESIGN.md`; token values live there, not in the design narrative.
 5. Run or preview the UI when the executor environment supports it. Use a browser, screenshot, simulator, component preview, or runtime inspection.
 6. Compare the implementation against `DESIGN.md`.
-7. Record findings with file and line references when the defect is in source, and with route/screen plus observed behavior when the defect is visual/runtime.
+7. Review visible copy on the affected surfaces and relevant interaction
+   states for clarity, natural phrasing, consistent terminology, appropriate
+   actions, and useful feedback. For an application-wide polish or content
+   remediation objective, inventory and review the full frontend surface rather
+   than only changed files.
+8. Record findings with file and line references when the defect is in source,
+   and with route/screen plus observed behavior when the defect is visual,
+   runtime, or content-related.
 
 ## What to inspect
 
@@ -24,6 +31,9 @@ Verify that the implemented UI follows the consuming project's `DESIGN.md` and w
 - Density: information weight fits the product type and surface.
 - Responsive behavior: mobile, tablet, and desktop layouts preserve priority and usability.
 - States: hover, focus, pressed, disabled, loading, empty, error, success, and selected states are present where relevant.
+- Content: navigation, headings, actions, forms, instructions, status and
+  feedback messages are coherent, intentional, natural, accessible, and
+  appropriate to the product and its users.
 - Accessibility: contrast, focus visibility, keyboard access, names, roles, labels, reduced motion, and touch targets are adequate.
 - Component consistency: reused patterns match existing components and do not introduce one-off styling.
 - `DESIGN.md` compliance: implementation follows the design do/don't rules and uses the documented token source.
@@ -44,4 +54,9 @@ When review finds a UI issue, capture:
 - Do not treat passing tests as sufficient for substantial UI work.
 - Do not require design research for backend-only work or tiny UI edits.
 - Do not clone another product's branding during review corrections.
+- Do not force first-person voice; follow the product's evidence-based content
+  direction and preserve precise domain terminology.
+- Do not remove legitimate system states or expert-facing technical details;
+  correct accidental leakage while retaining useful diagnostics on appropriate
+  technical surfaces.
 - Do not move token values into `DESIGN.md`; keep them in the project styling/theme system.

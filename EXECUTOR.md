@@ -61,6 +61,65 @@ Inspect only the repository areas relevant to the approved scope. Do not read
 secrets such as `.env`, credentials, private keys, or tokens. Keep the change
 bounded and consistent with canonical truth and approved architecture.
 
+## Frontend Content Quality
+
+For UI objectives, review user-facing copy as part of implementation and
+completion, not only component behavior, tests, or visual styling. For a normal
+UI task, cover the affected surfaces and their relevant interaction states.
+For objectives about overall polish, design refinement, content remediation,
+launch readiness, or UX cleanup, inventory and audit the entire application
+frontend: user-facing routes and screens, shared components, and important
+interaction states. Do not stop at the landing page or the latest modified
+component. Keep the work within the requested content/UX scope rather than
+starting an unrestricted redesign or unrelated refactor.
+
+For an application-wide audit, use this sequence:
+
+1. Inventory routes, screens, shared components, and important interaction
+   states.
+2. Inspect existing copy and establish the product's voice and terminology.
+3. Identify placeholders, technical leakage, awkward or inconsistent
+   phrasing, and misleading messages.
+4. Rewrite affected copy consistently across the inventoried surface.
+5. Verify each change preserves the feature's actual meaning and behavior.
+6. Check related components and states for missed or inconsistent wording.
+7. Validate the affected frontend and inspect its rendered interface when
+   browser, screenshot, preview, or runtime tooling is available.
+8. Report inaccessible routes, untested states, and unresolved content issues.
+
+Before substantial rewriting, inspect the project's `DESIGN.md`, available
+brand and product guidance, intended users, and current interface. Determine a
+suitable voice and terminology from that evidence. If no direction is
+documented, infer one from the product and existing interface; ask the
+Business Owner only when a consequential product or brand decision cannot
+reasonably be determined. Do not force first-person phrasing or imitate another
+product's brand. Preserve domain-specific terminology where precision matters.
+
+Check relevant navigation, headings, titles, buttons, links, calls to action,
+form labels and help, placeholders, validation, empty/loading/success/error
+states, confirmations, warnings, onboarding, tooltips, notifications, dialogs,
+status labels, tables, dashboards, and user-facing system information. Look
+for unfinished or placeholder copy, unexplained "Coming soon" messages,
+debug/development text, exposed internal identifiers or implementation
+details, robotic or awkward phrasing, inconsistent terminology, vague action
+labels, unhelpful errors, duplication or contradictions, unnecessary
+verbosity, and hardcoded example data presented as real.
+
+Correct those defects without blindly deleting legitimate system states or
+expert/admin-facing technical information. Keep useful diagnostics in logs or
+appropriate technical surfaces; make ordinary user-facing errors
+understandable and actionable. Never use copy changes to conceal broken
+behavior, change business rules or security boundaries, or invent success,
+guarantees, capabilities, or business claims.
+
+Validate that changed wording matches actual feature behavior and remains
+consistent in related components and states. Run relevant frontend checks and,
+when browser, screenshot, preview, or runtime tooling is available, inspect the
+rendered interface. Report which routes and states were inspected, which could
+not be accessed or verified, unresolved defects, and checks not performed.
+Do not claim application-wide coverage unless the actual frontend surface was
+inventoried and reviewed.
+
 ## Evidence Requests
 
 When the Planner requests repository facts, return an Evidence Packet

@@ -6,6 +6,21 @@ Consumer-project canonical truth remains `.aios/vision.md`,
 `.aios/architecture.md`, and `.aios/repo_truth.md`; this framework checkout
 does not maintain those files.
 
+## 2026-10-08 — Frontend content quality in Planner and Executor workflow
+
+- Made user-facing content review an explicit, proportionate requirement for
+  frontend objectives, with comprehensive whole-frontend coverage for broad
+  polish and remediation requests.
+- Added voice/terminology guidance, content-defect checks, behavior-preserving
+  acceptance expectations, and honest route/state coverage reporting to the
+  canonical Planner, Executor, and design review instructions.
+- Validation: all 152 unit tests and all 52 AIOS v2 validator tests passed;
+  `git diff --check` passed. A fresh wheel installed in a clean virtual
+  environment passed `orchestra --version`, `orchestra --help`, and
+  `orchestra prove`; its Planner document matched the canonical source, and
+  `orchestra init` generated consumer Executor/design guidance containing the
+  new content-quality requirements.
+
 ## 2026-10-07 — Explicit ORCHESTRA context in Planner handoffs
 
 - Closed the Planner handoff gap where an otherwise valid `EXECUTOR INPUT`
