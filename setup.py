@@ -5,16 +5,6 @@ from setuptools import setup
 from setuptools.command.build_py import build_py
 
 
-def _copytree_without_cache(src: Path, dst: Path) -> None:
-    dst.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copytree(
-        src,
-        dst,
-        dirs_exist_ok=True,
-        ignore=shutil.ignore_patterns("__pycache__", "*.pyc", "*.pyo"),
-    )
-
-
 class build_py_with_bundle(build_py):
     """Include the canonical repository resources in the wheel."""
 
@@ -26,12 +16,18 @@ class build_py_with_bundle(build_py):
             destination = package_root / name
             if not source.is_dir():
                 raise FileNotFoundError(f"canonical package source is missing: {source}")
-            _copytree_without_cache(source, destination)
+            shutil.copytree(source, destination, dirs_exist_ok=True)
         project_context = package_root / "project_context"
         project_context.mkdir(parents=True, exist_ok=True)
-        _copytree_without_cache(Path(__file__).parent / "context", project_context)
-        _copytree_without_cache(
-            Path(__file__).parent / "contracts", package_root / "contracts"
+        shutil.copytree(
+            Path(__file__).parent / "context",
+            project_context,
+            dirs_exist_ok=True,
+        )
+        shutil.copytree(
+            Path(__file__).parent / "contracts",
+            package_root / "contracts",
+            dirs_exist_ok=True,
         )
         protocols = project_context / "protocols"
         protocols.mkdir(parents=True, exist_ok=True)
@@ -58,12 +54,6 @@ class build_py_with_bundle(build_py):
             if not source.is_file():
                 raise FileNotFoundError(f"framework documentation is missing: {source}")
             shutil.copyfile(source, docs_destination / name)
-        bundled_tests = Path(__file__).parent / "aios_control" / "resources" / "tests"
-        if not (bundled_tests / "test_proof_smoke.py").is_file():
-            raise FileNotFoundError(
-                f"required packaged proof tests are missing: {bundled_tests}"
-            )
-        _copytree_without_cache(bundled_tests, package_root / "tests")
         for name in ("LICENSE.md", "THIRD_PARTY_NOTICES.md"):
             source = Path(__file__).parent / name
             if not source.is_file():

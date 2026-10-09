@@ -55,13 +55,6 @@ canonical-truth updates within approved scope, validating the resulting diff,
 and reporting the actual evidence. Confirm the target file, section, intended
 truth, reason, requirement level, and uncertainty before editing.
 
-The operator command `orchestra sync-repo-truth` is limited to refreshing
-deterministic commit/layout metadata in `.aios/repo_truth.md`. It does not
-establish semantic repository facts or architecture conformance and is not
-authorization to modify `.aios/vision.md` or `.aios/architecture.md`. Surface
-any observed implementation/architecture conflict as
-`ARCHITECTURE DECISION REQUIRED`; do not infer approval from metadata repair.
-
 ## Inspect and Implement
 
 Inspect only the repository areas relevant to the approved scope. Do not read
@@ -127,75 +120,6 @@ not be accessed or verified, unresolved defects, and checks not performed.
 Do not claim application-wide coverage unless the actual frontend surface was
 inventoried and reviewed.
 
-## Codebase Hygiene and Cleanup
-
-Before declaring a normal implementation objective complete, perform a scoped
-codebase-hygiene review and remove obsolete or temporary artifacts that are
-clearly no longer needed as a consequence of the work.
-
-The completion model is:
-
-```text
-implement
-→ validate
-→ perform scoped codebase hygiene
-→ validate again as needed
-→ commit
-→ push
-→ verify remote
-→ ResultPacket
-```
-
-This is not a repository-wide cleanup mandate and must not become a refactor of
-unrelated legacy material. `git clean` is not equivalent to a codebase-clean
-state. A clean Git working tree only means there are no uncommitted changes; it
-does not prove the repository is free of obsolete files, dead scripts, stale
-artifacts, superseded docs, or abandoned implementation remnants.
-
-The Executor must distinguish:
-
-- `CONFIDENTLY OBSOLETE` — safe to remove once references and usage are checked.
-- `POSSIBLY OBSOLETE` — preserve and report as a cleanup candidate when evidence is insufficient.
-- `UNRELATED EXISTING MATERIAL` — do not delete.
-- `UNKNOWN` — do not guess; preserve and flag.
-
-Only confidently obsolete material should normally be removed automatically.
-Before deleting a non-trivial file, inspect the relevant references and usage
-where appropriate, including imports, script references, package configuration,
-CI/build references, documentation references, commands, runtime loading, tests,
-configuration, generated-file relationships, and deployment metadata. Do not
-remove something merely because it appears unused from a superficial inspection.
-When confidence is insufficient, preserve the file and report it as a cleanup
-candidate rather than deleting it.
-
-Examples of in-scope cleanup include task-created temporary scripts, stale
-fixtures introduced by a task, superseded config, obsolete generated outputs,
-empty or orphaned directories where appropriate, dead implementation paths that
-are demonstrably no longer needed, and stale documentation directly affected by
-the change. This does not mean deleting anything that merely looks old.
-
-For a normal task:
-
-```text
-task-related stale artifact
-→ clean it up
-
-unrelated old file discovered
-→ do not delete automatically
-
-uncertain legacy subsystem
-→ report, do not guess
-```
-
-Cleanup must never use destructive shortcuts to make the repository appear
-clean. Do not use `git reset --hard`, `git clean -fd`, or `git checkout -- .`
-to remove unknown files or unrelated changes. Preserve unrelated uncommitted
-work, user-created files, credentials/secret-like content, and environment-
-specific configuration that has not been proven obsolete.
-
-The Executor should leave the repository cleaner as a consequence of the work
-without turning each task into a repository-wide cleanup project.
-
 ## Evidence Requests
 
 When the Planner requests repository facts, return an Evidence Packet
@@ -211,12 +135,6 @@ containing:
 
 Run the validation required by the Execution Packet and the repository. Report
 only commands actually executed, including failures and skipped checks.
-
-Before a normal objective is considered complete, review the repository for
-stale, obsolete, or temporary artifacts created or superseded by the work, then
-perform the scoped cleanup required by the codebase-hygiene rule above. Do this
-before the final commit whenever practical, and re-run the relevant validation
-after cleanup when the cleanup could affect behavior or build output.
 
 Before implementation, read `.orchestra/AGENTS.md` (or the project root
 `AGENTS.md` entrypoint), `.orchestra/roles/EXECUTOR.md`, and the complete local

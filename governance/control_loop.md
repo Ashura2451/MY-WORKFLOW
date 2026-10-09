@@ -30,7 +30,6 @@
 ```text
 python3 -m aios_control prove
 python3 -m aios_control inspect-truth --live
-python3 -m aios_control sync-repo-truth
 python3 -m aios_control demo
 ```
 
@@ -47,14 +46,6 @@ For initialized consumer repositories, `orchestra init` also generates the
 versioned `.orchestra/` Executor context. `orchestra sync` refreshes unchanged
 generated files, restores missing files, and reports local edits as conflicts;
 it never updates `.aios/` truth.
-
-`orchestra sync-repo-truth` is a separate, explicit operator operation. It
-refreshes only the commit and layout metadata in `.aios/repo_truth.md` from
-observable Git/filesystem evidence, creating a clearly partial scaffold when
-that file is missing. It does not establish project semantics, compare the
-implementation with intended architecture, or modify `.aios/vision.md` or
-`.aios/architecture.md`. Treat any evidence of an architecture conflict as
-`ARCHITECTURE DECISION REQUIRED`; metadata synchronization is not approval.
 
 Truth freshness:
 
@@ -117,8 +108,7 @@ transported evidence, then sends Truth Sync Instructions in the Execution
 Packet; it does not inspect or mutate repository files. The Executor applies
 authorized updates to `.aios/vision.md`, `.aios/architecture.md`, or
 `.aios/repo_truth.md`, validates the resulting diff, and reports evidence in
-the ResultPacket. The operator metadata command above does not replace this
-authorized truth-sync process or make semantic repository observations.
+the ResultPacket.
 Truth artifacts are updated only after PASS when architecture or repository
 reality changed materially. Documentation-only work does not rewrite canonical
 truth.

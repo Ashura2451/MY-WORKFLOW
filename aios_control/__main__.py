@@ -22,23 +22,6 @@ def _package_version() -> str:
         return "development checkout"
 
 
-def _proof_test_root() -> Path:
-    checkout_root = Path(__file__).resolve().parents[1]
-    checkout_tests = checkout_root / "tests"
-    if (
-        (checkout_root / "pyproject.toml").is_file()
-        and (checkout_tests / "test_proof_harness.py").is_file()
-    ):
-        return checkout_tests
-
-    bundle_root = Path(__file__).resolve().parent / "resources" / "tests"
-    if (bundle_root / "test_proof_smoke.py").is_file():
-        return bundle_root
-    raise FileNotFoundError(
-        "ORCHESTRA proof resources are incomplete in this installation"
-    )
-
-
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="ORCHESTRA: the operating system for AI-assisted software engineering")
     parser.add_argument("--version", action="version", version=f"ORCHESTRA {_package_version()}")
@@ -49,26 +32,21 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("skills-path", help="show canonical skill sources used to generate project-local .orchestra/ context")
     sub.add_parser("docs-path", help="show the installed ORCHESTRA guide and role documentation")
     inspect = sub.add_parser("inspect-truth", help="[maintainer] classify a truth snapshot")
-    sub.add_parser(
-        "sync-repo-truth",
-        help="[operator] refresh only observable metadata in .aios/repo_truth.md",
-    )
     inspect.add_argument("--commit")
     inspect.add_argument("--recorded-commit")
     inspect.add_argument("--layout")
     inspect.add_argument("--recorded-layout")
     inspect.add_argument("--live", action="store_true", help="observe the current repository")
     inspect.add_argument("--verbose", action="store_true", help="show full snapshot details")
-    sub.add_parser("prove", help="[maintainer] run this installation's deterministic proof tests")
+    sub.add_parser("prove", help="[maintainer] run ORCHESTRA's deterministic proof tests")
     demo = sub.add_parser("demo", help="[maintainer] run a non-production reference control-loop example")
     demo.add_argument("--objective", default="Update a documentation note")
     args = parser.parse_args(argv)
 
     if args.command == "prove":
-        try:
-            tests_root = _proof_test_root()
-        except FileNotFoundError as exc:
-            print(str(exc), file=sys.stderr)
+        tests_root = Path(__file__).resolve().parents[1] / "tests"
+        if not tests_root.is_dir():
+            print("prove is supported from the ORCHESTRA source checkout; bundled tests are unavailable.", file=sys.stderr)
             return 2
         suite = unittest.defaultTestLoader.discover(str(tests_root), pattern="test_*.py")
         result = unittest.TextTestRunner(verbosity=2).run(suite)
@@ -186,54 +164,6 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps(detail, indent=2))
         else:
             print(status)
-        return 0
-
-    if args.command == "sync-repo-truth":
-        from .init import sync_repository_truth
-        from .repo import observe_repository
-
-        try:
-            result = sync_repository_truth()
-            snapshot = observe_repository()
-        except (OSError, ValueError) as exc:
-            print(f"Repository truth sync failed: {exc}", file=sys.stderr)
-            return 1
-        print("Operation: REPOSITORY TRUTH SYNC")
-        print(f"Target: {result.path}")
-        print("Reason: refresh deterministic repository metadata from the live repository.")
-        print("Authorization: explicit operator invocation; caller identity is not authenticated.")
-        print(f"Evidence: git HEAD `{result.observed_commit}`.")
-        print(f"Evidence: observed layout signature `{result.observed_layout_signature}`.")
-        if result.created:
-            print("Created a partial repository-truth scaffold; project semantics remain unknown.")
-        print(
-            "Commit: {0} -> {1}".format(
-                result.previous_commit or "(missing)", result.observed_commit
-            )
-        )
-        print(
-            "Layout signature: {0} -> {1}".format(
-                result.previous_layout_signature or "(missing)",
-                result.observed_layout_signature,
-            )
-        )
-        print(f"Validation: truth freshness is {assess_truth(snapshot)}.")
-        print(f"Truth completeness: {snapshot.project_truth_state}.")
-        print("Unchanged: .aios/vision.md and .aios/architecture.md.")
-        print(
-            "Unknown: project semantics and architecture conformance were not "
-            "established by this metadata operation."
-        )
-        print(
-            "If repository evidence conflicts with intended architecture, route "
-            "it as ARCHITECTURE DECISION REQUIRED; repository truth sync does "
-            "not authorize an architecture change."
-        )
-        print(
-            "For unestablished repository facts, use a bounded Planner Evidence "
-            "Request, return the Executor's EvidencePacket, and apply only an "
-            "authorized Truth Sync Instruction."
-        )
         return 0
 
     objective = Objective(

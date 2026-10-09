@@ -8,8 +8,6 @@ recursive-include capabilities *.md
 recursive-include decisions *.md
 recursive-include evidence *.md
 recursive-include state *.md
-recursive-include tests *.py
-recursive-include aios_control/resources/tests *.py
 include LICENSE.md
 include THIRD_PARTY_NOTICES.md
 include ORCHESTRA-GUIDE.md
