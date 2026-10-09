@@ -405,6 +405,9 @@ class ExecutionPacket:
     approved_paths: list[str] = field(default_factory=list)
     excluded_paths: list[str] = field(default_factory=list)
     key_decisions: list[str] = field(default_factory=list)
+    architectural_decision_state: str = "Unknown"
+    architecture_authorized: bool = False
+    decision_rationale: str = ""
     project_truth: list[str] = field(default_factory=list)
     repository_evidence: list[str] = field(default_factory=list)
     selected_capabilities: list[str] = field(default_factory=list)
@@ -512,6 +515,9 @@ class ExecutionPacket:
             "approved_paths": list(self.approved_paths),
             "excluded_paths": list(self.excluded_paths),
             "key_decisions": list(self.key_decisions),
+            "architectural_decision_state": self.architectural_decision_state,
+            "architecture_authorized": self.architecture_authorized,
+            "decision_rationale": self.decision_rationale,
             "project_truth": list(self.project_truth),
             "repository_evidence": list(self.repository_evidence),
             "selected_capabilities": list(self.selected_capabilities),

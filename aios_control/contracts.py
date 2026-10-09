@@ -149,6 +149,7 @@ class Objective:
     architectural_decision_state: str = "Unknown"
     architecture_authorized: bool = False
     decision_rationale: str = ""
+    truth_sync_instructions: list[str] = field(default_factory=list)
     load_bearing: bool = False
     included_scope: list[str] = field(default_factory=list)
     excluded_scope: list[str] = field(default_factory=list)
@@ -237,6 +238,7 @@ class TaskContract:
     truth_status: str = "Fresh"
     work_kind: str = "implementation"
     architecture_authorized: bool = False
+    truth_sync_instructions: list[str] = field(default_factory=list)
     security_sensitive: bool = False
     material_ui: bool = False
     included_paths: list[str] = field(default_factory=list)

@@ -29,6 +29,7 @@
 
 ```text
 python3 -m aios_control prove
+python3 -m aios_control verify-install
 python3 -m aios_control inspect-truth --live
 python3 -m aios_control sync-repo-truth
 python3 -m aios_control demo
@@ -36,6 +37,12 @@ python3 -m aios_control demo
 
 These are operator/control-plane commands, not Planner actions. The Planner
 does not run shell commands or inspect the live repository.
+
+`prove` runs the complete deterministic proof suite only from an ORCHESTRA
+source checkout. It is not available from a wheel. `verify-install` is for a
+clean wheel installation outside the source checkout and runs only the bundled
+installed-package smoke tests; it does not imply that the complete governance
+proof suite passed. The command output names the scope and test count.
 
 `run_control_loop()` records stage evidence, forms the internal Task Contract,
 passes an Execution Packet to the generic adapter, verifies per-capability
@@ -56,6 +63,48 @@ implementation with intended architecture, or modify `.aios/vision.md` or
 `.aios/architecture.md`. Treat any evidence of an architecture conflict as
 `ARCHITECTURE DECISION REQUIRED`; metadata synchronization is not approval.
 
+## Recovering Incomplete or Conflicting Truth
+
+Keep three operations distinct:
+
+1. **Metadata refresh:** the operator may run `orchestra sync-repo-truth` to
+   update only deterministic commit/layout metadata. A newly created or partial
+   `.aios/repo_truth.md` remains incomplete after this command; do not treat
+   `Fresh` metadata as proof of semantic conformance.
+2. **Semantic repository-truth assessment:** the Executor answers a bounded
+   Planner Evidence Request by inspecting the named repository evidence and
+   returning an EvidencePacket with inspected paths, commands, facts, and
+   unknowns. The Planner compares those observations with the intended
+   architecture and records contradictions separately from missing metadata.
+3. **Authorized intended-architecture change:** when evidence conflicts with
+   `.aios/architecture.md`, stop the affected engineering work. The Planner /
+   Architect evaluates the alternatives and routes any consequential business
+   choice to the Business Owner. Record the ratified decision, rationale,
+   consequences, and approval in the existing `.aios/decisions/` area using
+   the architectural decision contract; link or summarize it in the
+   Architecture Decisions and Evolution section of `.aios/architecture.md`.
+   Repository evidence alone never changes that decision.
+
+After authorization, the Planner issues a bounded `truth-sync` objective with
+explicit Truth Sync Instructions, exact canonical target paths, the decided
+architecture and its rationale. The executable gate permits this narrow
+maintenance work through Stale or Unknown repository truth only when
+instructions and canonical targets are present; including
+`.aios/architecture.md` also requires an authorized, decided architecture
+state, a named decision, and a rationale. It does not permit `.aios/vision.md`
+to be rewritten through this path. The instructions are transported in the
+existing Execution Packet.
+
+The Executor applies only the authorized changes, preserves unresolved
+operational unknowns, validates the diff and relevant evidence, and reports
+the decision reference, changed paths, and verification in the Result Packet.
+Refresh metadata separately if needed, inspect the resulting truth state, and
+resume blocked engineering only after the Planner confirms the architectural
+decision and required repository observations are established. If approval or
+evidence is missing, stop safely. The control plane checks declared
+authorization fields and scope; it does not cryptographically authenticate an
+approver or independently parse the decision record.
+
 Truth freshness:
 
 - Fresh
@@ -65,10 +114,11 @@ Truth freshness:
 
 Truth completeness is reported separately as Established, Partial,
 Uninitialized, or Unknown. Missing or explicitly uninitialized truth is not
-Fresh: the control plane blocks execution until the project truth is
-established. Stale or Unknown freshness stops implementation for Executor
-inspection and refresh. Slightly Stale (commit moved, layout unchanged) may
-continue when that status is supplied and the task permits.
+Fresh: the control plane blocks ordinary implementation until the project
+truth is established. Stale or Unknown freshness also permits only the
+explicitly scoped truth-maintenance path above; it does not waive architecture
+authorization. Slightly Stale (commit moved, layout unchanged) may continue
+when that status is supplied and the task permits.
 
 Critical risk remains A0 and cannot cross the executor boundary without a
 task-bound Human Approval record whose fingerprint matches the objective.
@@ -125,4 +175,6 @@ truth.
 
 ## Proof Harness
 
-`tests/test_proof_harness.py` proves the loop without a vendor coding agent, using the reference executor adapter.
+`tests/test_proof_harness.py` proves the loop without a vendor coding agent,
+using the reference executor adapter. The installed smoke suite is a narrower
+distribution/resource check, not a substitute for this complete suite.

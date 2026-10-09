@@ -619,8 +619,33 @@ The Planner never edits canonical truth. When supplied truth and transported
 evidence show a required update, include an authorized instruction in the
 Execution Packet naming exactly one target among `.aios/vision.md`,
 `.aios/architecture.md`, and `.aios/repo_truth.md`, the intended change,
-reason/evidence, uncertainty to preserve, and the required validation. The
-Executor applies and reports it; the Planner audits the evidence.
+reason/evidence, uncertainty to preserve, and the required validation. A
+bounded truth-recovery task may carry multiple such instructions, one per
+explicitly approved target.
+
+When repository truth is incomplete, distinguish metadata refresh from
+semantic inspection: `orchestra sync-repo-truth` updates only observed commit
+and layout metadata. Request a bounded EvidencePacket for missing repository
+facts and compare those observations with `.aios/architecture.md`. If they
+conflict, do not infer intended architecture from implementation. Keep ordinary
+engineering blocked while the Planner / Architect evaluates the decision and
+routes consequential business choices for Business Owner approval.
+
+Record a ratified architecture decision through the existing architectural
+decision contract in `.aios/decisions/`, then link or summarize it in
+`.aios/architecture.md`. Only after that decision is supplied may the Planner
+issue a `truth-sync` objective targeting `.aios/repo_truth.md` and, when
+authorized, `.aios/architecture.md`. Every instruction names its one target;
+the packet's approved paths must cover exactly the authorized truth files.
+Architecture updates require a decided state, explicit architecture
+authorization, and the named decision and rationale. The recovery path never
+targets `.aios/vision.md`; a repository-truth refresh does not authorize any
+change to business intent or architecture. Resume blocked engineering only
+after the Executor's updates and evidence have been audited and the resulting
+truth has been validated.
+
+The Executor applies and reports the instruction; the Planner audits the
+evidence.
 
 ## Boundary reminder
 

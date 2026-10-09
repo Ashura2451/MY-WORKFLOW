@@ -36,9 +36,7 @@ def audit_result(task: TaskContract, result: ResultContract) -> AuditFinding:
         reasons.append("validation failed")
 
     drift = result.architectural_drift not in {"", "NONE", "none", "None"}
-    architecture_respected = not drift and not (
-        result.architecture_changed and "Unrelated architectural redesign" in task.excluded_scope
-    )
+    architecture_respected = not drift
     if result.architecture_changed and not _architecture_change_authorized(task):
         architecture_respected = False
         reasons.append("architecture changed beyond Task Contract")
@@ -118,8 +116,8 @@ def audit_result(task: TaskContract, result: ResultContract) -> AuditFinding:
 
 
 def _architecture_change_authorized(task: TaskContract) -> bool:
-    return task.architecture_authorized or (
-        task.work_kind == "architecture"
+    return (
+        task.architecture_authorized
         and task.architectural_decision_state == "Decided"
     )
 

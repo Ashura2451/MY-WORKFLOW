@@ -71,6 +71,25 @@ These states map to `contracts/architectural_decision_contract.md`:
 
 Load-bearing `Unknown` or `Conflicted` states must stop implementation and route to architecture.
 
+## Bounded Truth Maintenance
+
+Truth-maintenance instructions are optional Task Contract data and are carried
+to the Executor in the existing Execution Packet along with the architectural
+decision state, authorization declaration, and decision rationale. Each
+instruction names one canonical target and its intended update, evidence,
+uncertainty to preserve, and validation. A single bounded task may contain
+multiple instructions when it must update more than one authorized target.
+
+The narrow `truth-sync` work kind may establish `.aios/repo_truth.md` while
+ordinary work is blocked by Stale or Unknown truth. Its approved paths are
+limited to `.aios/repo_truth.md` and, when authorized, `.aios/architecture.md`;
+it never uses this exception to update `.aios/vision.md`. An architecture
+target requires a `Decided` state, explicit architecture authorization, a
+named ratified decision, and its rationale. Missing instructions, unapproved
+paths, or a missing architecture decision block execution. The operator's
+metadata-only `sync-repo-truth` command is not semantic inspection or
+architecture authorization.
+
 The executable Task Contract lives in `aios_control/contracts.py`. It is a protocol instance, not a second contract system.
 
 ## Rules

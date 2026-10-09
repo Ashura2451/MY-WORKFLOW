@@ -29,6 +29,9 @@ Approved paths:
 Excluded paths:
 Selected capabilities:
 Why each capability is needed:
+Architectural decision state:
+Architecture authorization:
+Decision rationale:
 Acceptance criteria:
 Validation requirements:
 Escalation rules:

@@ -28,6 +28,7 @@ WORK_KINDS = (
     "documentation",
     "inspection",
     "architecture",
+    "truth-sync",
     "implementation",
     "validation",
     "governance",
@@ -151,6 +152,9 @@ def route_capabilities(
         except ValueError:
             return None
 
+    if classification == "truth-sync":
+        capabilities.extend(["sync", "check", "review"])
+        return _unique([name for name in capabilities if _capability_name(name)])
     if truth_status in {"Stale", "Unknown"}:
         capabilities.append("audit")
         return _unique([name for name in capabilities if _capability_name(name)])
@@ -197,12 +201,19 @@ def evaluate_gates(
     capabilities: list[str],
 ) -> tuple[str, str] | None:
     """Return (gate_id, message) when implementation must stop."""
-    if truth_status in {"Stale", "Unknown"}:
+    if objective.kind == "truth-sync" and not _authorized_truth_sync(objective):
         return (
-            "stale-truth",
-            "STOP: establish missing or uninitialized project truth and inspect or refresh "
-            "`.aios/repo_truth.md` before implementation.",
+            "truth-sync-authorization",
+            "STOP: truth synchronization requires explicit instructions, canonical targets, "
+            "and a ratified authorized architecture decision for architecture changes.",
         )
+    if truth_status in {"Stale", "Unknown"}:
+        if objective.kind != "truth-sync":
+            return (
+                "stale-truth",
+                "STOP: establish missing or uninitialized project truth and inspect or refresh "
+                "`.aios/repo_truth.md` before implementation.",
+            )
     if objective.load_bearing and objective.architectural_decision_state not in {"Decided", "Assumed"}:
         return (
             "architecture-required",
@@ -251,6 +262,27 @@ def evaluate_gates(
             "STOP: security-sensitive uncertainty requires architect review.",
         )
     return None
+
+
+def _authorized_truth_sync(objective: Objective) -> bool:
+    allowed_targets = {".aios/architecture.md", ".aios/repo_truth.md"}
+    targets = set(objective.included_paths)
+    instruction_text = "\n".join(objective.truth_sync_instructions)
+    if (
+        not objective.truth_sync_instructions
+        or not targets
+        or not targets.issubset(allowed_targets)
+        or any(target not in instruction_text for target in targets)
+    ):
+        return False
+    if ".aios/architecture.md" in targets:
+        return (
+            objective.architecture_authorized
+            and objective.architectural_decision_state == "Decided"
+            and bool(objective.architectural_decision.strip())
+            and bool(objective.decision_rationale.strip())
+        )
+    return True
 
 
 def default_escalation_conditions(risk: str) -> list[str]:
@@ -355,6 +387,7 @@ def form_task_contract(
         truth_status=truth_status,
         work_kind=classification,
         architecture_authorized=objective.architecture_authorized,
+        truth_sync_instructions=list(objective.truth_sync_instructions),
         security_sensitive=objective.security_sensitive,
         material_ui=objective.material_ui,
         included_paths=included_paths,

@@ -42,7 +42,7 @@ def _execution_packet(
     risk: str,
     truth_status: str,
 ) -> ExecutionPacket:
-    return build_execution_packet(
+    packet = build_execution_packet(
         task_id=task.task_id,
         objective=task.objective,
         approved_scope=task.included_scope,
@@ -56,6 +56,7 @@ def _execution_packet(
         key_decisions=[task.architectural_decision or "no load-bearing decision required"],
         project_truth=[".aios/vision.md", ".aios/architecture.md", ".aios/repo_truth.md"],
         repository_evidence=[task.repository_reality],
+        truth_sync_instructions=task.truth_sync_instructions,
         acceptance_criteria=task.functional_acceptance_criteria,
         validation_requirements=task.validation_requirements,
         escalation_rules=task.escalation_conditions,
@@ -79,6 +80,10 @@ def _execution_packet(
             else None
         ),
     )
+    packet.architectural_decision_state = task.architectural_decision_state
+    packet.architecture_authorized = task.architecture_authorized
+    packet.decision_rationale = task.decision_rationale
+    return packet
 
 
 def _result_packet(result):

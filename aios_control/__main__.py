@@ -22,7 +22,7 @@ def _package_version() -> str:
         return "development checkout"
 
 
-def _proof_test_root() -> Path:
+def _source_proof_test_root() -> Path | None:
     checkout_root = Path(__file__).resolve().parents[1]
     checkout_tests = checkout_root / "tests"
     if (
@@ -30,13 +30,28 @@ def _proof_test_root() -> Path:
         and (checkout_tests / "test_proof_harness.py").is_file()
     ):
         return checkout_tests
+    return None
 
+
+def _installed_smoke_test_root() -> Path:
+    if _source_proof_test_root() is not None:
+        raise RuntimeError(
+            "Installed-package smoke tests must run from a clean installed "
+            "distribution outside an ORCHESTRA source checkout"
+        )
     bundle_root = Path(__file__).resolve().parent / "resources" / "tests"
     if (bundle_root / "test_proof_smoke.py").is_file():
         return bundle_root
     raise FileNotFoundError(
-        "ORCHESTRA proof resources are incomplete in this installation"
+        "ORCHESTRA installed-package smoke tests are missing from this installation"
     )
+
+
+def _run_tests(tests_root: Path, scope: str) -> int:
+    suite = unittest.defaultTestLoader.discover(str(tests_root), pattern="test_*.py")
+    print(f"Verification scope: {scope} ({suite.countTestCases()} tests).")
+    result = unittest.TextTestRunner(verbosity=2).run(suite)
+    return 0 if result.wasSuccessful() else 1
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -59,20 +74,43 @@ def main(argv: list[str] | None = None) -> int:
     inspect.add_argument("--recorded-layout")
     inspect.add_argument("--live", action="store_true", help="observe the current repository")
     inspect.add_argument("--verbose", action="store_true", help="show full snapshot details")
-    sub.add_parser("prove", help="[maintainer] run this installation's deterministic proof tests")
+    sub.add_parser(
+        "prove",
+        help="[maintainer] run the complete deterministic proof suite (source checkout only)",
+    )
+    sub.add_parser(
+        "verify-install",
+        help="[operator] run installed-package smoke tests from a clean wheel install only",
+    )
     demo = sub.add_parser("demo", help="[maintainer] run a non-production reference control-loop example")
     demo.add_argument("--objective", default="Update a documentation note")
     args = parser.parse_args(argv)
 
     if args.command == "prove":
+        tests_root = _source_proof_test_root()
+        if tests_root is None:
+            print(
+                "The complete deterministic proof suite is available only from "
+                "an ORCHESTRA source checkout. Run `orchestra verify-install` "
+                "for installed-package smoke tests; these do not prove the full "
+                "governance suite.",
+                file=sys.stderr,
+            )
+            return 2
+        return _run_tests(
+            tests_root, "complete deterministic proof suite from the source checkout"
+        )
+
+    if args.command == "verify-install":
         try:
-            tests_root = _proof_test_root()
-        except FileNotFoundError as exc:
+            tests_root = _installed_smoke_test_root()
+        except (FileNotFoundError, RuntimeError) as exc:
             print(str(exc), file=sys.stderr)
             return 2
-        suite = unittest.defaultTestLoader.discover(str(tests_root), pattern="test_*.py")
-        result = unittest.TextTestRunner(verbosity=2).run(suite)
-        return 0 if result.wasSuccessful() else 1
+        return _run_tests(
+            tests_root,
+            "installed-package smoke tests only; not the full deterministic proof suite",
+        )
 
     if args.command == "init":
         from .init import init_aios

@@ -6,6 +6,32 @@ Consumer-project canonical truth remains `.aios/vision.md`,
 `.aios/architecture.md`, and `.aios/repo_truth.md`; this framework checkout
 does not maintain those files.
 
+## 2026-10-08 — Explicit proof scopes and authorized truth recovery
+
+- Made `prove` explicitly source-checkout-only for the complete deterministic
+  suite. Added `verify-install` for the narrower smoke suite from a clean wheel
+  installation; installed `prove` now exits with guidance rather than implying
+  that the full governance suite ran.
+- Carried Truth Sync Instructions from Objective through Task Contract into
+  the existing Execution Packet, together with the architectural decision
+  state, authorization declaration, and rationale needed by the Executor.
+  Added a narrow stale/unknown-truth gate for
+  truth maintenance; architecture targets additionally require a declared
+  authorized, decided architecture, decision text, and rationale. The audit
+  now accepts only explicitly authorized architecture changes.
+- Documented the distinction between metadata refresh, semantic repository
+  evidence, and ratified architecture changes. Added a disposable workflow
+  regression that records the ratified decision in `.aios/decisions/`, applies
+  the authorized update, refreshes metadata, validates truth, and resumes
+  engineering without changing business vision.
+- Validation: 53 unittest-discovery tests passed; the complete source proof
+  suite and AIOS v2 validator each passed 158 tests; `git diff --check` passed.
+  A fresh sdist and wheel contained no caches/build outputs. In a clean
+  external venv, `--version` and `--help` passed, installed `prove` exited 2
+  with the scope notice, all 3 `verify-install` smoke tests passed, consumer
+  initialization succeeded, and the disposable architecture-recovery workflow
+  passed against the installed wheel.
+
 ## 2026-10-08 — Frontend content quality in Planner and Executor workflow
 
 - Made user-facing content review an explicit, proportionate requirement for

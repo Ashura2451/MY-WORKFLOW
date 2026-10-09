@@ -393,6 +393,109 @@ class ProofHarnessTest(unittest.TestCase):
         changed.truth_synchronized = True
         self.assertEqual(audit_result(authorized, changed).outcome, "PASS")
 
+    def test_authorized_truth_sync_carries_instruction_and_can_recover_unknown_truth(self):
+        truth = TruthSnapshot(
+            commit="abc123",
+            layout_signature="layout-v1",
+            recorded_commit="abc123",
+            recorded_layout_signature="layout-v1",
+            project_truth_state="Partial",
+        )
+        instructions = [
+            "Target: .aios/architecture.md; decision: .aios/decisions/DB-001.md; "
+            "Business Owner ratified SQLite; preserve the migration evidence.",
+            "Target: .aios/repo_truth.md; record observed SQLite persistence and "
+            "preserve unverified deployment and migration facts.",
+        ]
+        unauthorized = Objective(
+            id="truth-sync-no-approval",
+            statement="Apply an architecture truth update",
+            kind="truth-sync",
+            architectural_decision="Adopt SQLite as ratified in .aios/decisions/DB-001.md",
+            architectural_decision_state="Unknown",
+            load_bearing=True,
+            included_paths=[".aios/architecture.md", ".aios/repo_truth.md"],
+            truth_sync_instructions=instructions,
+            impact="low",
+            blast_radius="isolated",
+            uncertainty="low",
+            irreversibility="reversible",
+        )
+        blocked_executor = ReferenceExecutor(
+            [successful_result("truth-sync-no-approval", [".aios/architecture.md"])]
+        )
+
+        blocked = run_control_loop(unauthorized, truth, blocked_executor)
+
+        self.assertEqual(blocked.status, "BLOCKED")
+        self.assertEqual(blocked.gate, "truth-sync-authorization")
+        self.assertEqual(blocked_executor.started_tasks, [])
+
+        authorized = Objective(
+            id="truth-sync-approved",
+            statement="Apply the ratified SQLite architecture and synchronize observed repository truth",
+            kind="truth-sync",
+            architectural_decision="Adopt SQLite as ratified in .aios/decisions/DB-001.md",
+            architectural_decision_state="Decided",
+            architecture_authorized=True,
+            decision_rationale=(
+                "Explicit Business Owner approval recorded in .aios/decisions/DB-001.md."
+            ),
+            load_bearing=True,
+            included_paths=[".aios/architecture.md", ".aios/repo_truth.md"],
+            truth_sync_instructions=instructions,
+            impact="low",
+            blast_radius="isolated",
+            uncertainty="low",
+            irreversibility="reversible",
+        )
+        incomplete_authorization = replace(
+            authorized, architectural_decision="", decision_rationale=""
+        )
+        self.assertEqual(
+            evaluate_gates(
+                incomplete_authorization, "Unknown", "Low", "A3", ["governance"]
+            )[0],
+            "truth-sync-authorization",
+        )
+        missing_target_instruction = replace(
+            authorized, truth_sync_instructions=[instructions[0]]
+        )
+        self.assertEqual(
+            evaluate_gates(
+                missing_target_instruction, "Unknown", "Low", "A3", ["governance"]
+            )[0],
+            "truth-sync-authorization",
+        )
+        result = successful_result(
+            authorized.id,
+            [".aios/architecture.md", ".aios/repo_truth.md"],
+            ["check"],
+            architecture_changed=True,
+        )
+        result.truth_synchronized = True
+        result.aios_handoff.update(
+            {
+                "truth_sync_requested": True,
+                "truth_sync_applied": True,
+                "truth_sync_verified": True,
+            }
+        )
+        executor = ReferenceExecutor([result])
+
+        completed = run_control_loop(authorized, truth, executor)
+
+        self.assertEqual(
+            completed.status,
+            "COMPLETE",
+            f"{completed.message}: {completed.audit}; {completed.stages}",
+        )
+        self.assertTrue(completed.synchronized)
+        assert completed.execution_packet is not None
+        self.assertEqual(completed.execution_packet.truth_sync_instructions, instructions)
+        self.assertEqual(completed.task.truth_status, "Unknown")
+        self.assertEqual(completed.execution_packet.approved_paths, authorized.included_paths)
+
     def test_architecture_work_kind_is_explicit_route(self):
         objective = Objective(
             id="architecture",

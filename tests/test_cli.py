@@ -28,6 +28,20 @@ class CliTest(unittest.TestCase):
         self.assertIn("docs-path", result.stdout)
         self.assertIn("sync", result.stdout)
         self.assertIn("sync-repo-truth", result.stdout)
+        self.assertIn("complete deterministic proof", result.stdout)
+        self.assertIn("source checkout only", result.stdout)
+        self.assertIn("verify-install", result.stdout)
+        self.assertIn("installed-package smoke tests", result.stdout)
+        self.assertIn("clean wheel install only", result.stdout)
+
+    def test_verify_install_reports_smoke_scope_and_test_count(self):
+        result = subprocess.run(
+            [sys.executable, "-m", "aios_control", "verify-install"],
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("clean installed distribution", result.stderr)
 
     def test_repo_truth_sync_repairs_metadata_without_authorizing_architecture(self):
         with tempfile.TemporaryDirectory() as directory:
