@@ -20,7 +20,19 @@ Planner selects the highest-value justified objective
         ↓
 Planner produces an Executor-ready packet
         ↓
-Executor executes
+Executor implements
+        ↓
+Executor validates
+        ↓
+Executor performs scoped codebase hygiene
+        ↓
+Executor validates again as needed
+        ↓
+Executor commits
+        ↓
+Executor pushes (only with explicit authorization)
+        ↓
+Executor verifies remote
         ↓
 Result returns
         ↓
@@ -95,6 +107,15 @@ while still materializing `.orchestra/`. Install ORCHESTRA once and use the same
 central runtime with multiple projects. Refresh generated context with
 `orchestra sync`; other locally modified generated files are preserved and
 reported as conflicts.
+
+When deterministic repository-truth metadata is missing or stale, an operator
+can run `orchestra sync-repo-truth` to refresh only the observed Git commit and
+layout signature in `.aios/repo_truth.md`. If that file is missing, the
+command creates a partial scaffold; it does not establish project facts or
+architecture conformance. It never edits `.aios/vision.md` or
+`.aios/architecture.md`. Any evidence that implementation conflicts with
+intended architecture remains an `ARCHITECTURE DECISION REQUIRED` and must be
+resolved through the authorized Planner/Business Owner process.
 
 The ORCHESTRA framework checkout does not maintain a consumer-style `.aios/`.
 Central `templates/` provide generic consumer-project scaffolding;
@@ -226,18 +247,19 @@ Coding Agent. Do not reconstruct it manually.
 ```text
 You are the repository-capable Coding Agent for ORCHESTRA.
 Inspect the actual repository and verify the Planner's assumptions against
-repository evidence. Surface
-contradictions or missing evidence. Implement only the approved scope, run the
-required validation, and return a complete Result Packet. Do not silently redefine
-business or architectural authority.
+repository evidence. Surface contradictions or missing evidence. Implement only
+the approved scope, run the required validation, perform scoped cleanup of task-
+created stale or obsolete artifacts, and return a complete Result Packet. Do not
+silently redefine business or architectural authority.
 
 Execution Packet:
 [Paste the Planner's complete packet here.]
 ```
 
 The Coding Agent checks the real project, makes the approved change, validates
-it, and reports what actually happened. See [EXECUTOR.md](EXECUTOR.md) for its
-complete operating guidance.
+it, performs scoped codebase hygiene before final completion, and reports what
+actually happened. See [EXECUTOR.md](EXECUTOR.md) for its complete operating
+guidance.
 
 If the package contains a `Truth Sync Instruction`, the Coding Agent applies the
 authorized update to the named canonical file, validates the resulting diff,
