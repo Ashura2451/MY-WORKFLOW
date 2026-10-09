@@ -21,3 +21,6 @@ include-package-data = true
 
 [tool.setuptools.package-data]
 aios_control = ["resources/**/*"]
+
+[tool.setuptools.exclude-package-data]
+aios_control = ["resources/**/__pycache__/*", "resources/**/*.pyc", "resources/**/*.pyo"]

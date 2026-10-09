@@ -21,6 +21,26 @@ does not maintain those files.
   `orchestra init` generated consumer Executor/design guidance containing the
   new content-quality requirements.
 
+## 2026-10-08 — Installed proof resources and metadata-only truth recovery
+
+- Fixed the installed-wheel `orchestra prove` failure: the command previously
+  searched for source-checkout tests that are not present in an installed
+  package. Source checkouts use the full suite; installed distributions use
+  their explicitly bundled proof smoke tests. The sdist includes both sources
+  and excludes Python bytecode caches from package data.
+- Added `orchestra sync-repo-truth` to refresh only commit and layout metadata
+  from observable Git/filesystem evidence. A missing file is created as a
+  partial scaffold; existing semantic observations are preserved. The command
+  does not establish architecture conformance or modify vision/architecture
+  truth, and reports remaining unknowns and the authorized decision boundary.
+- Validation: the isolated disagreement scenario refreshed metadata, kept
+  vision and architecture byte-for-byte unchanged, and remained `Unknown`
+  because truth was still partial. A fresh wheel built from the sdist excluded
+  bytecode, installed in a clean virtual environment, passed version/help,
+  both bundled `prove` smoke tests, and fresh consumer initialization/context
+  checks. The full 155-test suite, all 52 AIOS v2 validator tests, and
+  `git diff --check` passed.
+
 ## 2026-10-07 — Explicit ORCHESTRA context in Planner handoffs
 
 - Closed the Planner handoff gap where an otherwise valid `EXECUTOR INPUT`

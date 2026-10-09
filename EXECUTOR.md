@@ -55,6 +55,13 @@ canonical-truth updates within approved scope, validating the resulting diff,
 and reporting the actual evidence. Confirm the target file, section, intended
 truth, reason, requirement level, and uncertainty before editing.
 
+The operator command `orchestra sync-repo-truth` is limited to refreshing
+deterministic commit/layout metadata in `.aios/repo_truth.md`. It does not
+establish semantic repository facts or architecture conformance and is not
+authorization to modify `.aios/vision.md` or `.aios/architecture.md`. Surface
+any observed implementation/architecture conflict as
+`ARCHITECTURE DECISION REQUIRED`; do not infer approval from metadata repair.
+
 ## Inspect and Implement
 
 Inspect only the repository areas relevant to the approved scope. Do not read

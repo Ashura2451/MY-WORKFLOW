@@ -96,6 +96,15 @@ central runtime with multiple projects. Refresh generated context with
 `orchestra sync`; other locally modified generated files are preserved and
 reported as conflicts.
 
+When deterministic repository-truth metadata is missing or stale, an operator
+can run `orchestra sync-repo-truth` to refresh only the observed Git commit and
+layout signature in `.aios/repo_truth.md`. If that file is missing, the
+command creates a partial scaffold; it does not establish project facts or
+architecture conformance. It never edits `.aios/vision.md` or
+`.aios/architecture.md`. Any evidence that implementation conflicts with
+intended architecture remains an `ARCHITECTURE DECISION REQUIRED` and must be
+resolved through the authorized Planner/Business Owner process.
+
 The ORCHESTRA framework checkout does not maintain a consumer-style `.aios/`.
 Central `templates/` provide generic consumer-project scaffolding;
 `orchestra init` creates the consuming project's `.aios/`, while `.orchestra/`
