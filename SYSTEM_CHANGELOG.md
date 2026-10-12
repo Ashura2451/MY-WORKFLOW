@@ -67,6 +67,22 @@ does not maintain those files.
   checks. The full 155-test suite, all 52 AIOS v2 validator tests, and
   `git diff --check` passed.
 
+## 2026-10-08 — Codebase-hygiene invariant for Executor completion
+
+- Added the canonical Executor completion rule that normal implementation work
+  includes a scoped, evidence-based codebase-hygiene pass before final
+  completion, rather than treating a clean Git tree as enough proof of a clean
+  repository.
+- Documented the required completion sequence as
+  `implement → validate → codebase hygiene → validate again as needed → commit → push → verify remote → ResultPacket`.
+- Clarified that cleanup is limited to demonstrably obsolete task-related
+  artifacts, with uncertain or unrelated material preserved and reported rather
+  than guessed at or deleted.
+- Updated the Planner and authority model to include hygiene in objective
+  planning and executor responsibility without turning every task into a broad
+  repository cleanup project.
+- Validation: `bash scripts/validate_aios_v2.sh` and `git diff --check` passed.
+
 ## 2026-10-07 — Explicit ORCHESTRA context in Planner handoffs
 
 - Closed the Planner handoff gap where an otherwise valid `EXECUTOR INPUT`

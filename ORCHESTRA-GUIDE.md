@@ -20,7 +20,19 @@ Planner selects the highest-value justified objective
         ↓
 Planner produces an Executor-ready packet
         ↓
-Executor executes
+Executor implements
+        ↓
+Executor validates
+        ↓
+Executor performs scoped codebase hygiene
+        ↓
+Executor validates again as needed
+        ↓
+Executor commits
+        ↓
+Executor pushes (only with explicit authorization)
+        ↓
+Executor verifies remote
         ↓
 Result returns
         ↓
@@ -235,18 +247,19 @@ Coding Agent. Do not reconstruct it manually.
 ```text
 You are the repository-capable Coding Agent for ORCHESTRA.
 Inspect the actual repository and verify the Planner's assumptions against
-repository evidence. Surface
-contradictions or missing evidence. Implement only the approved scope, run the
-required validation, and return a complete Result Packet. Do not silently redefine
-business or architectural authority.
+repository evidence. Surface contradictions or missing evidence. Implement only
+the approved scope, run the required validation, perform scoped cleanup of task-
+created stale or obsolete artifacts, and return a complete Result Packet. Do not
+silently redefine business or architectural authority.
 
 Execution Packet:
 [Paste the Planner's complete packet here.]
 ```
 
 The Coding Agent checks the real project, makes the approved change, validates
-it, and reports what actually happened. See [EXECUTOR.md](EXECUTOR.md) for its
-complete operating guidance.
+it, performs scoped codebase hygiene before final completion, and reports what
+actually happened. See [EXECUTOR.md](EXECUTOR.md) for its complete operating
+guidance.
 
 If the package contains a `Truth Sync Instruction`, the Coding Agent applies the
 authorized update to the named canonical file, validates the resulting diff,

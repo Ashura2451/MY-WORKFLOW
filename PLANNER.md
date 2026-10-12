@@ -217,6 +217,15 @@ selected canonical capability names, constraints, validation expectations,
 rollout and rollback guidance, and any authorized Truth Sync Instruction. The
 Executor then inspects the repository and executes only the approved scope.
 
+When implementation creates or supersedes artifacts, the Planner should include
+codebase hygiene in the objective's completion requirements instead of treating
+it as a separate or optional task. This does not mean every objective becomes a
+repository-wide cleanup project. For a normal task, cleanup is part of the
+completion lifecycle only when the work produced stale files, temporary
+artifacts, dead scripts, superseded config, obsolete generated outputs, or
+similarly task-related leftovers. If no cleanup is relevant, record that no
+material codebase hygiene concern was identified.
+
 The Planner does not perform the repository action implied by the packet. Once
 an Executor completes the work, it returns a Result Packet with what was done,
 what changed, what evidence was collected, what validation was run, what was

@@ -10,7 +10,17 @@ Owns problem analysis, proportional domain discovery, architecture, architectura
 
 ## Executor / Coding Agent
 
-Owns repository inspection, implementation, commands, tests, validation, cleanup, repository truth synchronization, and implementation reporting. Returns requested repository facts through EvidencePackets and implementation outcomes through ResultPackets. This role is provider-neutral.
+Owns repository inspection, implementation, commands, tests, validation,
+codebase hygiene, cleanup of task-created stale or obsolete artifacts,
+repository truth synchronization, and implementation reporting. Returns
+requested repository facts through EvidencePackets and implementation outcomes
+through ResultPackets. This role is provider-neutral.
+
+Cleanup is scoped and evidence-based: remove task-related stale artifacts only
+when they are demonstrably obsolete, preserve unrelated work and uncertain
+legacy material, and report uncertain cleanup candidates rather than deleting
+by guesswork. A clean Git working tree is not sufficient evidence that the
+repository is codebase-clean.
 
 ## ORCHESTRA
 
