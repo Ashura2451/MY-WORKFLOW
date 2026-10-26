@@ -41,8 +41,9 @@ does not maintain those files.
   documentation. Copilot VS Code receives an always-loaded concise core in
   `.github/copilot-instructions.md` and native skills in `.github/skills/`;
   Claude receives explicit `@` imports in `CLAUDE.md` and skills in
-  `.claude/skills/`; generic/Gemini profiles use their documented entrypoint
-  and one native skill directory.
+  `.claude/skills/`; Codex uses `AGENTS.md` and `.agents/skills/`; Gemini uses
+  `GEMINI.md` imports and `.agents/skills/` or `.gemini/skills/`; other agents
+  use their documented entrypoint and one native skill directory.
 - Corrected the prior assumption that a Copilot Markdown pointer automatically
   loads `.orchestra/EXECUTOR.md`. The Copilot core is now self-contained while
   detailed guidance remains available as an explicit repository read.
@@ -55,6 +56,10 @@ does not maintain those files.
   existing user-owned instructions, local managed-file conflicts,
   same-revision idempotence, older-revision detection, and no product-file
   modification.
+- A read-only disposable `codex exec` session (`codex-cli 0.164.0-alpha.11.1`)
+  loaded the repository `AGENTS.md`, read `.orchestra/EXECUTOR.md`, and
+  returned the selected `design` skill metadata. This verifies Codex loading
+  in the disposable fixture, not every Codex surface or a consumer project.
 - Context measurements after this correction: Planner `679 → 690` lines,
   Executor `270 → 271`, Handoff `113 → 114`, and Copilot always-loaded core
   `6 → 19`; the 16 on-demand skill bodies total 2,940 lines. The small core
@@ -62,7 +67,8 @@ does not maintain those files.
   external Markdown pointer.
 - Live Copilot, Claude, Gemini, web Planner, browser, staging, production, and
   Business Owner acceptance remain `NOT VERIFIED` because those external
-  sessions are not connected to this environment.
+  sessions are not connected to this environment. Codex CLI loading is
+  verified only in the disposable read-only fixture described above.
 
 ## 2026-10-26 — Framework excellence: characteristic routing and acceptance proof
 

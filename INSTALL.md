@@ -17,22 +17,29 @@ you actually use. Do not create every profile “just in case.”
 
 | Executor profile | Always-loaded entrypoint | Agent Skills directory |
 |---|---|---|
+| OpenAI Codex CLI / IDE | `AGENTS.md` | `.agents/skills/` |
 | GitHub Copilot in VS Code | `.github/copilot-instructions.md` | `.github/skills/` |
 | Claude Code | `CLAUDE.md` with explicit `@` imports | `.claude/skills/` |
-| Gemini-compatible agent | `GEMINI.md` | `.agents/skills/` or its documented project directory |
-| Generic Agent Skills client | `AGENTS.md` | `.agents/skills/` or the client's documented project directory |
+| Gemini CLI | `GEMINI.md` with explicit `@` imports | `.agents/skills/` or `.gemini/skills/` |
+| Other Agent Skills client | its documented entrypoint | its documented project directory |
 
 GitHub Copilot's repository-wide file must contain the short Executor core;
 the IDE does not promise to follow a Markdown pointer as an automatic import.
 Claude's `@.orchestra/EXECUTOR.md` imports are explicit Claude Code behavior.
-If a different IDE has its own supported entrypoint, use that documented
-profile and keep one native skill directory.
+Codex discovers `AGENTS.md` from the applicable repository directories, while
+Gemini supports `GEMINI.md` imports and `.agents/skills/` as a workspace skill
+location. If a different IDE has its own supported entrypoint, use that
+documented profile and keep one native skill directory.
 
 These choices follow the [GitHub Copilot customization
 matrix](https://docs.github.com/en/copilot/reference/customization-cheat-sheet),
 the [VS Code repository-instructions
 guidance](https://docs.github.com/en/copilot/how-tos/configure-custom-instructions-in-your-ide/add-repository-instructions-in-your-ide),
+[Codex repository guidance](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-5.3-codex),
+[OpenAI repository-local skills guidance](https://developers.openai.com/blog/skills-agents-sdk),
 [Claude Code memory imports](https://docs.anthropic.com/en/docs/claude-code/memory),
+[Gemini CLI skills](https://geminicli.com/docs/cli/skills/),
+[Gemini CLI memory files](https://geminicli.com/docs/cli/gemini-md/),
 and the [Agent Skills specification](https://agentskills.io/specification).
 
 ## Fresh installation
@@ -71,8 +78,11 @@ In the consumer repository:
    - Copilot: use `compatibility/.github/copilot-instructions.md` at
      `.github/copilot-instructions.md`;
    - Claude: use `compatibility/CLAUDE.md` at root `CLAUDE.md`;
-   - Gemini-compatible agent: use `compatibility/GEMINI.md` at root `GEMINI.md`;
-   - generic: use `compatibility/AGENTS.md` at root `AGENTS.md`.
+   - Codex: use `compatibility/AGENTS.md` at root `AGENTS.md`;
+   - Gemini CLI: use `compatibility/GEMINI.md` at root `GEMINI.md`;
+   - another generic agent: use the compatible entrypoint documented by that
+     agent, starting from `compatibility/AGENTS.md` when it supports
+     `AGENTS.md`.
 
    If the target file already exists, preserve it and merge the smallest
    reviewed addition. Never overwrite user-owned instructions.
@@ -82,6 +92,19 @@ In the consumer repository:
 The consumer's `.aios/` remains the only canonical project-truth directory.
 `.orchestra/` contains common Executor context. The selected native skill
 directory is the only automatically discoverable skill copy.
+
+## Verify loading in the selected agent
+
+Use the provider's own context or memory inspection after installation; a
+filesystem copy alone proves layout, not live agent loading. For Codex, start a
+repository session and confirm that the root `AGENTS.md` affects the session,
+then request a selected skill by its name. For Copilot, inspect the response's
+References/context when available and confirm the short core is present. For
+Claude, use its memory view to confirm the root `CLAUDE.md` and its `@` imports.
+For Gemini, use `/memory show` and `/skills list` (or the provider's current
+equivalents) to confirm `GEMINI.md` and the selected skill directory. Record
+any provider session that cannot be run as `NOT VERIFIED`; do not infer live
+loading from file presence alone.
 
 ## Update an existing installation
 

@@ -26,8 +26,10 @@ code, or copy Planner instructions.
 Use the entrypoint for the chosen IDE profile. Copilot receives a concise
 self-contained always-loaded core in `.github/copilot-instructions.md`; Claude
 uses explicit `@.orchestra/EXECUTOR.md` imports in `CLAUDE.md`; generic agents
-use the `AGENTS.md` entrypoint and explicit file reading. Do not assume a
-Markdown link automatically imports another file.
+use the `AGENTS.md` entrypoint and explicit file reading; Codex uses
+`AGENTS.md` plus `.agents/skills/`; Gemini uses `GEMINI.md` imports plus
+`.agents/skills/` or `.gemini/skills/`. Do not assume a Markdown link
+automatically imports another file.
 
 ## 3. Send an Execution Packet
 

@@ -62,6 +62,8 @@ final authority over product intent, consequential choices, and approval.
 - [templates/](templates/): generic `.aios/` truth scaffolding only.
 - [compatibility/](compatibility/): profile-specific `AGENTS.md`, Copilot,
   Claude, and Gemini entrypoints that keep always-loaded instructions small.
+  Codex CLI/IDE uses `AGENTS.md` with `.agents/skills/` as the portable
+  default; Copilot and Claude use their documented native skill directories.
 
 The framework repository does not maintain a consumer `.aios/` directory.
 Project truth belongs to each consumer project. Installed ORCHESTRA files are
