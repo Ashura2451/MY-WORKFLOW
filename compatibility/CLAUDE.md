@@ -1,6 +1,7 @@
 # ORCHESTRA Executor entrypoint
 
-Read `.orchestra/EXECUTOR.md` for the canonical repository-agent instructions.
-Use `.orchestra/HANDOFF.md` for packet format and load only relevant skills
-under `.orchestra/skills/`. Do not treat this pointer as a duplicate policy
-source.
+@.orchestra/EXECUTOR.md
+@.orchestra/HANDOFF.md
+
+Load only the selected skills from `.claude/skills/`. `.aios/` is project truth;
+this file imports canonical Executor guidance and does not duplicate it.

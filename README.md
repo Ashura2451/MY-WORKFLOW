@@ -60,8 +60,8 @@ final authority over product intent, consequential choices, and approval.
   selects them through reasoning and repository evidence; there is no code
   router.
 - [templates/](templates/): generic `.aios/` truth scaffolding only.
-- [compatibility/](compatibility/): thin `AGENTS.md`, Copilot, and Claude
-  entrypoint pointers that reference the canonical Executor instructions.
+- [compatibility/](compatibility/): profile-specific `AGENTS.md`, Copilot,
+  Claude, and Gemini entrypoints that keep always-loaded instructions small.
 
 The framework repository does not maintain a consumer `.aios/` directory.
 Project truth belongs to each consumer project. Installed ORCHESTRA files are

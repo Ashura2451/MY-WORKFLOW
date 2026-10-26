@@ -232,11 +232,12 @@ evidence distinctly. A captured screenshot that was not reviewed, an issued
 deployment command without promotion evidence, or a passing accessibility
 check without usability review is not acceptance.
 
-Before implementation, read the project-root `AGENTS.md` entrypoint (or the
-provider-compatible pointer), `.orchestra/EXECUTOR.md`, and only the complete
-local skill/support files named by the packet. Do not depend on global or
-provider-specific skill discovery. The packet identifies required capabilities;
-the local context provides their complete instructions.
+Before implementation, read the project-root entrypoint (or the provider
+compatible entrypoint), `.orchestra/EXECUTOR.md`, and only the complete local
+skill/support files named by the packet. Use the provider-native skill
+directory documented by the installation profile. Do not depend on global
+skill discovery. The packet identifies required capabilities; the local
+context provides their complete instructions.
 
 Return one complete Result Packet projected from the Result Contract:
 completion status, summary, actual scope, files changed, architecture and

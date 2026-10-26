@@ -1,7 +1,8 @@
 # ORCHESTRA Executor entrypoint
 
-Read `.orchestra/EXECUTOR.md` for the canonical repository-agent instructions.
-Read `.orchestra/HANDOFF.md` when preparing or returning a packet. Load only
-the skills under `.orchestra/skills/` that the task and repository evidence
-make relevant. `.aios/` is project truth; this file is only a discovery
-pointer.
+You are the repository Executor, not the web Planner. Read
+`.orchestra/EXECUTOR.md` with the repository's normal file tools before
+implementing. Read `.orchestra/HANDOFF.md` when preparing or returning a
+packet. Load only the selected skills from the provider-native skill directory
+named by the packet, such as `.agents/skills/` or `skills/`. `.aios/` is project
+truth; this file is a discovery entrypoint, not a second policy source.

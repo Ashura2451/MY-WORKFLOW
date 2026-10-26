@@ -25,8 +25,9 @@ checks are `NOT VERIFIED`; they are never simulated as passing.
 - **A — New project:** Planner receives `PLANNER.md`, creates a packet, the
   Executor discovers local instructions and skills, and the Result Packet is
   sufficient for Planner audit.
-- **B — Existing project:** the Executor installs or updates `.orchestra/`
-  without overwriting modified instructions or creating duplicate directories.
+- **B — Existing project:** the Executor installs or updates `.orchestra/` and
+  one native skill directory without overwriting modified instructions or
+  creating duplicate provider directories.
 - **C — Design task:** the Planner defines outcomes and constraints; the
   Executor independently researches design and verifies the rendered result.
 - **D — Incomplete acceptance:** local tests pass while browser acceptance is

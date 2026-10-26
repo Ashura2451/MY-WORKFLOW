@@ -2,14 +2,15 @@
 
 Capability names and activation guidance are canonically authored in the
 `skills/` tree. There is no executable registry or deterministic router.
-Detailed reusable behavior is copied, after review, into a consumer's local
-`.orchestra/skills/` tree.
+Detailed reusable behavior is copied, after review, into the consumer's
+provider-native skill directory, such as `.github/skills/`, `.claude/skills/`,
+or `.agents/skills/`.
 
 This document records the architectural boundary only:
 
 - Skill frontmatter is the source for activation conditions and responsibility.
 - Planner packets identify capabilities by name. Executors resolve them from
-  local `.orchestra/skills/` without global discovery.
+  the selected provider-native directory without global discovery.
 - Supporting files are loaded progressively only when the selected skill needs
   them; no packet carries duplicate skill bodies.
 - Characteristic-based selection adds focused design, security, shared-surface,

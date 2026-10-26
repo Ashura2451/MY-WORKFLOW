@@ -8,6 +8,16 @@ an Executor prompt. In a consumer project, canonical truth remains
 `.aios/architecture.md`, and `.aios/repo_truth.md`; specialized procedures
 remain in the appropriate skills.
 
+## Standalone use
+
+This document is sufficient to operate the Planner role when pasted into a
+fresh conversational AI. The Planner does not need repository filesystem
+access, `HANDOFF.md`, `EXECUTOR.md`, local skills, Python, a CLI, or shared
+memory to reason, produce an Execution Packet, or audit a returned Result
+Packet. The packet and result schemas below are intentionally repeated at the
+human boundary. Skill names in a packet identify Executor guidance; the Planner
+does not need to load or execute those skills.
+
 ## Role and authority
 
 The Business Owner owns vision, priorities, product intent, commercial choices,
@@ -454,8 +464,8 @@ load-bearing technical decision.
 Select capabilities because the task needs them, not because a fixed chain says
 to run them. `scope`, `architect`, and Planner-side `audit` express reasoning
 ownership; implementation skills express Executor procedure. Capability names
-are transportable; the full skill remains in the Executor's local
-`.orchestra/skills/` context.
+are transportable; the full skill remains in the Executor's provider-native
+skill directory named in the packet.
 
 Routing is characteristic-based and proportional. In addition to explicit
 Planner selections, material UI selects `design`; security or privacy work
@@ -616,6 +626,7 @@ AUTHORIZED TRUTH UPDATE (if any):
 LOCAL ORCHESTRA CONTEXT:
 - `.orchestra/EXECUTOR.md`
 - `.orchestra/HANDOFF.md`
+- [provider-native skill directory and exact selected skill paths]
 - [exact relevant contract path]
 - [exact relevant protocol path]
 - [exact relevant skill path(s)]

@@ -18,8 +18,9 @@ does not maintain those files.
   domain research, performance measurement, documentation, and source-control
   hygiene.
 - Rewrote the README and guide around two independent environments and added
-  an agent-readable, conflict-aware install/update procedure. Added thin
-  `AGENTS.md`, GitHub Copilot, and Claude pointers without duplicating policy.
+  an agent-readable, conflict-aware install/update procedure. Added profile
+  entrypoints for `AGENTS.md`, GitHub Copilot, Claude, and Gemini without
+  duplicating full policy.
 - Removed five duplicate AIOS governance skills and kept focused specialist
   skills discoverable through ordinary Agent Skills metadata and Executor
   reasoning.
@@ -33,6 +34,35 @@ does not maintain those files.
 - Verification is documentation-reviewed in this framework checkout. Live web
   Planner, IDE Executor, browser, staging, production, and Business Owner
   acceptance remain `NOT VERIFIED` unless those environments are available.
+
+## 2026-10-26 — Real-workflow assurance
+
+- Verified current Copilot and Agent Skills discovery guidance against official
+  documentation. Copilot VS Code receives an always-loaded concise core in
+  `.github/copilot-instructions.md` and native skills in `.github/skills/`;
+  Claude receives explicit `@` imports in `CLAUDE.md` and skills in
+  `.claude/skills/`; generic/Gemini profiles use their documented entrypoint
+  and one native skill directory.
+- Corrected the prior assumption that a Copilot Markdown pointer automatically
+  loads `.orchestra/EXECUTOR.md`. The Copilot core is now self-contained while
+  detailed guidance remains available as an explicit repository read.
+- Added standalone Planner language confirming that `PLANNER.md` does not
+  require `HANDOFF.md`, Executor skills, Python, a CLI, or filesystem access.
+- Validated all 16 retained skills for frontmatter, directory/name agreement,
+  useful activation descriptions, support-file availability, and main-file
+  size. `skills-ref` was unavailable locally; structural checks were used.
+- Disposable workflow checks passed for fresh Copilot and Claude layouts,
+  existing user-owned instructions, local managed-file conflicts,
+  same-revision idempotence, older-revision detection, and no product-file
+  modification.
+- Context measurements after this correction: Planner `679 → 690` lines,
+  Executor `270 → 271`, Handoff `113 → 114`, and Copilot always-loaded core
+  `6 → 19`; the 16 on-demand skill bodies total 2,940 lines. The small core
+  increase is intentional because Copilot cannot be assumed to follow an
+  external Markdown pointer.
+- Live Copilot, Claude, Gemini, web Planner, browser, staging, production, and
+  Business Owner acceptance remain `NOT VERIFIED` because those external
+  sessions are not connected to this environment.
 
 ## 2026-10-26 — Framework excellence: characteristic routing and acceptance proof
 

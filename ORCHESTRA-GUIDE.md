@@ -17,15 +17,17 @@ For a new project, provide the objective and use the templates under
 ## 2. Install Executor instructions
 
 In the consumer repository, give the IDE agent [INSTALL.md](INSTALL.md), or
-follow it yourself. The procedure copies the canonical Executor guidance and
-skills into one `.orchestra/` directory, creates only missing thin discovery
-entrypoints, records the source commit, and stops for review when a managed
-file has local edits. It does not install Python, run an application, modify
-product code, or copy Planner instructions.
+follow it yourself. The procedure copies common Executor guidance into
+`.orchestra/`, copies skills into the one native skill directory for the chosen
+IDE, records the source commit, and stops for review when a managed file has
+local edits. It does not install Python, run an application, modify product
+code, or copy Planner instructions.
 
-The standard entrypoint is `AGENTS.md`. Optional thin pointers are supplied for
-GitHub Copilot (`.github/copilot-instructions.md`) and Claude (`CLAUDE.md`).
-They point to `.orchestra/EXECUTOR.md`; they do not duplicate its content.
+Use the entrypoint for the chosen IDE profile. Copilot receives a concise
+self-contained always-loaded core in `.github/copilot-instructions.md`; Claude
+uses explicit `@.orchestra/EXECUTOR.md` imports in `CLAUDE.md`; generic agents
+use the `AGENTS.md` entrypoint and explicit file reading. Do not assume a
+Markdown link automatically imports another file.
 
 ## 3. Send an Execution Packet
 
