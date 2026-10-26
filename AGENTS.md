@@ -2,10 +2,10 @@
 
 ## Project overview
 
-ORCHESTRA is a portable AI engineering governance and workflow package. It
-provides generic truth templates and generated Executor context for consumer
-projects; consumer projects keep their canonical truth in their own `.aios/`
-directory.
+ORCHESTRA is a portable, Markdown-first AI engineering governance and workflow
+framework. It provides Planner/Executor instructions, handoff contracts,
+skills, and generic truth templates; consumer projects keep canonical truth in
+their own `.aios/` directory.
 
 ## Engineering workflow
 
@@ -23,17 +23,17 @@ The workflow remains adaptive; not every task requires every step. UI work requi
 - Use the real repository test stack when validating changes.
 - Prefer small, evidence-backed changes over broad rewrites.
 
-## Build and validation
+## Validation
 
-- `python3 -m unittest discover -v`
-- `bash scripts/validate_aios_v2.sh`
-- `git diff --check`
+- review Markdown links, packet examples, and skill frontmatter;
+- perform the consumer project's own checks when installing or updating;
+- run `git diff --check` for repository changes.
 
 ## Current state
 
-This framework repo contains generic consumer-truth templates, generated
-Executor context sources, governance docs, proof tooling, and Agent Skills
-under `skills/`. It does not maintain a consumer-style `.aios/`; consumer
-projects own their canonical truth files.
+This framework repo contains Planner and Executor Markdown, contracts,
+governance docs, install/update guidance, compatibility pointers, templates,
+and Agent Skills under `skills/`. It does not maintain a consumer-style
+`.aios/`; consumer projects own their canonical truth files.
 
 - Design system: build all UI to `DESIGN.md` (art direction and the product build mandate); token values live in the project styling system.

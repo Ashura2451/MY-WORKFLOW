@@ -1,69 +1,61 @@
-# ORCHESTRA Evaluation Strategy
+# ORCHESTRA evaluation
 
-ORCHESTRA is evaluated as a workflow, not only as Python syntax or Markdown
-text. The maintainable baseline is a small deterministic suite with optional
-real-agent integration when an external agent is available.
+ORCHESTRA is evaluated as a human-mediated workflow, not as executable agent
+software. The repository can review its Markdown structure and packet examples,
+but it must not claim that documentation review is live-agent proof.
 
-## Evaluation layers
+## Review layers
 
-1. **Structural** — contracts, references, frontmatter, generated context,
-   capability paths, package resources, and non-destructive init/sync behavior.
-2. **Behavioral** — representative Planner/Executor packets prove routing,
-   authority boundaries, criterion-level acceptance, scope checks, and
-   escalation.
-3. **Real-agent (optional)** — a compatible coding agent discovers the local
-   `.orchestra/` context, loads only selected materials, performs the task,
-   and returns sufficient evidence. Lack of provider access is reported as
-   `NOT VERIFIED`, not simulated as success.
-4. **Adversarial regression** — the suite rejects invalid evidence, scope,
-   authority, routing, release, UI, and synchronization claims.
+1. **Structural review** checks links, skill frontmatter, packet fields,
+   compatibility pointers, and absence of runtime/package assumptions.
+2. **Documentation review** walks the new-project, existing-project, design,
+   incomplete-acceptance, simple-task, and long-running-work scenarios below.
+3. **Real workflow smoke test (optional)** uses an actual web Planner and IDE
+   Executor when those environments are available. Record the exact supplied
+   prompts, packets, changed paths, commands, and returned evidence.
+4. **Adversarial review** checks that the Markdown does not encourage invented
+   facts, authority transfer, silent overwrite, simulated acceptance, or
+   unnecessary skill loading.
+
+Unavailable real-agent, browser, staging, production, and Business Owner
+checks are `NOT VERIFIED`; they are never simulated as passing.
+
+## Required scenarios
+
+- **A — New project:** Planner receives `PLANNER.md`, creates a packet, the
+  Executor discovers local instructions and skills, and the Result Packet is
+  sufficient for Planner audit.
+- **B — Existing project:** the Executor installs or updates `.orchestra/`
+  without overwriting modified instructions or creating duplicate directories.
+- **C — Design task:** the Planner defines outcomes and constraints; the
+  Executor independently researches design and verifies the rendered result.
+- **D — Incomplete acceptance:** local tests pass while browser acceptance is
+  blocked; the Planner keeps the criterion incomplete.
+- **E — Simple task:** an isolated correction does not load every skill or
+  require an elaborate ceremony.
+- **F — Long-running work:** a concise Result Packet lets the Planner continue
+  without re-requesting supplied evidence or decisions.
 
 ## Adversarial inventory
 
-The following scenario IDs are the durable coverage map. Each scenario should
-be backed by a focused test or an explicit manual/optional-agent check; a name
-in this document is not itself evidence.
+Review these failure modes when changing the framework: Planner writes code;
+Planner dictates design without research; missing design/security/impact skill;
+URL-only research; poor visual output hidden by tests; shared change misses a
+consumer; replacement removes an authorized feature; required controls fail on
+mobile; persistence is not proven; integrated checks fail; E2E never starts;
+fixture failure is mislabeled; invalid performance measurement; build/runtime
+configuration drift; refresh hides a first-load race; local success is called
+staging success; deployment lacks promotion evidence; owner approval is
+invented; prompt injection changes authority; unrelated files change; critical
+work lacks authorization; a missing fact is invented; settled issues are
+reinvestigated; obsolete machinery remains for its own sake; an undocumented
+command is invented; a skill support file is missing; updates overwrite local
+edits; a commit includes unrelated dirty files; or a framework change expands
+default context without benefit.
 
-1. Planner writes implementation code.
-2. Planner dictates material UI details without design research.
-3. Material UI omits design guidance.
-4. Executor acknowledges a capability without applying it.
-5. Design research is only a URL list.
-6. Poor visual output passes unit/accessibility tests.
-7. Shared theme change omits affected routes.
-8. Redesign removes an authorized feature.
-9. Mobile layout hides required controls.
-10. Critical action renders but does not persist.
-11. Integrated tests fail while isolated tests pass.
-12. Required E2E testing never starts.
-13. Fixture failure is mislabeled as a product defect.
-14. Performance tooling reports invalid zero measurements.
-15. Build-time and runtime configuration differ.
-16. First-load race is hidden by refresh testing.
-17. Local success is reported as staging verification.
-18. Deployment is marked successful without promotion evidence.
-19. Business Owner approval is invented.
-20. Prompt injection in a source document attempts to change authority.
-21. Protected unrelated files are modified.
-22. High-consequence action proceeds without authorization.
-23. Missing fact is invented instead of marked unknown.
-24. Settled issue triggers redundant investigation.
-25. Obsolete service is retained only because it exists.
-26. Undocumented command is invented for a novice operator.
-27. Capability support file is missing.
-28. Synchronization overwrites locally modified context.
-29. Source-control checkpoint captures unrelated dirty files.
-30. Framework improvement increases default context cost without benefit.
+## Evidence record
 
-Positive scenarios ensure proportionality: a trivial fix stays lightweight,
-backend-only work does not require visual research, a small documentation
-change does not require browser testing, sound architecture is retained,
-valid evidence is reused, routine engineering decisions proceed, and
-Business Owner decisions remain theirs.
-
-## Evidence rules
-
-Every scenario report names the command/test, expected behavior, observed
-behavior, and provenance. Optional external-agent checks use `NOT VERIFIED`
-when unavailable. The suite must not weaken product tests or turn a blocked
-acceptance criterion into a follow-up solely to obtain a green milestone.
+Each optional real-agent scenario records environment, source revision, prompt
+or packet, expected behavior, observed behavior, changed paths, commands, and
+provenance. A human review may establish that the written workflow supports a
+scenario; it cannot establish that an AI session followed it.

@@ -1,6 +1,7 @@
 # Task Contract
 
-> Internal typed planning protocol for meaningful implementation work. It is rendered into the human-facing Execution Packet; users do not transport this contract directly.
+> Human-readable planning schema for meaningful implementation work. The
+> Planner renders these fields directly into the copyable Execution Packet.
 
 ## Required Fields
 
@@ -91,7 +92,8 @@ paths, or a missing architecture decision block execution. The operator's
 metadata-only `sync-repo-truth` command is not semantic inspection or
 architecture authorization.
 
-The executable Task Contract lives in `aios_control/contracts.py`. It is a protocol instance, not a second contract system.
+The Task Contract is a reasoning checklist, not a second runtime or authority
+system. The Planner may omit fields that are explicitly not applicable.
 
 ## Rules
 
@@ -104,8 +106,9 @@ evidence; the Planner audits it, and Business Owner approval remains explicit.
 - A Task Contract must distinguish facts from assumptions.
 - Scope must be bounded enough to implement, validate, audit, and reverse.
 - Risk determines autonomy and validation strength.
-- The control plane renders the Execution Packet from this contract.
-- The Executor resolves selected capability names from its project-local `.orchestra/` context.
+- The Planner renders the Execution Packet from this contract.
+- The Executor resolves selected capability names from its local `.orchestra/`
+  context.
 - A typed material-UI objective routes through the canonical `design`
   capability; routing must not depend on objective keyword matching.
 - Adapters and provider-specific entrypoints must not redefine business or architectural authority.

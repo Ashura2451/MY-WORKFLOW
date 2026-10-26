@@ -1,34 +1,44 @@
-# Decision: Keep a small deterministic kernel and strengthen evidence governance
+# Decision: ORCHESTRA is Markdown-first and human-mediated
 
-- **Status:** Ratified by framework implementation
-- **Objective:** Make ORCHESTRA more reliable and more useful without adding a
-  second orchestration service or making consumer projects depend on Python.
-- **Evidence:** The normal workflow is human-mediated Markdown
-  (Planner → Execution Packet → Executor → Result Packet → Planner). Existing
-  tests exercise the Python control plane, while init/sync and repository
-  observation provide deterministic value at the consumer boundary.
+- **Status:** Ratified by architectural correction
+- **Objective:** Make ORCHESTRA accurately support the Business Owner's actual
+  Planner → packet → Executor → packet workflow.
+- **Context:** The previous upgrade added a Python control plane, CLI,
+  generated-context bundler, reference Executor, acceptance engine, and proof
+  harness. Those components tested an imagined runtime rather than the two
+  independent AI environments used by the Business Owner.
 
-## Responsibility classification
+## Decision
 
-| Responsibility | Decision | Reason |
-|---|---|---|
-| Project initialization, generated context, manifests, safe sync | KEEP | Filesystem safety and non-destructive updates are deterministic and hard to enforce reliably through prose alone. |
-| Repository observation and truth metadata | KEEP | Commit/layout observation is objective; semantic truth remains Executor/Planner work. |
-| Typed contracts and reference executor adapter | KEEP / OPTIONAL | They provide portable integration and proof without becoming a consumer runtime. |
-| Policy, routing, risk gates, and bounded loop | SIMPLIFY / KEEP AS REFERENCE | They validate the Markdown contracts and provide deterministic proof; they do not define a competing authority. Routing now selects focused guidance from task characteristics. |
-| Python audit and synchronization helpers | CONSOLIDATE | Acceptance and provenance checks are shared by the typed audit and the Markdown acceptance contract; truth synchronization remains an explicit authorized boundary. |
-| Provider-specific orchestration | REMOVE FROM CORE | Adapters remain thin and optional; core logic contains no provider branches. |
-| Specialized security, impact, data, release, domain, and performance procedure | KEEP AS ON-DEMAND SKILLS | These are distinct failure surfaces and are loaded only when task characteristics require them. |
+ORCHESTRA has no executable orchestration system. Markdown is the operating
+framework and Agent Skills are progressive-disclosure instruction packages.
+The Business Owner manually transfers copyable packets between a web Planner
+and a repository-capable IDE Executor. The Planner owns architecture,
+sequencing, and final technical audit; the Executor owns repository inspection,
+implementation, testing, and evidence reporting; the Business Owner owns final
+business authority.
 
-## Result
+## Consequences
 
-Markdown remains the operating authority. Python remains a small optional
-control/proof layer plus the safe installation and synchronization kernel. The
-new acceptance contract is the single vocabulary for criterion evidence; the
-runtime checks it and does not invent a parallel workflow. Generated consumer
-context remains a snapshot of reusable Executor guidance, while `.aios/` stays
-consumer-owned canonical truth.
+- Remove `aios_control`, its CLI, typed runtime contracts, routing/policy/audit
+  engines, reference adapter, acceptance engine, simulations, proof tests,
+  packaging, and generated-context synchronizer.
+- Keep the useful governance as concise Markdown in role instructions,
+  contracts, governance files, and selected skills.
+- Install Executor guidance by a reviewed copy/update procedure into one local
+  `.orchestra/` directory. Preserve modified files and never silently merge.
+- Keep `.aios/vision.md`, `.aios/architecture.md`, and `.aios/repo_truth.md` as
+  consumer-owned canonical truth.
+- Keep compatibility pointers thin and provider-neutral; they point to local
+  canonical Markdown instead of duplicating it.
+- Evaluate the documented workflow structurally and, when available, with a
+  real Planner/Executor smoke test. Never present simulations as live proof.
 
-The upgrade adds no service, queue, provider SDK, or consumer application
-dependency. The reference control loop remains bounded to three remediation
-attempts and is not required for ordinary human-mediated operation.
+## Retained intelligence
+
+The Markdown framework retains authority boundaries, evidence provenance,
+criterion-level acceptance, design research and visual review, security and
+impact analysis, data integrity, release safety, domain research,
+performance-measurement validity, documentation, learning, and source-control
+checkpoint guidance. These are activated proportionally by the Executor and
+audited by the Planner rather than routed by code.

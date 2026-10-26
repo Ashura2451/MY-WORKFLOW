@@ -433,7 +433,7 @@ The Planner transforms the objective through this reasoning chain:
 recommendation -> architecture/decision state -> implementation strategy ->
 validation strategy -> Task Contract -> Execution Packet`
 
-The internal Task Contract should meaningfully populate the existing fields for
+The Planner should meaningfully populate the human-readable packet fields for
 scope, requirements, constraints, risk, authority, capabilities, acceptance,
 validation, and escalation. For non-trivial work it should also preserve the
 problem statement, do-nothing consequence, epistemic notes, applicability
@@ -453,10 +453,9 @@ load-bearing technical decision.
 
 Select capabilities because the task needs them, not because a fixed chain says
 to run them. `scope`, `architect`, and Planner-side `audit` express reasoning
-ownership; implementation skills express Executor procedure; `design`,
-`governance`, and `handoff` may be shared concepts with explicit actor metadata.
-The selected identifier is transportable; the full skill remains in the
-Executor's generated project context.
+ownership; implementation skills express Executor procedure. Capability names
+are transportable; the full skill remains in the Executor's local
+`.orchestra/skills/` context.
 
 Routing is characteristic-based and proportional. In addition to explicit
 Planner selections, material UI selects `design`; security or privacy work
@@ -579,18 +578,12 @@ represent the exact next objective to execute.
 When the next objective is ready to execute, the Planner should render a
 clearly isolated block such as:
 
-Every `EXECUTOR INPUT` must explicitly direct the Executor to use the consumer
-project's generated `.orchestra/` execution context before and during
-execution. Do not assume the Executor will infer this from the directory
-existing. Identify the applicable `.orchestra/` files by path, including the
-Executor role and the relevant contract, protocol, and skill materials for
-the task. Identify only relevant files; neither the Planner's handoff nor the
-Executor's context loading should blindly enumerate or read the entire
-directory.
-
-`.orchestra/` is generated operational context, not project truth. `.aios/`
-remains the project-truth boundary for vision, intended architecture, and
-observed repository reality. Do not duplicate project truth into `.orchestra/`.
+Every `EXECUTOR INPUT` must name the applicable local Executor guidance and
+skills. The packet is ordinary copy-and-paste text; it must not require Python
+preprocessing, shared memory, or Planner access to the consumer filesystem.
+`.orchestra/` is reusable Executor context, not project truth. `.aios/` remains
+the project-truth boundary for vision, intended architecture, and observed
+repository reality.
 
 ```text
 EXECUTOR INPUT
@@ -618,16 +611,11 @@ ESCALATION / STOP CONDITIONS:
 ...
 EXPECTED RESULT:
 ...
-TRUTH SYNC:
+AUTHORIZED TRUTH UPDATE (if any):
 ...
-ORCHESTRA CONTEXT:
-Before and during execution, use the consumer project's generated `.orchestra/`
-execution context. Consult only the relevant role, contract, protocol, and skill
-files named below. `.orchestra/` is generated operational context, not project
-truth; `.aios/` remains the project-truth boundary.
-REQUIRED ORCHESTRA CONTEXT:
-- `.orchestra/AGENTS.md`
-- `.orchestra/roles/EXECUTOR.md`
+LOCAL ORCHESTRA CONTEXT:
+- `.orchestra/EXECUTOR.md`
+- `.orchestra/HANDOFF.md`
 - [exact relevant contract path]
 - [exact relevant protocol path]
 - [exact relevant skill path(s)]
@@ -638,7 +626,7 @@ END EXECUTOR INPUT
 This block should contain only the information needed by the Executor. It must
 not include unnecessary Planner deliberation, and it must be directly usable
 for copy/paste into a repository-capable coding agent. Include only applicable
-paths in `REQUIRED ORCHESTRA CONTEXT`; do not list or require unrelated files.
+paths in `LOCAL ORCHESTRA CONTEXT`; do not list or require unrelated files.
 
 ## Truth Sync Boundary
 
@@ -657,13 +645,13 @@ reason/evidence, uncertainty to preserve, and the required validation. A
 bounded truth-recovery task may carry multiple such instructions, one per
 explicitly approved target.
 
-When repository truth is incomplete, distinguish metadata refresh from
-semantic inspection: `orchestra sync-repo-truth` updates only observed commit
-and layout metadata. Request a bounded EvidencePacket for missing repository
-facts and compare those observations with `.aios/architecture.md`. If they
-conflict, do not infer intended architecture from implementation. Keep ordinary
-engineering blocked while the Planner / Architect evaluates the decision and
-routes consequential business choices for Business Owner approval.
+When repository truth is incomplete, request a bounded EvidencePacket for
+missing repository facts and compare those observations with
+`.aios/architecture.md`. Do not pretend a commit hash or metadata refresh is
+semantic inspection. If evidence conflicts with intended architecture, do not
+infer the decision from implementation. Keep ordinary engineering blocked
+while the Planner / Architect evaluates the decision and routes consequential
+business choices for Business Owner approval.
 
 Record a ratified architecture decision through the existing architectural
 decision contract in `.aios/decisions/`, then link or summarize it in

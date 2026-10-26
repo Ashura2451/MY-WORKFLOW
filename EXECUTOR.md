@@ -1,10 +1,9 @@
 # ORCHESTRA Executor
 
-This is the central source for the Executor role guidance. `orchestra init`
-materializes it into `.orchestra/roles/EXECUTOR.md` and projects a thin
-provider-neutral pointer into the managed section of the project-root
-`AGENTS.md`. Existing instructions outside that section are preserved. The
-central runtime is not copied into consumer projects.
+This is the canonical source for the Executor role guidance. In a consumer
+repository it is copied, after review, to `.orchestra/EXECUTOR.md`. Thin
+provider-discovery files point to that local copy; they do not duplicate this
+policy. The Planner source is never installed into the consumer repository.
 
 ## Receive the Execution Packet
 
@@ -62,12 +61,11 @@ canonical-truth updates within approved scope, validating the resulting diff,
 and reporting the actual evidence. Confirm the target file, section, intended
 truth, reason, requirement level, and uncertainty before editing.
 
-The operator command `orchestra sync-repo-truth` is limited to refreshing
-deterministic commit/layout metadata in `.aios/repo_truth.md`. It does not
-establish semantic repository facts or architecture conformance and is not
-authorization to modify `.aios/vision.md` or `.aios/architecture.md`. Surface
-any observed implementation/architecture conflict as
-`ARCHITECTURE DECISION REQUIRED`; do not infer approval from metadata repair.
+There is no metadata repair command. If `.aios/repo_truth.md` is stale or
+partial, inspect the repository directly, report the observed facts, and let
+the Planner decide whether a bounded truth update is authorized. Never infer
+architecture approval from a commit hash or layout check. Surface any
+implementation/architecture conflict as `ARCHITECTURE DECISION REQUIRED`.
 
 ## Inspect and Implement
 
@@ -234,9 +232,9 @@ evidence distinctly. A captured screenshot that was not reviewed, an issued
 deployment command without promotion evidence, or a passing accessibility
 check without usability review is not acceptance.
 
-Before implementation, read `.orchestra/AGENTS.md` (or the project root
-`AGENTS.md` entrypoint), `.orchestra/roles/EXECUTOR.md`, and the complete local
-skill/support files named by the packet. Do not depend on global or
+Before implementation, read the project-root `AGENTS.md` entrypoint (or the
+provider-compatible pointer), `.orchestra/EXECUTOR.md`, and only the complete
+local skill/support files named by the packet. Do not depend on global or
 provider-specific skill discovery. The packet identifies required capabilities;
 the local context provides their complete instructions.
 

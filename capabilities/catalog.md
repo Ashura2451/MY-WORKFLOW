@@ -1,29 +1,23 @@
 # Engineering Capability Catalog
 
-Capability identifiers, risk/applicability metadata, and project-local context
-paths are owned by `aios_control.capabilities.CANONICAL_CAPABILITIES`. Detailed
-reusable behavior is canonically authored in `skills/` and copied completely
-into a consumer's generated `.orchestra/skills/` tree. The snapshot manifest
-records hashes; it is not an independent authority.
+Capability names and activation guidance are canonically authored in the
+`skills/` tree. There is no executable registry or deterministic router.
+Detailed reusable behavior is copied, after review, into a consumer's local
+`.orchestra/skills/` tree.
 
 This document records the architectural boundary only:
 
-- The runtime registry is the source for capability identity, applicability,
-  routing metadata, and local material paths.
-- Full skill behavior and support files are canonically authored in this
-  repository's `skills/` tree and materialized byte-for-byte into consumer
-  context; they are not lossy packet projections.
+- Skill frontmatter is the source for activation conditions and responsibility.
 - Planner packets identify capabilities by name. Executors resolve them from
   local `.orchestra/skills/` without global discovery.
-- Tests verify every registry context path exists in the canonical generated
-  source set.
-- Characteristic-based routing adds focused security, shared-surface impact,
+- Supporting files are loaded progressively only when the selected skill needs
+  them; no packet carries duplicate skill bodies.
+- Characteristic-based selection adds focused design, security, shared-surface,
   data-integrity, release, domain-research, and performance guidance only when
-  the objective signals those concerns. The names are routing metadata; the
-  selected skill's full material is loaded from `.orchestra/`.
-- The bounded remediation capability is defined in the canonical registry with an explicit retry
-  budget. The capability discovery action remains a consent-gated research policy, not a
-  second executable capability definition.
+  the objective signals those concerns.
+- Audit, remediation, convergence, and handoff remain role procedures in
+  `PLANNER.md`, `EXECUTOR.md`, `HANDOFF.md`, and the core workflow skills rather
+  than separate runtime capabilities.
 
 See [agent_skills_compatibility.md](agent_skills_compatibility.md) for the
 packaging requirements.

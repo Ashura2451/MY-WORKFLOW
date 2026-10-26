@@ -7,12 +7,12 @@ The workflow is intentionally simple:
 
 Planner -> Execution Packet -> Executor -> Result Packet -> Planner / Auditor
 
-The internal Task Contract and Result Contract remain typed protocol objects.
-The human boundary is the packet. A Result Packet is the transport projection
-of the validated Result Contract; it preserves the fields the Planner needs to
-audit without direct repository access. Repository access belongs to the
-Executor. The human transports project truth, Evidence Requests, EvidencePackets,
-and ResultPackets between the roles.
+The contracts are human-readable Markdown schemas. The human boundary is the
+packet: no Python preprocessing, shared memory, or postprocessing is needed.
+The packet preserves the fields the Planner needs to audit without direct
+repository access. Repository access belongs to the Executor. The human
+transports project truth, Evidence Requests, EvidencePackets, and ResultPackets
+between the roles.
 
 ## Execution Packet
 
@@ -109,4 +109,5 @@ No additional handoff document is required for ordinary work. The packets are
 the user-facing boundaries.
 
 The Executor resolves each selected capability against the complete local
-`.orchestra/skills/` context. The packet does not carry duplicate skill bodies.
+`.orchestra/skills/` context. The packet does not carry duplicate skill bodies
+and does not depend on a deterministic code router.

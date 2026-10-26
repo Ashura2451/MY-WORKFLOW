@@ -6,6 +6,34 @@ Consumer-project canonical truth remains `.aios/vision.md`,
 `.aios/architecture.md`, and `.aios/repo_truth.md`; this framework checkout
 does not maintain those files.
 
+## 2026-10-26 — Markdown-first architectural simplification
+
+- Superseded the executable control-plane decision. Removed the Python package,
+  CLI, typed runtime contracts, capability router, policy and audit engines,
+  acceptance engine, reference Executor, simulations, proof tests, packaging,
+  generated-context builder, and Python validators.
+- Preserved the useful governance as Markdown: Planner/Executor authority,
+  packet contracts, criterion-level acceptance, evidence provenance, risk,
+  design research, security, impact analysis, data integrity, release safety,
+  domain research, performance measurement, documentation, and source-control
+  hygiene.
+- Rewrote the README and guide around two independent environments and added
+  an agent-readable, conflict-aware install/update procedure. Added thin
+  `AGENTS.md`, GitHub Copilot, and Claude pointers without duplicating policy.
+- Removed five duplicate AIOS governance skills and kept focused specialist
+  skills discoverable through ordinary Agent Skills metadata and Executor
+  reasoning.
+- Complexity comparison at the repository boundary: Python files `25 → 0`,
+  Python runtime/package manifests `3 → 0`, executable governance/test
+  modules `14 + 9 → 0`, and framework-owned installation commands `1 CLI → 0`.
+  Markdown files changed from `113` tracked files before cleanup to `108`
+  maintained files after removing generated-context and duplicate governance
+  documentation; the remaining Markdown is directly consumed or referenced by
+  the two-environment workflow.
+- Verification is documentation-reviewed in this framework checkout. Live web
+  Planner, IDE Executor, browser, staging, production, and Business Owner
+  acceptance remain `NOT VERIFIED` unless those environments are available.
+
 ## 2026-10-26 — Framework excellence: characteristic routing and acceptance proof
 
 - Kept the Markdown-first operating model and deterministic Python kernel, and

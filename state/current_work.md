@@ -4,19 +4,20 @@
 
 ## Current Objective
 
-Prove that ORCHESTRA can operate as an executable control loop.
+Maintain ORCHESTRA as a Markdown-first, human-mediated Planner/Executor
+framework.
 
 ## Stage
 
-Implementation complete; control loop proven executable.
+The executable control plane has been removed; the Markdown workflow is the
+maintained operating model.
 
 ## Pending Decisions
 
-- Whether to introduce full Agent Skills directories for individual capabilities after real project usage.
-- Whether to add a vendor-specific prompt renderer when a target executor is in actual use.
+- Which compatible IDE entrypoints are useful in real consumer projects.
+- Optional real-agent smoke tests when both environments are available.
 
 ## Handoff Notes
 
 - Canonical truth belongs only in `.aios/vision.md`, `.aios/architecture.md`, and `.aios/repo_truth.md`.
-- `aios_control` is the executable control plane.
 - `SYSTEM_CHANGELOG.md` is operational evidence, not truth.

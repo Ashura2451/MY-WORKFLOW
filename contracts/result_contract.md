@@ -4,8 +4,9 @@
 
 Every executor result must be structured enough for audit without reopening the whole repository.
 
-The executable Result Contract lives in `aios_control/contracts.py`. This
-machine-facing contract is the authority for executor results.
+This is a human-readable Result Packet schema. It is the authority for the
+fields the Planner needs from an Executor; it is not a machine protocol and
+does not require preprocessing.
 
 ## Required Fields
 
