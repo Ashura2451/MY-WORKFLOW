@@ -25,6 +25,11 @@ Consumer projects primarily use their `.aios/` project truth and generated
 The project-root `AGENTS.md` is an entrypoint into that generated context, not
 canonical truth.
 
+The control layer routes by task characteristics when evidence supports it:
+material UI, security, shared-surface, migration/data, release/operations,
+specialized-domain, and performance work receive focused guidance. Material
+work uses criterion-level acceptance evidence; trivial work stays lightweight.
+
 ## Normal workflow
 
 Planner -> Execution Packet -> Executor -> Result Packet -> Planner / Auditor

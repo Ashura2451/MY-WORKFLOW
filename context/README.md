@@ -55,3 +55,9 @@ packet requiring `design` points to `skills/design/SKILL.md` and its relevant
 guides. Do not load every skill for every task, and do not rely on global or
 provider-native skill discovery. This generated context is a snapshot of the
 central ORCHESTRA source; it is not a second authority or project truth.
+
+Material tasks use criterion-level acceptance evidence rather than aggregate
+test counts. Load only the selected capability material: security, impact
+analysis, data-integrity, release, domain-research, and performance guidance
+are available when the objective's characteristics require them. A capability
+name is not evidence that the capability was applied.

@@ -8,6 +8,12 @@ description: "Run /audit on a greenfield project, an existing codebase with miss
 
 ## What this skill does
 
+When selected by an Executor packet, this is repository inspection and
+context-bootstrap work. It returns bounded repository evidence; it does not
+ratify an implementation, accept a Result Packet, or replace the Planner's
+final audit and continuation decision. The Planner's `audit` capability owns
+acceptance from transported evidence.
+
 The context bootstrapper: writes the `AGENTS.md` files every later skill and AI tool reads.
 
 - Greenfield (no code yet): ask for coding standards, seed root `AGENTS.md` from the answers plus the build approach (name and one line principle) from the scope header if `/scope` set one. Runs after the project is scaffolded with its chosen stack (`/scope` → `/architect` decides the stack → scaffold → `/audit`); earlier is premature.

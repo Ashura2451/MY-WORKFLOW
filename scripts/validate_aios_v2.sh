@@ -25,12 +25,14 @@ fi
 for file in \
   contracts/task_contract.md \
   contracts/result_contract.md \
+  contracts/acceptance_contract.md \
   contracts/architectural_decision_contract.md \
   governance/authority.md \
   governance/risk_autonomy.md \
   governance/control_loop.md \
   governance/project_context.md \
   governance/workflow_depth.md \
+  governance/evaluation.md \
   capabilities/catalog.md \
   capabilities/agent_skills_compatibility.md \
   evidence/upstream_jsm_inspection.md \
@@ -39,9 +41,11 @@ for file in \
   aios_control/loop.py \
   aios_control/policy.py \
   aios_control/audit.py \
+  aios_control/acceptance.py \
   aios_control/executor.py \
   aios_control/contracts.py \
   aios_control/repo.py \
+  aios_control/evaluation.py \
   tests/__init__.py \
   tests/test_proof_harness.py
 do
@@ -54,6 +58,8 @@ grep -q 'Assumed' contracts/task_contract.md || fail "Task Contract missing Assu
 grep -q 'Unknown' contracts/task_contract.md || fail "Task Contract missing Unknown"
 grep -q 'Conflicted' contracts/task_contract.md || fail "Task Contract missing Conflicted"
 grep -q 'Validation Evidence' contracts/result_contract.md || fail "Result Contract missing Validation Evidence"
+grep -q 'criterion-level evidence' contracts/acceptance_contract.md || fail "acceptance contract missing criterion-level evidence"
+grep -q 'FUNCTIONALLY ACCEPTED' contracts/acceptance_contract.md || fail "acceptance contract missing distinct completion states"
 grep -q 'Proposed' contracts/architectural_decision_contract.md || fail "Architectural Decision Contract missing statuses"
 grep -q 'Impact x Blast Radius x Uncertainty x Irreversibility' governance/risk_autonomy.md || fail "risk model missing required factors"
 grep -q 'A0 Manual' governance/risk_autonomy.md || fail "autonomy model missing A0"
@@ -76,6 +82,9 @@ grep -q 'def start' aios_control/executor.py || fail "adapter missing start"
 grep -q 'def status' aios_control/executor.py || fail "adapter missing status"
 grep -q 'def result' aios_control/executor.py || fail "adapter missing result"
 grep -q 'def cancel' aios_control/executor.py || fail "adapter missing cancel"
+grep -q 'acceptance_matrix_required' aios_control/contracts.py || fail "contracts missing acceptance matrix state"
+grep -q 'objective_signals' aios_control/policy.py || fail "policy missing characteristic-based routing"
+grep -q '30' governance/evaluation.md || fail "evaluation inventory is incomplete"
 grep -q 'observe_repository' aios_control/__init__.py || fail "__init__.py must export observe_repository"
 grep -q 'test_scenario_a_normal_low_risk_pass' tests/test_proof_harness.py || fail "proof harness missing scenario A"
 grep -q 'test_scenario_b_architecture_decision_required' tests/test_proof_harness.py || fail "proof harness missing scenario B"

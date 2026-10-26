@@ -23,6 +23,12 @@ from .capabilities import (
     canonical_capability,
     resolve_capability,
 )
+from .acceptance import (
+    ACCEPTANCE_DIMENSIONS,
+    ACCEPTANCE_STATES,
+    AcceptanceAudit,
+    audit_acceptance,
+)
 from .loop import MAX_REMEDIATION_ATTEMPTS, run_control_loop
 from .repo import observe_repository
 
@@ -46,4 +52,8 @@ __all__ = [
     "build_evidence_packet",
     "canonical_capability",
     "resolve_capability",
+    "ACCEPTANCE_DIMENSIONS",
+    "ACCEPTANCE_STATES",
+    "AcceptanceAudit",
+    "audit_acceptance",
 ]

@@ -127,11 +127,19 @@ def validate_frontmatter(skill_root: Path) -> list[str]:
     name = fields.get("name", "")
     if not SKILL_NAME_RE.fullmatch(name) or len(name) > 64:
         errors.append(f"invalid skill name in {rel(skill_file)}: {name!r}")
+    elif name != skill_root.name:
+        errors.append(
+            f"skill name must match its directory in {rel(skill_file)}: "
+            f"{name!r} != {skill_root.name!r}"
+        )
     description = fields.get("description", "")
     if not description:
         errors.append(f"missing skill description: {rel(skill_file)}")
     elif len(description) > 1024:
         errors.append(f"skill description exceeds 1024 characters: {rel(skill_file)}")
+    compatibility = fields.get("compatibility", "")
+    if len(compatibility) > 500:
+        errors.append(f"skill compatibility exceeds 500 characters: {rel(skill_file)}")
     if PERSONAL_STYLE_RE.search(text):
         errors.append(f"personal output-style preference in {rel(skill_file)}")
     for path in skill_root.rglob("*"):

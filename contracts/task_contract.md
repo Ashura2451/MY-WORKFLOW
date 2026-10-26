@@ -23,6 +23,7 @@
 - Functional Acceptance Criteria
 - Architectural Acceptance Criteria
 - Operational Acceptance Criteria
+- Acceptance dimensions and criterion-level proof requirements, when material
 - Constraints
 - Risk
 - Impact
@@ -93,6 +94,12 @@ architecture authorization.
 The executable Task Contract lives in `aios_control/contracts.py`. It is a protocol instance, not a second contract system.
 
 ## Rules
+
+Acceptance is adaptive and dimension-specific. A small documentation change
+does not need browser or release acceptance; material UI, security, migration,
+shared-component, domain, performance, and operational work must name the
+relevant proof dimensions and stopping conditions. The Executor reports the
+evidence; the Planner audits it, and Business Owner approval remains explicit.
 
 - A Task Contract must distinguish facts from assumptions.
 - Scope must be bounded enough to implement, validate, audit, and reverse.

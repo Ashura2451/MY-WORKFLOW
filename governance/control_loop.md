@@ -18,7 +18,8 @@
    project-local context.
 9. Collect the Result Contract and render one Result Packet.
 10. Audit task identity, declared scope and its evidence, validation evidence
-    and provenance, architecture, acceptance, and truth synchronization.
+    and provenance, criterion-level acceptance, architecture, and truth
+    synchronization.
 11. Complete, remediate, replan, block, or escalate.
 12. The Planner specifies authorized truth updates in the Execution Packet;
     the Executor makes and validates repository changes and reports them in
@@ -144,9 +145,19 @@ Implementation must stop and route elsewhere when:
 
 ## Audit Outcomes
 
-- PASS: objective satisfied, scope and architecture respected, required validation performed
+- PASS: objective satisfied, scope and architecture respected, required
+  validation and every mandatory acceptance dimension have attributable proof
 - REMEDIATE: bounded retry with evidence of the failure
 - ESCALATE: architect or business owner must intervene
+
+## Proportional acceptance
+
+Routing inspects objective characteristics in addition to manually supplied
+capability names. Material UI selects design guidance; security-sensitive,
+shared-component, migration, operational/release, specialized-domain, and
+performance work selects the corresponding focused capability. A trivial task
+does not inherit the whole framework. The required acceptance matrix remains
+proportional and a simulated or missing record cannot masquerade as live proof.
 
 ## Bounded Remediation
 

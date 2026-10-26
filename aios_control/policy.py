@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 from pathlib import PurePosixPath
+import re
 
 from .capabilities import CapabilityStatus, resolve_capability
 from .contracts import Objective, TaskContract, TruthSnapshot, valid_human_approval
+from .acceptance import normalize_acceptance_requirements
 
 FACTOR_RANK = {
     "low": 0,
@@ -98,13 +100,19 @@ def assess_risk(objective: Objective) -> str:
         _rank(objective.uncertainty),
         _rank(objective.irreversibility),
     ]
+    characteristic_rank = 0
+    if objective.security_sensitive or objective.database_migration or objective.operational_change or objective.release_change:
+        characteristic_rank = 2
+    elif objective.material_ui or objective.shared_component_change or objective.specialized_domain or objective.performance_sensitive:
+        characteristic_rank = 1
+    highest_rank = max([rank for rank in ranks if rank is not None] + [characteristic_rank])
     if 3 in ranks:
         return "Critical"
     if any(rank is None for rank in ranks):
         return "High"
-    if 2 in ranks:
+    if highest_rank >= 2:
         return "High"
-    if 1 in ranks:
+    if highest_rank >= 1:
         return "Medium"
     return "Low"
 
@@ -142,8 +150,21 @@ def route_capabilities(
     capabilities: list[str] = ["governance"]
     if objective.required_capability:
         capabilities.append(objective.required_capability)
-    if objective.material_ui:
+    signals = objective_signals(objective)
+    if signals["ui"]:
         capabilities.append("design")
+    if signals["security"]:
+        capabilities.extend(["security", "review"])
+    if signals["shared"]:
+        capabilities.extend(["impact-analysis", "review"])
+    if signals["data"]:
+        capabilities.extend(["data-integrity", "test", "verify"])
+    if signals["operations"]:
+        capabilities.extend(["release", "verify", "review"])
+    if signals["domain"]:
+        capabilities.append("domain-research")
+    if signals["performance"]:
+        capabilities.extend(["performance", "verify"])
     canonicalized: list[str] = []
 
     def _capability_name(name: str) -> str | None:
@@ -183,6 +204,59 @@ def route_capabilities(
         if resolved:
             canonicalized.append(resolved)
     return _unique(canonicalized)
+
+
+def objective_signals(objective: Objective) -> dict[str, bool]:
+    """Infer routing triggers from task characteristics without provider rules.
+
+    Explicit flags are the strongest signal; conservative vocabulary catches
+    ordinary Planner packets that did not repeat a flag.  Classification still
+    comes from ``Objective.kind`` and is never inferred from keywords.
+    """
+
+    text = " ".join(
+        [
+            objective.statement,
+            objective.rationale,
+            objective.expected_outcome,
+            " ".join(objective.included_scope),
+        ]
+    ).lower()
+
+    def has(*terms: str) -> bool:
+        return any(re.search(rf"(?<![a-z0-9]){re.escape(term)}(?![a-z0-9])", text) for term in terms)
+
+    return {
+        "ui": objective.material_ui or (
+            objective.kind not in {"documentation", "inspection", "governance"}
+            and has(
+                "ui", "ux", "frontend", "screen", "page", "layout", "responsive",
+                "accessibility", "interface", "visual", "interaction", "navigation",
+            )
+        ),
+        "security": objective.security_sensitive or has(
+            "security", "authentication", "authorization", "permission", "credential",
+            "secret", "privacy", "encryption", "tenant isolation", "access control",
+        ),
+        "shared": objective.shared_component_change or has(
+            "shared component", "design system", "theme token", "shared navigation", "shared form"
+        ),
+        "data": objective.database_migration or has(
+            "database", "schema migration", "data migration", "transaction", "ledger",
+            "persistence", "data integrity", "sql",
+        ),
+        "operations": objective.operational_change or objective.release_change or has(
+            "deploy", "deployment", "release", "production", "staging", "infrastructure",
+            "rollback", "runbook", "environment configuration",
+        ),
+        "domain": objective.specialized_domain or bool(objective.domain.strip()) or has(
+            "regulated", "clinical", "healthcare", "financial", "trading", "geospatial",
+            "logistics", "legal", "insurance", "manufacturing", "energy", "scientific",
+        ),
+        "performance": objective.performance_sensitive or has(
+            "performance", "latency", "throughput", "bundle size", "memory usage", "load time"
+        ),
+    }
 
 
 def _unique(items: list[str]) -> list[str]:
@@ -390,6 +464,34 @@ def form_task_contract(
         truth_sync_instructions=list(objective.truth_sync_instructions),
         security_sensitive=objective.security_sensitive,
         material_ui=objective.material_ui,
+        shared_component_change=objective.shared_component_change,
+        database_migration=objective.database_migration,
+        operational_change=objective.operational_change,
+        specialized_domain=objective.specialized_domain,
+        performance_sensitive=objective.performance_sensitive,
+        release_change=objective.release_change,
+        acceptance_matrix_required=(
+            objective.acceptance_matrix_required
+            or any(
+                (
+                    objective.material_ui,
+                    objective.security_sensitive,
+                    objective.shared_component_change,
+                    objective.database_migration,
+                    objective.operational_change,
+                    objective.specialized_domain,
+                    objective.performance_sensitive,
+                    objective.release_change,
+                )
+            )
+        ),
+        acceptance_requirements=normalize_acceptance_requirements(
+            objective.acceptance_requirements,
+            functional=objective.functional_acceptance_criteria,
+            architectural=objective.architectural_acceptance_criteria,
+            operational=objective.operational_acceptance_criteria,
+        ),
+        domain=objective.domain,
         included_paths=included_paths,
         excluded_paths=list(
             dict.fromkeys(

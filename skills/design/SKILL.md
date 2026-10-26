@@ -21,10 +21,15 @@ This skill establishes or verifies the project design contract for material UI w
 - Establish the appropriate content voice and terminology from product
   evidence before substantial UI copy changes; do not impose a universal voice.
 - Research multiple relevant external references when a new direction is required.
+- State the decision the research must support and compare materially different
+  approaches when the choice is consequential; a list of URLs is not design
+  evidence.
 - Compare references and synthesize a product-specific direction.
 - Create or update the consuming project's `DESIGN.md` as an implementation-ready contract.
 - Ensure implementation reads `DESIGN.md` before building.
 - Verify runtime UI against `DESIGN.md`, not only against source code or tests.
+- Preserve before/after rendered evidence for material changes when browser or
+  preview access exists, and record what could not be inspected.
 
 ## Decision rules
 
@@ -76,6 +81,11 @@ The design system should provide the following structure in the consuming projec
 10. Synthesize a product-specific direction without cloning another product's branding.
 11. Create or update `DESIGN.md`; keep token values in the real project styling/theme system when appropriate.
 12. Develop only after the implementation path has read the final `DESIGN.md`.
+
+For consequential redesigns, compare at least two materially different
+directions. For a small adjustment, prefer the established product direction
+and avoid manufactured alternatives. Distinguish automated accessibility or
+visual-diff checks from human-level visual judgment.
 
 ## Design gate
 

@@ -40,7 +40,7 @@ class TestSkillPackaging(unittest.TestCase):
     def test_all_skill_contracts_pass_comprehensive_validator(self):
         root = Path(__file__).resolve().parents[1] / "skills"
         skill_roots = [path for path in root.iterdir() if path.is_dir()]
-        self.assertEqual(len(skill_roots), 15)
+        self.assertGreaterEqual(len(skill_roots), 21)
         for skill_root in skill_roots:
             self.assertEqual(validate_frontmatter(skill_root), [], skill_root.name)
 
@@ -56,6 +56,17 @@ class TestSkillPackaging(unittest.TestCase):
             self.assertTrue(any("invalid skill name" in error for error in errors))
             self.assertTrue(any("missing skill description" in error for error in errors))
             self.assertTrue(any("personal output-style" in error for error in errors))
+
+    def test_validator_requires_skill_directory_name_match(self):
+        with tempfile.TemporaryDirectory() as td:
+            skill_root = Path(td) / "directory-name"
+            skill_root.mkdir()
+            (skill_root / "SKILL.md").write_text(
+                "---\nname: other-name\ndescription: A valid description.\n---\n",
+                encoding="utf-8",
+            )
+            errors = validate_frontmatter(skill_root)
+            self.assertTrue(any("match its directory" in error for error in errors))
 
     def test_skill_metadata_requires_valid_frontmatter(self):
         for name in ["scope", "develop", "debug", "design"]:

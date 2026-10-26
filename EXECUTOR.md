@@ -25,6 +25,13 @@ Before changing files:
 6. Stop and surface a contradiction that affects business authority,
    architecture, safety, or approved scope.
 
+Before selecting commands, classify the objective's characteristics. Material
+UI, security/privacy, shared-component, database/migration, release/operational,
+specialized-domain, and performance concerns require the corresponding
+selected capability material named in the packet. If a required capability is
+missing from the packet or its supporting file is unavailable, report the gap;
+do not claim that reading a name applied the capability.
+
 Do not silently reinterpret business priorities or architectural authority.
 Ask for an Evidence Request or escalate when the plan cannot be executed
 safely.
@@ -217,6 +224,15 @@ stale, obsolete, or temporary artifacts created or superseded by the work, then
 perform the scoped cleanup required by the codebase-hygiene rule above. Do this
 before the final commit whenever practical, and re-run the relevant validation
 after cleanup when the cleanup could affect behavior or build output.
+
+For material objectives, return a compact acceptance matrix in
+`acceptance_evidence`. Each mandatory criterion must name its criterion ID,
+state (`PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, or `NOT VERIFIED`), method,
+environment, observed result, and provenance. Report simulated, Executor-
+reported, directly observed, independently re-run, and independently reviewed
+evidence distinctly. A captured screenshot that was not reviewed, an issued
+deployment command without promotion evidence, or a passing accessibility
+check without usability review is not acceptance.
 
 Before implementation, read `.orchestra/AGENTS.md` (or the project root
 `AGENTS.md` entrypoint), `.orchestra/roles/EXECUTOR.md`, and the complete local

@@ -41,6 +41,14 @@ machine-facing contract is the authority for executor results.
 
 ## Evidence Rules
 
+For material work, `acceptance_evidence` is a criterion-level matrix. Each
+record names a stable criterion, state (`PASS`, `FAIL`, `BLOCKED`, `SKIPPED`,
+or `NOT VERIFIED`), method, environment, observed result, and provenance.
+Aggregate test counts do not satisfy a required workflow. Simulated evidence
+must remain labeled as simulated and cannot be reported as live functional,
+experience, operational, or Business Owner proof. A missing or blocked
+mandatory criterion prevents full acceptance.
+
 - Completed results must contain substantive Actual Scope, Validation Evidence,
   and AIOS Handoff content.
 - Files Changed is required for implementation/documentation work unless task

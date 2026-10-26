@@ -6,6 +6,32 @@ Consumer-project canonical truth remains `.aios/vision.md`,
 `.aios/architecture.md`, and `.aios/repo_truth.md`; this framework checkout
 does not maintain those files.
 
+## 2026-10-26 — Framework excellence: characteristic routing and acceptance proof
+
+- Kept the Markdown-first operating model and deterministic Python kernel, and
+  recorded the KEEP/SIMPLIFY/CONSOLIDATE/OPTIONAL decision in
+  `decisions/2026-10-26-framework-excellence.md`.
+- Added one acceptance contract with adaptive dimensions, criterion-level
+  evidence, explicit provenance, invalid-simulation rejection, and distinct
+  completion states. Result Packets now carry acceptance evidence and audit
+  status without turning acceptance into a second orchestration engine.
+- Added characteristic-based routing for security, shared-surface impact,
+  data integrity, release safety, domain research, and performance. These
+  focused skills are loaded on demand; trivial and documentation-only work
+  stays lightweight.
+- Clarified Planner final-audit authority, Executor evidence boundaries,
+  design research quality, audience-aware documentation, and generated-context
+  progressive disclosure. Added a 30-scenario adversarial inventory with
+  focused behavioral coverage.
+- Tightened Agent Skills validation for directory/name agreement and optional
+  metadata limits; hardened distribution cleanup against cached bytecode.
+- Validation: `python3 -m unittest discover -v` passed with 165 tests;
+  `bash scripts/validate_aios_v2.sh` passed with 53 proof tests;
+  `python3 scripts/validate_skill_references.py` and `git diff --check` passed.
+  A fresh wheel built, installed in an isolated virtual environment, generated
+  consumer context with the new contract/skills, and passed all 3 installed
+  smoke tests.
+
 ## 2026-10-08 — Explicit proof scopes and authorized truth recovery
 
 - Made `prove` explicitly source-checkout-only for the complete deterministic

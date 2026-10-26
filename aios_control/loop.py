@@ -74,6 +74,8 @@ def _execution_packet(
         rollout_strategy=task.rollout_strategy,
         business_decisions_required=task.business_decisions,
         unresolved_blockers=task.unresolved_blockers,
+        acceptance_matrix_required=task.acceptance_matrix_required,
+        acceptance_requirements=task.acceptance_requirements,
         approval_evidence=(
             asdict(task.human_approval)
             if isinstance(task.human_approval, HumanApproval)

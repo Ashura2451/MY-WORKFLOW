@@ -15,6 +15,17 @@ def _copytree_without_cache(src: Path, dst: Path) -> None:
     )
 
 
+def _remove_cache_artifacts(root: Path) -> None:
+    """Keep generated distributions free of local interpreter artifacts."""
+    for cache in sorted(root.rglob("__pycache__"), reverse=True):
+        if cache.is_dir():
+            shutil.rmtree(cache)
+    for suffix in ("*.pyc", "*.pyo"):
+        for artifact in root.rglob(suffix):
+            if artifact.is_file():
+                artifact.unlink()
+
+
 class build_py_with_bundle(build_py):
     """Include the canonical repository resources in the wheel."""
 
@@ -69,6 +80,7 @@ class build_py_with_bundle(build_py):
             if not source.is_file():
                 raise FileNotFoundError(f"distribution notice is missing: {source}")
             shutil.copyfile(source, package_root / name)
+        _remove_cache_artifacts(package_root)
 
 setup(
     cmdclass={"build_py": build_py_with_bundle},

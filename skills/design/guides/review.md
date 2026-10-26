@@ -49,6 +49,11 @@ When review finds a UI issue, capture:
 - Expected behavior
 - Suggested fix
 
+For material changes, include comparable viewport/state evidence when the
+runtime can be rendered. State whether the review was directly observed,
+independently reviewed, reported by the Executor, or unavailable. A screenshot
+that was captured but not inspected is not visual acceptance.
+
 ## Guardrails
 
 - Do not treat passing tests as sufficient for substantial UI work.

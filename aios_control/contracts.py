@@ -164,6 +164,15 @@ class Objective:
     input_coverage_complete: bool = True
     security_sensitive: bool = False
     material_ui: bool = False
+    shared_component_change: bool = False
+    database_migration: bool = False
+    operational_change: bool = False
+    specialized_domain: bool = False
+    performance_sensitive: bool = False
+    release_change: bool = False
+    acceptance_matrix_required: bool = False
+    acceptance_requirements: dict[str, list[str]] = field(default_factory=dict)
+    domain: str = ""
     included_paths: list[str] = field(default_factory=list)
     excluded_paths: list[str] = field(default_factory=list)
     human_approval: HumanApproval | None = None
@@ -241,6 +250,15 @@ class TaskContract:
     truth_sync_instructions: list[str] = field(default_factory=list)
     security_sensitive: bool = False
     material_ui: bool = False
+    shared_component_change: bool = False
+    database_migration: bool = False
+    operational_change: bool = False
+    specialized_domain: bool = False
+    performance_sensitive: bool = False
+    release_change: bool = False
+    acceptance_matrix_required: bool = False
+    acceptance_requirements: dict[str, list[str]] = field(default_factory=dict)
+    domain: str = ""
     included_paths: list[str] = field(default_factory=list)
     excluded_paths: list[str] = field(default_factory=list)
     semantic_scope: list[str] = field(default_factory=list)
@@ -304,6 +322,17 @@ class ResultContract:
     truth_changes_proposed: list[str] = field(default_factory=list)
     follow_up_actions: list[str] = field(default_factory=list)
     contradictions: list[str] = field(default_factory=list)
+    acceptance_evidence: list[dict[str, Any]] = field(default_factory=list)
+    acceptance_status: dict[str, str] = field(default_factory=dict)
+
+    def __post_init__(self) -> None:
+        self.acceptance_evidence = [
+            dict(item) if isinstance(item, dict) else {"evidence": item}
+            for item in (self.acceptance_evidence or [])
+        ]
+        self.acceptance_status = {
+            str(key): str(value) for key, value in (self.acceptance_status or {}).items()
+        }
 
     def missing_fields(self, *, require_files_changed: bool = False) -> list[str]:
         payload = asdict(self)
@@ -372,6 +401,8 @@ class AuditFinding:
     task_identity_matches: bool = True
     scope_evidence_status: str = "unverified"
     validation_evidence_status: str = "unsupported"
+    acceptance_matrix_status: str = "not-required"
+    acceptance_evidence_status: dict[str, str] = field(default_factory=dict)
 
 
 @dataclass

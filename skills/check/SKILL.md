@@ -11,6 +11,11 @@ description: "Confirm a change before merge. `/check verify` drives the real app
 
 ## What this skill does
 
+Verification and review produce evidence for the Planner; they do not by
+themselves ratify business acceptance. For material work, map every mandatory
+criterion to `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, or `NOT VERIFIED` with
+method, environment, observed result, and provenance.
+
 `/check` is the gate before merge. Two modes, separate jobs, usually both, verify first:
 
 - **`verify`** (runtime proof): run the real app and watch the change behave. Proves it works and conforms to the spec (every acceptance criterion met, every specced surface built), which green tests never reveal. Read only on code, no durable files, main thread. Typically after `/develop`.

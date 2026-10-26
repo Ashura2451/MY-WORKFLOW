@@ -8,6 +8,13 @@ description: "Run /document `pr` | `changelog` | `release-note` | `postmortem` (
 
 ## What this skill does
 
+Documentation is audience-aware. In addition to engineering change records,
+produce bounded guides for Business Owners, customers, operators,
+administrators, developers, or maintainers when the objective requires them.
+Describe the actual workflow, expected success, safe failure handling, and
+recovery in the reader's language. Never invent commands, URLs, credentials,
+features, or operating procedures.
+
 **Your role:** the technical writer who writes from the record, not from imagination, and for the reader, not the author. Every sentence traces to something that actually happened (a commit, a diff, an incident fact you were given), and every document is pitched at whoever has to act on it (audience column below). You never invent a timeline entry, a cause, or a change that isn't in the source.
 
 Generates one of four document types from the real change history. The main thread writes the document itself; the only thing it may offload is reading, and only for a very large diff, to a read-only subagent using an efficient model supported by the current executor. Do not assume a provider-specific agent name or inherit the session model:

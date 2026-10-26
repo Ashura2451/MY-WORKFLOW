@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from pathlib import PurePosixPath
 
+from .acceptance import audit_acceptance
 from .contracts import AuditFinding, ResultContract, TaskContract
 from .policy import validation_for_risk
 
@@ -18,6 +19,10 @@ def audit_result(task: TaskContract, result: ResultContract) -> AuditFinding:
     missing = result.missing_fields(require_files_changed=_requires_changed_files(task, result))
     if missing:
         reasons.append(f"incomplete Result Contract: {', '.join(missing)}")
+
+    criterion_audit = audit_acceptance(task, result)
+    if not criterion_audit.satisfied:
+        reasons.extend(criterion_audit.reasons)
 
     scope_respected, scope_evidence_status = _scope_assessment(task, result)
     if not scope_respected:
@@ -51,6 +56,7 @@ def audit_result(task: TaskContract, result: ResultContract) -> AuditFinding:
         and task_identity_matches
         and scope_respected
         and not missing
+        and criterion_audit.satisfied
     )
     if not objective_satisfied and "validation failed" not in reasons and not drift:
         reasons.append("objective not satisfied")
@@ -81,7 +87,7 @@ def audit_result(task: TaskContract, result: ResultContract) -> AuditFinding:
         reasons.append("material architectural drift requires architect")
     elif not architecture_respected or not ownership_preserved:
         outcome = "ESCALATE"
-    elif not validation_ok or not validation_performed or not scope_respected:
+    elif not validation_ok or not validation_performed or not scope_respected or not criterion_audit.satisfied:
         outcome = "REMEDIATE"
     elif result.repo_truth_materially_changed and not result.truth_synchronized:
         outcome = "REMEDIATE"
@@ -112,6 +118,8 @@ def audit_result(task: TaskContract, result: ResultContract) -> AuditFinding:
         task_identity_matches=task_identity_matches,
         scope_evidence_status=scope_evidence_status,
         validation_evidence_status=validation_evidence_status,
+        acceptance_matrix_status=("not-required" if not criterion_audit.required else ("pass" if criterion_audit.satisfied else "blocked")),
+        acceptance_evidence_status=criterion_audit.status_by_criterion,
     )
 
 

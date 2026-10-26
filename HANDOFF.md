@@ -38,6 +38,7 @@ Escalation rules:
 Truth sync instructions:
 Security-sensitive:
 Task-bound approval evidence (when required):
+Acceptance dimensions / criterion IDs (when material):
 ```
 
 ## Result Packet
@@ -71,6 +72,7 @@ Truth synchronized:
 Validation passed:
 Actual result:
 Scope assessment / source / evidence:
+Acceptance evidence / status by criterion:
 ```
 
 Validation evidence must distinguish the source of each claim, include an
@@ -78,6 +80,13 @@ explicit successful outcome, and list only commands actually executed.
 Provenance labels aid audit but do not authenticate the claimed executor or
 command. Explicit path scope is checked against reported changed paths; semantic
 scope requires an assessment and supporting evidence.
+
+For material work, acceptance evidence is criterion-level rather than a test
+count. Each mandatory criterion carries `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`,
+or `NOT VERIFIED`, the method, environment, observed result, and provenance.
+Do not report simulated, local, staging, or Business Owner evidence as a later
+completion state. The Planner / Auditor decides whether the matrix supports
+acceptance.
 
 ## Evidence exchange
 

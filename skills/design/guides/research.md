@@ -6,6 +6,9 @@ Use this guide before implementing material UI work when no valid project `DESIG
 
 Establish or verify a suitable design direction from project evidence and, when needed, external references.
 
+Research must reduce a named design decision. Do not attach a ceremonial list
+of links to a solution chosen in advance.
+
 ## Research sequence
 
 1. Resolve the consuming project root/context.
@@ -16,7 +19,7 @@ Establish or verify a suitable design direction from project evidence and, when 
 6. Identify product type, users, platform, brand constraints, content model, and UX requirements.
 7. When a new direction is required, research multiple accessible references such as product references, design-system examples, and sources including `https://styles.refero.design/`, `https://designmd.me/`, `https://open-design.ai/`, `https://www.designmd.supply/`, `https://getdesign.md/`, `https://www.aura.build/`, `https://neuform.ai/`, `https://design-md.hyperbrowser.ai/`, and `https://www.typeui.sh/`.
 8. Do not claim a source was used unless it was actually accessible. Treat these sites as optional references, not required dependencies.
-9. Compare layout, typography, color semantics, spacing, density, navigation, forms, tables, components, interaction, motion, responsive behavior, accessibility, iconography, and imagery.
+9. Compare layout, typography, color semantics, spacing, density, navigation, forms, tables, components, interaction, motion, responsive behavior, accessibility, iconography, and imagery. For a consequential redesign, compare materially different approaches and record the criteria, tradeoffs, adopted direction, rejected direction, and remaining uncertainty.
 10. Synthesize a product-fit direction that is practical for the repo.
 11. Create or update `DESIGN.md` with the result, keeping raw token values in the project's styling/theme system where appropriate.
 12. After implementation, verify the runtime UI against `DESIGN.md`; use browser/screenshot/runtime inspection when available.
@@ -41,5 +44,7 @@ The design research must produce:
 - Do not invent arbitrary branding or token values.
 - Do not clone another product's branding.
 - Do not treat a screenshot as the only truth; convert it into system guidance.
+- Record actual rendered or interaction evidence where available; automated
+  checks do not establish visual quality by themselves.
 - Do not force design ceremony onto non-UI work.
 - Keep DESIGN.md implementation-ready, not decorative.

@@ -25,3 +25,7 @@ Workflow depth is a practical way to scale effort. It is subordinate to AIOS ris
 - Risk and autonomy still decide approval gates, validation strength, and escalation.
 - Skipped stages must be recorded honestly in the Result Contract.
 
+Acceptance depth is separate from test count. Select the minimum applicable
+dimensions from the acceptance contract and record each mandatory criterion;
+`PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, and `NOT VERIFIED` remain distinct.
+

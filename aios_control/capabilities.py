@@ -82,6 +82,7 @@ class CapabilityDelivery:
     delivery_method: str
     instruction: str
     status: CapabilityStatus = CapabilityStatus.AVAILABLE
+    owner: str = "executor"
 
     def to_dict(self) -> dict[str, str]:
         return {
@@ -91,6 +92,7 @@ class CapabilityDelivery:
             "delivery_method": self.delivery_method,
             "instruction": self.instruction,
             "status": self.status.value,
+            "owner": self.owner,
         }
 
 
@@ -175,6 +177,84 @@ CANONICAL_CAPABILITIES: dict[str, Capability] = {
         risk="Medium",
         delivery="project-context",
         context_paths=["skills/design/SKILL.md", "skills/design/guides/research.md", "skills/design/guides/review.md"],
+    ),
+    "security": _capability(
+        "security",
+        "Security",
+        "Reason about trust boundaries, secrets, authorization, abuse, and secure implementation evidence.",
+        actor="shared",
+        when_applicable="security-sensitive, privacy-sensitive, authentication, authorization, or trust-boundary work is present",
+        inputs=["approved scope", "trust boundaries", "repository evidence"],
+        outputs=["security requirements", "threat findings", "security evidence"],
+        validation=["review", "verify"],
+        risk="High",
+        delivery="project-context",
+        context_paths=["skills/security/SKILL.md"],
+    ),
+    "impact-analysis": _capability(
+        "impact-analysis",
+        "Impact Analysis",
+        "Identify consumers, compatibility obligations, and regression surfaces for shared changes.",
+        actor="executor",
+        when_applicable="a shared component, cross-cutting contract, navigation surface, or design token changes",
+        inputs=["repository consumers", "changed contract"],
+        outputs=["affected-surface inventory", "regression evidence"],
+        validation=["review", "test"],
+        risk="Medium",
+        delivery="project-context",
+        context_paths=["skills/impact-analysis/SKILL.md"],
+    ),
+    "data-integrity": _capability(
+        "data-integrity",
+        "Data Integrity",
+        "Protect data ownership, invariants, migration safety, idempotency, and recovery behavior.",
+        actor="executor",
+        when_applicable="a schema, database, persistence, ledger, transaction, or migration concern is present",
+        inputs=["data model", "migration plan", "rollback/recovery evidence"],
+        outputs=["integrity invariants", "migration proof", "recovery evidence"],
+        validation=["test", "verify", "review"],
+        risk="High",
+        delivery="project-context",
+        context_paths=["skills/data-integrity/SKILL.md"],
+    ),
+    "release": _capability(
+        "release",
+        "Release Safety",
+        "Validate release identity, environment boundaries, promotion, health checks, and rollback readiness.",
+        actor="executor",
+        when_applicable="deployment, release, staging, production, infrastructure, or operational recovery work is present",
+        inputs=["release target", "artifact identity", "existing deployment procedure"],
+        outputs=["release evidence", "rollback readiness", "operational unknowns"],
+        validation=["verify", "review"],
+        risk="High",
+        delivery="project-context",
+        context_paths=["skills/release/SKILL.md"],
+    ),
+    "domain-research": _capability(
+        "domain-research",
+        "Domain Research",
+        "Reduce specialized or regulated-domain uncertainty before committing to implementation assumptions.",
+        actor="planner",
+        when_applicable="domain terminology, regulation, safety, industry workflow, or specialized acceptance may affect the objective",
+        inputs=["business objective", "unknowns", "authoritative external sources"],
+        outputs=["bounded research findings", "remaining unknowns", "domain acceptance criteria"],
+        validation=["review"],
+        risk="Medium",
+        delivery="project-context",
+        context_paths=["skills/domain-research/SKILL.md"],
+    ),
+    "performance": _capability(
+        "performance",
+        "Performance",
+        "Measure meaningful performance behavior with reproducible methodology and valid observations.",
+        actor="executor",
+        when_applicable="performance, latency, throughput, bundle, memory, or responsiveness is part of the objective",
+        inputs=["user/system performance target", "measurement environment"],
+        outputs=["methodology", "measurements", "limits and tradeoffs"],
+        validation=["test", "verify"],
+        risk="Medium",
+        delivery="project-context",
+        context_paths=["skills/performance/SKILL.md"],
     ),
     "develop": _capability(
         "develop",
@@ -392,6 +472,7 @@ def build_capability_deliveries(
                     f"{', '.join('.orchestra/' + path for path in capability.context_paths)}."
                 ),
                 status=CapabilityStatus.AVAILABLE,
+                owner=capability.actor,
             )
         )
     return deliveries
@@ -427,6 +508,8 @@ class ExecutionPacket:
     rollout_strategy: list[str] = field(default_factory=list)
     business_decisions_required: list[str] = field(default_factory=list)
     unresolved_blockers: list[str] = field(default_factory=list)
+    acceptance_matrix_required: bool = False
+    acceptance_requirements: dict[str, list[str]] = field(default_factory=dict)
 
     @property
     def capabilities(self) -> list[str]:
@@ -477,6 +560,10 @@ class ExecutionPacket:
         self.rollout_strategy = list(self.rollout_strategy or [])
         self.business_decisions_required = list(self.business_decisions_required or [])
         self.unresolved_blockers = list(self.unresolved_blockers or [])
+        self.acceptance_requirements = {
+            str(name): list(values or [])
+            for name, values in (self.acceptance_requirements or {}).items()
+        }
         if not self.task_id and self.objective:
             base = "".join(ch if ch.isalnum() else "-" for ch in self.objective.lower()).strip("-")
             self.task_id = (base or "execution-packet")[:24]
@@ -537,6 +624,10 @@ class ExecutionPacket:
             "rollout_strategy": list(self.rollout_strategy),
             "business_decisions_required": list(self.business_decisions_required),
             "unresolved_blockers": list(self.unresolved_blockers),
+            "acceptance_matrix_required": self.acceptance_matrix_required,
+            "acceptance_requirements": {
+                name: list(values) for name, values in self.acceptance_requirements.items()
+            },
         }
 
 
@@ -577,6 +668,8 @@ class ResultPacket:
     truth_changes_proposed: list[str] = field(default_factory=list)
     follow_up_actions: list[str] = field(default_factory=list)
     contradictions: list[str] = field(default_factory=list)
+    acceptance_evidence: list[dict[str, Any]] = field(default_factory=list)
+    acceptance_status: dict[str, str] = field(default_factory=dict)
 
     def __post_init__(self) -> None:
         self.actual_scope = list(self.actual_scope or [])
@@ -597,6 +690,13 @@ class ResultPacket:
         self.truth_changes_proposed = list(self.truth_changes_proposed or [])
         self.follow_up_actions = list(self.follow_up_actions or [])
         self.contradictions = list(self.contradictions or [])
+        self.acceptance_evidence = [
+            dict(item) if isinstance(item, Mapping) else {"evidence": item}
+            for item in (self.acceptance_evidence or [])
+        ]
+        self.acceptance_status = {
+            str(key): str(value) for key, value in (self.acceptance_status or {}).items()
+        }
         if not self.actual_result:
             self.actual_result = self.summary
 
@@ -678,6 +778,11 @@ class ResultPacket:
             truth_changes_proposed=list(getattr(result, "truth_changes_proposed", []) or []),
             follow_up_actions=list(getattr(result, "follow_up_actions", []) or []),
             contradictions=list(getattr(result, "contradictions", []) or []),
+            acceptance_evidence=[
+                dict(item) if isinstance(item, Mapping) else {"evidence": item}
+                for item in (getattr(result, "acceptance_evidence", []) or [])
+            ],
+            acceptance_status=dict(getattr(result, "acceptance_status", {}) or {}),
         )
 
     def to_dict(self) -> dict[str, object]:
@@ -713,6 +818,8 @@ class ResultPacket:
             "truth_changes_proposed": list(self.truth_changes_proposed),
             "follow_up_actions": list(self.follow_up_actions),
             "contradictions": list(self.contradictions),
+            "acceptance_evidence": [dict(item) for item in self.acceptance_evidence],
+            "acceptance_status": dict(self.acceptance_status),
         }
 
 

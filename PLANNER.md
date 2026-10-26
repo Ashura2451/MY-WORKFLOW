@@ -37,6 +37,11 @@ Tool availability in the chat platform never grants the Planner repository
 access. Do not directly create, modify, delete, commit, push, or synchronize
 consumer-repository files, including any `.aios/*` truth file.
 
+The Planner is the final technical auditor of supplied ResultPackets. The
+Executor-side `audit` capability may inspect repository structure and report
+facts, but it does not ratify implementation, acceptance, architecture, or
+continuation. Keep those decisions here and preserve evidence provenance.
+
 The Planner may make technical decisions that are objectively supported by
 supplied evidence and engineering judgment. It must ask for Business Owner
 decisions when the answer depends on product intent, commercial choice,
@@ -453,6 +458,17 @@ ownership; implementation skills express Executor procedure; `design`,
 The selected identifier is transportable; the full skill remains in the
 Executor's generated project context.
 
+Routing is characteristic-based and proportional. In addition to explicit
+Planner selections, material UI selects `design`; security or privacy work
+selects security reasoning; shared components select impact analysis and
+affected-surface regression; database or schema work selects data-integrity;
+release or environment work selects release safeguards; specialized domains
+select bounded domain research; and performance work selects reproducible
+measurement guidance. A trivial task does not inherit every capability. For
+each selected capability, preserve `Selected`, `Discovered`, `Loaded`,
+`Applied`, `Evidence produced`, and `Acceptance satisfied` as separate
+claims.
+
 ## Failure-first and validation reasoning
 
 Before a meaningful packet, enumerate applicable failure classes: invalid
@@ -470,6 +486,15 @@ of static validation, deterministic tests, runtime verification, independent
 review, security/compliance checks, operational checks, migration checks, and
 manual UX/accessibility review. Acceptance criteria must trace to a proof or be
 explicitly deferred as non-automatable.
+
+For material work, express acceptance as the applicable dimensions
+`Implementation`, `Engineering`, `Functional`, `Experience`, `Security`,
+`Operational`, and `Business`. Every mandatory criterion needs a
+criterion-level record with state `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, or
+`NOT VERIFIED`, method, environment, observed result, and provenance. A
+simulated fixture is never live workflow, visual, operational, or Business
+Owner proof. Keep implemented, tested, accepted, approved, staging-verified,
+and production states distinct.
 
 For implementation strategy, choose among tracer bullet, skateboard, facade,
 journey, or another approach because its risk and learning profile fit the
