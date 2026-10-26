@@ -6,6 +6,30 @@ Consumer-project canonical truth remains `.aios/vision.md`,
 `.aios/architecture.md`, and `.aios/repo_truth.md`; this framework checkout
 does not maintain those files.
 
+## 2026-10-26 — Model and environment independence
+
+- Made the Planner and Executor contracts explicitly independent of model
+  family, vendor, host application, operating system, hosting arrangement, and
+  deployment environment. Governance now separates model, host, available
+  capabilities, role, and human-mediated packet communication.
+- Established three instruction-delivery levels: manual Markdown as the
+  universal fallback, ordinary repository file reading when available, and
+  optional native instruction or Agent Skills discovery. Native profiles remain
+  convenience projections rather than a supported-provider boundary.
+- Added explicit handling for text-only, offline, repository-inaccessible, or
+  tool-limited environments. Missing repository access, edits, commands,
+  tests, research, screenshots, commits, pushes, or deployment proof remains
+  `BLOCKED` or `NOT VERIFIED` rather than being silently downgraded.
+- Made skill packaging portable without native discovery: retained canonical
+  `SKILL.md` files remain manually supplyable, relative support files remain
+  accessible, and optional client tool metadata is no longer present in the 16
+  retained skill frontmatters. Slash-prefixed workflow labels are documented
+  as optional shorthand, not required tool-call syntax.
+- Added model/environment-independence evaluation scenarios covering unknown,
+  self-hosted, offline, no-native-discovery, limited-tool, and model-substitution
+  workflows. No executable runtime, provider registry, API integration, or
+  additional compatibility layer was introduced.
+
 ## 2026-10-26 — Markdown-first architectural simplification
 
 - Superseded the executable control-plane decision. Removed the Python package,

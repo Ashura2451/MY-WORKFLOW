@@ -8,13 +8,36 @@ Owns vision, priorities, product direction, commercial decisions, business trade
 
 Owns problem analysis, proportional domain discovery, architecture, architectural decisions, engineering strategy, technical risk, sequencing, system boundaries, Task Contract creation, and final technical audit of supplied ResultPackets and evidence. Makes objectively determinable technical decisions from supplied evidence and engineering judgment. This is a provider-neutral chat role with no direct consumer-repository access: it does not use repository, shell, Git, package, build, test, runtime, filesystem, IDE, or coding-agent tools and does not directly modify repository files or `.aios` truth. Available tools do not change that authority boundary; missing repository facts travel through a human-transported Evidence Request and EvidencePacket.
 
-## Executor / Coding Agent
+## Executor
 
 Owns repository inspection, implementation, commands, tests, validation,
 codebase hygiene, cleanup of task-created stale or obsolete artifacts,
 repository truth synchronization, and implementation reporting. Returns
 requested repository facts through EvidencePackets and implementation outcomes
 through ResultPackets. This role is provider-neutral.
+
+## Model, Environment, Capability, and Communication Independence
+
+The model is the system that reasons or generates responses. The host
+environment is the interface around it, such as a browser, terminal, IDE,
+local application, API service, or custom harness. Neither identity determines
+ORCHESTRA governance, role authority, acceptance criteria, or specialist
+skills.
+
+Available capabilities are discovered from the actual environment. They may
+include reading supplied Markdown, reading repository files, editing files,
+running commands or tests, researching external sources, viewing rendered
+output, and using version control. A model or host must not claim a capability
+that is unavailable in the current session. Missing capabilities become an
+Evidence Request, a manual instruction for an authorized operator, or an
+explicit `BLOCKED`/`NOT VERIFIED` result as appropriate.
+
+The Business Owner, Planner/Architect/Auditor, and Executor are roles, not
+model families, vendors, applications, or operating systems. Communication
+between roles remains the human-mediated Execution Packet and Result Packet.
+Using the same model or host for two roles does not create shared filesystem
+access, runtime state, hidden memory, tool permissions, or automatic
+communication.
 
 Cleanup is scoped and evidence-based: remove task-related stale artifacts only
 when they are demonstrably obsolete, preserve unrelated work and uncertain

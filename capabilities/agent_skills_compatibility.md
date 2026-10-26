@@ -2,6 +2,19 @@
 
 AIOS can expose selected capabilities as Agent Skills when doing so improves reuse or executor portability.
 
+Agent Skills packaging is optional convenience, not the capability boundary.
+Every skill's `SKILL.md` must remain understandable when copied into a prompt,
+attached as Markdown, or read directly from a repository by an environment
+that has no native skill discovery. Relative references and support files must
+remain accessible through ordinary file operations or explicit manual supply.
+
+Slash-prefixed labels such as `/architect` or `/check` are optional workflow
+shorthand, not required tool-call syntax. A host may invoke the same capability
+with plain language or another interface. Optional metadata such as
+`allowed-tools` may describe a client's hints, but a skill must never require
+those names; map each requested action to the capabilities actually available
+and report missing capabilities honestly.
+
 ## Required Compatibility
 
 When a capability is implemented as a skill:

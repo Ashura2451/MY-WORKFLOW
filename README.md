@@ -4,7 +4,7 @@ ORCHESTRA is a vendor-neutral, Markdown-first operating framework for a
 human-mediated workflow between two independent AI environments:
 
 ```text
-Business Owner → web Planner → Execution Packet → IDE Executor
+Business Owner → Planner environment → Execution Packet → Executor environment
        ↑                                      ↓
        └──────────── Result Packet ──────────┘
 ```
@@ -15,18 +15,20 @@ dependency is required for normal use.
 
 ## The two environments
 
-The Planner receives [PLANNER.md](PLANNER.md) manually in ChatGPT, Gemini,
-Claude, or another conversational AI. It reasons from business intent,
-project truth, and evidence supplied by the Business Owner. It chooses the
-next objective, researches when useful, creates a copyable Execution Packet,
+The Planner receives [PLANNER.md](PLANNER.md) manually in any suitable
+conversational model or host. It reasons from business intent, project truth,
+and evidence supplied by the Business Owner. It chooses the next objective,
+researches when the environment permits, creates a copyable Execution Packet,
 and audits the returned Result Packet. It does not inspect the consumer
 repository or run coding-agent tools.
 
-The Executor is a repository-capable coding agent in an IDE. It reads the
-consumer project's `AGENTS.md` (or a compatible thin entrypoint),
+The Executor is any model and host environment with the repository access and
+tools required by the packet. It reads the consumer project's instructions,
 `EXECUTOR.md`, the relevant handoff contract, and only the skills selected by
 task evidence. It inspects, implements, tests, verifies, and returns a Result
-Packet. It does not automatically communicate with the Planner.
+Packet when those capabilities exist; otherwise it reports the limitation or
+works from manually supplied evidence. It does not automatically communicate
+with the Planner.
 
 The Business Owner manually transfers packets between environments and keeps
 final authority over product intent, consequential choices, and approval.
@@ -39,17 +41,18 @@ final authority over product intent, consequential choices, and approval.
    generic templates in [templates/](templates/) as scaffolding, then replace
    placeholders with project-specific truth.
 3. Ask the Planner for an Execution Packet.
-4. Install the Executor instructions and skills in the repository using
-   [INSTALL.md](INSTALL.md), or ask the IDE Executor to follow that procedure.
-5. Copy the packet into the IDE coding agent.
+4. Deliver the Executor instructions and selected skills using
+   [INSTALL.md](INSTALL.md), either through repository files or by manual copy.
+5. Copy the packet into the selected Executor environment.
 6. Copy the complete Result Packet back to the Planner for acceptance or the
    next objective.
 
 ## Framework source layout
 
 - [PLANNER.md](PLANNER.md): self-sufficient Planner, Architect, Expert, and
-  Auditor instructions for the web AI.
-- [EXECUTOR.md](EXECUTOR.md): repository-agent operating instructions.
+  Auditor instructions for a conversational reasoning environment.
+- [EXECUTOR.md](EXECUTOR.md): provider-neutral Executor operating
+  instructions.
 - [HANDOFF.md](HANDOFF.md): copy-and-paste Execution Packet and Result Packet
   format.
 - [contracts/](contracts/): human-readable packet, acceptance, and decision
@@ -60,10 +63,10 @@ final authority over product intent, consequential choices, and approval.
   selects them through reasoning and repository evidence; there is no code
   router.
 - [templates/](templates/): generic `.aios/` truth scaffolding only.
-- [compatibility/](compatibility/): profile-specific `AGENTS.md`, Copilot,
-  Claude, and Gemini entrypoints that keep always-loaded instructions small.
-  Codex CLI/IDE uses `AGENTS.md` with `.agents/skills/` as the portable
-  default; Copilot and Claude use their documented native skill directories.
+- [compatibility/](compatibility/): optional native-entrypoint projections
+  that keep always-loaded instructions small. The universal fallback is
+  manual Markdown delivery; native skill directories are conveniences, not
+  the definition of supported environments.
 
 The framework repository does not maintain a consumer `.aios/` directory.
 Project truth belongs to each consumer project. Installed ORCHESTRA files are

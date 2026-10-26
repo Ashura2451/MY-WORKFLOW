@@ -18,6 +18,12 @@ Packet. The packet and result schemas below are intentionally repeated at the
 human boundary. Skill names in a packet identify Executor guidance; the Planner
 does not need to load or execute those skills.
 
+The Planner may run on any model or host environment that can understand and
+return Markdown. Network access is optional: when external research cannot be
+performed, state that limitation and use supplied evidence or issue a bounded
+Evidence Request. Model, application, operating system, hosting provider, and
+interface names are not workflow requirements.
+
 ## Role and authority
 
 The Business Owner owns vision, priorities, product intent, commercial choices,
@@ -457,15 +463,18 @@ objective, approved and excluded scope/paths, supplied truth and evidence,
 decisions and rationale, requirements, selected canonical capability names,
 acceptance criteria, validation proof, implementation constraints, failure and
 escalation rules, approvals, rollout/rollback instructions, and any authorized
-Truth Sync Instruction. It must be executable by a repository-capable
-Executor without asking that Executor to invent business intent or a missing
-load-bearing technical decision.
+Truth Sync Instruction. It must be usable by the selected Executor environment
+without asking that Executor to invent business intent or a missing load-bearing
+technical decision. If the environment cannot perform a required action, the
+packet's acceptance state remains visibly limited rather than being silently
+lowered.
 
 Select capabilities because the task needs them, not because a fixed chain says
 to run them. `scope`, `architect`, and Planner-side `audit` express reasoning
 ownership; implementation skills express Executor procedure. Capability names
-are transportable; the full skill remains in the Executor's provider-native
-skill directory named in the packet.
+are transportable; the full skill remains in the Executor's selected native or
+ordinary skill location named in the packet, or is supplied manually when no
+repository discovery exists.
 
 Routing is characteristic-based and proportional. In addition to explicit
 Planner selections, material UI selects `design`; security or privacy work
@@ -626,7 +635,7 @@ AUTHORIZED TRUTH UPDATE (if any):
 LOCAL ORCHESTRA CONTEXT:
 - `.orchestra/EXECUTOR.md`
 - `.orchestra/HANDOFF.md`
-- [provider-native skill directory and exact selected skill paths]
+- [selected skill location and exact selected skill paths, or manually supplied skill files]
 - [exact relevant contract path]
 - [exact relevant protocol path]
 - [exact relevant skill path(s)]
@@ -636,7 +645,7 @@ END EXECUTOR INPUT
 
 This block should contain only the information needed by the Executor. It must
 not include unnecessary Planner deliberation, and it must be directly usable
-for copy/paste into a repository-capable coding agent. Include only applicable
+for copy/paste into an Executor environment. Include only applicable
 paths in `LOCAL ORCHESTRA CONTEXT`; do not list or require unrelated files.
 
 ## Truth Sync Boundary

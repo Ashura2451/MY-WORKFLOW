@@ -1,8 +1,9 @@
 # Install and update ORCHESTRA Executor instructions
 
-This is an agent-readable procedure, not an installer program. It requires
-only the IDE agent's normal Git and filesystem capabilities. It installs no
-runtime, package, service, database, or Planner context.
+This is an agent-readable procedure, not an installer program. It uses only
+ordinary readable Markdown and, when available, the selected environment's
+normal file and version-control capabilities. It installs no runtime, package,
+service, database, or Planner context.
 
 Canonical source:
 
@@ -10,10 +11,32 @@ Canonical source:
 https://github.com/Ashura2451/MY-WORKFLOW.git
 ```
 
-## Choose one Executor profile
+## Universal delivery
 
-Install the common context plus the native skill location for the IDE agent
-you actually use. Do not create every profile “just in case.”
+The universal fallback is manual delivery. Give the selected Planner
+environment `PLANNER.md` and the selected Executor environment the packet plus
+the relevant `EXECUTOR.md`, `HANDOFF.md`, `SKILL.md` files, and referenced
+support files. No proprietary discovery mechanism, subscription, operating
+system, or host application is required.
+
+When the Executor can inspect the repository, it can read the same Markdown
+from ordinary paths such as `.orchestra/` and a selected skill directory. When
+the environment supports native instruction or Agent Skills discovery, the
+profiles below are optional conveniences. They are examples of delivery
+locations, not a whitelist or definition of supported models, vendors, IDEs,
+or agents.
+
+If the environment cannot edit files, run commands, access the repository,
+research externally, or inspect rendered output, preserve the corresponding
+quality requirement and report the limitation as `BLOCKED` or `NOT VERIFIED`.
+Use a bounded Evidence Request, supplied files, or an authorized human/tool
+operator where appropriate.
+
+## Optional native Executor profiles
+
+Install the common context plus one native skill location only when the
+selected environment benefits from it. Do not create every profile “just in
+case.”
 
 | Executor profile | Always-loaded entrypoint | Agent Skills directory |
 |---|---|---|

@@ -1,8 +1,8 @@
 # Human-mediated workflow
 
 ORCHESTRA has no executable control loop. Its operating loop is a deliberate
-exchange of Markdown between a Business Owner, a web Planner, and an IDE
-Executor:
+exchange of Markdown between a Business Owner, a Planner environment, and an
+Executor environment:
 
 1. The Business Owner supplies intent, decisions, project truth, and any prior
    Result Packet to the Planner.

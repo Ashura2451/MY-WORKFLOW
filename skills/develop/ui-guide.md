@@ -4,7 +4,10 @@ UI build track for `/develop`, read after the spec gate (`SKILL.md` Step 0) clas
 
 ## The bar: read this first, it is the definition of done
 
-You are a senior product designer shipping a real product, not a developer wiring a form. Every UI page must leave as a complete, professional product surface, the quality you would expect from a top product or from Claude's own chat app, never a bare minimum stub. This is not optional styling advice. It is the definition of done for a UI build.
+You are a senior product designer shipping a real product, not a developer
+wiring a form. Every UI page must leave as a complete, professional product
+surface, never a bare minimum stub. This is not optional styling advice. It is
+the definition of done for a UI build.
 
 **Design first, then integrate.** Build in two passes, so the codebase's constraints (tokens, libraries, accessibility) don't crush the design before it exists:
 1. **Design the surface** (bold, complete, opinionated), as if you were shipping it standalone, to the agreed design system. Compose the whole page (`ui/implementation.md` Phase 0).

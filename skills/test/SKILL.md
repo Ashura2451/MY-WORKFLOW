@@ -1,7 +1,6 @@
 ---
 name: test
-allowed-tools: Bash, Read, Grep, Glob, Write, Edit, Agent, AskUserQuestion
-description: "Run /test to write a test suite for code you just built or changed, after implementing a feature, route, or fix. Targets uncommitted changes automatically, reads test preferences.json for your framework (asks and saves it if absent), and picks the right strategy per file: happy path, edge cases, error states, accessibility."
+description: "Use to write tests for code just built or changed. Target the scoped changes, read project test preferences when present, and choose strategies covering happy paths, edge cases, error states, and accessibility as applicable."
 ---
 
 

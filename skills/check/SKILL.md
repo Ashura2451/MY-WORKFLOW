@@ -1,8 +1,6 @@
 ---
 name: check
-allowed-tools: Bash, Read, Grep, Glob, Write, Agent
-argument-hint: [verify | review]
-description: "Confirm a change before merge. `/check verify` drives the real app to prove behavior against the spec (every acceptance criterion met, every surface built). `/check review` runs a senior code review on a fresh model, one that did not write the code. Verify after /develop, review before a PR. Writes to docs/reviews/, never edits code."
+description: "Confirm a change before merge by verifying observable behavior against the spec and, when available, obtaining an independent review from a model or reviewer that did not write the change. Write findings to docs/reviews/ when required; never edit application code."
 ---
 
 
@@ -44,7 +42,9 @@ Which check do you want to run? Type one:
   • both    verify first, then review
 ```
 
-No interactive picker or modal is required: a typed choice shown inline behaves the same across AI tools. Some clients may surface the `argument-hint` frontmatter; the inline panel remains the portable path.
+No interactive picker or modal is required: a typed choice shown inline works
+across environments. Native argument hints are optional; the inline panel is
+the portable path.
 
 If a feature name came with no mode (`/check auth`), carry it as the target once they pick; still ask the mode.
 

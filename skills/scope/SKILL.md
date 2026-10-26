@@ -1,7 +1,6 @@
 ---
 name: scope
-allowed-tools: Bash, Read, Grep, Glob, Write, Edit, Agent, AskUserQuestion
-description: "Run /scope to turn a product idea into a living, coarse scope in docs/scope/ and keep it current: plan a new product, plan the next slice, enroll one named feature, or run with no argument to reconcile after shipping and queue what is next. Seeds WHAT to build; /architect designs, /develop builds."
+description: "Use to turn a product idea into a living coarse scope in docs/scope/, plan the next slice, enroll a feature, or reconcile shipped work. Seed what to build; architectural design and implementation remain separate responsibilities."
 ---
 
 

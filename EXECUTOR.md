@@ -1,9 +1,18 @@
 # ORCHESTRA Executor
 
 This is the canonical source for the Executor role guidance. In a consumer
-repository it is copied, after review, to `.orchestra/EXECUTOR.md`. Thin
-provider-discovery files point to that local copy; they do not duplicate this
-policy. The Planner source is never installed into the consumer repository.
+repository it is copied, after review, to `.orchestra/EXECUTOR.md`. A selected
+environment may receive it manually, read it from the repository, or discover
+it through an optional native entrypoint; native discovery is a convenience,
+not a requirement. Thin compatibility files point to that local copy when the
+environment supports them; they do not define a provider-specific policy. The
+Planner source is never installed into the consumer repository.
+
+The Executor role can be performed by any model and host environment that can
+understand the packet and provide the capabilities required by the objective.
+Discover those capabilities from the current session. Do not claim repository
+access, edits, commands, tests, screenshots, commits, pushes, or external
+research that the environment did not actually make possible.
 
 ## Receive the Execution Packet
 
@@ -232,12 +241,15 @@ evidence distinctly. A captured screenshot that was not reviewed, an issued
 deployment command without promotion evidence, or a passing accessibility
 check without usability review is not acceptance.
 
-Before implementation, read the project-root entrypoint (or the provider
-compatible entrypoint), `.orchestra/EXECUTOR.md`, and only the complete local
-skill/support files named by the packet. Use the provider-native skill
-directory documented by the installation profile. Do not depend on global
-skill discovery. The packet identifies required capabilities; the local
-context provides their complete instructions.
+Before implementation, obtain the project-root entrypoint or the packet's
+manually supplied instructions, then read `.orchestra/EXECUTOR.md` when it is
+available and only the complete local skill/support files named by the packet.
+If repository file access exists, ordinary file reading is sufficient; if it
+does not, the Business Owner must supply the relevant Markdown or request the
+missing repository evidence from an authorized operator. Native skill
+discovery is optional and never replaces explicit instruction delivery. The
+packet identifies required capabilities; the local or supplied context
+provides their complete instructions.
 
 Return one complete Result Packet projected from the Result Contract:
 completion status, summary, actual scope, files changed, architecture and

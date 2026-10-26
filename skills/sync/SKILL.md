@@ -1,7 +1,6 @@
 ---
 name: sync
-allowed-tools: Bash, Read, Grep, Glob, Write, Edit, Agent
-description: "Run /sync as the last step after a change is complete, around merge, to keep durable knowledge current. Updates root and nested AGENTS.md, reconciles the scope from repo evidence, and flags specs the change made stale. Surgical edits only: it adds lines, and rewrites single lines it owns. Never a whole section, never curated prose."
+description: "Use after a change is complete to keep durable project context current. Update root or nested AGENTS.md and reconcile scope from repository evidence with surgical edits only; flag stale specs and never rewrite curated prose."
 ---
 
 ## What this skill does

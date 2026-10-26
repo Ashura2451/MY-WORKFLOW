@@ -108,7 +108,8 @@ Unknowns:
 No additional handoff document is required for ordinary work. The packets are
 the user-facing boundaries.
 
-The Executor resolves each selected capability against the provider-native
-skill directory named in the packet, such as `.github/skills/`,
-`.claude/skills/`, or `.agents/skills/`. The packet does not carry duplicate
-skill bodies and does not depend on a deterministic code router.
+The Executor resolves each selected capability against the skill location named
+in the packet, whether that is a native directory such as `.github/skills/`,
+`.claude/skills/`, or `.agents/skills/`, an ordinary `skills/` directory, or
+manually supplied Markdown. The packet does not carry duplicate skill bodies
+and does not depend on automatic discovery or a deterministic code router.

@@ -1,7 +1,6 @@
 ---
 name: debug
-allowed-tools: Bash, Read, Grep, Glob, Write, Edit, Agent
-description: "Run /debug to find and fix a bug's root cause: a test failing for an unclear reason, /check verify finding a failure, or behavior being wrong. Runs a reproduce, localize, hypothesize, test, fix, verify loop, makes the minimal fix, and hands a regression test to /test. No features, no extra refactors."
+description: "Use when a test fails for an unclear reason or behavior is wrong. Reproduce, localize, hypothesize, test, fix, and verify the root cause; make the minimal fix and hand off a regression test. Do not add features or unrelated refactors."
 ---
 
 
@@ -76,7 +75,9 @@ Make the **minimal, targeted** change that addresses the proven cause. Don't fix
 ### Optional: run it in a subagent
 
 For a hunt that is not trivial, spawn an investigation subagent so the iterative tool use doesn't fill the main context:
-- `model`: explicitly select a strong model supported by the current executor; do not assume or inherit a session model.
+- `reasoning capability`: use an available helper with the required reasoning
+  capability when one exists; otherwise investigate inline in the current
+  environment.
 - `description: "Debug: <symptom>"`
 - Tools: `Read`, `Bash`, `Grep`, `Glob`, `Edit`, `Write`
 - `prompt`: this loop + the captured symptom + reproduction + the relevant `AGENTS.md` (inlined). Require it to report the root cause with evidence, not just "fixed it."

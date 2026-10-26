@@ -10,8 +10,8 @@ but it must not claim that documentation review is live-agent proof.
    compatibility pointers, and absence of runtime/package assumptions.
 2. **Documentation review** walks the new-project, existing-project, design,
    incomplete-acceptance, simple-task, and long-running-work scenarios below.
-3. **Real workflow smoke test (optional)** uses an actual web Planner and IDE
-   Executor when those environments are available. Record the exact supplied
+3. **Real workflow smoke test (optional)** uses actual Planner and Executor
+   environments when available. Record the exact supplied
    prompts, packets, changed paths, commands, and returned evidence.
 4. **Adversarial review** checks that the Markdown does not encourage invented
    facts, authority transfer, silent overwrite, simulated acceptance, or
@@ -36,6 +36,26 @@ checks are `NOT VERIFIED`; they are never simulated as passing.
   require an elaborate ceremony.
 - **F — Long-running work:** a concise Result Packet lets the Planner continue
   without re-requesting supplied evidence or decisions.
+
+## Model and environment independence scenarios
+
+- **G — Unknown model and host:** supplied Markdown alone is enough to explain
+  the Planner/Executor roles, packet boundary, authority, and evidence rules;
+  no product name is required.
+- **H — Repository-capable self-hosted environment:** the Executor can read the
+  canonical files directly, select relevant skills, perform only available
+  actions, and return evidence.
+- **I — Text-only or offline environment:** the Planner can use `PLANNER.md`
+  without network access and marks unavailable research as a limitation rather
+  than claiming it was performed.
+- **J — No native skill discovery:** a selected `SKILL.md` and its references
+  can be supplied manually without rewriting the capability.
+- **K — Limited tools:** inaccessible repositories, edits, commands, tests,
+  screenshots, commits, pushes, or deployment actions remain `BLOCKED` or
+  `NOT VERIFIED`; they are never silently downgraded or reported as complete.
+- **L — Model substitution:** replacing the underlying model or host does not
+  change role definitions, contracts, governance, acceptance criteria, or
+  specialist skills.
 
 ## Adversarial inventory
 

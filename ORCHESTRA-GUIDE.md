@@ -1,14 +1,16 @@
 # ORCHESTRA Guide
 
 This guide describes the real operating model: a Business Owner manually
-transfers Markdown packets between a web Planner and an IDE Executor.
+transfers Markdown packets between a Planner environment and an Executor
+environment. Product names and host types are optional examples, not workflow
+requirements.
 
 ## 1. Give the Planner its source
 
-Copy [PLANNER.md](PLANNER.md) into ChatGPT, Gemini, Claude, or another
-conversational AI. The Planner can work from supplied project truth and
-transported repository evidence; it must not require access to the IDE,
-filesystem, shell, Git, or `.orchestra` files.
+Copy [PLANNER.md](PLANNER.md) into any suitable conversational model or host.
+The Planner can work from supplied project truth and transported repository
+evidence; it must not require access to the Executor's filesystem, shell, Git,
+or `.orchestra` files.
 
 For a new project, provide the objective and use the templates under
 `templates/` to create project-owned `.aios/vision.md`,
@@ -16,20 +18,24 @@ For a new project, provide the objective and use the templates under
 
 ## 2. Install Executor instructions
 
-In the consumer repository, give the IDE agent [INSTALL.md](INSTALL.md), or
-follow it yourself. The procedure copies common Executor guidance into
-`.orchestra/`, copies skills into the one native skill directory for the chosen
-IDE, records the source commit, and stops for review when a managed file has
-local edits. It does not install Python, run an application, modify product
-code, or copy Planner instructions.
+In the consumer repository, give the selected Executor environment
+[INSTALL.md](INSTALL.md), or follow it yourself. The procedure copies common
+Executor guidance into `.orchestra/`, copies skills into one selected skill
+directory when useful, records the source commit, and stops for review when a
+managed file has local edits. It does not install Python, run an application,
+modify product code, or copy Planner instructions.
 
-Use the entrypoint for the chosen IDE profile. Copilot receives a concise
-self-contained always-loaded core in `.github/copilot-instructions.md`; Claude
-uses explicit `@.orchestra/EXECUTOR.md` imports in `CLAUDE.md`; generic agents
-use the `AGENTS.md` entrypoint and explicit file reading; Codex uses
-`AGENTS.md` plus `.agents/skills/`; Gemini uses `GEMINI.md` imports plus
-`.agents/skills/` or `.gemini/skills/`. Do not assume a Markdown link
-automatically imports another file.
+If the environment cannot read repository files, manually supply the relevant
+`EXECUTOR.md`, `HANDOFF.md`, selected `SKILL.md` files and references, plus the
+packet. If it cannot edit or run commands, it may still inspect supplied files,
+prepare a bounded change or instruction set for an authorized operator, and
+return `BLOCKED` or `NOT VERIFIED` for actions it could not perform.
+
+Use a native entrypoint when the selected environment supports one. Existing
+examples include a concise Copilot core, explicit Claude imports, `AGENTS.md`,
+and Gemini imports with their documented skill locations. Otherwise read the
+same canonical files directly or receive them through manual Markdown
+delivery. Do not assume a Markdown link automatically imports another file.
 
 ## 3. Send an Execution Packet
 
@@ -54,9 +60,10 @@ EXPECTED RESULT PACKET: ...
 END EXECUTOR INPUT
 ```
 
-The IDE Executor reads the actual repository, checks the packet against
-reality, selects only applicable skills, implements the approved scope, and
-does not silently invent missing product or architecture decisions.
+The Executor reads the actual repository when it can, checks the packet against
+reality, selects only applicable skills, implements the approved scope when it
+has the required capabilities, and does not silently invent missing product or
+architecture decisions.
 
 ## 4. Return a Result Packet
 
