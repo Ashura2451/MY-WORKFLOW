@@ -6,6 +6,34 @@ Consumer-project canonical truth remains `.aios/vision.md`,
 `.aios/architecture.md`, and `.aios/repo_truth.md`; this framework checkout
 does not maintain those files.
 
+## 2026-10-27 — Single-pass installation contract
+
+- Corrected the installation contract's root mismatch: the primary
+  installation had explicitly excluded `templates/`, while greenfield
+  `.aios/` scaffolding was described as a separate follow-up. The single
+  procedure now installs the Executor context, selected native entrypoint and
+  skill tree, initializes absent `.aios/`, completes partial `.aios/` by
+  adding only missing required templates, applies local-only ignore rules,
+  and verifies the result.
+- Required truth templates remain `UNINITIALIZED TEMPLATE`. Installation
+  preserves every existing `.aios/` file byte-for-byte, does not infer or
+  approve business or architecture decisions, and records repository metadata
+  only from consumer commit/layout evidence actually inspected.
+- Existing context, skills, entrypoints, metadata, ignore-file content, and
+  unrelated files are preserved. Differing managed files and tracked
+  `.aios/` or `.orchestra/` paths are reported as explicit conflicts; the
+  procedure does not overwrite local work, untrack files, or rewrite history.
+- Updated README and guide onboarding to direct consumers to the one procedure
+  and clarify that fresh templates are scaffolding, not approved project truth.
+  Added lightweight structural checks for the documented contract, required
+  canonical sources, template status, source-control boundary, and actual Git
+  ignore behavior in a disposable repository.
+- Validation: `sh tests/check-install-contract.sh` and `git diff --check`
+  passed. The framework remains Markdown-first and has no executable
+  installation runtime; these checks validate the procedure's safety
+  guarantees and source/ignore contracts, not live agent loading or a
+  provider-specific end-to-end installation.
+
 The current supported architecture is the latest Markdown-first, human-mediated
 entry above. Entries below the historical marker document superseded executable
 architecture and are retained as history only; their Python, CLI, packaging,

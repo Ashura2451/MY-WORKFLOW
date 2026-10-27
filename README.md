@@ -35,16 +35,18 @@ final authority over product intent, consequential choices, and approval.
 
 ## Start a project
 
-1. Give [PLANNER.md](PLANNER.md) to a conversational AI.
-2. Give it the project's `.aios/vision.md`, `.aios/architecture.md`, and
-   `.aios/repo_truth.md` when those files exist. For a new project, use the
-   generic templates in [templates/](templates/) as scaffolding, then replace
-   placeholders with project-specific truth.
+1. In the consumer repository, follow [INSTALL.md](INSTALL.md) once. That
+   procedure installs the selected Executor entrypoint, skills, and
+   `.orchestra/` context, and creates `.aios/` from the canonical
+   [templates/](templates/) when it is absent. Existing `.aios/` files are
+   preserved and only missing required templates are added.
+2. Give [PLANNER.md](PLANNER.md) to a conversational AI and provide the
+   consumer's approved `.aios/` truth when relevant. Newly installed templates
+   remain explicitly uninitialized; they are scaffolding, not evidence of
+   project intent, architecture, or repository facts.
 3. Ask the Planner for an Execution Packet.
-4. Deliver the Executor instructions and selected skills using
-   [INSTALL.md](INSTALL.md), either through repository files or by manual copy.
-5. Copy the packet into the selected Executor environment.
-6. Copy the complete Result Packet back to the Planner for acceptance or the
+4. Copy the packet into the selected Executor environment.
+5. Copy the complete Result Packet back to the Planner for acceptance or the
    next objective.
 
 ## Framework source layout

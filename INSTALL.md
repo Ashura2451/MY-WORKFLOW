@@ -1,9 +1,11 @@
-# Install and update ORCHESTRA Executor instructions
+# Install and update ORCHESTRA
 
-This is an agent-readable procedure, not an installer program. It uses only
-ordinary readable Markdown and, when available, the selected environment's
-normal file and version-control capabilities. It installs no runtime, package,
-service, database, or Planner context.
+This is the single agent-readable installation procedure, not an installer
+program. Complete every applicable part in one execution using ordinary
+readable Markdown and, when available, the selected environment's normal file
+and version-control capabilities. It installs no runtime, package, service,
+database, or Planner context. Installing ORCHESTRA also initializes missing
+consumer `.aios/` scaffolding; no second setup procedure is needed.
 
 Canonical source:
 
@@ -65,12 +67,15 @@ guidance](https://docs.github.com/en/copilot/how-tos/configure-custom-instructio
 [Gemini CLI memory files](https://geminicli.com/docs/cli/gemini-md/),
 and the [Agent Skills specification](https://agentskills.io/specification).
 
-## Fresh installation
+## Single installation procedure
 
 In the consumer repository:
 
 1. Inspect the working tree and preserve unrelated user changes. Do not
-   install into a dirty path without showing the owner the affected diff.
+   overwrite existing instructions, skills, execution context, or truth files.
+   Identify the selected native profile and inspect `.gitignore`,
+   `.aios/`, `.orchestra/`, the native skill directory, and the entrypoint.
+   Record any of those paths already tracked by Git before changing files.
 2. Obtain the source repository at the requested release, tag, or commit. If
    none is supplied, record the current `main` commit before copying.
 3. Review these canonical source files from that checkout:
@@ -81,22 +86,52 @@ In the consumer repository:
    contracts/
    governance/
    skills/
+   templates/vision.md
+   templates/architecture.md
+   templates/repo_truth.md
    compatibility/AGENTS.md
    compatibility/.github/copilot-instructions.md
    compatibility/CLAUDE.md
    compatibility/GEMINI.md
    ```
 
-4. Create `.orchestra/` only if it does not exist. Copy `EXECUTOR.md`,
-   `HANDOFF.md`, `contracts/`, and `governance/` into it. Do not copy
-   `PLANNER.md`, Python files, tests, packaging files, or `templates/`.
-5. Copy the complete `skills/` tree into the one native skill directory for
-   the chosen profile. Keep each `SKILL.md` with its supporting files.
-6. Create `.orchestra/ORCHESTRA-SOURCE.md` containing the canonical URL,
-   source commit or tag, installation date, selected profile, native skill
-   directory, and copied paths. This is installation metadata, not project
-   truth.
-7. Install the selected entrypoint only when absent:
+4. Initialize or complete the consumer's `.aios/` during this same procedure:
+
+   - If `.aios/` does not exist, create it and copy the three canonical
+     templates to `.aios/vision.md`, `.aios/architecture.md`, and
+     `.aios/repo_truth.md`.
+   - If `.aios/` already exists, preserve every existing file byte-for-byte
+     and add only any of those required files that are missing. Do not replace
+     an existing file, even if it resembles a template.
+   - Keep all three files explicitly marked `UNINITIALIZED TEMPLATE`. Do not
+     fill them with inferred intent, architecture, repository facts, or
+     approval. Leave repository-truth metadata placeholders intact unless the
+     consumer commit and layout are actually inspected; never substitute the
+     ORCHESTRA source revision for the consumer revision. Repository semantics
+     remain unknown until inspected and reviewed by the consumer.
+   - Leave unrelated `.aios/` content untouched. An existing partial
+     initialization is completed by adding missing required files, not by
+     rebuilding the directory.
+
+5. Install the required Executor context and skills. Add missing paths only:
+   preserve existing files; if an existing managed file differs from the
+   selected source, leave it unchanged and report the exact conflict for
+   review rather than overwriting it.
+
+   - Add `EXECUTOR.md`, `HANDOFF.md`, `contracts/`, and `governance/` from the
+     canonical source to `.orchestra/`. Keep the complete required context.
+     Do not copy `PLANNER.md`, Python files, packaging files, or `templates/`
+     into `.orchestra/`.
+   - Copy the complete `skills/` tree, including each skill's supporting
+     files, into the one native skill directory for the chosen profile. Do
+     not create duplicate provider skill directories.
+   - Create `.orchestra/ORCHESTRA-SOURCE.md` if absent, recording the
+     canonical URL, source commit or tag, installation date, selected
+     profile, native skill directory, and copied paths. Preserve existing
+     metadata; reconcile it explicitly when it describes another install.
+     This is installation metadata, not project truth.
+
+6. Install the selected native entrypoint if absent:
 
    - Copilot: use `compatibility/.github/copilot-instructions.md` at
      `.github/copilot-instructions.md`;
@@ -107,34 +142,43 @@ In the consumer repository:
      agent, starting from `compatibility/AGENTS.md` when it supports
      `AGENTS.md`.
 
-   If the target file already exists, preserve it and merge the smallest
-   reviewed addition. Never overwrite user-owned instructions.
-8. Inspect the final diff. The installation must not modify product source,
-   `.aios/vision.md`, `.aios/architecture.md`, or `.aios/repo_truth.md`.
+   If the target already exists, preserve it and merge only the smallest
+   reviewed addition needed to discover the installed context. Never replace
+   user-owned instructions. If that integration cannot be done without
+   changing their meaning, leave it intact and report the entrypoint conflict.
 
-9. Enforce the consumer commit boundary before considering installation
-   complete:
+7. Preserve `.gitignore` and append only missing rules for `.aios/` and
+   `.orchestra/`. If it does not exist, create it. Recognize equivalent
+   anchored or `/**` rules instead of adding duplicate rules. Preserve all
+   existing lines and unrelated ignore rules.
 
-   - Preserve the existing `.gitignore` content. If it is missing, create it;
-     otherwise append only the missing equivalent rules for `.aios/` and
-     `.orchestra/` (also recognize equivalent anchored or `/**` forms). Do not
-     duplicate equivalent rules or overwrite unrelated rules.
-   - Run `git check-ignore -v -- .aios/ .orchestra/` (or the host's equivalent
-     Git inspection) and confirm both directories are ignored. Run
-     `git ls-files --full-name -- .aios/ .orchestra/` to detect tracked paths.
-     An ignore rule does not protect an already tracked path: report any
-     conflict for the authorized repository-maintenance process.
-     Do not remove paths from the index or rewrite history as part of install.
-   - If the ignore file cannot be updated safely, or a tracked-path conflict is
-     present, stop before commit and report the exact path and blocker.
+8. Verify the complete result before reporting installation:
+
+   - Confirm all three `.aios/` files exist and retain their uninitialized
+     status unless the consumer has separately approved and populated them.
+   - Confirm `.orchestra/EXECUTOR.md`, `.orchestra/HANDOFF.md`, the complete
+     `contracts/` and `governance/` context, source metadata, the selected
+     native entrypoint, and every canonical skill file/support file are
+     present. Compare managed files with the selected source; report local
+     differences rather than silently accepting or replacing them.
+   - Run `git check-ignore -v -- .aios/ .orchestra/` (or the host's equivalent)
+     and confirm both paths are ignored. Run
+     `git ls-files --full-name -- .aios/ .orchestra/` to detect already-tracked
+     files. An ignore rule does not protect tracked files. Report every exact
+     tracked path as a conflict; do not remove it from the index, rewrite
+     history, or discard work. The authorized repository owner must remediate
+     tracked-path conflicts separately.
+   - Review the final diff and confirm no product source or unrelated user
+     content was changed. Report any unresolved context, skill, entrypoint,
+     ignore, or tracked-path conflict explicitly.
 
 The consumer's `.aios/` remains the only canonical project-truth directory.
-It is actively maintained local truth: update only the affected sections and
-record actual results. `.orchestra/` contains generated operational Executor
-context, not truth; synchronize it when source instructions, the selected
-profile, installation, or generated context changes, not after every trivial
-code edit. Under this policy, neither directory may be committed. The selected
-native skill directory is the only automatically discoverable skill copy.
+It is actively maintained local truth: update only affected sections and
+record actual results. `.orchestra/` contains operational Executor context,
+not truth; synchronize it when source instructions, the selected profile,
+installation, or generated context changes, not after every trivial code edit.
+Under this policy, neither directory may be committed. The selected native
+skill directory is the only automatically discoverable skill copy.
 
 ## Verify loading in the selected agent
 
@@ -150,6 +194,12 @@ any provider session that cannot be run as `NOT VERIFIED`; do not infer live
 loading from file presence alone.
 
 ## Update an existing installation
+
+For every consumer, including an existing installation, complete the single
+installation procedure above. It checks or initializes `.aios/` and verifies
+the ignore and tracked-path boundaries as part of the same operation. The
+following steps add conflict-aware source synchronization; they are not a
+separate project setup procedure.
 
 1. Read `.orchestra/ORCHESTRA-SOURCE.md` and identify the installed commit,
    profile, and native skill directory.
@@ -177,11 +227,3 @@ loading from file presence alone.
 If an update cannot be reconciled safely, leave local files intact and return a
 Result Packet describing the conflict. ORCHESTRA intentionally has no
 silent-overwrite synchronization command.
-
-## Greenfield truth scaffolding
-
-For a new project, copy the generic files under `templates/` into the
-consumer's `.aios/` directory only after checking that no project-specific
-truth exists. Replace every placeholder with approved project information.
-Do not copy templates into `.orchestra/` and do not give the Planner invented
-repository facts.

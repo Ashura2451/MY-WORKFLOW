@@ -12,18 +12,20 @@ The Planner can work from supplied project truth and transported repository
 evidence; it must not require access to the Executor's filesystem, shell, Git,
 or `.orchestra` files.
 
-For a new project, provide the objective and use the templates under
-`templates/` to create project-owned `.aios/vision.md`,
-`.aios/architecture.md`, and `.aios/repo_truth.md`. Mark unknowns honestly.
+For a new project, first follow [INSTALL.md](INSTALL.md) in the consumer
+repository. That single procedure creates the required `.aios/` templates
+alongside the Executor installation; they remain uninitialized until the
+project's facts and decisions are actually reviewed. Mark unknowns honestly.
 
 ## 2. Install Executor instructions
 
 In the consumer repository, give the selected Executor environment
-[INSTALL.md](INSTALL.md), or follow it yourself. The procedure copies common
-Executor guidance into `.orchestra/`, copies skills into one selected skill
-directory when useful, records the source commit, and stops for review when a
-managed file has local edits. It does not install Python, run an application,
-modify product code, or copy Planner instructions.
+[INSTALL.md](INSTALL.md), or follow it yourself once. That single procedure
+initializes missing `.aios/` templates, installs common Executor guidance
+into `.orchestra/`, copies skills into one selected skill directory when
+useful, records the source commit, and stops for review when a managed file
+has local edits. It does not install Python, run an application, modify
+product code, or copy Planner instructions.
 
 The consumer policy keeps `.aios/` as actively maintained local project truth
 and `.orchestra/` as generated operational context. Neither directory may be
