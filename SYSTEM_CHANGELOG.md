@@ -6,6 +6,39 @@ Consumer-project canonical truth remains `.aios/vision.md`,
 `.aios/architecture.md`, and `.aios/repo_truth.md`; this framework checkout
 does not maintain those files.
 
+## 2026-10-27 — Expand consumer AI setup privacy boundary
+
+- Expanded the single-installation consumer `.gitignore` block from the
+  selected ORCHESTRA entrypoint/skills profile to known AI-specific setup
+  regardless of provider. Added both `.agent/` and `.agents/`; provider
+  instruction/configuration locations for Claude, Cursor, Codex, Windsurf,
+  Roo, Cline, Continue, OpenCode, and Gemini; root `QWEN.md`, `CLAUDE.local.md`,
+  and Qwen's explicitly personal `.qwen/QWEN.local.md`; Aider and Roo root
+  config files; Copilot's specific
+  `.github/` instruction, prompt, agent, and skill locations; and Kiro's
+  project steering directory. Kiro steering and Cline rule locations are
+  recognized workspace instructions; other `.kiro/` content remains
+  trackable.
+- Kept every ignore pattern root-anchored and scoped to identifiable
+  AI-specific setup. The policy does not ignore all `.github/`, hidden
+  directories, Markdown, application files, or general project configuration.
+  Workflows, issue/pull-request templates, CODEOWNERS, source, tests,
+  dependencies, migrations, deployment config, README, and ordinary docs
+  remain trackable in the disposable Git test.
+- Preserved the framework-source boundary: its root `.gitignore` was not
+  expanded; framework `AGENTS.md`, compatibility entrypoints, skills,
+  templates, installation instructions, tests, contracts, and governance
+  remain tracked. Existing consumer tracked paths remain explicit conflicts;
+  ignore rules do not untrack them or erase history.
+- Extended `tests/check-install-contract.sh` to extract the canonical block
+  and exercise each of its 31 rules using real Git ignore checks, alongside
+  migration/fresh-application idempotence, preservation of existing and
+  custom rules, ordinary project-file tracking, and tracked-versus-untracked
+  index behavior.
+- Validation uses a structural contract check and disposable Git fixture. No
+  live consumer installation or provider-agent integration/loading was
+  performed.
+
 ## 2026-10-27 — Keep installed AI artifacts local to consumers
 
 - The previous single-installation procedure initialized consumer truth and

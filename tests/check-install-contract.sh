@@ -24,13 +24,15 @@ require_text "$install" 'git ls-files --full-name --'
 require_text "$install" 'Copy the complete `skills/` tree'
 require_text "$install" 'Do not copy `PLANNER.md`'
 require_text "$install" 'recognize'
-require_text "$install" 'an existing equivalent rule that already covers its path'
-require_text "$install" 'update it rather than'
-require_text "$install" 'These files are intentionally not distributed'
+require_text "$install" 'an existing equivalent rule anywhere in `.gitignore`'
+require_text "$install" 'Preserve custom exact rules in the block'
+require_text "$install" 'whether ORCHESTRA or another provider created it'
+require_text "$install" 'These local AI instructions and setup are intentionally not distributed'
+require_text "$install" 'Do not ignore all of `.github/`, every'
 require_text "$readme" 'follow [INSTALL.md](INSTALL.md) once'
 require_text "$readme" 'they are scaffolding, not evidence'
-require_text "$root/ORCHESTRA-GUIDE.md" 'installs a local-only `.gitignore` block'
-require_text "$root/ORCHESTRA-GUIDE.md" 'an ignore rule does not protect an already tracked'
+require_text "$root/ORCHESTRA-GUIDE.md" 'regardless of'
+require_text "$root/ORCHESTRA-GUIDE.md" 'an ignore rule does not protect an'
 
 if grep -Fq '## Greenfield truth scaffolding' "$install"; then
     printf 'Greenfield scaffolding must remain part of the primary procedure.\n' >&2
@@ -41,6 +43,11 @@ for template in vision architecture repo_truth; do
     file="$root/templates/$template.md"
     test -f "$file"
     require_text "$file" 'UNINITIALIZED TEMPLATE'
+    git -C "$root" ls-files --error-unmatch -- "templates/$template.md" >/dev/null
+    if git -C "$root" check-ignore -q -- "templates/$template.md"; then
+        printf 'Canonical framework template unexpectedly ignored: %s\n' "$template" >&2
+        exit 1
+    fi
 done
 
 for required in EXECUTOR.md HANDOFF.md; do
@@ -51,13 +58,34 @@ test -d "$root/contracts"
 test -d "$root/governance"
 test -d "$root/skills"
 
-for source in INSTALL.md README.md AGENTS.md templates/vision.md templates/architecture.md \
-    templates/repo_truth.md skills/audit/SKILL.md \
+for source in INSTALL.md README.md AGENTS.md templates/vision.md \
+    templates/architecture.md templates/repo_truth.md skills/audit/SKILL.md \
     compatibility/AGENTS.md compatibility/CLAUDE.md \
     compatibility/GEMINI.md compatibility/.github/copilot-instructions.md; do
-    test -f "$root/$source"
+    test -s "$root/$source"
     git -C "$root" ls-files --error-unmatch -- "$source" >/dev/null
+    if git -C "$root" check-ignore -q -- "$source"; then
+        printf 'Canonical framework source unexpectedly ignored: %s\n' "$source" >&2
+        exit 1
+    fi
 done
+
+for source_dir in contracts governance; do
+    source_count=0
+    for source in "$root/$source_dir"/*; do
+        test -f "$source"
+        relative=${source#"$root"/}
+        git -C "$root" ls-files --error-unmatch -- "$relative" >/dev/null
+        if git -C "$root" check-ignore -q -- "$relative"; then
+            printf 'Canonical framework source unexpectedly ignored: %s\n' "$relative" >&2
+            exit 1
+        fi
+        source_count=$((source_count + 1))
+    done
+    test "$source_count" -gt 0
+done
+
+git -C "$root" ls-files --error-unmatch -- tests/check-install-contract.sh >/dev/null
 
 skill_count=0
 for skill in "$root"/skills/*/SKILL.md; do
@@ -65,25 +93,39 @@ for skill in "$root"/skills/*/SKILL.md; do
     test "$(sed -n '1p' "$skill")" = '---'
     source=${skill#"$root"/}
     git -C "$root" ls-files --error-unmatch -- "$source" >/dev/null
+    if git -C "$root" check-ignore -q -- "$source"; then
+        printf 'Canonical framework skill unexpectedly ignored: %s\n' "$source" >&2
+        exit 1
+    fi
     skill_count=$((skill_count + 1))
 done
 test "$skill_count" -gt 0
 
+# These are framework-source policies, not the consumer installation block.
 for rule in '.aios/' '.orchestra/'; do
     count=$(grep -Fxc "$rule" "$root/.gitignore" || true)
     test "$count" -eq 1
 done
-
-# Root AGENTS.md is this framework's own tracked project context, not a
-# consumer-installed payload. The remaining paths are consumer destinations.
-tracked=$(git -C "$root" ls-files --full-name -- .aios/ .orchestra/ \
-    AGENTS.md CLAUDE.md GEMINI.md .github/copilot-instructions.md \
-    .agents/skills/ .github/skills/ .claude/skills/ .gemini/skills/)
-tracked=$(printf '%s\n' "$tracked" | grep -v '^AGENTS\.md$' || true)
-if test -n "$tracked"; then
-    printf 'Consumer-local paths must not be tracked in the framework checkout:\n%s\n' "$tracked" >&2
+if grep -Fq '# BEGIN ORCHESTRA LOCAL-ONLY AI ARTIFACTS' "$root/.gitignore"; then
+    printf 'Consumer ignore block must not be copied into the framework root ignore file.\n' >&2
     exit 1
 fi
+
+# Root AGENTS.md is framework project context. All other listed destinations
+# are consumer installation paths and must not be tracked in this checkout.
+tracked=$(git -C "$root" ls-files --full-name -- .aios/ .orchestra/ \
+    .agent/ .agents/ .claude/ .cursor/ .codex/ .windsurf/ .roo/ \
+    .clinerules/ .cline/rules/ .continue/ .opencode/ .gemini/ \
+    .qwen/QWEN.local.md .kiro/steering/ \
+    .github/copilot-instructions.md .github/instructions/ \
+    .github/prompts/ .github/agents/ .github/skills/ CLAUDE.md \
+    CLAUDE.local.md GEMINI.md QWEN.md .cursorrules .windsurfrules \
+    .aider.conf.yml .aiderignore .roomodes)
+if test -n "$tracked"; then
+    printf 'Consumer-local AI artifacts must not be tracked in the framework checkout:\n%s\n' "$tracked" >&2
+    exit 1
+fi
+git -C "$root" ls-files --error-unmatch -- AGENTS.md >/dev/null
 
 tmp=$(mktemp -d "${TMPDIR:-/tmp}/orchestra-install-contract.XXXXXX")
 cleanup() {
@@ -99,6 +141,7 @@ awk '
     in_fence { sub(/^   /, ""); print }
     END { if (!found || !closed) exit 1 }
 ' "$install" > "$policy"
+grep '^/' "$policy" > "$tmp/policy-rules"
 
 for marker in '# BEGIN ORCHESTRA LOCAL-ONLY AI ARTIFACTS' \
     '# END ORCHESTRA LOCAL-ONLY AI ARTIFACTS'; do
@@ -106,6 +149,24 @@ for marker in '# BEGIN ORCHESTRA LOCAL-ONLY AI ARTIFACTS' \
     test "$count" -eq 1
 done
 
+for rule in \
+    '/.aios/' '/.orchestra/' \
+    '/AGENTS.md' '/CLAUDE.md' '/CLAUDE.local.md' '/GEMINI.md' '/QWEN.md' \
+    '/.agent/' '/.agents/' '/.claude/' '/.cursor/' '/.codex/' \
+    '/.windsurf/' '/.roo/' '/.clinerules/' '/.cline/rules/' \
+    '/.continue/' '/.opencode/' '/.gemini/' '/.qwen/QWEN.local.md' \
+    '/.kiro/steering/' \
+    '/.cursorrules' '/.windsurfrules' '/.aider.conf.yml' \
+    '/.aiderignore' '/.roomodes' \
+    '/.github/copilot-instructions.md' '/.github/instructions/' \
+    '/.github/prompts/' '/.github/agents/' '/.github/skills/'; do
+    if ! grep -Fqx "$rule" "$tmp/policy-rules"; then
+        printf 'Required consumer ignore rule missing: %s\n' "$rule" >&2
+        exit 1
+    fi
+done
+
+git -C "$tmp" init -q
 gitignore="$tmp/.gitignore"
 cat > "$gitignore" <<'EOF'
 # Existing consumer rules must survive installation.
@@ -113,155 +174,162 @@ cat > "$gitignore" <<'EOF'
 *.cache
 .aios/
 .orchestra/
+# BEGIN ORCHESTRA LOCAL-ONLY AI ARTIFACTS
+# Previous consumer block with a local-only customization.
+/.legacy-agent-context/
+/.personal-agent-notes/
+# END ORCHESTRA LOCAL-ONLY AI ARTIFACTS
 EOF
-git -C "$tmp" init -q
 
 apply_policy() {
     awk '
         $0 == "# BEGIN ORCHESTRA LOCAL-ONLY AI ARTIFACTS" { inside = 1; next }
         inside && $0 == "# END ORCHESTRA LOCAL-ONLY AI ARTIFACTS" { inside = 0; next }
+        inside { if ($0 ~ /^\//) print; next }
+        !inside { next }
+        END { if (inside) exit 1 }
+    ' "$gitignore" > "$tmp/old-block"
+    awk '
+        $0 == "# BEGIN ORCHESTRA LOCAL-ONLY AI ARTIFACTS" { inside = 1; next }
+        inside && $0 == "# END ORCHESTRA LOCAL-ONLY AI ARTIFACTS" { inside = 0; next }
         !inside { print }
         END { if (inside) exit 1 }
-    ' "$gitignore" > "$tmp/.gitignore.preserved"
+    ' "$gitignore" > "$tmp/preserved"
 
-    cp "$tmp/.gitignore.preserved" "$gitignore"
-    cat "$tmp/.gitignore.preserved" > "$tmp/.gitignore.next"
-    if test -s "$tmp/.gitignore.preserved" &&
-        test "$(tail -c 1 "$tmp/.gitignore.preserved" | wc -l | tr -d ' ')" -eq 0; then
-        printf '\n' >> "$tmp/.gitignore.next"
+    : > "$tmp/custom-rules"
+    while IFS= read -r line || test -n "$line"; do
+        if ! grep -Fqx "$line" "$tmp/policy-rules"; then
+            printf '%s\n' "$line" >> "$tmp/custom-rules"
+        fi
+    done < "$tmp/old-block"
+
+    cp "$tmp/preserved" "$gitignore"
+    cat "$tmp/preserved" > "$tmp/next"
+    if test -s "$tmp/preserved" &&
+        test "$(tail -c 1 "$tmp/preserved" | wc -l | tr -d ' ')" -eq 0; then
+        printf '\n' >> "$tmp/next"
     fi
+
     while IFS= read -r line || test -n "$line"; do
         case "$line" in
+            '# END ORCHESTRA LOCAL-ONLY AI ARTIFACTS')
+                cat "$tmp/custom-rules" >> "$tmp/next"
+                printf '%s\n' "$line" >> "$tmp/next"
+                ;;
             /*)
-                probe=$(printf '%s' "$line" | sed 's|^/||')
+                probe=${line#/}
+                case "$probe" in
+                    */) probe="${probe}__orchestra_probe__" ;;
+                esac
                 if ! git -C "$tmp" check-ignore -q --no-index -- "$probe"; then
-                    printf '%s\n' "$line" >> "$tmp/.gitignore.next"
+                    printf '%s\n' "$line" >> "$tmp/next"
                 fi
                 ;;
             *)
-                printf '%s\n' "$line" >> "$tmp/.gitignore.next"
+                printf '%s\n' "$line" >> "$tmp/next"
                 ;;
         esac
     done < "$policy"
-    mv "$tmp/.gitignore.next" "$gitignore"
+    mv "$tmp/next" "$gitignore"
 }
 
 apply_policy
-cp "$gitignore" "$tmp/.gitignore.once"
+cp "$gitignore" "$tmp/migrated-once"
 apply_policy
-cmp "$tmp/.gitignore.once" "$gitignore"
-
+if ! cmp -s "$tmp/migrated-once" "$gitignore"; then
+    diff -u "$tmp/migrated-once" "$gitignore" >&2 || true
+    exit 1
+fi
+for existing in '/build/' '*.cache' '.aios/' '.orchestra/' \
+    '/.legacy-agent-context/' '/.personal-agent-notes/'; do
+    if ! grep -Fqx "$existing" "$gitignore"; then
+        printf 'Existing ignore rule was not preserved: %s\n' "$existing" >&2
+        exit 1
+    fi
+done
 for marker in '# BEGIN ORCHESTRA LOCAL-ONLY AI ARTIFACTS' \
     '# END ORCHESTRA LOCAL-ONLY AI ARTIFACTS'; do
     count=$(grep -Fxc "$marker" "$gitignore" || true)
     test "$count" -eq 1
 done
-for rule in '.aios/' '.orchestra/'; do
-    count=$(grep -Fxc "$rule" "$gitignore" || true)
-    test "$count" -eq 1
-done
-for rule in '/.aios/' '/.orchestra/'; do
-    count=$(grep -Fxc "$rule" "$gitignore" || true)
-    test "$count" -eq 0
-done
-git -C "$tmp" check-ignore -q --no-index -- .aios/
-git -C "$tmp" check-ignore -q --no-index -- .orchestra/
 
+# A fresh consumer has no legacy policy block or AI rules to rely on.
 cat > "$gitignore" <<'EOF'
 # Existing consumer rules must survive installation.
 /build/
 *.cache
 EOF
 apply_policy
-cp "$gitignore" "$tmp/.gitignore.fresh-once"
+cp "$gitignore" "$tmp/fresh-once"
 apply_policy
-cmp "$tmp/.gitignore.fresh-once" "$gitignore"
+if ! cmp -s "$tmp/fresh-once" "$gitignore"; then
+    diff -u "$tmp/fresh-once" "$gitignore" >&2 || true
+    exit 1
+fi
+for existing in '/build/' '*.cache'; do
+    grep -Fqx "$existing" "$gitignore"
+done
 
-for rule in \
-    '/.aios/' \
-    '/.orchestra/' \
-    '/AGENTS.md' \
-    '/CLAUDE.md' \
-    '/GEMINI.md' \
-    '/.github/copilot-instructions.md' \
-    '/.agents/skills/' \
-    '/.github/skills/' \
-    '/.claude/skills/' \
-    '/.gemini/skills/'; do
-    count=$(grep -Fxc "$rule" "$gitignore" || true)
+for marker in '# BEGIN ORCHESTRA LOCAL-ONLY AI ARTIFACTS' \
+    '# END ORCHESTRA LOCAL-ONLY AI ARTIFACTS'; do
+    count=$(grep -Fxc "$marker" "$gitignore" || true)
     test "$count" -eq 1
 done
 
-mkdir -p "$tmp/app" "$tmp/.aios" "$tmp/.orchestra" \
-    "$tmp/.agents/skills/example" "$tmp/.github/skills/example" \
-    "$tmp/.github/workflows" "$tmp/.github/instructions" \
-    "$tmp/.github/prompts" "$tmp/.claude/skills/example" \
-    "$tmp/.gemini/skills/example" "$tmp/templates" "$tmp/skills/audit"
+# Create a representative file for every rule extracted from INSTALL.md.
+while IFS= read -r rule; do
+    path=${rule#/}
+    case "$path" in
+        */) probe="${path}__orchestra_probe__" ;;
+        *) probe="$path" ;;
+    esac
+    parent=$(dirname "$tmp/$probe")
+    mkdir -p "$parent"
+    printf 'fixture\n' > "$tmp/$probe"
+    if ! git -C "$tmp" check-ignore -q -- "$probe"; then
+        printf 'Policy rule does not ignore its fixture: %s (%s)\n' "$probe" "$rule" >&2
+        exit 1
+    fi
+done < "$tmp/policy-rules"
 
 for path in \
-    .aios/vision.md \
-    .orchestra/EXECUTOR.md \
-    AGENTS.md \
-    CLAUDE.md \
-    GEMINI.md \
-    .github/copilot-instructions.md \
-    .agents/skills/example/SKILL.md \
-    .github/skills/example/SKILL.md \
-    .github/instructions/review.instructions.md \
-    .github/prompts/review.prompt.md \
-    .claude/skills/example/SKILL.md \
-    .gemini/skills/example/SKILL.md \
-    app/source.txt \
     .github/workflows/ci.yml \
-    app/state.cache \
-    INSTALL.md \
-    templates/vision.md \
-    skills/audit/SKILL.md; do
-    printf 'fixture\n' > "$tmp/$path"
-done
-
-for path in \
-    .aios/vision.md \
-    .orchestra/EXECUTOR.md \
-    AGENTS.md \
-    CLAUDE.md \
-    GEMINI.md \
-    .github/copilot-instructions.md \
-    .agents/skills/example/SKILL.md \
-    .github/skills/example/SKILL.md \
-    .claude/skills/example/SKILL.md \
-    .gemini/skills/example/SKILL.md; do
-    if ! git -C "$tmp" check-ignore -q -- "$path"; then
-        printf 'Expected consumer-local path to be ignored: %s\n' "$path" >&2
+    .github/ISSUE_TEMPLATE/bug_report.md \
+    .github/PULL_REQUEST_TEMPLATE.md \
+    .github/PULL_REQUEST_TEMPLATE/default.md \
+    .github/CODEOWNERS \
+    README.md CONTRIBUTING.md \
+    src/main.py tests/test_main.py migrations/001.sql \
+    docs/product.md package.json pyproject.toml application.yaml \
+    .qwen/settings.json .kiro/specs/requirements.md \
+    .vscode/settings.json .product/config.json; do
+    mkdir -p "$tmp/$(dirname "$path")"
+    printf 'project fixture\n' > "$tmp/$path"
+    if git -C "$tmp" check-ignore -q -- "$path"; then
+        printf 'Normal project file unexpectedly ignored: %s\n' "$path" >&2
         exit 1
     fi
 done
 
 for path in build/output.bin app/state.cache; do
-    git -C "$tmp" check-ignore -q -- "$path"
-done
-
-for path in app/source.txt .github/workflows/ci.yml \
-    .github/instructions/review.instructions.md \
-    .github/prompts/review.prompt.md \
-    INSTALL.md templates/vision.md skills/audit/SKILL.md; do
-    if git -C "$tmp" check-ignore -q -- "$path"; then
-        printf 'Unexpectedly ignored existing or distributable path: %s\n' "$path" >&2
+    if ! git -C "$tmp" check-ignore -q -- "$path"; then
+        printf 'Existing consumer ignore rule was not preserved: %s\n' "$path" >&2
         exit 1
     fi
 done
 
-if git -C "$tmp" ls-files --error-unmatch -- .aios/vision.md >/dev/null 2>&1; then
+untracked=.agent/__orchestra_probe__
+if git -C "$tmp" ls-files --error-unmatch -- "$untracked" >/dev/null 2>&1; then
     printf 'Ignored untracked fixture unexpectedly appears in the index.\n' >&2
     exit 1
 fi
-
-git -C "$tmp" add -f -- .aios/vision.md
-git -C "$tmp" ls-files --error-unmatch -- .aios/vision.md >/dev/null
-if git -C "$tmp" check-ignore -q -- .aios/vision.md; then
+git -C "$tmp" add -f -- "$untracked"
+git -C "$tmp" ls-files --error-unmatch -- "$untracked" >/dev/null
+if git -C "$tmp" check-ignore -q -- "$untracked"; then
     printf 'Tracked fixture was reported as an ordinary ignored untracked file.\n' >&2
     exit 1
 fi
-git -C "$tmp" check-ignore -q --no-index -- .aios/vision.md
+git -C "$tmp" check-ignore -q --no-index -- "$untracked"
 
-printf 'Installation contract structure, canonical sources, and disposable Git ignore/index behavior passed (%s skills).\n' "$skill_count"
+printf 'Installation contract structure, canonical sources, and disposable Git ignore/index behavior passed (%s skills, %s policy rules).\n' \
+    "$skill_count" "$(wc -l < "$tmp/policy-rules" | tr -d ' ')"

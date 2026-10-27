@@ -37,9 +37,10 @@ final authority over product intent, consequential choices, and approval.
 
 1. In the consumer repository, follow [INSTALL.md](INSTALL.md) once. That
    procedure installs the selected Executor entrypoint, skills, `.orchestra/`
-   context, and a local-only `.gitignore` policy, and creates `.aios/` from
-   the canonical [templates/](templates/) when it is absent. Existing
-   `.aios/` files are preserved and only missing required templates are added.
+   context, and the comprehensive AI-specific local-only `.gitignore` policy,
+   and creates `.aios/` from the canonical [templates/](templates/) when it is
+   absent. Existing `.aios/` files are preserved and only missing required
+   templates are added.
 2. Give [PLANNER.md](PLANNER.md) to a conversational AI and provide the
    consumer's approved `.aios/` truth when relevant. Newly installed templates
    remain explicitly uninitialized; they are scaffolding, not evidence of
@@ -70,13 +71,13 @@ final authority over product intent, consequential choices, and approval.
   manual Markdown delivery; native skill directories are conveniences, not
   the definition of supported environments.
 
-The framework repository retains its distributable skills, templates, and
-installation sources; its consumer-only ignore policy is applied by the
-consumer installation procedure, not to those source assets. A consumer's
-`.aios/` is actively maintained local truth, `.orchestra/` is generated
-Executor context, and the selected local entrypoint and native skills copy are
-also ignored. These local AI artifacts are intentionally not distributed by
-cloning the application repository; tracked paths require separate owner
+The framework repository retains its distributable skills, templates,
+compatibility files, and installation sources; the consumer-only ignore policy
+is applied to consumer repositories, not to those source assets. The
+consumer's `.aios/`, `.orchestra/`, and known AI-provider instruction,
+configuration, prompt, steering, and skill locations are local-only under
+[INSTALL.md](INSTALL.md). They are intentionally not distributed by cloning
+the application repository. Existing tracked paths require explicit owner
 remediation because `.gitignore` does not untrack them. Installed ORCHESTRA
 files are working instructions, never a replacement for project truth.
 

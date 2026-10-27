@@ -20,10 +20,9 @@ The workflow remains adaptive; not every task requires every step. UI work requi
 - Keep canonical truth as the only authoritative architecture and repository reality sources.
 - Treat `AGENTS.md` as project context, not source truth.
 - Preserve executor independence and avoid vendor-specific branching.
-- Under the consumer policy, `.aios/**`, `.orchestra/**`, the selected
-  ORCHESTRA-installed entrypoint, and selected native skills directory are
-  local-only and must never be committed; follow `INSTALL.md` for safe ignore
-  and tracked-path checks.
+- Under the consumer policy, known AI-specific consumer setup is local-only;
+  follow `INSTALL.md` for the authoritative ignore rules and tracked-path
+  checks. This framework checkout retains its own distribution sources.
 - Use the real repository test stack when validating changes.
 - Prefer small, evidence-backed changes over broad rewrites.
 

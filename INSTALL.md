@@ -154,46 +154,80 @@ In the consumer repository:
    appending another. Preserve custom exact rules in the block for local-only
    paths still in use; remove one only after confirming that path is no longer
    used. If the block does not exist, add it. Before adding a rule, recognize
-   an existing equivalent rule that already covers its path and do not
-   duplicate that entry. Any custom provider entrypoint, skill directory, or
-   other AI file explicitly used as developer-local setup must also be covered
-   by an exact, root-anchored path in this block.
+   an existing equivalent rule anywhere in `.gitignore` that already covers
+   its path and do not duplicate that entry. This policy applies to known
+   AI-specific setup whether ORCHESTRA or another provider created it. The
+   block covers the established locations below so consumers do not need to
+   append provider rules manually.
 
    ```gitignore
    # BEGIN ORCHESTRA LOCAL-ONLY AI ARTIFACTS
-   # Consumer project truth and generated Executor context.
+   # Consumer project truth and installed ORCHESTRA execution context.
    /.aios/
    /.orchestra/
-   # Installed root-level Executor entrypoints.
+   # Root-level AI agent instructions, including personal Claude instructions.
    /AGENTS.md
    /CLAUDE.md
+   /CLAUDE.local.md
    /GEMINI.md
-   # Installed Copilot entrypoint.
+   /QWEN.md
+   # Agent clients, local context, rules, skills, prompts, and configuration.
+   /.agent/
+   /.agents/
+   /.claude/
+   /.cursor/
+   /.codex/
+   /.windsurf/
+   /.roo/
+   /.clinerules/
+   /.cline/rules/
+   /.continue/
+   /.opencode/
+   /.gemini/
+   # Qwen's explicit per-project local instruction file; shared settings stay visible.
+   /.qwen/QWEN.local.md
+   # Kiro project steering instructions; other .kiro/ project data is preserved.
+   /.kiro/steering/
+   # AI-specific root configuration files.
+   /.cursorrules
+   /.windsurfrules
+   /.aider.conf.yml
+   /.aiderignore
+   /.roomodes
+   # GitHub Copilot instructions, prompts, agents, and skills.
    /.github/copilot-instructions.md
-   # Native Agent Skills destinations supported by this procedure.
-   /.agents/skills/
+   /.github/instructions/
+   /.github/prompts/
+   /.github/agents/
    /.github/skills/
-   /.claude/skills/
-   /.gemini/skills/
    # END ORCHESTRA LOCAL-ONLY AI ARTIFACTS
    ```
 
-   `.aios/` is consumer-owned local truth; `.orchestra/` contains installed
-   Executor guidance, metadata, contracts, governance, and related working
-   context. The entrypoint and skill-directory rules cover ORCHESTRA files
-   installed for the selected profile, not every provider location whether
-   used or not. These files are intentionally not distributed when another
-   developer clones the application repository.
+   The policy covers `.aios/` local project truth; `.orchestra/` installed
+   Executor guidance and metadata; recognized root agent instructions; and
+   known provider-specific rules, prompts, skills, steering, and local
+   configuration. It applies even when those paths were created by a
+   different AI tool or are not the active Executor profile. Kiro steering
+   and Cline rule locations are included because they are persistent
+   workspace instructions ([Kiro steering](https://kiro.dev/docs/steering/),
+   [Cline rules](https://docs.cline.bot/customization/cline-rules/)).
+   These local AI instructions and setup are intentionally not distributed
+   when another developer clones the application repository.
 
-   This procedure does not install `.agent/`, `.cursor/`, `.cursorrules`,
-   `.windsurf/`, `.windsurfrules`, `.codex/`, `.roo/`, `.clinerules/`,
-   `.continue/`, `.opencode/`, `.aider.conf.yml`, `.github/instructions/`,
-   or `.github/prompts/`. These are not ignored by default because this
-   install does not create them and they may be project-owned shared
-   configuration. A root `CLAUDE.md` or `GEMINI.md` is covered only when it
-   is the selected entrypoint above. If a consumer explicitly uses another
-   path as developer-local setup, add only that exact path; never ignore all
-   of `.github/`, all Markdown, or generic configuration files.
+   Rules are anchored at the consumer repository root and limited to
+   identifiable AI-specific paths. Do not ignore all of `.github/`, every
+   hidden directory, Markdown files, or generic project configuration.
+   Qwen's `.qwen/QWEN.local.md` is explicitly personal; the broader
+   `.qwen/` directory is not ignored because provider settings there may be
+   shared project configuration ([Qwen memory files](https://github.com/QwenLM/qwen-code/blob/main/docs/users/features/memory.md)).
+   `.github/workflows/`, issue and pull-request templates, `CODEOWNERS`,
+   application source, tests, dependencies, migrations, deployment files,
+   `README.md`, and ordinary project documentation remain trackable unless a
+   separate project rule says otherwise. Do not add a generic project file
+   such as `CONVENTIONS.md` to the AI block merely because an agent reads it.
+   When a consumer deliberately shares an AI instruction with teammates,
+   decide whether it is genuinely project source before overriding this
+   local-only policy; `.gitignore` does not prevent an explicit force-add.
 
 8. Verify the complete result before reporting installation:
 
@@ -204,16 +238,14 @@ In the consumer repository:
      native entrypoint, and every canonical skill file/support file are
      present. Compare managed files with the selected source; report local
      differences rather than silently accepting or replacing them.
-   - Run `git check-ignore -v --` for every installed local-only path,
-     including `.aios/`, `.orchestra/`, the selected entrypoint, and the
-     selected skill directory. Run `git ls-files --full-name --` for the
-     covered paths to detect already-tracked files. An ignore rule does not
-     protect tracked files. Report every exact tracked path as a conflict;
-     do not remove it from the index, rewrite history, or discard work. The
-     authorized repository owner must remediate tracked-path conflicts
-     separately. If a covered entrypoint or directory is intentionally
-     project-owned and meant to be shared, resolve that ownership before
-     applying the local-only rule to it.
+   - Run `git check-ignore -v --` against representative files from every
+     policy rule and `git ls-files --full-name --` for all covered paths to
+     detect already-tracked files, including AI setup not installed by
+     ORCHESTRA. An ignore rule does not protect tracked files. Report every
+     exact tracked path as a conflict; do not remove it from the index, rewrite
+     history, or discard work. The authorized repository owner must remediate
+     tracked-path conflicts separately. The policy does not erase existing
+     commit history, and users can deliberately override an ignore rule.
    - Review the final diff and confirm no product source or unrelated user
      content was changed. Report any unresolved context, skill, entrypoint,
      ignore, or tracked-path conflict explicitly.
@@ -224,8 +256,10 @@ record actual results. `.orchestra/` contains operational Executor context,
 not truth; synchronize it when source instructions, the selected profile,
 installation, or generated context changes, not after every trivial code edit.
 Under this policy, these local installations are intentionally not distributed
-by cloning the application repository. The selected native skill directory is
-the only automatically discoverable skill copy.
+by cloning the application repository. The consumer `.gitignore` policy in
+step 7 also excludes the known AI-specific setup locations used by other
+providers. The selected native skill directory is the only automatically
+discoverable ORCHESTRA skill copy.
 
 ## Verify loading in the selected agent
 
@@ -244,7 +278,8 @@ loading from file presence alone.
 
 For every consumer, including an existing installation, complete the single
 installation procedure above. It checks or initializes `.aios/` and verifies
-the ignore and tracked-path boundaries as part of the same operation. The
+the comprehensive AI-artifact ignore and tracked-path boundaries as part of
+the same operation. The
 following steps add conflict-aware source synchronization; they are not a
 separate project setup procedure.
 
