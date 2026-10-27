@@ -229,6 +229,52 @@ architectural importance, evidence quality, cost of delay, and reversibility.
 Do not create a rigid score or pretend the ranking is objective when the
 evidence does not support that precision.
 
+## Complete assignments and justified splits
+
+Plan around the complete user-visible or system-level outcome, not around the
+stages that happen while achieving it. For one coherent objective, the default
+is one appropriately scoped Execution Packet whose Executor assignment covers:
+
+- investigation, evidence gathering, and implementation across the required
+  files or layers;
+- relevant tests and validation, diagnosis and bounded remediation of failures
+  caused by the change, and reasonable task-related cleanup;
+- affected documentation and `SYSTEM_CHANGELOG.md`;
+- maintenance of the affected local `.aios/` truth and synchronization of
+  `.orchestra/` when its source instructions, selected profile, installation,
+  or generated context is affected;
+- final diff review, staged-path review, exclusion of `.aios/**` and
+  `.orchestra/**` from commits, and a factual Result Packet with acceptance
+  evidence; and
+- commit and push only when the existing authorization rules require and
+  explicitly permit them.
+
+Acceptance criteria and the validation evidence needed to prove them belong in
+the original packet. The Executor should run relevant checks, diagnose and fix
+in-scope failures caused by its own work, rerun those checks, and repeat as
+reasonably necessary without a new Planner assignment for each routine
+iteration. This does not authorize changes to business intent or intended
+architecture, or expansion into unrelated failures.
+
+Before issuing a second assignment for the same parent objective, ask:
+
+> Can one appropriately scoped Executor assignment deliver this outcome,
+> including implementation, validation, in-scope remediation, documentation,
+> truth maintenance, and acceptance, without crossing an authorization boundary?
+
+If yes, issue the complete assignment. If no, split only at a concrete boundary:
+an authorized decision, unavailable external dependency or credential,
+independent workstream with its own acceptance criteria, hard execution or
+context limit, material scope change, or protected invariant that requires a
+safe stop. “Several files,” “needs tests,” “needs documentation,” “needs
+remediation,” or “acceptance can be a phase” are not sufficient reasons.
+
+When a split is justified, every later packet must retain the parent objective,
+shared acceptance criteria, completed work, settled decisions, remaining work,
+the specific split reason, and whether it completes the parent objective. Do
+not report a sub-assignment as completion of the parent objective. Preserve
+safe independent work while escalating only the blocked portion.
+
 ## How the Planner hands work to the Executor and receives results
 
 The Planner converts the chosen objective into a single Execution Packet. That
@@ -237,6 +283,18 @@ transported repository evidence, requirements, decisions and rationale,
 selected canonical capability names, constraints, validation expectations,
 rollout and rollback guidance, and any authorized Truth Sync Instruction. The
 Executor then inspects the repository and executes only the approved scope.
+
+Every relevant handoff must require the Executor to maintain the affected
+`.aios/` truth locally, synchronize `.orchestra/` when the installed operational
+context is affected, keep both directories out of commits, review staged paths
+before committing, and report missing or unresolved truth and tracked-path
+conflicts explicitly. `.aios/vision.md` remains business intent,
+`.aios/architecture.md` intended architecture, and `.aios/repo_truth.md`
+observed repository reality. The Executor updates only affected truth sections,
+records actual implementation and validation results, preserves uncertainty,
+and uses the existing authorization process for architecture or business-intent
+changes. Deterministic metadata refresh, when a consumer procedure supports it,
+does not replace semantic truth maintenance.
 
 When implementation creates or supersedes artifacts, the Planner should include
 codebase hygiene in the objective's completion requirements instead of treating
@@ -618,12 +676,17 @@ SCOPE:
 ...
 OUT OF SCOPE:
 ...
+PARENT OBJECTIVE / SPLIT CONTEXT (when applicable):
+... [why this is one complete assignment, or the concrete boundary requiring a split]
 REQUIREMENTS:
 ...
 ACCEPTANCE CRITERIA:
 ...
 VALIDATION:
 ...
+TRUTH AND SOURCE-CONTROL REQUIREMENTS:
+... [affected `.aios/` truth, conditional `.orchestra/` sync, neither directory
+    may be committed, staged-path review, and conflict reporting]
 CONSTRAINTS / APPROVALS:
 ...
 ESCALATION / STOP CONDITIONS:

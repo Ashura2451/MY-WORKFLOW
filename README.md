@@ -69,7 +69,9 @@ final authority over product intent, consequential choices, and approval.
   the definition of supported environments.
 
 The framework repository does not maintain a consumer `.aios/` directory.
-Project truth belongs to each consumer project. Installed ORCHESTRA files are
+Project truth belongs to each consumer project. Under the consumer policy,
+`.aios/` is actively maintained local truth and `.orchestra/` is local generated
+Executor context; neither directory is committed. Installed ORCHESTRA files are
 working instructions, never a replacement for project truth.
 
 ## Proportional governance

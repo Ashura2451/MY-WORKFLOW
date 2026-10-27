@@ -6,3 +6,8 @@ __pycache__/
 .history/
 build/
 .setuptools-build/
+
+# Consumer-local canonical truth; never commit.
+.aios/
+# Consumer-local generated Executor context; never commit.
+.orchestra/

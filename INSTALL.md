@@ -112,9 +112,29 @@ In the consumer repository:
 8. Inspect the final diff. The installation must not modify product source,
    `.aios/vision.md`, `.aios/architecture.md`, or `.aios/repo_truth.md`.
 
+9. Enforce the consumer commit boundary before considering installation
+   complete:
+
+   - Preserve the existing `.gitignore` content. If it is missing, create it;
+     otherwise append only the missing equivalent rules for `.aios/` and
+     `.orchestra/` (also recognize equivalent anchored or `/**` forms). Do not
+     duplicate equivalent rules or overwrite unrelated rules.
+   - Run `git check-ignore -v -- .aios/ .orchestra/` (or the host's equivalent
+     Git inspection) and confirm both directories are ignored. Run
+     `git ls-files --full-name -- .aios/ .orchestra/` to detect tracked paths.
+     An ignore rule does not protect an already tracked path: report any
+     conflict for the authorized repository-maintenance process.
+     Do not remove paths from the index or rewrite history as part of install.
+   - If the ignore file cannot be updated safely, or a tracked-path conflict is
+     present, stop before commit and report the exact path and blocker.
+
 The consumer's `.aios/` remains the only canonical project-truth directory.
-`.orchestra/` contains common Executor context. The selected native skill
-directory is the only automatically discoverable skill copy.
+It is actively maintained local truth: update only the affected sections and
+record actual results. `.orchestra/` contains generated operational Executor
+context, not truth; synchronize it when source instructions, the selected
+profile, installation, or generated context changes, not after every trivial
+code edit. Under this policy, neither directory may be committed. The selected
+native skill directory is the only automatically discoverable skill copy.
 
 ## Verify loading in the selected agent
 

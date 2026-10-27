@@ -25,6 +25,12 @@ directory when useful, records the source commit, and stops for review when a
 managed file has local edits. It does not install Python, run an application,
 modify product code, or copy Planner instructions.
 
+The consumer policy keeps `.aios/` as actively maintained local project truth
+and `.orchestra/` as generated operational context. Neither directory may be
+committed. Follow the installation procedure's safe `.gitignore` update and
+tracked-path conflict checks; an ignore rule does not protect an already
+tracked path.
+
 If the environment cannot read repository files, manually supply the relevant
 `EXECUTOR.md`, `HANDOFF.md`, selected `SKILL.md` files and references, plus the
 packet. If it cannot edit or run commands, it may still inspect supplied files,

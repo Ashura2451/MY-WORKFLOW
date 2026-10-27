@@ -20,6 +20,9 @@ The workflow remains adaptive; not every task requires every step. UI work requi
 - Keep canonical truth as the only authoritative architecture and repository reality sources.
 - Treat `AGENTS.md` as project context, not source truth.
 - Preserve executor independence and avoid vendor-specific branching.
+- Under the consumer policy, `.aios/**` and `.orchestra/**` are local-only and
+  must never be committed; follow `INSTALL.md` for safe ignore and tracked-path
+  checks.
 - Use the real repository test stack when validating changes.
 - Prefer small, evidence-backed changes over broad rewrites.
 

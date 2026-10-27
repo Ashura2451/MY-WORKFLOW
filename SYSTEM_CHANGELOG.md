@@ -6,6 +6,36 @@ Consumer-project canonical truth remains `.aios/vision.md`,
 `.aios/architecture.md`, and `.aios/repo_truth.md`; this framework checkout
 does not maintain those files.
 
+The current supported architecture is the latest Markdown-first, human-mediated
+entry above. Entries below the historical marker document superseded executable
+architecture and are retained as history only; their Python, CLI, packaging,
+generated-context, and validator commands are not current onboarding or
+validation instructions.
+
+## 2026-10-27 — Local truth boundary and complete Executor assignments
+
+- Enforced the consumer-only commit boundary for `.aios/**` and `.orchestra/**`
+  in the framework ignore rules, installation procedure, Planner handoff,
+  Executor commit checks, and onboarding guidance. Installation now preserves
+  user-owned ignore content, avoids equivalent duplicates, and detects tracked
+  conflicts without changing the index or history.
+- Clarified that `.aios/` is actively maintained local truth with separate
+  business-intent, intended-architecture, and observed-reality authority, while
+  `.orchestra/` is conditional generated operational context. Truth updates are
+  affected-section and evidence based; routine code edits do not imply a full
+  context regeneration.
+- Made one complete Executor assignment the default for a coherent objective,
+  including implementation, validation, in-scope remediation, documentation,
+  truth maintenance, acceptance, staged-path review, and factual reporting.
+  Splits now require a concrete authorization, dependency, independent-work,
+  execution-limit, scope-change, or protected-invariant boundary.
+- Marked older Python/CLI/generated-context validation records as historical
+  evidence rather than current architecture or supported commands.
+- Verification in this Markdown-only checkout: structural policy checks,
+  disposable consumer installation checks, `git diff --check`, and frontmatter
+  inspection passed. No executable Planner/Executor runtime or test suite is
+  claimed; live model behavior remains not verified.
+
 ## 2026-10-26 — Model and environment independence
 
 - Made the Planner and Executor contracts explicitly independent of model
@@ -94,10 +124,16 @@ does not maintain those files.
   sessions are not connected to this environment. Codex CLI loading is
   verified only in the disposable read-only fixture described above.
 
-## 2026-10-26 — Framework excellence: characteristic routing and acceptance proof
+## Historical entries from the superseded executable architecture
 
-- Kept the Markdown-first operating model and deterministic Python kernel, and
-  recorded the KEEP/SIMPLIFY/CONSOLIDATE/OPTIONAL decision in
+The following records describe an earlier implementation that was later removed
+by the Markdown-first architectural correction. They are not supported commands
+or current framework capabilities.
+
+## 2026-10-26 — Framework excellence: characteristic routing and acceptance proof (historical)
+
+- Recorded the pre-simplification KEEP/SIMPLIFY/CONSOLIDATE/OPTIONAL decision
+  before the later Markdown-first correction in
   `decisions/2026-10-26-framework-excellence.md`.
 - Added one acceptance contract with adaptive dimensions, criterion-level
   evidence, explicit provenance, invalid-simulation rejection, and distinct

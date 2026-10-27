@@ -16,13 +16,18 @@ between the roles.
 
 ## Execution Packet
 
-Copy one Execution Packet from the Planner to the Executor. It includes the
-approved objective, scope, selected capabilities, constraints, acceptance
-criteria, validation requirements, and any truth-sync instructions.
+Copy one Execution Packet from the Planner to the Executor. It normally covers
+one complete coherent objective: investigation, implementation, validation,
+in-scope remediation, documentation/changelog updates, affected local truth,
+required `.orchestra/` synchronization, final review, and acceptance evidence.
+It includes the approved objective, scope, selected capabilities, constraints,
+acceptance criteria, validation requirements, and any truth-sync instructions.
 
 ```text
 Execution Packet
 Task ID:
+Parent objective:
+Split reason / completed / remaining / settled decisions (when applicable):
 Objective:
 Approved scope:
 Approved paths:
@@ -36,6 +41,8 @@ Acceptance criteria:
 Validation requirements:
 Escalation rules:
 Truth sync instructions:
+Local truth and operational-context requirements:
+Commit boundary and staged-path review:
 Security-sensitive:
 Task-bound approval evidence (when required):
 Acceptance dimensions / criterion IDs (when material):

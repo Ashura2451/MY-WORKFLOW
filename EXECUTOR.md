@@ -70,6 +70,35 @@ canonical-truth updates within approved scope, validating the resulting diff,
 and reporting the actual evidence. Confirm the target file, section, intended
 truth, reason, requirement level, and uncertainty before editing.
 
+Maintain the three local truth artifacts according to their separate authority:
+
+- `.aios/vision.md` is approved business intent and changes only through the
+  authorized Business Owner process.
+- `.aios/architecture.md` is intended architecture and changes only through the
+  existing authorized architectural-decision process.
+- `.aios/repo_truth.md` is observed repository reality, implementation state,
+  validation status, and unresolved discrepancies. Update only the affected
+  sections with facts actually observed during the assignment; preserve
+  uncertainty and report incomplete or inaccessible truth.
+
+Do not rewrite every truth file for a trivial change that cannot affect its
+contents. Distinguish a deterministic metadata refresh from semantic truth
+maintenance; metadata does not establish architecture conformance or approval.
+If required local truth is missing, inaccessible, or incomplete, report the
+limitation and use the existing recovery procedure rather than inventing facts.
+
+`.orchestra/` is generated operational context, not authoritative truth.
+Synchronize it when the relevant source instructions, selected Executor profile,
+installation, or generated context changes. Do not regenerate it after every
+trivial code edit when it is unaffected.
+
+Under the declared consumer policy, both `.aios/**` and `.orchestra/**` are
+local-only and must never be committed. Inspect the ignore rules and tracked
+paths; an ignore rule does not protect a path already tracked. If either path
+is tracked, report the exact conflict and stop the affected commit/maintenance
+step for the authorized repository-maintenance process. Do not silently remove
+files from the index or rewrite history.
+
 There is no metadata repair command. If `.aios/repo_truth.md` is stale or
 partial, inspect the repository directly, report the observed facts, and let
 the Planner decide whether a bounded truth update is authorized. Never infer
@@ -226,6 +255,13 @@ containing:
 Run the validation required by the Execution Packet and the repository. Report
 only commands actually executed, including failures and skipped checks.
 
+Within the authorized assignment, routine failures caused by the change are
+part of completion: diagnose them from evidence, correct the in-scope defect,
+rerun the relevant checks, and repeat as reasonably necessary. Classify
+pre-existing, unrelated, architectural, or scope-expanding failures instead of
+silently broadening the task. A genuine approval or protected-invariant blocker
+stops only the affected work and must be reported in the Result Packet.
+
 Before a normal objective is considered complete, review the repository for
 stale, obsolete, or temporary artifacts created or superseded by the work, then
 perform the scoped cleanup required by the codebase-hygiene rule above. Do this
@@ -271,6 +307,14 @@ authorized, inspect the final diff, stage only the intended files, and use the
 repository's existing author and committer identity. Do not use broad staging
 such as `git add .` merely for convenience or sweep unrelated changes into a
 commit.
+
+Before any commit, inspect the staged paths and verify that no path under
+`.aios/**` or `.orchestra/**` is included. If either directory is staged, stop,
+unstage only through the authorized repository-maintenance process, and report
+the conflict; do not silently alter tracked state. A passing ignore check is
+not sufficient when a path is already tracked. The staged-path review should
+use `git diff --cached --name-only --` (or the host's equivalent Git inspection)
+and explicitly confirm that both prohibited prefixes are absent.
 
 Do not change `user.name`, `user.email`, commit author, or committer to identify
 an AI agent or tool. Do not add an AI/tool co-author trailer by default. Add

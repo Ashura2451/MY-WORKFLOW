@@ -29,8 +29,11 @@ Executor environment:
   functional, staging, production, or Business Owner proof.
 - The Executor reports evidence; the Planner owns final technical acceptance;
   the Business Owner owns final business approval.
-- Remediation is bounded by the packet's scope and stop conditions. Repeated
-  failure becomes an escalation, not an implicit retry loop.
+- Remediation is bounded by the packet's scope and stop conditions. The
+  Executor may diagnose, fix, and rerun routine failures caused by its own
+  changes within that assignment; persistent, pre-existing, unrelated,
+  architectural, or scope-expanding failures become an escalation rather than
+  a new routine assignment.
 
 ## Truth and synchronization
 
