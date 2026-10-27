@@ -75,7 +75,8 @@ In the consumer repository:
    overwrite existing instructions, skills, execution context, or truth files.
    Identify the selected native profile and inspect `.gitignore`,
    `.aios/`, `.orchestra/`, the native skill directory, and the entrypoint.
-   Record any of those paths already tracked by Git before changing files.
+   Record any paths that the local-only policy below covers if they are
+   already tracked by Git before changing files.
 2. Obtain the source repository at the requested release, tag, or commit. If
    none is supplied, record the current `main` commit before copying.
 3. Review these canonical source files from that checkout:
@@ -147,10 +148,52 @@ In the consumer repository:
    user-owned instructions. If that integration cannot be done without
    changing their meaning, leave it intact and report the entrypoint conflict.
 
-7. Preserve `.gitignore` and append only missing rules for `.aios/` and
-   `.orchestra/`. If it does not exist, create it. Recognize equivalent
-   anchored or `/**` rules instead of adding duplicate rules. Preserve all
-   existing lines and unrelated ignore rules.
+7. Install the local-only AI-artifact policy in `.gitignore` as part of this
+   same procedure. Preserve all existing content and unrelated ignore rules.
+   If the labelled block below already exists, update it rather than
+   appending another. Preserve custom exact rules in the block for local-only
+   paths still in use; remove one only after confirming that path is no longer
+   used. If the block does not exist, add it. Before adding a rule, recognize
+   an existing equivalent rule that already covers its path and do not
+   duplicate that entry. Any custom provider entrypoint, skill directory, or
+   other AI file explicitly used as developer-local setup must also be covered
+   by an exact, root-anchored path in this block.
+
+   ```gitignore
+   # BEGIN ORCHESTRA LOCAL-ONLY AI ARTIFACTS
+   # Consumer project truth and generated Executor context.
+   /.aios/
+   /.orchestra/
+   # Installed root-level Executor entrypoints.
+   /AGENTS.md
+   /CLAUDE.md
+   /GEMINI.md
+   # Installed Copilot entrypoint.
+   /.github/copilot-instructions.md
+   # Native Agent Skills destinations supported by this procedure.
+   /.agents/skills/
+   /.github/skills/
+   /.claude/skills/
+   /.gemini/skills/
+   # END ORCHESTRA LOCAL-ONLY AI ARTIFACTS
+   ```
+
+   `.aios/` is consumer-owned local truth; `.orchestra/` contains installed
+   Executor guidance, metadata, contracts, governance, and related working
+   context. The entrypoint and skill-directory rules cover ORCHESTRA files
+   installed for the selected profile, not every provider location whether
+   used or not. These files are intentionally not distributed when another
+   developer clones the application repository.
+
+   This procedure does not install `.agent/`, `.cursor/`, `.cursorrules`,
+   `.windsurf/`, `.windsurfrules`, `.codex/`, `.roo/`, `.clinerules/`,
+   `.continue/`, `.opencode/`, `.aider.conf.yml`, `.github/instructions/`,
+   or `.github/prompts/`. These are not ignored by default because this
+   install does not create them and they may be project-owned shared
+   configuration. A root `CLAUDE.md` or `GEMINI.md` is covered only when it
+   is the selected entrypoint above. If a consumer explicitly uses another
+   path as developer-local setup, add only that exact path; never ignore all
+   of `.github/`, all Markdown, or generic configuration files.
 
 8. Verify the complete result before reporting installation:
 
@@ -161,13 +204,16 @@ In the consumer repository:
      native entrypoint, and every canonical skill file/support file are
      present. Compare managed files with the selected source; report local
      differences rather than silently accepting or replacing them.
-   - Run `git check-ignore -v -- .aios/ .orchestra/` (or the host's equivalent)
-     and confirm both paths are ignored. Run
-     `git ls-files --full-name -- .aios/ .orchestra/` to detect already-tracked
-     files. An ignore rule does not protect tracked files. Report every exact
-     tracked path as a conflict; do not remove it from the index, rewrite
-     history, or discard work. The authorized repository owner must remediate
-     tracked-path conflicts separately.
+   - Run `git check-ignore -v --` for every installed local-only path,
+     including `.aios/`, `.orchestra/`, the selected entrypoint, and the
+     selected skill directory. Run `git ls-files --full-name --` for the
+     covered paths to detect already-tracked files. An ignore rule does not
+     protect tracked files. Report every exact tracked path as a conflict;
+     do not remove it from the index, rewrite history, or discard work. The
+     authorized repository owner must remediate tracked-path conflicts
+     separately. If a covered entrypoint or directory is intentionally
+     project-owned and meant to be shared, resolve that ownership before
+     applying the local-only rule to it.
    - Review the final diff and confirm no product source or unrelated user
      content was changed. Report any unresolved context, skill, entrypoint,
      ignore, or tracked-path conflict explicitly.
@@ -177,8 +223,9 @@ It is actively maintained local truth: update only affected sections and
 record actual results. `.orchestra/` contains operational Executor context,
 not truth; synchronize it when source instructions, the selected profile,
 installation, or generated context changes, not after every trivial code edit.
-Under this policy, neither directory may be committed. The selected native
-skill directory is the only automatically discoverable skill copy.
+Under this policy, these local installations are intentionally not distributed
+by cloning the application repository. The selected native skill directory is
+the only automatically discoverable skill copy.
 
 ## Verify loading in the selected agent
 

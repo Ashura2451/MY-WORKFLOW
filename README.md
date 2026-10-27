@@ -36,10 +36,10 @@ final authority over product intent, consequential choices, and approval.
 ## Start a project
 
 1. In the consumer repository, follow [INSTALL.md](INSTALL.md) once. That
-   procedure installs the selected Executor entrypoint, skills, and
-   `.orchestra/` context, and creates `.aios/` from the canonical
-   [templates/](templates/) when it is absent. Existing `.aios/` files are
-   preserved and only missing required templates are added.
+   procedure installs the selected Executor entrypoint, skills, `.orchestra/`
+   context, and a local-only `.gitignore` policy, and creates `.aios/` from
+   the canonical [templates/](templates/) when it is absent. Existing
+   `.aios/` files are preserved and only missing required templates are added.
 2. Give [PLANNER.md](PLANNER.md) to a conversational AI and provide the
    consumer's approved `.aios/` truth when relevant. Newly installed templates
    remain explicitly uninitialized; they are scaffolding, not evidence of
@@ -70,11 +70,15 @@ final authority over product intent, consequential choices, and approval.
   manual Markdown delivery; native skill directories are conveniences, not
   the definition of supported environments.
 
-The framework repository does not maintain a consumer `.aios/` directory.
-Project truth belongs to each consumer project. Under the consumer policy,
-`.aios/` is actively maintained local truth and `.orchestra/` is local generated
-Executor context; neither directory is committed. Installed ORCHESTRA files are
-working instructions, never a replacement for project truth.
+The framework repository retains its distributable skills, templates, and
+installation sources; its consumer-only ignore policy is applied by the
+consumer installation procedure, not to those source assets. A consumer's
+`.aios/` is actively maintained local truth, `.orchestra/` is generated
+Executor context, and the selected local entrypoint and native skills copy are
+also ignored. These local AI artifacts are intentionally not distributed by
+cloning the application repository; tracked paths require separate owner
+remediation because `.gitignore` does not untrack them. Installed ORCHESTRA
+files are working instructions, never a replacement for project truth.
 
 ## Proportional governance
 

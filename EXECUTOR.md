@@ -92,12 +92,14 @@ Synchronize it when the relevant source instructions, selected Executor profile,
 installation, or generated context changes. Do not regenerate it after every
 trivial code edit when it is unaffected.
 
-Under the declared consumer policy, both `.aios/**` and `.orchestra/**` are
-local-only and must never be committed. Inspect the ignore rules and tracked
-paths; an ignore rule does not protect a path already tracked. If either path
-is tracked, report the exact conflict and stop the affected commit/maintenance
-step for the authorized repository-maintenance process. Do not silently remove
-files from the index or rewrite history.
+Under the declared consumer policy, `.aios/**`, `.orchestra/**`, the selected
+ORCHESTRA-installed entrypoint, and selected native skills directory are
+local-only and must never be committed. Use the consumer's labelled
+`.gitignore` policy to identify exact paths, then inspect ignore rules and
+tracked paths; an ignore rule does not protect a path already tracked. If any
+covered path is tracked, report the exact conflict and stop the affected
+commit/maintenance step for the authorized repository-maintenance process. Do
+not silently remove files from the index or rewrite history.
 
 There is no metadata repair command. If `.aios/repo_truth.md` is stale or
 partial, inspect the repository directly, report the observed facts, and let
@@ -308,13 +310,16 @@ repository's existing author and committer identity. Do not use broad staging
 such as `git add .` merely for convenience or sweep unrelated changes into a
 commit.
 
-Before any commit, inspect the staged paths and verify that no path under
-`.aios/**` or `.orchestra/**` is included. If either directory is staged, stop,
-unstage only through the authorized repository-maintenance process, and report
-the conflict; do not silently alter tracked state. A passing ignore check is
-not sufficient when a path is already tracked. The staged-path review should
-use `git diff --cached --name-only --` (or the host's equivalent Git inspection)
-and explicitly confirm that both prohibited prefixes are absent.
+Before any commit, inspect the staged paths and verify that no
+ORCHESTRA-installed local-only AI artifact is included: `.aios/**`,
+`.orchestra/**`, the selected entrypoint, or the selected native skills
+directory. Read the consumer's labelled `.gitignore` block for exact paths. If
+any covered path is staged, stop, unstage only through the authorized
+repository-maintenance process, and report the conflict; do not silently alter
+tracked state. A passing ignore check is not sufficient when a path is already
+tracked. The staged-path review should use
+`git diff --cached --name-only --` (or the host's equivalent Git inspection)
+and explicitly confirm that all covered paths are absent.
 
 Do not change `user.name`, `user.email`, commit author, or committer to identify
 an AI agent or tool. Do not add an AI/tool co-author trailer by default. Add

@@ -23,15 +23,19 @@ In the consumer repository, give the selected Executor environment
 [INSTALL.md](INSTALL.md), or follow it yourself once. That single procedure
 initializes missing `.aios/` templates, installs common Executor guidance
 into `.orchestra/`, copies skills into one selected skill directory when
-useful, records the source commit, and stops for review when a managed file
+useful, installs a local-only `.gitignore` block for the selected local AI
+artifacts, records the source commit, and stops for review when a managed file
 has local edits. It does not install Python, run an application, modify
 product code, or copy Planner instructions.
 
 The consumer policy keeps `.aios/` as actively maintained local project truth
-and `.orchestra/` as generated operational context. Neither directory may be
-committed. Follow the installation procedure's safe `.gitignore` update and
-tracked-path conflict checks; an ignore rule does not protect an already
-tracked path.
+and `.orchestra/` as generated operational context. The selected native
+entrypoint and skills copy are local-only too. Follow the installation
+procedure's safe, repeatable `.gitignore` update and tracked-path conflict
+checks; these files are intentionally not distributed by cloning the
+application repository, and an ignore rule does not protect an already tracked
+path. ORCHESTRA's own skills, templates, and installation sources remain
+distributable framework assets.
 
 If the environment cannot read repository files, manually supply the relevant
 `EXECUTOR.md`, `HANDOFF.md`, selected `SKILL.md` files and references, plus the

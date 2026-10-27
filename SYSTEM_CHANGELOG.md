@@ -6,6 +6,41 @@ Consumer-project canonical truth remains `.aios/vision.md`,
 `.aios/architecture.md`, and `.aios/repo_truth.md`; this framework checkout
 does not maintain those files.
 
+## 2026-10-27 — Keep installed AI artifacts local to consumers
+
+- The previous single-installation procedure initialized consumer truth and
+  installed Executor context, native skills, and a provider entrypoint, but
+  its ignore policy covered only `.aios/` and `.orchestra/`. A clone could
+  therefore distribute ORCHESTRA's installed agent setup and working files as
+  application source.
+- Defined the consumer-only local policy for `.aios/`, `.orchestra/`, the
+  selected root `AGENTS.md`, `CLAUDE.md`, or `GEMINI.md` entrypoint,
+  `.github/copilot-instructions.md`, and the supported native skill
+  destinations `.agents/skills/`, `.github/skills/`, `.claude/skills/`, and
+  `.gemini/skills/`. The policy is a labelled, root-anchored block in the
+  consumer's `.gitignore`, installed/replaced idempotently alongside the
+  existing initialization procedure. Uninstalled provider-specific
+  configuration and project-owned infrastructure are not broadly ignored;
+  custom local-only destinations require an exact rule.
+- This boundary applies only when framework assets are installed in a
+  consumer. ORCHESTRA's canonical skill sources, templates, compatibility
+  entrypoints, and install documentation remain tracked and distributable.
+  Ignore rules prevent future additions but do not untrack existing files;
+  the procedure requires exact tracked-path reporting and explicit owner
+  remediation without deleting files or rewriting history.
+- Synchronized the framework Executor's commit checks, its root project
+  context, and the concise Copilot entrypoint so they cover the selected
+  installed entrypoint and skills directory as well as `.aios/` and
+  `.orchestra/`.
+- Extended `tests/check-install-contract.sh` to apply the documented policy in
+  a disposable Git repository and verify installed destinations, repeat-run
+  idempotence, preservation of existing ignore rules and unrelated project
+  files, canonical framework source availability, and the distinction between
+  ignored untracked and already tracked files.
+- Validation is structural and uses actual Git ignore/index commands in a
+  temporary repository. No live consumer installation or provider agent
+  loading was performed; Markdown instructions cannot prove either behavior.
+
 ## 2026-10-27 — Single-pass installation contract
 
 - Corrected the installation contract's root mismatch: the primary
