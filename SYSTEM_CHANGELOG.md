@@ -6,6 +6,29 @@ Consumer-project canonical truth remains `.aios/vision.md`,
 `.aios/architecture.md`, and `.aios/repo_truth.md`; this framework checkout
 does not maintain those files.
 
+## 2026-10-29 — Planner precision and existing-install reconciliation
+
+- Distinguished ordinary conversational explanation from formal Planner
+  planning/audit outcomes. Formal states and packets remain required when
+  authorizing work or assessing evidence; technical conversation does not by
+  itself create an objective, packet, milestone, or roadmap change.
+- Made Planner-local paths evidence-aware: known paths may be named, customary
+  but unverified paths are `EXPECTED`, and unresolved capabilities/contracts
+  are resolved and evidenced by the Executor rather than guessed by the
+  repository-isolated Planner.
+- Added a proportional installation-freshness rule that distinguishes canonical
+  project truth, installed framework files, effective instructions, and live
+  agent loading. It requests bounded Executor evidence only when installation
+  drift is materially relevant.
+- Clarified that bounded Planner research is decision support and may reuse
+  supplied, current evidence; external research remains required when facts
+  that could change a consequential decision are current, unfamiliar,
+  specialized, disputed, or regulated.
+- Finalized the existing-install upgrade guidance and fixture: upgrades now
+  inventory effective entrypoints, use a three-way source comparison where
+  possible, reconcile confirmed legacy references, and preserve project-owned
+  instruction content. No live Planner/Executor qualification was performed.
+
 ## 2026-10-29 — Capability mastery and boundary engineering
 
 - Audited active authority, contracts, skills, validation, installation, and

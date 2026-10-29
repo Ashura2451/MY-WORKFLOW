@@ -135,8 +135,10 @@ proof.
 - Scope must be bounded enough to implement, validate, audit, and reverse.
 - Risk determines autonomy and validation strength.
 - The Planner renders the Execution Packet from this contract.
-- The Executor resolves selected capability names from its local `.orchestra/`
-  context.
+- The Planner uses actual capability paths only when supplied installation or
+  profile evidence establishes them; otherwise it labels paths `EXPECTED` or
+  `UNRESOLVED`. The Executor resolves selected capability names from actual
+  local or manually supplied context and reports the result.
 - Every selected capability records why it was selected, its resolved local
   path or `MISSING` state, the procedure or decision it changed, and the
   resulting evidence or limitation. A skill name alone is not application.

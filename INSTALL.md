@@ -298,12 +298,27 @@ the same operation. The
 following steps add conflict-aware source synchronization; they are not a
 separate project setup procedure.
 
-1. Read `.orchestra/ORCHESTRA-SOURCE.md` and identify the installed commit,
-   profile, and native skill directory.
-2. Obtain the requested newer source commit and compare every managed file
-   before replacement. Use `git diff --no-index` or the IDE's file comparison;
-   do not copy over local changes blindly.
-3. Classify each managed path:
+1. Before changing an existing installation, create an owner-controlled,
+   readable backup of the affected AI instruction/configuration assets. Record
+   its location and the installed revision; keep it outside tracked application
+   paths or in an ignored owner-only location. A backup is recoverability
+   evidence, not project truth.
+2. Read `.orchestra/ORCHESTRA-SOURCE.md` and identify the installed commit,
+   profile, native skill directory, and prior managed paths. Inventory the
+   effective local instruction set before copying: root and applicable nested
+   `AGENTS.md`/`AGENTS.override.md`, the selected provider entrypoint, any
+   alternative provider instruction or skill directories that can be
+   discovered, and the paths each active entrypoint references. Existing files
+   are neither automatically active nor automatically harmless; classify them
+   as active, dormant, superseded, or uncertain from the selected host's
+   documented discovery behavior.
+3. Obtain the requested newer source commit and perform a three-way comparison
+   of prior source, local installation, and target source for every managed
+   file before replacement. Use `git diff --no-index` or the IDE's file
+   comparison; do not copy over local changes blindly. When prior source is
+   unavailable, use installed metadata and path/reference evidence, preserve
+   unknown provenance, and report the limitation.
+4. Classify each managed path:
 
    - unchanged locally: safe to update after review;
    - locally modified: stop and show the source/local diff for reconciliation;
@@ -311,13 +326,27 @@ separate project setup procedure.
    - removed upstream: do not delete automatically; confirm whether the local
      file is user-authored or an obsolete managed file.
 
-4. Apply only reviewed changes inside `.orchestra/`, the selected native skill
+5. Reconcile the selected entrypoint, not only its file bytes. Preserve
+   project-specific constraints, but replace or retire only confirmed
+   framework-owned legacy blocks, obsolete imports, duplicate entrypoint
+   sections, or references to missing managed context. A Markdown link does
+   not itself load instructions. If ownership or a conflict is uncertain, leave
+   the content intact and report it rather than silently treating preservation
+   as a complete migration.
+6. Compare discoverable skill directories by skill `name`, not file count
+   alone. Confirm the selected directory contains every target skill and
+   support file, identify duplicate names and stale alternate copies, and
+   classify upstream-removed/renamed skills before retirement. Do not delete
+   independently authored or unknown-provenance skills; isolate a confirmed
+   obsolete framework-owned copy only when it would otherwise remain active.
+7. Apply only reviewed changes inside `.orchestra/`, the selected native skill
    directory, and the selected entrypoint. Update source metadata and retain
-   old/new revision identifiers when practical.
-5. Do not create a second provider skill directory or duplicate full policy in
+   old/new revision identifiers when practical. Verify every active entrypoint
+   reference resolves, every required support file exists, no known active legacy conflict remains, the backup is still readable, and source metadata describes the resulting installation.
+8. Do not create a second provider skill directory or duplicate full policy in
    a compatibility file. A Copilot core is intentionally concise; a Claude
    entrypoint uses explicit imports.
-6. Run the consumer project's own tests or checks required by its instructions
+9. Run the consumer project's own tests or checks required by its instructions
    and report the actual commands. A framework-instruction update does not
    justify changing application code.
 

@@ -37,6 +37,7 @@ Approved paths:
 Excluded paths:
 Selected capabilities:
 Why each capability is needed:
+Capability path status (KNOWN / EXPECTED / UNRESOLVED; Executor resolves actual source):
 Capability resolution requirements (selected / resolved path or MISSING / applied evidence):
 Architectural decision state:
 Architecture authorization:

@@ -12,11 +12,24 @@ require_text() {
     fi
 }
 
+reject_text() {
+    if grep -Fq "$2" "$1"; then
+        printf 'Unexpected installation contract text: %s\n' "$2" >&2
+        exit 1
+    fi
+}
+
 require_text "$install" '## Single installation procedure'
 require_text "$install" 'no second setup procedure is needed'
 require_text "$install" '## Truth backup and interrupted installation recovery'
 require_text "$install" 'leave current files in place'
 require_text "$install" 'owner-controlled backup'
+require_text "$install" 'three-way comparison'
+require_text "$install" 'effective local instruction set'
+require_text "$install" 'replace or retire only confirmed'
+require_text "$install" 'Markdown link does'
+require_text "$install" 'Compare discoverable skill directories by skill `name`'
+require_text "$install" 'no known active legacy conflict remains'
 require_text "$install" 'If `.aios/` does not exist, create it'
 require_text "$install" 'preserve every existing file byte-for-byte'
 require_text "$install" 'add only any of those required files that are missing'
@@ -36,6 +49,8 @@ require_text "$readme" 'follow [INSTALL.md](INSTALL.md) once'
 require_text "$readme" 'they are scaffolding, not evidence'
 require_text "$root/ORCHESTRA-GUIDE.md" 'regardless of'
 require_text "$root/ORCHESTRA-GUIDE.md" 'an ignore rule does not protect an'
+require_text "$root/compatibility/AGENTS.md" '.orchestra/EXECUTOR.md'
+reject_text "$root/compatibility/AGENTS.md" '.orchestra/AGENTS.md'
 
 if grep -Fq '## Greenfield truth scaffolding' "$install"; then
     printf 'Greenfield scaffolding must remain part of the primary procedure.\n' >&2
@@ -104,6 +119,59 @@ for skill in "$root"/skills/*/SKILL.md; do
 done
 test "$skill_count" -gt 0
 
+tmp=$(mktemp -d "${TMPDIR:-/tmp}/orchestra-install-contract.XXXXXX")
+cleanup() {
+    rm -rf "$tmp"
+}
+trap cleanup EXIT
+trap 'exit 1' HUP INT TERM
+
+# A legacy consumer can have current managed files while its mixed root
+# entrypoint still points to removed framework context. File equality alone
+# must not be treated as a complete migration.
+legacy_fixture="$tmp/legacy-entrypoint"
+mkdir -p "$legacy_fixture/.orchestra"
+cat > "$legacy_fixture/AGENTS.md" <<'EOF'
+# ORCHESTRA Executor entrypoint
+Read `.orchestra/EXECUTOR.md` before implementation.
+
+# Project-owned instructions
+Keep the production database out of scope.
+
+<!-- ORCHESTRA:BEGIN -->
+Read `.orchestra/AGENTS.md` for the local ORCHESTRA Executor context.
+<!-- ORCHESTRA:END -->
+EOF
+printf 'current executor context\n' > "$legacy_fixture/.orchestra/EXECUTOR.md"
+if ! grep -Fq '.orchestra/AGENTS.md' "$legacy_fixture/AGENTS.md"; then
+    printf 'Legacy-upgrade fixture lost its active stale reference.\n' >&2
+    exit 1
+fi
+if test -e "$legacy_fixture/.orchestra/AGENTS.md"; then
+    printf 'Legacy-upgrade fixture must model a removed managed context path.\n' >&2
+    exit 1
+fi
+if ! grep -Fq 'Keep the production database out of scope.' "$legacy_fixture/AGENTS.md"; then
+    printf 'Legacy-upgrade fixture lost project-specific instruction content.\n' >&2
+    exit 1
+fi
+awk '
+    $0 == "<!-- ORCHESTRA:BEGIN -->" { legacy = 1; next }
+    legacy && $0 == "<!-- ORCHESTRA:END -->" { legacy = 0; next }
+    !legacy { print }
+    END { if (legacy) exit 1 }
+' "$legacy_fixture/AGENTS.md" > "$legacy_fixture/AGENTS.reconciled.md"
+if grep -Fq '.orchestra/AGENTS.md' "$legacy_fixture/AGENTS.reconciled.md"; then
+    printf 'Legacy-upgrade reconciliation fixture retained a stale active reference.\n' >&2
+    exit 1
+fi
+for preserved in '.orchestra/EXECUTOR.md' 'Keep the production database out of scope.'; do
+    if ! grep -Fq "$preserved" "$legacy_fixture/AGENTS.reconciled.md"; then
+        printf 'Legacy-upgrade reconciliation fixture lost required content: %s\n' "$preserved" >&2
+        exit 1
+    fi
+done
+
 # These are framework-source policies, not the consumer installation block.
 for rule in '.aios/' '.orchestra/'; do
     count=$(grep -Fxc "$rule" "$root/.gitignore" || true)
@@ -129,13 +197,6 @@ if test -n "$tracked"; then
     exit 1
 fi
 git -C "$root" ls-files --error-unmatch -- AGENTS.md >/dev/null
-
-tmp=$(mktemp -d "${TMPDIR:-/tmp}/orchestra-install-contract.XXXXXX")
-cleanup() {
-    rm -rf "$tmp"
-}
-trap cleanup EXIT
-trap 'exit 1' HUP INT TERM
 
 policy="$tmp/policy.gitignore"
 awk '
