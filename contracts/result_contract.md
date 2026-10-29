@@ -37,6 +37,10 @@ does not require preprocessing.
 - Learning: assumptions proven or disproven, truth/architecture implications,
   debt changes, and bounded follow-up actions
 - Unresolved Research Questions and Source Limitations
+- Specified / Discovered / Observed Coverage Reconciliation
+- Verification Source State: Starting Revision, State Under Test, Final Reviewed State, Working Tree / Diff Identity, and Environment
+- Unchanged Consumers and Regression Surfaces Considered
+- Independent Challenge: Reviewer Identity or Relationship, or Explicitly Unavailable
 
 ## Status Values
 
@@ -57,6 +61,15 @@ must remain labeled as simulated and cannot be reported as live functional,
 experience, operational, or Business Owner proof. A missing or blocked
 mandatory criterion prevents full acceptance.
 
+For material work, the Result Packet must preserve the specified/discovered/
+observed reconciliation and every material discrepancy's disposition. It must
+also identify the verification source state: starting revision, state actually
+tested, final reviewed state, working-tree or diff identity, and environment.
+Later changes invalidate affected evidence until the relevant checks are
+rerun. A commit hash identifies a revision; it does not authenticate a person,
+tool, or review. A same-model self-review must not be reported as an
+independent challenge. If an independent challenge was unavailable, say so.
+
 The research report must distinguish Planner findings from the Executor's
 independent investigation and show how relevant findings affected the selected
 approach. A claim that research occurred or a URL list without decision evidence
@@ -72,6 +85,8 @@ blocked or not verified.
 - Risks and Unknowns must either list real issues or explicitly state none
   identified; empty lists are not enough for completed work.
 - Validation evidence must list only commands actually executed.
+- Evidence from an earlier revision or pre-change working tree is not evidence
+  for later changed content unless the affected validation was rerun.
 - Each validation record must identify the executed command, a positive result
   (or successful exit code), `observed: true`, and an `observed_by` or
   `evidence_origin` source. String values such as `"false"` do not count as

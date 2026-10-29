@@ -29,6 +29,15 @@ For substantial UI work, `verify` and `review` must also check the actual runtim
 
 Neither mode edits code. `verify` points failures at `/debug` or `/develop`; `review` reports findings to fix.
 
+Independent challenge is a provenance claim, not a label: it requires a
+distinct reviewer person or model with a meaningfully separate environment or
+execution context. The same model reviewing its own change is self-review, not
+independent review. If no distinct reviewer is available, record the
+limitation, keep the review evidence separate, and do not imply the
+independence gate passed. Review and verify records must identify the source
+revision/working-tree state; if affected files change after validation, rerun
+the affected checks before relying on them.
+
 ## Pick the mode (route before doing anything else)
 
 First step, before reading any mode file or touching the repo. Look at what followed `/check`:

@@ -55,3 +55,26 @@ focused validation, and concise result. Consequential work expands only the
 skills, evidence, review, and approval needed for its actual risk. Markdown
 guides behavior and interpretation; it does not technically guarantee that an
 AI follows every rule.
+
+## Escaped-defect learning
+
+When a defect escapes the planned checks or acceptance, run a narrow,
+evidence-based postmortem before closing the follow-up:
+
+1. Record the immediate cause and the business or safety invariant that was
+   violated.
+2. Explain why the behavior was missed: requirements omission, discovered
+   behavior not reconciled, inadequate check, check not executed, misleading
+   evidence, or an authority/continuity failure.
+3. Identify related operations, roles, states, consumers, and failure paths
+   that may share the defect; bound the inspection to evidence of exposure.
+4. Add or adjust the smallest useful regression, acceptance criterion, packet
+   field, or skill guidance, and rerun the affected checks.
+5. Record whether architecture, canonical truth, or workflow guidance needs a
+   synchronized change. Do not convert one escaped defect into an unbounded
+   process expansion.
+
+The learning record preserves the defect, cause, missed control, corrective
+action, evidence, owner, and remaining uncertainty. It is evidence for a
+future task, not a replacement for the canonical architecture or business
+decision.

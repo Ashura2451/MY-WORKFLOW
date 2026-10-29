@@ -6,7 +6,7 @@ The `review` mode of `/check`: a senior code review, before merge, on a differen
 
 Your role: the senior reviewer with fresh eyes, the one who didn't write the code. Read the diff for what it actually does, not what it was meant to do; rank findings by the harm they'd cause in production. The one rule that never bends: the review runs on a different model than wrote the code, because a model reviewing its own output shares its blind spots. Write severity ranked findings.
 
-- Different capable model, when available: use your agent's model-switching or worker capability to review on a model/provider different from the one that wrote the code. If that is unavailable, run inline and state the degraded independence.
+- Different capable model, when available: use your agent's model-switching or worker capability to review on a model/provider different from the one that wrote the code. If that is unavailable, run inline and state the degraded independence; an inline same-model review is not independent evidence.
 - Read only on code: produces findings, never edits the code under review.
 - Want a different provider? For the most independent review, switch your active model (`/model`, or your other AI tool) and run the review there; a recommendation, not machinery. The skill never sends your code anywhere itself.
 
@@ -52,6 +52,11 @@ If the user passed `with <model>`, honor it only when it differs from the author
 
 State the final choice plainly before reviewing:
 > "Author appears to be `<author>` from `<evidence>`; reviewing with `<reviewer>` for an independent read."
+
+Record the base revision, working-tree/diff identity, and final reviewed state.
+If the change is edited after any review or verification, invalidate the
+affected evidence and rerun it. A commit hash is content identity, not proof
+of reviewer identity or command execution.
 
 ### 2. Scope the change set (cheap, names only, let the subagent read the diff)
 

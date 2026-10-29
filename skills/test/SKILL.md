@@ -16,7 +16,9 @@ Does not write application code. Does not update `AGENTS.md`/`CLAUDE.md` context
 ## Asks vs acts
 
 - Acts without asking when `test-preferences.json` exists, the tool is installed, and uncommitted source files exist: straight to writing.
-- Always asks one thing every run, even with prefs: run the suite after writing, or hand back manual instructions (Step 7.5). Per run choice, never saved.
+- Run the required suite when authorized and available; do not ask a redundant
+  permission question. If it cannot be run, report the exact reason and return
+  manual instructions or a `NOT VERIFIED` limitation.
 - Otherwise asks only when: no `test-preferences.json` (framework; E2E addon only if pages/flows changed); a chosen tool is not installed (confirm first); no uncommitted changes (Step 3); >15 files (Step 1b).
 - No scope question. The git working tree defines the scope.
 
@@ -153,13 +155,13 @@ With file tools:
 
 ---
 
-#### 7.5 Ask whether to run the suite (always)
+#### 7.5 Run the required checks
 
-```
-Ask: "Tests will be written for <N> changed files. Run the suite after writing?"  (header: "Run tests?")
-- "Yes, run and fix to green": "Execute the suite; I'll fix any test mistakes and flag real bugs the tests catch"
-- "Skip, just write them": "Write the tests and give me manual run-and-verify instructions instead"
-```
+Run the required suite after writing when the tool and authorization are
+available. If it is unavailable or not authorized, say so explicitly; do not
+report a generated suite as executed.
+If it cannot be run, return manual run-and-verify instructions and mark the
+unexecuted validation `NOT VERIFIED`.
 
 Set `RUN_AFTER = yes | no` and apply it at write time.
 
@@ -169,7 +171,19 @@ The main thread writes the tests itself. Do not spawn a writer. Resolve this ski
 
 The inputs to apply (the labeled values you gathered):
 1. unit tool, E2E tool, additional tools, `INSTALL` state; `testDir`, `filePattern`, package manager, stack/framework, `packageRoot`; the classified scope (each file path with its class: logic / component / page flow / api server / cli); `RUN_COMMAND`, `RUN_AFTER`; project context plus the build approach line; the 3 recent spec paths or `none` (read only if relevant to what you're testing); the DESIGN.md path or `none`; `TRACE_TO_CONTRACT`, the governing spec path, and the `verify.md` path (each `none` if absent).
-2. Two rules to apply: (a) let the build approach calibrate which behaviors are durably real for this slice (lock those in as stable assertions) versus deliberate scaffolding the slice fakes by design (don't assert a real implementation the plan hasn't built yet, e.g. a real backend expectation on a shell that stubs its data). (b) when `TRACE_TO_CONTRACT = yes`, read the acceptance criteria (from `verify.md` if present, preferring its already resolved `AC-N`-tagged checklist, else the spec's `## Requirements`) and lock in the durable ones: an automated test for every criterion that can be pinned as a stable assertion, each test tagged with the `AC-N` it covers (e.g. a `covers: AC-3` comment, or `AC-3` in the test title) so the suite traces back to the contract. Never fake a criterion that can't be automated (visual/manual/environmental, e.g. "email actually arrives"); record it in `NOT_COVERED` as `AC-N, <why not automatable> → defer to /check verify manual step`.
+2. Before writing, use the behavior inventory from the packet or create a
+   bounded one. Include relevant unchanged consumers, adjacent operations,
+   state and negative cases, repeat/concurrency/retry/cancel/recovery cases,
+   and persistence or authorization boundaries when applicable. Generation is
+   not execution, and a test file is not evidence until the suite actually
+   runs.
+3. Let the build approach calibrate which behaviors are durably real for this
+   slice (lock those in as stable assertions) versus deliberate scaffolding
+   (don't assert a real implementation the plan has not built). When
+   `TRACE_TO_CONTRACT = yes`, read the acceptance criteria and tag each
+   automatable assertion with its `AC-N`. Never fake a visual, manual, or
+   environmental criterion; record it as `NOT_COVERED` and defer it to
+   `/check verify`.
 
 Monorepo (multiple package roots from Step 1b): write each root's suite in turn, scoped to its root's files, tool, and package manager (offload each root's file reading to its own `scout` if large). Single root (common case): just write it.
 
@@ -179,7 +193,7 @@ Monorepo (multiple package roots from Step 1b): write each root's suite in turn,
 
 If the write failed or produced no report: say so and do it again; never report a passing or failing suite you didn't actually produce. Otherwise relay the format matching `RUN_AFTER`.
 
-Update the scope: if this feature is on the scope (`docs/scope/`) and the suite passes, tick its `Test it` box, then **offer `done`, don't gate it**: "Tests are in and passing, mark it `done`?" On the engineer's go, set the status `done` (At a glance table and heading) and mirror the spec `**Status**:` → `Accepted`. An `Assumed` spec does not block `done`; flag it ("owes ratification, `/architect` when you can") and let them decide. If tests fail or coverage is partial, leave `Test it` unticked and report. **Confirm the update as a closing gate** (don't skip it): report exactly what you ticked in each file, e.g. "Scope: ticked `Test it`, status → `done`. Spec: status → `Accepted`." No matching scope row → say so, don't finish silently. On `done`, advise `/clear` before the next feature: the scope and spec hold everything, a fresh session keeps the next build cheap. **Git:** if the nearest `AGENTS.md` `## Git` says `integration: on` and `commit` is not `manual`, offer to commit only the intended suite files with a one line subject (`test(<scope>): …`). Inspect the final diff, stage only intended files, and use the repository owner's existing identity. Do not change Git identity or add AI/tool co-author attribution unless the Business Owner explicitly authorizes that specific attribution; this rule applies to every provider and tool. Never push without explicit Business Owner authorization. (Effective tier = the feature's own tier tag if set, else the project `**Workflow:**` default. `/test` is the closer at `Beta`/`GA`; `Prototype` closes at `/develop`, `Alpha` at `/check verify`, so on those tiers this feature is already `done` or does not use `/test`. Honor an override tag; never default to a fixed chain.)
+Update the scope only when the suite and all applicable acceptance evidence support it: if this feature is on the scope (`docs/scope/`) and the suite passes, tick its `Test it` box. A load-bearing `Assumed`, `Unknown`, or `Conflicted` decision still blocks `done` and `Accepted`; report the exact blocker and route to `/architect` rather than offering cosmetic completion. If tests fail or coverage is partial, leave `Test it` unticked and report. **Confirm the update as a closing gate** (don't skip it): report exactly what you ticked in each file, e.g. "Scope: ticked `Test it`; status remains `in-progress` pending Planner acceptance." No matching scope row → say so, don't finish silently. On an accepted feature, advise `/clear` before the next feature. **Git:** if the nearest `AGENTS.md` `## Git` says `integration: on` and `commit` is not `manual`, offer to commit only the intended suite files with a one line subject (`test(<scope>): …`). Inspect the final diff, stage only intended files, and use the repository owner's existing identity. Do not change Git identity or add AI/tool co-author attribution unless the Business Owner explicitly authorizes that specific attribution; this rule applies to every provider and tool. Never push without explicit Business Owner authorization. (Effective tier = the feature's own tier tag if set, else the project `**Workflow:**` default. `/test` is the closer at `Beta`/`GA`; `Prototype` closes at `/develop`, `Alpha` at `/check verify`, so on those tiers this feature is already `done` or does not use `/test`. Honor an override tag; never default to a fixed chain.)
 
 Lead with the result; the per file list and AC traceability are in the test files (per `docs/conventions.md`). Template:
 

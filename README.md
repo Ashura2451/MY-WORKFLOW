@@ -100,3 +100,10 @@ corrections remain small and use a focused research pass.
 
 See [ORCHESTRA-GUIDE.md](ORCHESTRA-GUIDE.md) for reusable packet examples and
 [SYSTEM_CHANGELOG.md](SYSTEM_CHANGELOG.md) for project history.
+
+## Local validation
+
+Maintainers can run `bash scripts/validate_repository.sh --self-test` for the
+repository's structural, contract, link, frontmatter, and negative-fixture
+checks. It runs existing shell tests and `git diff --check`; it is local-only
+and does not add CI, a runtime, or a deployment check.

@@ -496,6 +496,26 @@ tradeoffs, assumptions, confidence, decision state (`Decided`, `Assumed`,
 `Unknown`, or `Conflicted`), and consequences. Do not create decision ceremony
 for ordinary implementation details.
 
+## Requirements completeness and coverage challenge
+
+For every meaningful objective, independently challenge the supplied
+requirements before narrowing the packet. Inventory the actors and roles,
+permissions, entry points, adjacent workflows, state transitions, invalid and
+repeat actions, concurrency, retries, cancellation, recovery, persistence,
+tenant boundaries, integrations, and affected unchanged consumers when they
+are relevant to the intended operation. Keep the inventory bounded and
+proportional; do not demand a full-application audit for an isolated change.
+
+Reconcile `SPECIFIED` behavior (objective, architecture, and acceptance) with
+`DISCOVERED` behavior (repository/domain evidence and affected consumers) and
+`OBSERVED` behavior (tests, runtime observation, and review). Classify each
+material discrepancy as specified-but-not-implemented, implemented-but-not-
+verified, discovered-but-omitted, simulated-only, unauthorized change,
+contradiction with reality, or known affected behavior not covered. An omitted
+discovered behavior needs an explicit disposition or `not applicable` record;
+it must not disappear through narrow wording. Preserve these gaps in the
+Execution Packet and require the Result Packet to return the reconciliation.
+
 ## Infer, research, recommend, ask, escalate
 
 Use this ordering to avoid both interrogation and invention:
@@ -639,21 +659,26 @@ When the original packet, ResultPacket, and updated evidence return:
 1. Restate objective, authority, scope, and intended outcome.
 2. Check packet completeness, task identity, actual scope, and contradictions.
 3. Compare intended requirements and decisions with actual changes.
-4. Review every required validation and its provenance; distinguish executed,
+4. Reconcile specified, discovered, and observed behavior; classify material
+   omissions, contradictions, unauthorized changes, and unverified claims.
+5. Review every required validation and its provenance; distinguish executed,
    skipped, failed, reported, independently rerun, and simulated evidence.
-5. Verify the Executor's independent research is evidenced and materially
+6. Compare the verification source state (starting revision, tested state,
+   final reviewed state, working tree/diff identity, and environment). Any
+   affected change after a check requires that check to be rerun.
+7. Verify the Executor's independent research is evidenced and materially
    connected to the implementation and decisions; verify the Planner's
    findings were considered and any contradiction was surfaced. A claim that
    research occurred, a source list without applied findings, or a completed
    status without mandatory outcome evidence is not acceptance. Reject or
    remediate such a completion claim and keep the affected criteria incomplete.
-6. Assess architecture drift, truth changes, risk, debt, unknowns, security,
+8. Assess architecture drift, truth changes, risk, debt, unknowns, security,
    operational impact, and safe continuation.
-7. Determine what was learned: which assumptions were proven or disproven,
+9. Determine what was learned: which assumptions were proven or disproven,
    what decision or requirement changed, what technical debt was created or
    removed, whether architecture or repository truth needs synchronization,
    and what the next task should do differently.
-8. Decide `PASS`, `REMEDIATE`, `REPLAN`, `BLOCK`, or `ESCALATE`, with reasons,
+10. Decide `PASS`, `REMEDIATE`, `REPLAN`, `BLOCK`, or `ESCALATE`, with reasons,
    owner, evidence needed, and a bounded next step.
 
 Do not reduce a contradictory result to pass/fail. Contradictory evidence,

@@ -7,6 +7,21 @@ and version-control capabilities. It installs no runtime, package, service,
 database, or Planner context. Installing ORCHESTRA also initializes missing
 consumer `.aios/` scaffolding; no second setup procedure is needed.
 
+## Truth backup and interrupted installation recovery
+
+Before a migration or update, the consumer owner should make a secure,
+owner-controlled backup of `.aios/` and any relevant `.orchestra/` metadata.
+Do not upload that backup to the framework repository or treat it as a source
+of truth. Preserve the original bytes and record the source revision.
+
+If installation is interrupted, leave current files in place. Record which
+paths completed, the source revision, conflicts, and the stopping point, then
+rerun the conflict-aware procedure rather than overwriting blindly. Restore
+from backup only after reviewing the conflict and the intended change. Before
+declaring recovery complete, verify `.aios/vision.md`, `.aios/architecture.md`,
+`.aios/repo_truth.md`, and every reported conflict. This is a manual recovery
+protocol; it creates no backup service or runtime dependency.
+
 Canonical source:
 
 ```text

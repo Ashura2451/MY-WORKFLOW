@@ -6,6 +6,34 @@ Consumer-project canonical truth remains `.aios/vision.md`,
 `.aios/architecture.md`, and `.aios/repo_truth.md`; this framework checkout
 does not maintain those files.
 
+## 2026-10-29 — Reliability, completeness, and governance hardening
+
+- Closed a confirmed completion contradiction: a load-bearing `Assumed`
+  decision can no longer be treated as `done` or `Accepted` by the active
+  scope, develop, architect, build, or test guidance.
+- Added specified/discovered/observed coverage reconciliation to the task,
+  acceptance, result, Planner, Executor, and handoff contracts. Material
+  omissions, contradictions, simulated-only evidence, unauthorized changes,
+  and known uncovered consumers now require explicit disposition rather than
+  disappearing into narrow acceptance wording.
+- Added verification source-state integrity: starting revision, tested state,
+  final reviewed state, working-tree/diff identity, environment, rerun rules,
+  and independent-review relationship. Commit hashes remain content identity,
+  not authentication.
+- Hardened testing and review guidance around unchanged consumers, negative and
+  recovery behavior, actual execution versus generated tests, and unavailable
+  independent reviewers. Added manual interrupted-install recovery and a
+  bounded escaped-defect learning loop.
+- Added `scripts/validate_repository.sh --self-test` for local contract,
+  frontmatter, link/anchor, shell-syntax, policy-invariant, and negative-fixture
+  checks. No `.github` directory, workflow, runtime, scheduler, database, or
+  provider dependency was added.
+- Added the gap register, 30-case qualification matrix, evidence template, and
+  traceability matrix to `governance/evaluation.md`. Live-agent, browser,
+  staging, production, and owner evidence remain `NOT VERIFIED`.
+- Validation performed for this change is recorded in the final handoff and
+  remains local evidence; no commit or push was authorized.
+
 ## 2026-10-29 — Require research and outcome-based acceptance
 
 - Confirmed that Planner guidance made domain research conditional, Executor

@@ -148,6 +148,17 @@ Inspect only the repository areas relevant to the approved scope. Do not read
 secrets such as `.env`, credentials, private keys, or tokens. Keep the change
 bounded and consistent with canonical truth and approved architecture.
 
+## Behavior inventory before implementation
+
+For meaningful work, create a bounded inventory before editing: entry points,
+roles and authorization, routes/APIs/services, state transitions, callers and
+unchanged consumers, data relationships, background or integration behavior,
+failure and recovery paths, and tests or known uncovered cases. Inspect the
+changed area and the relevant unchanged consumers; do not expand this into a
+full-application audit without evidence that the objective requires it. Carry
+the inventory into the Result Packet and reconcile it with specified and
+observed behavior.
+
 ## Outcome-based acceptance
 
 Derive acceptance from the actual user or business operation, architecture,
@@ -332,6 +343,16 @@ containing:
 - validation results, if run; and
 - unknowns or contradictions.
 
+## Verification source integrity
+
+Before reporting validation, record the starting revision, the exact state
+under test, the final reviewed revision or diff, working-tree status/diff
+identity, and environment. If any affected file changes after a check, rerun
+that check before relying on its evidence. A commit hash identifies content;
+it does not authenticate an executor, tool, or reviewer. Same-model self-review
+is not an independent challenge; identify the independent reviewer or record
+that the challenge was unavailable.
+
 ## Validate and Report
 
 Run the validation required by the Execution Packet and the repository. Report
@@ -358,6 +379,11 @@ reported, directly observed, independently re-run, and independently reviewed
 evidence distinctly. A captured screenshot that was not reviewed, an issued
 deployment command without promotion evidence, or a passing accessibility
 check without usability review is not acceptance.
+
+The matrix must include the specified/discovered/observed reconciliation,
+material discrepancies and dispositions, and the unchanged consumers or
+regression surfaces considered. `No evidence` must remain distinct from `No
+behavior`; missing observation is incomplete, not a pass.
 
 The Result Packet must report the independent research actually performed,
 the inspected sources/paths/observations and limitations, findings applied to

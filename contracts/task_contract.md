@@ -41,6 +41,10 @@
 - Validation Requirements
 - Escalation Conditions
 - Expected Result
+- Specified Behavior / Intended Operation
+- Discovered Behavior and Affected Consumers
+- Coverage Reconciliation and Explicit Omissions
+- Verification Boundary and Source Revision
 
 ## Adaptive Reasoning Record
 
@@ -57,6 +61,13 @@ than treating them as a universal checklist:
 
 An explicit `not applicable` classification is valid. An empty field without
 that classification is an evidence gap, not permission to invent an answer.
+
+For material work, the Planner must reconcile what was specified with what
+repository or domain research discovers and what can later be observed. A
+material discovered behavior, affected consumer, state, permission boundary,
+or failure path may be excluded only with an explicit `not applicable`,
+approved exclusion, or recorded disposition. Silent omission is a coverage
+gap, not a scope decision.
 
 ## Architectural Decision State
 
@@ -117,6 +128,9 @@ and failure behavior; test counts and HTTP status codes alone are not outcome
 proof.
 
 - A Task Contract must distinguish facts from assumptions.
+- A Task Contract must distinguish `specified`, `discovered`, and `observed`
+  behavior. A material discrepancy between them requires a disposition,
+  owner, and evidence requirement before acceptance.
 - Scope must be bounded enough to implement, validate, audit, and reverse.
 - Risk determines autonomy and validation strength.
 - The Planner renders the Execution Packet from this contract.

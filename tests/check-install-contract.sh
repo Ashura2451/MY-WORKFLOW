@@ -14,6 +14,9 @@ require_text() {
 
 require_text "$install" '## Single installation procedure'
 require_text "$install" 'no second setup procedure is needed'
+require_text "$install" '## Truth backup and interrupted installation recovery'
+require_text "$install" 'leave current files in place'
+require_text "$install" 'owner-controlled backup'
 require_text "$install" 'If `.aios/` does not exist, create it'
 require_text "$install" 'preserve every existing file byte-for-byte'
 require_text "$install" 'add only any of those required files that are missing'

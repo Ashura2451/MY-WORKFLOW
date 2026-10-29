@@ -34,6 +34,9 @@ corrections use focused research without full design ceremony.
 - review Markdown links, packet examples, and skill frontmatter;
 - perform the consumer project's own checks when installing or updating;
 - run `git diff --check` for repository changes.
+- maintainers may run `bash scripts/validate_repository.sh --self-test` for
+  the consolidated local structural and contract validation; this repository
+  does not add CI workflows for that check.
 
 ## Current state
 

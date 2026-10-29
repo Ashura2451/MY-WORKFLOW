@@ -15,7 +15,8 @@ maintained operating model.
 ## Pending Decisions
 
 - Which compatible IDE entrypoints are useful in real consumer projects.
-- Optional real-agent smoke tests when both environments are available.
+- Live-agent qualification remains required before any qualified-readiness
+  claim; unavailable runs are NOT VERIFIED.
 
 ## Handoff Notes
 

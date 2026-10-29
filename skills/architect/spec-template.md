@@ -234,19 +234,19 @@ N. <Build task>, satisfies **AC-N**
 
 ## Status values
 
-The spec's status mirrors its feature's build lifecycle (scope: planned→`Proposed`, in-progress→`In Progress`, done→`Accepted`), with one exception: an `Assumed` spec stays `Assumed` until `/architect` ratifies it, even after the feature is `done`:
+The spec's status mirrors its feature's build lifecycle (scope: planned→`Proposed`, in-progress→`In Progress`, done→`Accepted`) only after the applicable decision is ratified and acceptance evidence is audited. A load-bearing `Assumed` spec keeps its feature in progress until `/architect` ratifies or supersedes it:
 
 | Status | Meaning |
 |---|---|
 | `Proposed` | spec written, decision agreed, feature NOT yet built. Set by /architect at creation. |
 | `In Progress` | The feature governed by this spec is being built. Set by /develop when the feature goes in-progress. |
-| `Accepted` | The feature is built and verified (scope `done`), the "done and dusted" state. A spec is NOT `Accepted` until its feature ships. Set by /develop on completion or reconciled by /sync. |
+| `Accepted` | The feature is built and verified (scope `done`) and all load-bearing decisions are ratified; the "done and dusted" state. Set only after audited acceptance or reconciled from audited evidence. |
 | `Superseded by [NNNN](NNNN-title.md)` | Replaced by a newer spec |
-| `Assumed` | Built on a decision that was never deliberated, via `/develop`'s build now override. Records the assumption, not a deliberated decision. Stays `Assumed`, and never blocks the feature's `done`, until `/architect` ratifies it (which sets `Accepted`) or supersedes it. Only `/develop` creates it; only `/architect` clears it. |
+| `Assumed` | Built on a decision that was never deliberated, via `/develop`'s build now override. Records the assumption, not a deliberated decision. Keeps the feature `in-progress` and blocks `Accepted` until `/architect` ratifies or supersedes it. Only `/develop` creates it; only `/architect` clears it. |
 
 **Which status behavior applies depends on whether a buildable scope feature links this spec:**
-- **Feature linked spec** (a `docs/scope/` row's `spec` cell points to it) → **feature mirrored**: `Proposed` → `In Progress` → `Accepted`, tracking the feature's build lifecycle (table above). Confirmation ratifies content but does not set `Accepted`; /develop advances it. Exception: an `Assumed` feature linked spec is not mirrored, it stays `Assumed` (even when the feature is `done`) until `/architect` ratifies it.
-- **Standalone decision spec** (a foundational/stack or cross cutting standard with **no linked buildable feature**) → **decision status**: `Proposed` when written, then **`Accepted` once the engineer ratifies it** (on confirmation). There's no build phase to gate on, so it is not feature mirrored.
+- **Feature linked spec** (a `docs/scope/` row's `spec` cell points to it) → **feature mirrored**: `Proposed` → `In Progress` → `Accepted`, tracking the feature's build lifecycle only after the decision and evidence gates clear. Confirmation ratifies content but does not set `Accepted`; /develop advances it after audited acceptance. An `Assumed` feature linked spec stays `Assumed` and its feature `in-progress` until `/architect` ratifies or supersedes it.
+- **Standalone decision spec** (a foundational/stack or cross cutting standard with **no linked buildable feature**) → **decision status**: `Proposed` when written, then **`Accepted` only after the responsible architecture authority ratifies it** (on confirmation). An engineer may record implementation evidence but cannot turn an unresolved assumption into an accepted architectural decision.
 - **spec documenting already shipped work** (the "already built" path, or a feature already `existing`) → **born `Accepted`**, it describes reality that already exists.
 
 **Umbrella child specs carry no lifecycle status.** In an umbrella directory (`NNNN-<x>/`), only the `index.md` has a `**Status**:` line, it mirrors the feature. The **child specs are spec content**, so **omit the `**Status**:` line on children** (they're governed by the umbrella). `/develop` and `/sync` advance the umbrella `index.md`'s status only, never a child's.

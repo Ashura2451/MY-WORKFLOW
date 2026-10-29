@@ -53,6 +53,11 @@ Commit boundary and staged-path review:
 Security-sensitive:
 Task-bound approval evidence (when required):
 Acceptance dimensions / criterion IDs (when material):
+Specified behavior / intended operation:
+Discovered behavior to inventory:
+Coverage reconciliation requirements:
+Verification revision / worktree state:
+Independent challenge / review requirement:
 ```
 
 ## Result Packet
@@ -91,6 +96,10 @@ Validation passed:
 Actual result:
 Scope assessment / source / evidence:
 Acceptance evidence / status by criterion:
+Specified / discovered / observed reconciliation:
+Verification source state (start / tested / final / working tree / environment):
+Unchanged consumers / regression surfaces considered:
+Independent challenge or review (and relationship to implementer):
 Unresolved research questions / source limitations:
 ```
 

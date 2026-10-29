@@ -56,6 +56,30 @@ experience, operational, or Business Owner outcome. A mandatory criterion that
 is skipped, blocked, not verified, or missing evidence prevents full
 acceptance.
 
+## Coverage reconciliation
+
+For material objectives, compare three views before declaring acceptance:
+
+| View | Required contents |
+|---|---|
+| `SPECIFIED` | approved objective, architecture, requirements, and acceptance criteria |
+| `DISCOVERED` | repository/domain inventory, affected consumers, roles, permissions, states, transitions, and relevant failure/recovery paths |
+| `OBSERVED` | executed tests, direct runtime or rendered observation, review, and other attributable evidence |
+
+Classify every material discrepancy as applicable, including:
+
+- specified but not implemented;
+- implemented but not verified;
+- discovered but omitted;
+- simulated only;
+- unauthorized changed behavior;
+- contradicted by repository or runtime reality;
+- known affected behavior not covered by acceptance.
+
+No material discrepancy may be treated as a pass without an explicit
+disposition, owner, and evidence requirement. `No evidence` is not the same
+claim as `No behavior`; preserve that distinction in the acceptance matrix.
+
 ## Completion states
 
 Keep these states distinct:
