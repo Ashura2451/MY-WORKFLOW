@@ -118,9 +118,10 @@ pass. The depth and packet detail remain proportional.
 
 Acceptance is adaptive and dimension-specific. A small documentation change
 does not need browser or release acceptance; material UI, security, migration,
-shared-component, domain, performance, and operational work must name the
-relevant proof dimensions and stopping conditions. The Executor reports the
-evidence; the Planner audits it, and Business Owner approval remains explicit.
+shared-component, integration/contract, reliability/recovery, AI-product,
+domain, performance, and operational work must name the relevant proof
+dimensions and stopping conditions. The Executor reports the evidence; the
+Planner audits it, and Business Owner approval remains explicit.
 Material frontend criteria identify affected roles, screens, user journeys,
 interactions, expected outcome, and observable evidence. Backend criteria
 derive from applicable contracts, business rules, persistence, authorization,
@@ -136,8 +137,16 @@ proof.
 - The Planner renders the Execution Packet from this contract.
 - The Executor resolves selected capability names from its local `.orchestra/`
   context.
+- Every selected capability records why it was selected, its resolved local
+  path or `MISSING` state, the procedure or decision it changed, and the
+  resulting evidence or limitation. A skill name alone is not application.
 - A typed material-UI objective routes through the canonical `design`
   capability; routing must not depend on objective keyword matching.
+- API, webhook, queue, event, protocol, or third-party boundary work routes
+  through `integration-contracts`; availability, recovery, observability, or
+  background-work reliability routes through `reliability-operations`; model,
+  retrieval, tool-use, evaluation, or probabilistic automation routes through
+  `ai-systems` when applicable.
 - Adapters and provider-specific entrypoints must not redefine business or architectural authority.
 - Semantic scope requires a recorded assessment and supporting evidence;
   explicit included/excluded paths are checked against the result's declared

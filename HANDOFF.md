@@ -37,6 +37,7 @@ Approved paths:
 Excluded paths:
 Selected capabilities:
 Why each capability is needed:
+Capability resolution requirements (selected / resolved path or MISSING / applied evidence):
 Architectural decision state:
 Architecture authorization:
 Decision rationale:
@@ -80,6 +81,7 @@ Findings applied to design/implementation decisions:
 Alternatives and tradeoffs (when material):
 Affected screens / interactions / workflows / backend operations validated:
 Validation evidence:
+Capability resolution and application evidence:
 Failures:
 Risks:
 Unknowns:

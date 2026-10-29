@@ -88,9 +88,9 @@ files are working instructions, never a replacement for project truth.
 
 Every task requires research, but not every task needs every skill. The
 Executor selects focused guidance when the objective involves material UI,
-security or privacy, shared
-components, data integrity, release operations, specialized domains, or
-performance. Design tasks require independent design research and visual
+security or privacy, shared components, data integrity, API/event/third-party
+integration contracts, reliability or recovery, AI-powered product behavior,
+release operations, specialized domains, or performance. Design tasks require independent design research and visual
 verification. Consequential tasks require criterion-level evidence with clear
 distinctions between observed, reported, simulated, blocked, and unverified
 results. A material UI task requires design research even when `DESIGN.md`

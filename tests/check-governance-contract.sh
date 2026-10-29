@@ -23,6 +23,9 @@ handoff="$root/HANDOFF.md"
 design="$root/skills/design/SKILL.md"
 ui_guide="$root/skills/develop/ui-guide.md"
 domain="$root/skills/domain-research/SKILL.md"
+integration="$root/skills/integration-contracts/SKILL.md"
+reliability="$root/skills/reliability-operations/SKILL.md"
+ai_systems="$root/skills/ai-systems/SKILL.md"
 acceptance="$root/contracts/acceptance_contract.md"
 result="$root/contracts/result_contract.md"
 authority="$root/governance/authority.md"
@@ -68,6 +71,32 @@ reject_text "$root/skills/design/guides/review.md" \
 require_text "$domain" 'The Executor has a separate, mandatory research'
 require_text "$domain" 'Planner research does not substitute for it.'
 reject_text "$domain" 'Domain research is a Planner responsibility. This material helps an Executor'
+
+for capability in "$integration" "$reliability" "$ai_systems"; do
+    test -f "$capability" || {
+        printf 'Missing required specialist capability: %s\n' "$capability" >&2
+        exit 1
+    }
+    require_text "$capability" '## Procedure'
+    require_text "$capability" '## Stop conditions'
+done
+require_text "$integration" 'idempotency'
+require_text "$integration" 'out-of-order'
+require_text "$reliability" 'recovery'
+require_text "$reliability" 'observability'
+require_text "$ai_systems" 'prompt-injection'
+require_text "$ai_systems" 'evaluation'
+require_text "$root/capabilities/catalog.md" 'Selected'
+require_text "$root/capabilities/catalog.md" 'Resolved'
+require_text "$root/capabilities/catalog.md" 'Applied'
+require_text "$root/capabilities/catalog.md" 'integration-contracts'
+require_text "$root/capabilities/catalog.md" 'reliability-operations'
+require_text "$root/capabilities/catalog.md" 'ai-systems'
+require_text "$planner" 'API, webhook, queue, event, protocol'
+require_text "$executor" 'API/event/queue or'
+require_text "$handoff" 'Capability resolution requirements'
+require_text "$handoff" 'Capability resolution and application evidence'
+require_text "$root/contracts/result_contract.md" 'Capability Resolution and Application'
 
 for field in \
     'Planner research (findings, sources/provenance, limitations, unresolved questions):' \

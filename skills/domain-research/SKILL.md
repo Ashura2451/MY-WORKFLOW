@@ -16,15 +16,25 @@ promoted into `.aios/` without repository evidence and appropriate approval.
 
 ## Procedure
 
-1. State the decision the research must support and the minimum facts needed
-   to make it responsibly.
-2. Prefer current, authoritative sources. Record source, date/context,
-   relevant finding, limitation, and unresolved uncertainty. Do not create a
-   ceremonial URL list attached to a preselected answer.
-3. Compare materially different approaches when the decision is consequential
-   and evaluate workflow, safety, compliance, interoperability, data,
-   security, and acceptance implications.
-4. Return `EXTERNAL RESEARCH`, not `FACT FROM REPOSITORY`. The Planner decides
+1. State the decision the research must support, the minimum facts needed, and
+   the consequence of being wrong. Separate questions that require Business
+   Owner policy from questions that authoritative research can answer.
+2. Prefer current primary sources: law/regulator or contract for obligations,
+   standard owner for a standard, product owner documentation for an
+   integration, and peer-reviewed or authoritative operational guidance when
+   relevant. Record source, publication or retrieval date/context, relevant
+   finding, applicability, limitation, and unresolved uncertainty. Do not
+   create a ceremonial URL list attached to a preselected answer.
+3. Check whether a finding is jurisdiction-, version-, role-, or workflow-
+   specific and seek corroboration for consequential claims. When sources
+   conflict, state the conflict and why one source is more applicable; do not
+   average contradictory advice into invented certainty.
+4. Translate only supported findings into candidate requirements, invariants,
+   risks, acceptance evidence, or questions for the Planner. Compare
+   materially different approaches when the decision is consequential and
+   evaluate workflow, safety, compliance, interoperability, data, security,
+   and acceptance implications.
+5. Return `EXTERNAL RESEARCH`, not `FACT FROM REPOSITORY`. The Planner decides
    whether the result is sufficient to execute, needs Business Owner authority,
    or remains a blocker.
 

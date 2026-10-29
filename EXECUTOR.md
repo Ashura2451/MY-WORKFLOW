@@ -70,11 +70,15 @@ limitation, and mark materially affected criteria `BLOCKED` or `NOT VERIFIED`;
 do not silently waive the requirement.
 
 Before selecting commands, classify the objective's characteristics. Material
-UI, security/privacy, shared-component, database/migration, release/operational,
-specialized-domain, and performance concerns require the corresponding
-selected capability material named in the packet. If a required capability is
-missing from the packet or its supporting file is unavailable, report the gap;
-do not claim that reading a name applied the capability.
+UI, security/privacy, shared-component, database/migration, API/event/queue or
+third-party integration, reliability/observability/recovery, AI product,
+release/operational, specialized-domain, and performance concerns require the
+corresponding selected capability material named in the packet. If repository
+evidence exposes a material missing capability within the approved objective,
+resolve and report it; escalate instead if it changes scope, architecture, or
+authority. If a required capability is missing from the packet or its
+supporting file is unavailable, report the gap; do not claim that reading a
+name applied the capability.
 
 Do not silently reinterpret business priorities or architectural authority.
 Ask for an Evidence Request or escalate when the plan cannot be executed
@@ -404,10 +408,23 @@ discovery is optional and never replaces explicit instruction delivery. The
 packet identifies required capabilities; the local or supplied context
 provides their complete instructions.
 
+Subject to higher-priority host instructions, authorized Business Owner
+decisions and the approved Execution Packet, and applicable consumer-repository
+requirements and canonical `.aios/` truth, this Executor contract takes
+precedence over generic or inherited workflow text in a selected skill. A skill
+may improve the procedure, but it must not create a second planning lifecycle,
+substitute a progress tracker or `docs/specs/` for canonical truth, claim
+Planner authority, require a provider-specific tool, weaken a consumer
+constraint, or expand the approved objective. Report a conflict for the proper
+authority rather than choosing which governing requirement to ignore.
+
 Return one complete Result Packet projected from the Result Contract:
 completion status, summary, actual scope, files changed, architecture and
 runtime impact, validation evidence, failures, risks, unknowns, debt, drift,
 decisions required, recommendation, and the truth-sync or next-action handoff.
+For every selected or Executor-added capability, include its resolution path or
+`MISSING`, the decision/check it materially changed, and its evidence or
+limitation.
 
 For each validation, include the command actually executed, a positive result
 or exit code, and the evidence source. Distinguish executor-reported evidence

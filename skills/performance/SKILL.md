@@ -5,14 +5,27 @@ description: Measure meaningful user and system performance with reproducible me
 
 # Performance capability
 
-1. Name the user or system outcome, environment, workload, cold/warm state,
-   and comparison baseline before measuring.
-2. Measure meaningful behavior such as readiness, interaction response,
-   server/database latency, bundle/network cost, memory, queue latency,
-   throughput, and reliability as applicable.
-3. Reject missing, incomparable, or invalid zero-valued measurements. Separate
-   laboratory observations from production-user experience.
-4. Investigate a real bottleneck before optimizing. Do not introduce stale
-   caching, complexity, or correctness risk for a superficial benchmark.
-5. Report methodology, raw result summary, limits, and unverified conditions in
-   the result packet.
+## Procedure
+
+1. Name the user or system outcome, acceptance limit or decision it informs,
+   environment, workload/data shape, concurrency, cold/warm state, and
+   comparison baseline before measuring. Define the statistic that matters
+   (for example percentile latency, throughput under error budget, memory peak,
+   queue age, or unit cost), not merely an average.
+2. Build a reproducible measurement: pin the command/version/configuration,
+   remove unrelated work, warm up when appropriate, take enough samples to see
+   variance, and preserve raw summaries. Reject missing, incomparable, or
+   implausible zero-valued measurements. Separate laboratory observations from
+   production-user experience.
+3. Profile or trace the limiting path before optimizing. Locate time, I/O,
+   allocation, query, network, rendering, serialization, contention, or queue
+   delay at the boundary where it occurs. Do not attribute a change to a cache
+   or library without a before/after measurement under the same workload.
+4. Choose the smallest correction that preserves correctness, data freshness,
+   security, operability, and cost. Explicitly assess cache invalidation,
+   backpressure, resource ceilings, database/index effects, and scaling cost;
+   a faster isolated benchmark may be a worse system outcome.
+5. Re-measure the changed behavior and meaningful regression surface. Report
+   methodology, baseline and changed results, variance, environment, workload,
+   tradeoffs, limits, and unverified capacity or production conditions in the
+   Result Packet.

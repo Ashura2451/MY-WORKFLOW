@@ -587,6 +587,11 @@ Routing is characteristic-based and proportional. In addition to explicit
 Planner selections, material UI selects `design`; security or privacy work
 selects security reasoning; shared components select impact analysis and
 affected-surface regression; database or schema work selects data-integrity;
+API, webhook, queue, event, protocol, or versioned service-boundary work
+selects `integration-contracts`; availability, observability, recovery,
+background processing, or operational-degradation work selects
+`reliability-operations`; AI product features involving model calls, retrieval,
+tools, evaluations, or probabilistic automation select `ai-systems`;
 release or environment work selects release safeguards; specialized domains
 select bounded domain research; and performance work selects reproducible
 measurement guidance. A trivial task does not inherit every capability. For

@@ -41,6 +41,8 @@ does not require preprocessing.
 - Verification Source State: Starting Revision, State Under Test, Final Reviewed State, Working Tree / Diff Identity, and Environment
 - Unchanged Consumers and Regression Surfaces Considered
 - Independent Challenge: Reviewer Identity or Relationship, or Explicitly Unavailable
+- Capability Resolution and Application: selected/added capability, local path
+  or `MISSING`, decision/check changed, and evidence or limitation
 
 ## Status Values
 

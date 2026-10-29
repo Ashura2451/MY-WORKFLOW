@@ -6,6 +6,29 @@ Consumer-project canonical truth remains `.aios/vision.md`,
 `.aios/architecture.md`, and `.aios/repo_truth.md`; this framework checkout
 does not maintain those files.
 
+## 2026-10-29 — Capability mastery and boundary engineering
+
+- Audited active authority, contracts, skills, validation, installation, and
+  historical decisions against a lifecycle-wide capability model and a
+  read-only external skills benchmark. Evidence records sources, revisions,
+  licensing limits, rejected approaches, and the no-import boundary in
+  `evidence/2026-10-29-capability-mastery-audit.md`.
+- Added conditional `integration-contracts`, `reliability-operations`, and
+  `ai-systems` skills for distinct gaps in contract evolution/failure handling,
+  operational recovery/observability, and AI-powered product engineering.
+  They are selected only when relevant and introduce no runtime, database,
+  provider requirement, or new canonical truth.
+- Deepened data-integrity, security, performance, release, and domain-research
+  procedures with concrete decision boundaries, failure analysis, recovery,
+  measurement, and evidence requirements.
+- Made capability use auditable across Planner, Executor, packet/result,
+  contracts, risk, and control-loop guidance: selected capability, resolved
+  path or `MISSING`, actual procedure applied, and evidence or limitation are
+  separate claims. Core ORCHESTRA authority and `.aios/` truth now explicitly
+  take precedence over incompatible generic inherited skill text.
+- Validation remains structural; no live Planner/Executor qualification,
+  consumer deployment, or external skill installation was performed.
+
 ## 2026-10-29 — Reliability, completeness, and governance hardening
 
 - Closed a confirmed completion contradiction: a load-bearing `Assumed`

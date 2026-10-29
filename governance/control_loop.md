@@ -23,8 +23,9 @@ Executor environment:
 - Missing repository facts become a bounded Evidence Request, not an invented
   fact.
 - Missing load-bearing architecture decisions stop implementation.
-- Security, data, release, shared-component, domain, performance, and material
-  UI concerns activate their focused skills.
+- Security, data, integration-contract, reliability, AI-product, release,
+  shared-component, domain, performance, and material UI concerns activate
+  their focused skills.
 - Material work requires criterion-level evidence. A test count is not visual,
   functional, staging, production, or Business Owner proof.
 - The Executor reports evidence; the Planner owns final technical acceptance;

@@ -9,10 +9,11 @@ Impact x Blast Radius x Uncertainty x Irreversibility
 ```
 
 The Planner also considers objective characteristics as a conservative floor:
-security or privacy boundaries, schema/data migrations, and operational or
-release actions are at least High; material UI, shared-component, specialized
-domain, and performance work are at least Medium. Missing factors still fail
-closed. A task may be lower ceremony only when the evidence supports that
+security or privacy boundaries, schema/data migrations, externally visible
+integration contracts, consequential AI automation, and operational or release
+actions are at least High; material UI, shared-component, specialized domain,
+reliability, and performance work are at least Medium. Missing factors still
+fail closed. A task may be lower ceremony only when the evidence supports that
 classification.
 
 ## Risk Levels
