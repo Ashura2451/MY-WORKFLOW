@@ -60,7 +60,9 @@ No spec governs this UI, or the spec is silent on the design system → fall thr
 
 File search for `DESIGN.md` within about 3 levels of the project root, ignoring `node_modules`, `.git`, `.claude`. Found: validate; a real one has a `character` and a `## Build mandate` (art direction) and points at the CSS for tokens. Empty, or only a stub: treat as not found and warn the user. (An older `DESIGN.md` that still carries inline `colors:` / `typography:` value blocks is still valid; treat the CSS as authoritative for values.)
 
-Found and valid → **DESIGN.md path**, skip Steps 1 onward.
+Found and valid → use as the design baseline and assess its fit for the
+affected workflow. This skips only design-contract creation/extraction, not
+the mandatory research pass or review of current screens and interactions.
 Not found → **Step 0.2 (brownfield check)**.
 
 ---

@@ -9,7 +9,10 @@ Verify that the implemented UI follows the consuming project's `DESIGN.md` and w
 ## Review sequence
 
 1. Resolve the consuming project root/context.
-2. Read the project `DESIGN.md`; if it is missing for substantial UI work, send the task back through design research before approving the UI.
+2. Read the project `DESIGN.md` when present and compare it with the affected
+   users, workflow, and current interface. Confirm that the research findings
+   informed the chosen design; if required research is missing, send the task
+   back through design research before approving the UI.
 3. Identify the changed screens, components, routes, and styling/theme files.
 4. Inspect the project styling/theme system named by `DESIGN.md`; token values live there, not in the design narrative.
 5. Run or preview the UI when the executor environment supports it. Use a browser, screenshot, simulator, component preview, or runtime inspection.
@@ -57,7 +60,8 @@ that was captured but not inspected is not visual acceptance.
 ## Guardrails
 
 - Do not treat passing tests as sufficient for substantial UI work.
-- Do not require design research for backend-only work or tiny UI edits.
+- Do not require the design capability for backend-only work. Tiny UI edits
+  still require a focused research pass, without full design ceremony.
 - Do not clone another product's branding during review corrections.
 - Do not force first-person voice; follow the product's evidence-based content
   direction and preserve precise domain terminology.

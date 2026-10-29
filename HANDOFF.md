@@ -22,6 +22,9 @@ in-scope remediation, documentation/changelog updates, affected local truth,
 required `.orchestra/` synchronization, final review, and acceptance evidence.
 It includes the approved objective, scope, selected capabilities, constraints,
 acceptance criteria, validation requirements, and any truth-sync instructions.
+Each packet carries the Planner's decision-relevant research and the Executor's
+independent research obligations; the Result Packet records what was
+investigated and how findings affected decisions.
 
 ```text
 Execution Packet
@@ -37,6 +40,10 @@ Why each capability is needed:
 Architectural decision state:
 Architecture authorization:
 Decision rationale:
+Planner research (findings, sources/provenance, limitations, unresolved questions):
+Executor independent research (specific repository, technical, domain, and
+design questions; alternatives to evaluate):
+Affected users / screens / workflows / backend operations (as applicable):
 Acceptance criteria:
 Validation requirements:
 Escalation rules:
@@ -63,6 +70,10 @@ Actual scope:
 Files changed:
 Architecture impact:
 Runtime impact:
+Research performed (sources/paths, observations, versions or context, limitations):
+Findings applied to design/implementation decisions:
+Alternatives and tradeoffs (when material):
+Affected screens / interactions / workflows / backend operations validated:
 Validation evidence:
 Failures:
 Risks:
@@ -80,6 +91,7 @@ Validation passed:
 Actual result:
 Scope assessment / source / evidence:
 Acceptance evidence / status by criterion:
+Unresolved research questions / source limitations:
 ```
 
 Validation evidence must distinguish the source of each claim, include an
@@ -94,6 +106,14 @@ or `NOT VERIFIED`, the method, environment, observed result, and provenance.
 Do not report simulated, local, staging, or Business Owner evidence as a later
 completion state. The Planner / Auditor decides whether the matrix supports
 acceptance.
+
+The research fields distinguish the Planner's supplied findings from the
+Executor's independent investigation. A source list or statement that research
+occurred is not evidence that findings informed the approach. For material UI
+or backend work, report the actual screens, states, interactions, operations,
+and outcomes observed; include unverified requirements and remaining
+uncertainty. A material completion claim without mandatory research evidence or
+required outcome evidence remains incomplete for Planner acceptance.
 
 ## Evidence exchange
 

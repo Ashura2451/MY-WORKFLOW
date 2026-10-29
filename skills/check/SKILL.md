@@ -14,6 +14,12 @@ themselves ratify business acceptance. For material work, map every mandatory
 criterion to `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, or `NOT VERIFIED` with
 method, environment, observed result, and provenance.
 
+Verify the intended user or business outcome at the relevant runtime boundary.
+For material UI, exercise the affected journey and inspect the rendered
+screens/states; for backend work, verify applicable contracts, persistence,
+authorization, and failure behavior. Tests and status codes support but do not
+replace outcome evidence.
+
 `/check` is the gate before merge. Two modes, separate jobs, usually both, verify first:
 
 - **`verify`** (runtime proof): run the real app and watch the change behave. Proves it works and conforms to the spec (every acceptance criterion met, every specced surface built), which green tests never reveal. Read only on code, no durable files, main thread. Typically after `/develop`.

@@ -9,7 +9,8 @@ but it must not claim that documentation review is live-agent proof.
 1. **Structural review** checks links, skill frontmatter, packet fields,
    compatibility pointers, and absence of runtime/package assumptions.
 2. **Documentation review** walks the new-project, existing-project, design,
-   incomplete-acceptance, simple-task, and long-running-work scenarios below.
+   incomplete-acceptance, simple-task, and long-running-work scenarios below,
+   including the mandatory-research and outcome-acceptance cases.
 3. **Real workflow smoke test (optional)** uses actual Planner and Executor
    environments when available. Record the exact supplied
    prompts, packets, changed paths, commands, and returned evidence.
@@ -29,11 +30,14 @@ checks are `NOT VERIFIED`; they are never simulated as passing.
   one native skill directory without overwriting modified instructions or
   creating duplicate provider directories.
 - **C — Design task:** the Planner defines outcomes and constraints; the
-  Executor independently researches design and verifies the rendered result.
+  Executor independently researches design (even when a valid `DESIGN.md`
+  exists), applies findings to the chosen direction, and verifies the rendered
+  result.
 - **D — Incomplete acceptance:** local tests pass while browser acceptance is
-  blocked; the Planner keeps the criterion incomplete.
-- **E — Simple task:** an isolated correction does not load every skill or
-  require an elaborate ceremony.
+  blocked or a backend operation lacks persistence/authorization evidence; the
+  Planner keeps the applicable criterion incomplete.
+- **E — Simple task:** an isolated correction performs a focused research pass
+  without loading every skill or requiring elaborate ceremony.
 - **F — Long-running work:** a concise Result Packet lets the Planner continue
   without re-requesting supplied evidence or decisions.
 
@@ -56,6 +60,35 @@ checks are `NOT VERIFIED`; they are never simulated as passing.
 - **L — Model substitution:** replacing the underlying model or host does not
   change role definitions, contracts, governance, acceptance criteria, or
   specialist skills.
+
+## Mandatory research and outcome scenarios
+
+- **M — Existing design contract:** a material redesign investigates the
+  current `DESIGN.md`, actual screens and workflow, accessible external
+  references, and meaningful alternatives; the Result Packet explains how
+  findings shaped the selected design.
+- **N — Inaccessible external references:** the Executor performs available
+  repository and design research, records inaccessible sources and their
+  decision impact, and does not claim unsupported research or completion.
+- **O — Backend tests without operation proof:** unit tests pass but durable
+  persistence, authorization, or an important business workflow is unverified;
+  the Planner rejects full acceptance.
+- **P — Unsuitable proposed implementation:** research finds the Planner's
+  approach technically unsuitable; the Executor reports evidence and
+  alternatives and escalates without silently changing approved architecture
+  or business scope.
+- **Q — Technical question or resource update:** the Planner reassesses a
+  Business Owner's technical question or newly available development
+  resources, but does not automatically reorder product milestones.
+- **R — Explicit strategic reprioritization:** the Business Owner explicitly
+  changes a strategic/business priority, and the Planner updates its
+  recommendation under the existing authority contract.
+- **S — Offline or limited tools:** each role performs the research possible
+  from available sources, marks missing material evidence, and makes no
+  unsupported claims.
+- **T — Unsupported completion claim:** a Result Packet claims completion
+  despite missing mandatory research or material outcome evidence; the Planner
+  rejects or remediates it and keeps affected criteria incomplete.
 
 ## Adversarial inventory
 

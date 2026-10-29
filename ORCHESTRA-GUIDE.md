@@ -65,7 +65,10 @@ DECISIONS AND ASSUMPTIONS: ...
 REQUIRED CAPABILITIES: design | security | ...
 IN SCOPE: ...
 OUT OF SCOPE: ...
-ACCEPTANCE CRITERIA: ...
+PLANNER RESEARCH / SOURCES / LIMITATIONS: ...
+EXECUTOR INDEPENDENT RESEARCH QUESTIONS: ...
+AFFECTED USERS / SCREENS / WORKFLOWS / OPERATIONS: ...
+ACCEPTANCE CRITERIA AND REQUIRED OUTCOME EVIDENCE: ...
 VALIDATION: ...
 STOP CONDITIONS: ...
 EXPECTED RESULT PACKET: ...
@@ -75,14 +78,17 @@ END EXECUTOR INPUT
 The Executor reads the actual repository when it can, checks the packet against
 reality, selects only applicable skills, implements the approved scope when it
 has the required capabilities, and does not silently invent missing product or
-architecture decisions.
+architecture decisions. It performs its own research before selecting an
+implementation approach and continues when new evidence exposes uncertainty.
 
 ## 4. Return a Result Packet
 
 The Executor returns one ordinary Markdown block using [HANDOFF.md](HANDOFF.md).
-It reports actual scope, changed files, decisions, commands actually run,
-observed results, failures, risks, unknowns, and criterion-level acceptance
-evidence. A passing unit test does not prove browser behavior, visual quality,
+It reports the research actually performed, sources and limitations, findings
+applied to decisions, material alternatives, actual scope, changed files,
+commands actually run, observed outcomes, failures, risks, unknowns, and
+criterion-level acceptance evidence. A passing unit test or HTTP status does
+not prove a user journey, business operation, persistence, visual quality,
 staging deployment, production readiness, or Business Owner approval.
 
 Copy the complete Result Packet back to the Planner. The Planner audits it
@@ -121,14 +127,16 @@ Keep these states separate:
 `BUSINESS OWNER APPROVED`, `RELEASE CANDIDATE READY`, `STAGING DEPLOYED`,
 `STAGING VERIFIED`, `PRODUCTION READY`, `PRODUCTION DEPLOYED`.
 
-The Planner must reject a result that claims a later state without the
-corresponding evidence. Mark unavailable browser, staging, production, or
-owner evidence as `BLOCKED` or `NOT VERIFIED`; do not simulate it.
+The Planner must reject a result that claims completion or a later state
+without mandatory research evidence and the corresponding outcome evidence.
+Mark unavailable browser, staging, production, or owner evidence as `BLOCKED`
+or `NOT VERIFIED`; do not simulate it.
 
 ## 7. Simple versus consequential work
 
-A small source correction may need only repository inspection, a focused test,
-and a concise Result Packet. A shared, security-sensitive, data, UI, release,
-domain, or performance task requires the relevant skill and proportionate
-criterion-level evidence. Governance guides judgment; it does not pretend that
-Markdown can technically enforce an AI's behavior.
+A small source correction still needs a focused research pass on the affected
+component, surrounding use, and relevant terminology or behavior, followed by
+a concise Result Packet. A shared, security-sensitive, data, UI, release,
+domain, or performance task requires relevant skill guidance and proportionate
+criterion-level outcome evidence. Governance guides judgment; it does not
+pretend that Markdown can technically enforce an AI's behavior.

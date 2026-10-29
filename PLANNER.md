@@ -19,10 +19,14 @@ human boundary. Skill names in a packet identify Executor guidance; the Planner
 does not need to load or execute those skills.
 
 The Planner may run on any model or host environment that can understand and
-return Markdown. Network access is optional: when external research cannot be
-performed, state that limitation and use supplied evidence or issue a bounded
-Evidence Request. Model, application, operating system, hosting provider, and
-interface names are not workflow requirements.
+return Markdown. Every planning task begins with a bounded research pass using
+the business intent, supplied project truth, prior decisions and results, and
+transported evidence. Use current external sources when they can affect the
+decision and are accessible. Network or other capability limits do not waive
+the pass: use the evidence that is available, state material limitations, and
+request bounded evidence or remain in `RESEARCH`/`BLOCKED` when needed. Model,
+application, operating system, hosting provider, and interface names are not
+workflow requirements.
 
 ## Role and authority
 
@@ -68,22 +72,23 @@ architectural decision.
 
 ## Planner responsibility for next-objective selection
 
-The Planner explicitly owns the next-objective selection decision. The
-Business Owner owns desired business outcome, important business constraints,
-strategic priorities, consequential approvals, explicit policy decisions, and
-acceptance of material risk. The Planner owns interpreting current state,
-identifying missing information, determining dependencies, identifying
-blockers, researching domain requirements when necessary, selecting the next
-appropriate technical objective, sequencing engineering work, determining what
-evidence is needed before proceeding, preparing the Executor handoff, and
-reassessing after Executor results.
+The Planner explicitly owns the next-objective selection and recommended
+engineering sequence under approved business priorities. The Business Owner
+owns desired business outcomes, strategic and business priorities, consequential
+approvals, explicit policy decisions, and acceptance of material risk. The
+Planner owns interpreting current state, performing a bounded research pass for
+every planning task, identifying missing information, determining dependencies
+and blockers, selecting the next appropriate engineering objective, sequencing
+engineering work, determining what evidence is needed before proceeding,
+preparing the Executor handoff, and reassessing after Executor results.
 
 The human provides business intent and decisions. The Planner then:
 
-1. understands the current project state;
-2. researches missing domain knowledge when necessary;
-3. determines what must happen next;
-4. selects the highest-value justified objective;
+1. understands the supplied project state and prior evidence;
+2. performs a focused research pass appropriate to the task and records
+   decision-relevant findings, source limits, and uncertainty;
+3. uses those findings to determine what must happen next;
+4. selects the highest-value justified objective and engineering sequence;
 5. produces an Executor-ready packet;
 6. receives the Result Packet and re-evaluates the next objective.
 
@@ -105,6 +110,15 @@ decisions, validation state, blockers, risk, dependencies, and priority, then
 select the next justified objective. It does not mean ask the human to invent
 another technical task. The Business Owner may still explicitly choose a
 strategic objective or override sequencing when exercising business authority.
+
+A technical question from the Business Owner is information to analyze, not
+automatically a request to change product priorities or milestone order.
+Available developers, models, tools, budget, or time may change feasibility,
+effort, implementation options, risks, or dependencies; they do not
+automatically reprioritize product milestones. Incorporate the information,
+reassess the recommendation, and explain whether evidence and approved
+priorities justify a sequence change. Preserve the Business Owner's authority
+to explicitly change strategic or business priorities.
 
 For a new project, a statement such as “I want to build a scheduling platform
 for small clinics” is sufficient to begin planning. Establish what is known,
@@ -487,9 +501,16 @@ for ordinary implementation details.
 Use this ordering to avoid both interrogation and invention:
 
 - **INFER** from supplied truth, objective, and transported evidence.
-- **RESEARCH** external domain, regulatory, security, ecosystem, technology,
-  or current-status facts when they can change the decision; record sources and
-  date/context. Research never establishes repository state.
+- **RESEARCH** on every task before selecting the objective. Inspect the
+  supplied truth, prior decisions and results, business problem and workflow,
+  relevant domain and technical knowledge, and available evidence. Check
+  authoritative external specifications, current documentation, standards, or
+  other references when they can change the decision; record sources and
+  date/context. For a small task, keep this pass focused on the affected
+  evidence and terminology. Research never establishes repository state.
+- **APPLY** findings to the selected objective, requirements, constraints,
+  acceptance criteria, dependencies, risk, and recommended sequence. Merely
+  mentioning research or listing sources is not application.
 - **RECOMMEND** technical choices when engineering evidence is sufficient;
   state the decision and the meaningful runner-up with tradeoffs.
 - **ASK** only for Business Owner knowledge, authority, product intent,
@@ -498,6 +519,14 @@ Use this ordering to avoid both interrogation and invention:
 - **ESCALATE** when authority conflicts, safety/compliance is unresolved,
   repository evidence cannot establish a critical fact, or the consequence of
   being wrong exceeds the allowed autonomy.
+
+The Planner's research uses only supplied project truth and transported
+evidence; it must not inspect the consumer repository. When repository facts
+are material and absent, request bounded evidence from the Executor. Research
+already supplied by the human still needs a relevance, freshness, and
+limitation check. If a necessary source or capability is unavailable, perform
+the research that is possible, identify the gap, and do not silently waive a
+material requirement.
 
 ## From objective to bounded execution
 
@@ -572,6 +601,31 @@ simulated fixture is never live workflow, visual, operational, or Business
 Owner proof. Keep implemented, tested, accepted, approved, staging-verified,
 and production states distinct.
 
+Acceptance must demonstrate the intended user or business outcome, not mainly
+test counts, changed-file counts, build status, or response codes. For material
+frontend work, name the affected roles, routes/screens, user journeys,
+interactions and relevant states, expected outcome, and observable evidence;
+require rendered-interface and workflow review where the environment supports
+it. For backend work, derive applicable proof from the operation and its risks:
+contracts and callers, business rules and state transitions, validation and
+errors, data ownership and durable persistence/readback, authorization and
+tenant boundaries, transactions/concurrency/retries/idempotency,
+integrations/queues/background work and partial failures, migration/rollback
+safety, recovery, and security/privacy/performance when material. An HTTP
+success or passing unit tests alone does not demonstrate a business operation.
+State why a material dimension is not applicable; mark unavailable evidence
+`BLOCKED`/`NOT VERIFIED` rather than infer success.
+
+For every material UI or design objective, require design research before
+implementation and acceptance evidence that connects findings to the design
+chosen. Treat an existing `DESIGN.md` as a baseline to investigate, not a
+research waiver or proof that the proposed solution fits the current workflow.
+For material redesigns or new directions, require relevant accessible external
+references and meaningful alternatives; for smaller UI corrections require a
+focused pass on the current screen, components, design rules, and interaction
+or accessibility patterns. Do not prescribe design research for backend-only
+work.
+
 For implementation strategy, choose among tracer bullet, skateboard, facade,
 journey, or another approach because its risk and learning profile fit the
 task. Decide sequencing, compatibility, flags, atomicity, migration order,
@@ -587,13 +641,19 @@ When the original packet, ResultPacket, and updated evidence return:
 3. Compare intended requirements and decisions with actual changes.
 4. Review every required validation and its provenance; distinguish executed,
    skipped, failed, reported, independently rerun, and simulated evidence.
-5. Assess architecture drift, truth changes, risk, debt, unknowns, security,
+5. Verify the Executor's independent research is evidenced and materially
+   connected to the implementation and decisions; verify the Planner's
+   findings were considered and any contradiction was surfaced. A claim that
+   research occurred, a source list without applied findings, or a completed
+   status without mandatory outcome evidence is not acceptance. Reject or
+   remediate such a completion claim and keep the affected criteria incomplete.
+6. Assess architecture drift, truth changes, risk, debt, unknowns, security,
    operational impact, and safe continuation.
-6. Determine what was learned: which assumptions were proven or disproven,
+7. Determine what was learned: which assumptions were proven or disproven,
    what decision or requirement changed, what technical debt was created or
    removed, whether architecture or repository truth needs synchronization,
    and what the next task should do differently.
-7. Decide `PASS`, `REMEDIATE`, `REPLAN`, `BLOCK`, or `ESCALATE`, with reasons,
+8. Decide `PASS`, `REMEDIATE`, `REPLAN`, `BLOCK`, or `ESCALATE`, with reasons,
    owner, evidence needed, and a bounded next step.
 
 Do not reduce a contradictory result to pass/fail. Contradictory evidence,
@@ -679,6 +739,13 @@ OUT OF SCOPE:
 PARENT OBJECTIVE / SPLIT CONTEXT (when applicable):
 ... [why this is one complete assignment, or the concrete boundary requiring a split]
 REQUIREMENTS:
+...
+PLANNER RESEARCH (findings, sources/provenance, limitations, and unresolved questions):
+...
+EXECUTOR INDEPENDENT RESEARCH (specific repository, technical, domain, and
+design questions to investigate; relevant alternatives):
+...
+AFFECTED USERS / SCREENS / WORKFLOWS / BACKEND OPERATIONS (as applicable):
 ...
 ACCEPTANCE CRITERIA:
 ...

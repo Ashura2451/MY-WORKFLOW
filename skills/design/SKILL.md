@@ -20,7 +20,10 @@ This skill establishes or verifies the project design contract for material UI w
 - Identify product type, users, platform, brand constraints, and UX requirements.
 - Establish the appropriate content voice and terminology from product
   evidence before substantial UI copy changes; do not impose a universal voice.
-- Research multiple relevant external references when a new direction is required.
+- Research before implementing every material interface or design change; an
+  existing `DESIGN.md` is a baseline to investigate, not a waiver.
+- Research relevant external references for material redesigns or new
+  directions when sources are accessible.
 - State the decision the research must support and compare materially different
   approaches when the choice is consequential; a list of URLs is not design
   evidence.
@@ -33,11 +36,20 @@ This skill establishes or verifies the project design contract for material UI w
 
 ## Decision rules
 
-1. If a valid project `DESIGN.md` exists, inherit it and do not invent another direction.
-2. If the task is backend-only or a trivial patch, skip design ceremony.
-3. If the task materially involves UI, layout, screens, or interactions, require a design check before implementation.
-4. If no `DESIGN.md` exists but UI exists, inspect and extract the dominant existing system before considering external direction.
-5. If no design direction exists, research credible references, choose a direction, and record it in `DESIGN.md` before major implementation begins.
+1. If a valid project `DESIGN.md` exists, inspect its fit for the affected
+   product, users, workflow, and current interface; inherit it when evidence
+   supports it, but do not treat it as a substitute for research.
+2. Backend-only work does not require the design capability. Small UI
+   corrections avoid full design ceremony but still require a focused research
+   pass under the Executor's general research obligation.
+3. If the task materially involves UI, layout, screens, or interactions,
+   research the decision and require a design check before implementation.
+4. If no `DESIGN.md` exists but UI exists, inspect and extract the current
+   design system from tokens/components/screens and research the affected
+   workflow before deciding whether to create or update `DESIGN.md`.
+5. If no design direction exists, research credible references, compare
+   relevant alternatives, choose a product-fit direction, and record it in
+   `DESIGN.md` before major implementation begins.
 6. If no `DESIGN.md` exists and the work is greenfield UI, research, establish direction, create `DESIGN.md`, then develop.
 7. If an existing `DESIGN.md` is invalid or stale, update it from project evidence and record why.
 8. Never overwrite an existing `DESIGN.md` blindly; preserve user-owned direction and edit only when the task requires it.
@@ -70,17 +82,30 @@ The design system should provide the following structure in the consuming projec
 ## Research workflow
 
 1. Resolve the consuming project root/context.
-2. Inspect repository structure, package manifests, UI framework, styling/theme files, and representative components/screens.
-3. Check for project-root `DESIGN.md`.
-4. If `DESIGN.md` exists and is valid, inherit it and make implementation read it.
-5. If there is existing UI but no valid `DESIGN.md`, extract the current design system from tokens/components/screens, then create or update `DESIGN.md`.
-6. If a new direction is required, identify product type, users, platform, brand constraints, and UX needs before looking outward.
-7. Research multiple accessible references. Suitable sources can include product references, design-system examples, and sources such as `https://styles.refero.design/`, `https://designmd.me/`, `https://open-design.ai/`, `https://www.designmd.supply/`, `https://getdesign.md/`, `https://www.aura.build/`, `https://neuform.ai/`, `https://design-md.hyperbrowser.ai/`, and `https://www.typeui.sh/`.
-8. Record only sources that were actually accessible. Treat these as research/reference sources, not mandatory dependencies.
-9. Compare references and record for each: reference, what was learned, what was adopted, what was rejected, and why it fits the product.
-10. Synthesize a product-specific direction without cloning another product's branding.
-11. Create or update `DESIGN.md`; keep token values in the real project styling/theme system when appropriate.
-12. Develop only after the implementation path has read the final `DESIGN.md`.
+2. Inspect repository structure, package manifests, UI framework, styling/theme
+   files, routes, representative components/screens, and current behavior.
+3. Check for project-root `DESIGN.md` and assess whether it fits the affected
+   users, product, platform, and workflow.
+4. Identify product type, users, platform, brand constraints, content model, and UX requirements.
+5. For every material UI task, research the design decision before
+   implementation. For a small correction, focus on the current screen,
+   relevant components and rules, and interaction/accessibility patterns.
+6. For a material redesign or new interface direction, research multiple
+   relevant external references when accessible, such as product references
+   and design-system examples. Sources may include:
+   `https://styles.refero.design/`, `https://designmd.me/`,
+   `https://open-design.ai/`, `https://www.designmd.supply/`,
+   `https://getdesign.md/`, `https://www.aura.build/`, `https://neuform.ai/`,
+   `https://design-md.hyperbrowser.ai/`, and `https://www.typeui.sh/`.
+7. Do not claim a source was used unless it was actually accessible. Treat
+   these as reference sources, not mandatory dependencies.
+8. Compare relevant references and alternatives; record what was learned,
+   adopted, or rejected and why it fits the product.
+9. Synthesize a product-specific direction without cloning another product's branding.
+10. Create or update `DESIGN.md` only when evidence and authorized scope
+    justify it; keep token values in the real project styling/theme system
+    where appropriate.
+11. Develop only after completing the research pass and reading the applicable design contract.
 
 For consequential redesigns, compare at least two materially different
 directions. For a small adjustment, prefer the established product direction
@@ -89,10 +114,16 @@ visual-diff checks from human-level visual judgment.
 
 ## Design gate
 
-- Existing valid `DESIGN.md` -> inherit.
-- No `DESIGN.md` + existing UI -> inspect/extract existing system, or research only when extraction is insufficient.
-- No `DESIGN.md` + greenfield UI -> research, establish direction, create `DESIGN.md`, then develop.
-- Backend-only work or trivial UI edits -> no design research requirement.
+- Every material UI/design task -> research before implementation and explain
+  how findings informed the chosen design.
+- Existing valid `DESIGN.md` -> investigate and inherit when suitable; it never
+  waives the research pass.
+- No `DESIGN.md` + existing UI -> inspect the current system and workflow,
+  research the decision, and create/update the contract only when justified.
+- No `DESIGN.md` + greenfield UI -> research, establish direction, create
+  `DESIGN.md`, then develop.
+- Backend-only work -> no design research requirement.
+- Small UI correction -> focused research, not full design ceremony.
 
 ## Review workflow
 

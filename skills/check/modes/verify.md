@@ -95,11 +95,23 @@ Can't tell how to launch it? Ask the engineer for the start command before proce
 ### Step 3: Run and exercise
 
 Launch the app (prefer a background process so you can interact with it). Use a connected MCP where it makes the check real: a browser automation MCP to drive the UI (navigate, click, type, submit, screenshot); a database MCP to confirm the live schema for a data layer criterion (the migration applied check in Step 4b: proof the column really exists, not an assumption). For heavier interaction, spawn a subagent with the tools to drive the browser/CLI and capture evidence, keeping the main context clean. Per scoped behavior:
-- UI → navigate to the route, interact (click, type, submit), screenshot the result and any error state. Check the rendered output, not just a 200.
-- API → send the request, capture status + body; verify the shape and key fields.
+- UI → navigate to the affected route, exercise the relevant journey
+  (including its outcome and material error/empty/loading states), and inspect
+  the rendered result. A successful page response alone is not proof.
+- API → send the request, capture status + body, and verify the contract and
+  business effect, not only the response shape.
 - CLI / job → run it, capture stdout/stderr and any output artifact.
 
 Watch server/console logs for errors or warnings even when the UI "looks" fine.
+
+For backend operations, follow the applicable behavior through its meaningful
+boundary: validate business rules and state transitions, read persisted state
+after writes, check caller and authorization boundaries, and exercise relevant
+validation, retry, duplicate, integration, or partial-failure paths. Derive
+these checks from the task and architecture; do not test unrelated dimensions.
+Mocks and unit tests are supporting evidence. If required runtime, credentials,
+data, or services are unavailable, record the exact gap as blocked or not
+verified instead of inferring success from a status code.
 
 **Keep an evidence ledger as you go.** For every behavior you exercise, write down, at the moment you observe it, the artifact that proves you exercised it:
 

@@ -17,18 +17,21 @@ dependency is required for normal use.
 
 The Planner receives [PLANNER.md](PLANNER.md) manually in any suitable
 conversational model or host. It reasons from business intent, project truth,
-and evidence supplied by the Business Owner. It chooses the next objective,
-researches when the environment permits, creates a copyable Execution Packet,
-and audits the returned Result Packet. It does not inspect the consumer
-repository or run coding-agent tools.
+and evidence supplied by the Business Owner. For every task it performs a
+proportionate research pass from supplied truth and transported evidence, uses
+the findings to select and justify the next objective, creates a copyable
+Execution Packet, and audits the returned Result Packet. It does not inspect
+the consumer repository or run coding-agent tools.
 
 The Executor is any model and host environment with the repository access and
-tools required by the packet. It reads the consumer project's instructions,
+tools required by the packet. It independently researches the relevant
+repository and decision context before choosing an approach; Planner research
+does not replace this pass. It reads the consumer project's instructions,
 `EXECUTOR.md`, the relevant handoff contract, and only the skills selected by
-task evidence. It inspects, implements, tests, verifies, and returns a Result
-Packet when those capabilities exist; otherwise it reports the limitation or
-works from manually supplied evidence. It does not automatically communicate
-with the Planner.
+task evidence. It inspects, implements, tests, verifies actual outcomes, and
+returns a Result Packet when those capabilities exist; otherwise it reports
+the limitation or works from manually supplied evidence. It does not
+automatically communicate with the Planner.
 
 The Business Owner manually transfers packets between environments and keeps
 final authority over product intent, consequential choices, and approval.
@@ -83,13 +86,17 @@ files are working instructions, never a replacement for project truth.
 
 ## Proportional governance
 
-Every task does not need every skill. The Executor selects focused guidance
-when the objective involves material UI, security or privacy, shared
+Every task requires research, but not every task needs every skill. The
+Executor selects focused guidance when the objective involves material UI,
+security or privacy, shared
 components, data integrity, release operations, specialized domains, or
 performance. Design tasks require independent design research and visual
 verification. Consequential tasks require criterion-level evidence with clear
 distinctions between observed, reported, simulated, blocked, and unverified
-results. Small corrections remain small.
+results. A material UI task requires design research even when `DESIGN.md`
+already exists, and frontend/backend acceptance is based on affected
+experiences and operations rather than test counts or status codes. Small
+corrections remain small and use a focused research pass.
 
 See [ORCHESTRA-GUIDE.md](ORCHESTRA-GUIDE.md) for reusable packet examples and
 [SYSTEM_CHANGELOG.md](SYSTEM_CHANGELOG.md) for project history.

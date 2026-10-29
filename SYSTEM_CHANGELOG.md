@@ -6,6 +6,48 @@ Consumer-project canonical truth remains `.aios/vision.md`,
 `.aios/architecture.md`, and `.aios/repo_truth.md`; this framework checkout
 does not maintain those files.
 
+## 2026-10-29 — Require research and outcome-based acceptance
+
+- Confirmed that Planner guidance made domain research conditional, Executor
+  guidance had no independent research gate, design guidance let an existing
+  `DESIGN.md` bypass research, and packet/evaluation examples did not require
+  research application or consistent outcome evidence.
+- Made a proportionate research pass mandatory for both roles on every task.
+  The Planner researches supplied truth and transported evidence without
+  repository access, applies findings to objective selection and sequence, and
+  requests bounded evidence when repository facts are missing. The Executor
+  researches the repository and decision context independently before choosing
+  an approach and continues when implementation exposes uncertainty. Both
+  roles must report real sources, limitations, and applied findings.
+- Required material UI research even when `DESIGN.md` exists, with accessible
+  external references for material redesigns/new directions and focused
+  research for smaller UI corrections. Clarified that design research does not
+  apply to backend-only objectives.
+- Reframed frontend acceptance around affected roles, screens, interactions,
+  user journeys, and rendered outcomes; backend acceptance derives from
+  applicable contracts, business rules, persistence, authorization, failure
+  behavior, and recovery. Tests, file counts, builds, and HTTP status codes
+  alone do not prove completion. The Planner must reject unsupported completion
+  claims.
+- Clarified that the Planner selects and justifies engineering objectives and
+  sequence under approved business priorities. Technical questions and
+  development resources inform feasibility but do not automatically reorder
+  milestones; explicit Business Owner authority remains unchanged.
+- Updated the canonical role guidance, `HANDOFF.md`, task/acceptance/result
+  contracts, design and domain-research skills, UI/check guidance, README, ORCHESTRA
+  guide, root `AGENTS.md`, authority/evaluation governance, and this changelog.
+  Existing compatibility entrypoints already direct Executors to canonical
+  guidance and required no change; no stale control-plane or Python-validation
+  instructions were present in root `AGENTS.md`.
+- Added `tests/check-governance-contract.sh` for required role duties, research
+  application, design-with-existing-contract behavior, packet fields,
+  outcome-based acceptance, authority boundaries, evaluation scenarios, and
+  compatibility discovery.
+- Validation is structural and documentation-scenario review; no live Planner
+  or Executor workflow, external design-reference browsing, consumer
+  installation, browser, or application runtime was performed. These remain
+  unverified and Markdown checks do not prove agents followed the contract.
+
 ## 2026-10-27 — Expand consumer AI setup privacy boundary
 
 - Expanded the single-installation consumer `.gitignore` block from the

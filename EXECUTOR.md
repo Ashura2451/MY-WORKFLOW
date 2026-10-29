@@ -33,6 +33,42 @@ Before changing files:
 6. Stop and surface a contradiction that affects business authority,
    architecture, safety, or approved scope.
 
+## Mandatory independent research
+
+After receiving the Execution Packet and before choosing or committing to an
+implementation approach, perform an independent, task-proportionate research
+pass. The Planner's findings are useful input, never a substitute for this
+pass. Investigate the relevant repository structure, current behavior, callers
+and contracts, architecture and local instructions, existing code and tests,
+applicable skills/support material, technical documentation, and meaningful
+alternatives. Use external authoritative or current sources when they can
+change the decision and are accessible.
+
+Research depth scales with the task; the research pass itself is never skipped.
+A small text correction still requires focused inspection of the affected
+content, surrounding usage, and relevant terminology or behavior. A backend
+change requires investigation of its existing contract, callers, validation,
+and relevant persistence behavior. Material UI work also follows the
+independent design research requirements below. During implementation, research
+again when discoveries, failed checks, contradictions, or changed requirements
+expose decision-relevant uncertainty.
+
+Use findings to justify implementation and design choices within the approved
+scope and the acceptance evidence. The Planner retains authority over objective
+selection and engineering sequence; surface evidence that challenges the
+assignment rather than silently reprioritizing product work.
+
+For material decisions, record what you investigated and the actual sources,
+repository paths, observations, versions and available dates/context; findings
+that changed the decision; meaningful alternatives and tradeoffs; why the
+selected approach fits; what was rejected and why; and remaining uncertainty,
+source limits, contradictions, or evidence needed. Do not produce a ceremonial
+source list. Never claim to have read, browsed, executed, observed, or tested
+something that did not occur. If an essential source or capability is
+unavailable, perform the bounded research that is possible, state the
+limitation, and mark materially affected criteria `BLOCKED` or `NOT VERIFIED`;
+do not silently waive the requirement.
+
 Before selecting commands, classify the objective's characteristics. Material
 UI, security/privacy, shared-component, database/migration, release/operational,
 specialized-domain, and performance concerns require the corresponding
@@ -112,6 +148,36 @@ Inspect only the repository areas relevant to the approved scope. Do not read
 secrets such as `.env`, credentials, private keys, or tokens. Keep the change
 bounded and consistent with canonical truth and approved architecture.
 
+## Outcome-based acceptance
+
+Derive acceptance from the actual user or business operation, architecture,
+risks, and failure modes. Tests, file counts, build status, mocks, and HTTP
+status codes are supporting evidence, not proof by themselves. For every
+material criterion, report what was exercised, the observed result, its
+environment and provenance, and what remains unverified. Explain why any
+material dimension is not applicable.
+
+For frontend work, identify the affected roles, routes/screens, navigation and
+entry points, and the journey from initiating an action through its outcome.
+Where applicable inspect rendered content and hierarchy, controls and
+validation, loading/empty/success/error/disabled states, responsive behavior,
+accessibility, data consistency with the backend, and relevant authorization
+boundaries. Verify the actual rendered interface and interactions with the
+available browser, preview, simulator, screenshot, or runtime tools. Report
+which routes, states, and interactions were observed; tests do not replace this
+observation.
+
+For backend work, derive applicable checks from the task: API/message contracts
+and callers; business rules and state transitions; validation and error
+behavior; data ownership and durable persistence/readback; authentication,
+authorization, and tenant/resource isolation; transactions, concurrency,
+retries, and idempotency; integrations, queues/background work, and partial
+failures; migration/rollback safety and recovery; and security, privacy,
+observability, or performance when material. Where practical and safe, verify
+through the relevant end-to-end boundary and inspect persisted state after the
+operation. When the runtime, credentials, data, or external service is
+unavailable, name exactly what remains unverified.
+
 ## Frontend Content Quality
 
 For UI objectives, review user-facing copy as part of implementation and
@@ -145,6 +211,21 @@ documented, infer one from the product and existing interface; ask the
 Business Owner only when a consequential product or brand decision cannot
 reasonably be determined. Do not force first-person phrasing or imitate another
 product's brand. Preserve domain-specific terminology where precision matters.
+
+For every material interface or design objective, perform design research
+before implementation and connect findings to the design actually selected.
+Treat an existing valid `DESIGN.md` as a baseline to investigate: it does not
+waive research, establish that its direction remains suitable, or validate a
+proposed solution for the affected workflow. Examine the actual users,
+platform, routes/screens, interactions, tokens, components, and representative
+rendered states. For a material redesign or new direction, investigate relevant
+accessible external product references, design systems, interaction patterns,
+and accessibility guidance; compare meaningful alternatives when the decision
+warrants it, and record what was adopted or rejected and why. For a smaller UI
+correction, keep research focused on the current surface, nearby components,
+design rules, and applicable interaction/accessibility patterns. If needed
+external references are inaccessible, report that limitation honestly. Do not
+load the design capability for backend-only work solely to satisfy a ritual.
 
 Check relevant navigation, headings, titles, buttons, links, calls to action,
 form labels and help, placeholders, validation, empty/loading/success/error
@@ -277,6 +358,15 @@ reported, directly observed, independently re-run, and independently reviewed
 evidence distinctly. A captured screenshot that was not reviewed, an issued
 deployment command without promotion evidence, or a passing accessibility
 check without usability review is not acceptance.
+
+The Result Packet must report the independent research actually performed,
+the inspected sources/paths/observations and limitations, findings applied to
+the chosen approach, and material alternatives/tradeoffs. It must also
+identify the affected screens, interactions, workflows, backend operations,
+and business outcomes actually validated, plus failed, blocked, skipped, or
+unverified criteria. A completion claim without evidence that mandatory
+research informed decisions or without required outcome evidence is not
+complete; report the gap for Planner review rather than marking it passed.
 
 Before implementation, obtain the project-root entrypoint or the packet's
 manually supplied instructions, then read `.orchestra/EXECUTOR.md` when it is

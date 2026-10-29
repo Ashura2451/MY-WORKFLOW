@@ -13,7 +13,10 @@ Use the workflow in the order required by the objective:
 
 `idea -> scope -> audit -> architect -> design -> develop -> check verify -> test -> check review -> document -> sync`
 
-The workflow remains adaptive; not every task requires every step. UI work requires a design pass when the task materially affects presentation, layout, or screen behavior.
+The workflow remains adaptive; not every task requires every step, but every
+task requires a proportionate research pass. Material UI work requires design
+research before implementation even when `DESIGN.md` exists; smaller UI
+corrections use focused research without full design ceremony.
 
 ## Governing rules
 

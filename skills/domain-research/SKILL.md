@@ -5,9 +5,14 @@ description: Perform bounded, decision-oriented research for unfamiliar, regulat
 
 # Domain research capability
 
-Domain research is a Planner responsibility. This material helps an Executor
-transport bounded evidence when the packet requests it; it never promotes
-external research into `.aios/` repository truth.
+The Planner owns domain and planning research from supplied project truth and
+transported evidence. The Executor has a separate, mandatory research
+obligation for every assignment, including repository, technical, design, and
+implementation investigation; Planner research does not substitute for it.
+When the packet requests domain evidence, the Executor researches that bounded
+question as part of its independent pass and returns actual sources and
+limitations. External research is not repository truth and must never be
+promoted into `.aios/` without repository evidence and appropriate approval.
 
 ## Procedure
 

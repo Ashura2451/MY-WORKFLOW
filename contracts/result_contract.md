@@ -17,6 +17,12 @@ does not require preprocessing.
 - Files Changed
 - Architecture Impact
 - Runtime Impact
+- Research Performed, including sources/paths, observations, versions or
+  context, and limitations
+- Findings Applied to Design/Implementation Decisions
+- Alternatives and Tradeoffs, when material
+- Affected Screens, Interactions, Workflows, and Backend Operations Validated,
+  when applicable
 - Validation Evidence
 - Failures
 - Risks
@@ -30,6 +36,7 @@ does not require preprocessing.
 - Scope Assessment, source, and supporting evidence when scope is semantic
 - Learning: assumptions proven or disproven, truth/architecture implications,
   debt changes, and bounded follow-up actions
+- Unresolved Research Questions and Source Limitations
 
 ## Status Values
 
@@ -49,6 +56,14 @@ Aggregate test counts do not satisfy a required workflow. Simulated evidence
 must remain labeled as simulated and cannot be reported as live functional,
 experience, operational, or Business Owner proof. A missing or blocked
 mandatory criterion prevents full acceptance.
+
+The research report must distinguish Planner findings from the Executor's
+independent investigation and show how relevant findings affected the selected
+approach. A claim that research occurred or a URL list without decision evidence
+is insufficient. Material UI and backend criteria require outcome evidence
+from the affected experience or operation; if the necessary environment or
+source is unavailable, state the limitation and keep the affected criterion
+blocked or not verified.
 
 - Completed results must contain substantive Actual Scope, Validation Evidence,
   and AIOS Handoff content.

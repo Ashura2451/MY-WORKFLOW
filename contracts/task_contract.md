@@ -18,6 +18,11 @@
 - Decision Rationale
 - Confidence
 - Assumptions
+- Planner research findings, source/provenance, limitations, and unresolved
+  questions
+- Executor independent research questions and relevant alternatives
+- Affected users, routes/screens, workflows, and backend operations, when
+  applicable
 - Included Scope
 - Excluded Scope
 - Included Paths and Excluded Paths, when the task can be bounded mechanically
@@ -94,6 +99,9 @@ architecture authorization.
 
 The Task Contract is a reasoning checklist, not a second runtime or authority
 system. The Planner may omit fields that are explicitly not applicable.
+The research pass itself is never inapplicable: every task carries a focused
+Planner research summary and enough direction for the Executor's independent
+pass. The depth and packet detail remain proportional.
 
 ## Rules
 
@@ -102,6 +110,11 @@ does not need browser or release acceptance; material UI, security, migration,
 shared-component, domain, performance, and operational work must name the
 relevant proof dimensions and stopping conditions. The Executor reports the
 evidence; the Planner audits it, and Business Owner approval remains explicit.
+Material frontend criteria identify affected roles, screens, user journeys,
+interactions, expected outcome, and observable evidence. Backend criteria
+derive from applicable contracts, business rules, persistence, authorization,
+and failure behavior; test counts and HTTP status codes alone are not outcome
+proof.
 
 - A Task Contract must distinguish facts from assumptions.
 - Scope must be bounded enough to implement, validate, audit, and reverse.

@@ -1,10 +1,14 @@
 # Design research guide
 
-Use this guide before implementing material UI work when no valid project `DESIGN.md` is present or when the existing design contract must be reviewed.
+Use this guide before implementing material UI work whether or not a project
+`DESIGN.md` exists. A valid design contract is a baseline to investigate, not
+a research waiver.
 
 ## Goal
 
-Establish or verify a suitable design direction from project evidence and, when needed, external references.
+Establish or verify a suitable design direction from project evidence and,
+for material redesigns or new directions, relevant external references when
+accessible.
 
 Research must reduce a named design decision. Do not attach a ceremonial list
 of links to a solution chosen in advance.
@@ -14,10 +18,17 @@ of links to a solution chosen in advance.
 1. Resolve the consuming project root/context.
 2. Inspect repository structure, package manifests, UI framework, styling/theme system, routes, and representative components/screens.
 3. Check whether `DESIGN.md` exists in the project root/context.
-4. If a valid `DESIGN.md` exists, inherit it and ensure implementation reads it.
+4. If a valid `DESIGN.md` exists, assess its suitability for this objective
+   and workflow; inherit it when supported by evidence and ensure
+   implementation reads it.
 5. If no `DESIGN.md` exists but the project has UI, inspect existing tokens, components, pages, density, states, and navigation. Extract the dominant direction before looking outward.
 6. Identify product type, users, platform, brand constraints, content model, and UX requirements.
-7. When a new direction is required, research multiple accessible references such as product references, design-system examples, and sources including `https://styles.refero.design/`, `https://designmd.me/`, `https://open-design.ai/`, `https://www.designmd.supply/`, `https://getdesign.md/`, `https://www.aura.build/`, `https://neuform.ai/`, `https://design-md.hyperbrowser.ai/`, and `https://www.typeui.sh/`.
+7. For a material redesign or new direction, research multiple relevant
+   accessible references such as product references and design-system examples,
+   including `https://styles.refero.design/`, `https://designmd.me/`,
+   `https://open-design.ai/`, `https://www.designmd.supply/`,
+   `https://getdesign.md/`, `https://www.aura.build/`, `https://neuform.ai/`,
+   `https://design-md.hyperbrowser.ai/`, and `https://www.typeui.sh/`.
 8. Do not claim a source was used unless it was actually accessible. Treat these sites as optional references, not required dependencies.
 9. Compare layout, typography, color semantics, spacing, density, navigation, forms, tables, components, interaction, motion, responsive behavior, accessibility, iconography, and imagery. For a consequential redesign, compare materially different approaches and record the criteria, tradeoffs, adopted direction, rejected direction, and remaining uncertainty.
 10. Synthesize a product-fit direction that is practical for the repo.
@@ -46,5 +57,6 @@ The design research must produce:
 - Do not treat a screenshot as the only truth; convert it into system guidance.
 - Record actual rendered or interaction evidence where available; automated
   checks do not establish visual quality by themselves.
-- Do not force design ceremony onto non-UI work.
+- Do not force design ceremony onto backend-only work. Small UI corrections
+  still require a focused research pass, without full design ceremony.
 - Keep DESIGN.md implementation-ready, not decorative.

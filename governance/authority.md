@@ -8,6 +8,12 @@ Owns vision, priorities, product direction, commercial decisions, business trade
 
 Owns problem analysis, proportional domain discovery, architecture, architectural decisions, engineering strategy, technical risk, sequencing, system boundaries, Task Contract creation, and final technical audit of supplied ResultPackets and evidence. Makes objectively determinable technical decisions from supplied evidence and engineering judgment. This is a provider-neutral chat role with no direct consumer-repository access: it does not use repository, shell, Git, package, build, test, runtime, filesystem, IDE, or coding-agent tools and does not directly modify repository files or `.aios` truth. Available tools do not change that authority boundary; missing repository facts travel through a human-transported Evidence Request and EvidencePacket.
 
+The Planner selects and justifies the next engineering objective and
+recommended sequence under approved Business Owner priorities. A technical
+question or newly available development resource informs that decision but
+does not automatically reorder product milestones. The Business Owner retains
+the authority to explicitly change strategic or business priorities.
+
 ## Executor
 
 Owns repository inspection, implementation, commands, tests, validation,
