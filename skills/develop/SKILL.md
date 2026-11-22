@@ -47,15 +47,26 @@ Any Agent Skills client, macOS/Linux/Windows. Detection snippets are POSIX refer
 
 ## Execution
 
-### Before you build: the project must already exist (except the scaffold task)
+### Before you build: inspect the approved directory
 
-Exception: if this IS the scaffold sub task of the Stack and architecture foundation feature (prompt says `scaffold`, or the step initializes the project from the stack spec), creating the project IS the job. Read the ARCHITECTURE spec's `## Proposed stack`; run the framework's own project initializer for the stack the spec names; install base dependencies (framework, core runtime, only what the first slice needs); lay out directories; confirm a dev server or build runs. **Keep the repo the initializer creates (never discard it when relocating the project); if it made none and Git integration was explicitly enabled by the owner, initialize Git. Any initial commit is a separate offer; inspect the final diff, stage only intended scaffold files, and use the repository owner's existing identity.** Scaffold steps derive from the stack decision (a decision spec has no build plan). Install just in time: NOT every library the spec names (email, monitoring, and so on); each later feature installs its own when built; only cross cutting tooling (lint, format, type strictness) comes early, via `/audit` + the tooling task. Then proceed.
+Inspect the Outcome Brief, canonical truth, existing files, manifests, and
+local instructions before writing. If the repository is empty and the brief
+authorizes a complete greenfield application outcome, initialize the project as
+an internal implementation step. Research the stack as needed, reuse any
+approved choice, and escalate only a consequential unresolved architecture or
+security decision.
 
-Otherwise `/develop` builds into an existing project. No skeleton (no `package.json`/`pyproject.toml`/`go.mod`/manifest, no source tree) and not the scaffold task → stop:
+Initialize safely in the existing approved directory: preserve any existing
+files, install only dependencies necessary for the approved outcome, request
+authorization before dependency installation or consequential configuration,
+and use the repository's existing Git policy. Do not create a separate
+scaffold assignment, workspace, or approval round merely because the directory
+started empty. Confirm the initialized application runs, then continue through
+the complete outcome.
 
-> No project found to build into. Run the scaffold step first (the Stack and architecture feature's scaffold sub task, per your architecture spec), then run `/develop` again.
-
-A project exists (even a bare scaffold) → proceed.
+If the outcome does not authorize greenfield initialization and no project
+exists, stop with a specific evidence request or authorization boundary. Do
+not invent a product, stack, or destructive initialization.
 
 ### Before you build: freshness & collaboration (don't build on stale state or over a teammate)
 

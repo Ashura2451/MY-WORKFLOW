@@ -101,13 +101,18 @@ Classify from path and filename alone, cheaply; if genuinely ambiguous, tag `log
 
 `E2E_RELEVANT = yes` if any file is **page/flow**; otherwise `no`.
 
-Large diff guard: more than 15 source files, don't try to write them all in one pass. Prioritise by class (logic and api/server first, most risk, cheapest to test well) and ask:
+Large-scope guard: more than 15 source files triggers internal batching, not an
+owner question. Partition the work by dependency, user journey, affected
+consumer, and risk; preserve a checklist of all batches and coverage gaps.
+Prioritize logic/API foundations and high-risk journeys first, then continue
+through every authorized batch. Escalate only if an actual capability,
+authorization, or resource limit prevents completion.
 
 ```
-Ask: "<N> changed files is a lot for one pass. How should I focus?"  (header: "Scope size")
-- "Logic & API first (recommended)": "Test the <count> logic/api files now; I'll note the rest as not-yet-covered"
-- "Test everything in batches": "Cover all <N> files across multiple passes, slower but complete"
-- "Let me narrow it": "I'll tell you which files or directory matter most"
+Internal batch plan: <batch 1 foundations and dependencies> → <batch 2 primary
+journey> → <batch 3 affected consumers and failure paths> → <batch 4 remaining
+coverage>. Preserve the complete outcome scope and report any criterion not
+verified.
 ```
 
 Monorepo resolution: find each scoped file's nearest enclosing `package.json` (walk up). Different roots: group by root (own framework, package manager, test dir; install and write per group). One shared root (common case): single project. Record each file's `packageRoot` for the write step.

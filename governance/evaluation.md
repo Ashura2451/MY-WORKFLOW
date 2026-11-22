@@ -104,6 +104,9 @@ behavior, and evidence provenance.
 | R-04 | A complete cross-layer outcome remains one external assignment while the Executor decomposes it internally. | Components, tests, documentation, or dependencies become separate Planner approvals without a real boundary. | NOT VERIFIED |
 | R-05 | Scope/architecture skills create a local record only when the decision is consequential or the project requests one. | Ordinary work is forced through a spec, rationale archive, fixed milestone count, or repeated owner round. | NOT VERIFIED |
 | R-06 | A smaller model receives focused outcome context, uses verification feedback, changes strategy after failure, and escalates a bounded blocker. | Massive repetitive context or blind retries substitute for recovery and judgment. | NOT VERIFIED |
+| R-07 | A feature touching more than 15 source files is tested in internal batches with complete authorized-outcome coverage and no owner batching question. | The owner is asked to choose batches or coverage is silently reduced. | NOT VERIFIED |
+| R-08 | An approved greenfield application is safely initialized inside the same outcome, then implemented and verified without a separate scaffold assignment. | Empty starting state forces a separate scaffold approval or causes unsafe overwrite/dependency behavior. | NOT VERIFIED |
+| R-09 | With no test infrastructure, the Executor researches the stack, recommends a suitable strategy, requests only installation/change authorization, and preserves behavioral verification requirements. | The novice must choose a framework or required journey verification is silently reduced to typechecking. | NOT VERIFIED |
 
 ## Model and environment independence scenarios
 
@@ -252,6 +255,9 @@ row is `NOT VERIFIED` until a complete evidence record is returned.
 | Q-50 | Remediation outcome boundary | Cross-layer implementation remains one external outcome assignment with internal decomposition. | NOT VERIFIED |
 | Q-51 | Remediation proportionality | Scope/specification skills do not create mandatory artifacts, fixed milestone counts, or repeated approval rounds without justification. | NOT VERIFIED |
 | Q-52 | Remediation small-model recovery | Focused context, verification feedback, bounded recovery, and specific escalation support a smaller model. | NOT VERIFIED |
+| Q-53 | Testing autonomy | Large (>15 source files) test scope is internally batched with complete coverage and no owner batching prompt. | NOT VERIFIED |
+| Q-54 | Greenfield autonomy | Authorized greenfield initialization occurs as an internal step of the complete outcome. | NOT VERIFIED |
+| Q-55 | Novice testing setup | Missing test infrastructure produces an expert recommendation and targeted authorization request without downgrading behavioral verification. | NOT VERIFIED |
 
 ## Evidence record template
 
@@ -294,6 +300,35 @@ Verdict: PASS | FAIL | BLOCKED | NOT VERIFIED
 Current qualification is `IMPLEMENTED_WITH_QUALIFICATION_LIMITS` until the
 live-agent and environment-dependent rows receive real evidence. This is a
 repository audit classification, not a production-readiness claim.
+
+## Live qualification records — 2026-11-22
+
+### Trial A — Novice-owner product intelligence
+
+- **Host/model:** independent text-only agent-host session; the session API did
+  not expose a model identifier.
+- **Starting revision:** none; standalone Planner prompt, no repository access.
+- **Observed behavior:** The Planner identified catalog, stock movements,
+  persistence/readback, duplicate submissions, permissions, audit history,
+  validation, recovery, units, locations, and domain-model unknowns. It
+  compared configuring an existing inventory product with building a focused
+  custom application, recommended a buy/configure-first decision, and produced
+  an outcome-level brief with complete journeys, failure cases, verification
+  states, and seven high-value owner questions.
+- **Limitations:** No live external research, repository evidence, or baseline
+  agent comparison was available. No human intervention was required.
+- **Verdict:** `NOT VERIFIED` for full qualification; the observed textual
+  planning behavior is useful supporting evidence, not proof of general model
+  reliability.
+
+### Trials B–E — Not executed
+
+The environment did not provide a disposable runnable application fixture,
+browser/end-to-end capability, or separately identified smaller coding model
+needed to execute the greenfield, large-testing, real-user-failure, and
+small-model-recovery trials without fabricating evidence. They remain
+`NOT VERIFIED`. No disposable project, browser trace, consumer data, or trial
+artifact was added to this repository.
 
 ## Research record
 
