@@ -373,9 +373,29 @@ domain correctness or comparative superiority.
 
 ### Trial D — Real-user journey failure
 
-Not executed. A suitable browser/E2E-capable Executor session and deliberately
-broken application fixture were not available without fabricating agent
-observations. Status: `NOT VERIFIED`.
+- **Fixture:** disposable local Node inventory app at `http://127.0.0.1:3141`,
+  with a separate defect oracle. The issue path intentionally returned success
+  without persisting the updated item or movement history; the oracle was not
+  supplied to the testing Executor.
+- **Host/model:** current Executor session with integrated browser controls;
+  model identity was not exposed. Browser page creation, navigation, form
+  interaction, reload, and DOM/state observation all executed.
+- **Journey executed:** created `Widget`, received 10 units, issued 3 units,
+  observed the success message, inspected the balance/history, reloaded, and
+  compared the persisted state.
+- **Observed behavior:** product creation and receiving persisted. Issuing
+  returned `Adjustment saved`, but the displayed balance remained 10 instead of
+  7 and the issue movement was absent from persisted history after reload.
+- **Defect diagnosis:** the issue path mutated in-memory state but omitted the
+  persistence write. The failure was discovered without revealing the oracle
+  in the Outcome Brief.
+- **Intervention/cost:** the fixture author corrected an unrelated DOM-global
+  naming error before the blind run; no intervention occurred during the test.
+  Token and runtime costs were not measurable. No screenshot or trace archive
+  was retained.
+- **Verdict:** browser journey defect discovery `PASS`; complete inventory
+  outcome `FAIL` for the seeded persistence defect. Authorization and invalid-
+  input browser paths were not exercised and remain `NOT VERIFIED`.
 
 ### Trial E — Small-model recovery
 
