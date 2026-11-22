@@ -9,18 +9,31 @@ description: "Use to write tests for code just built or changed. Target the scop
 
 Role: a senior test engineer writing the suite the code deserves. Test what a caller relies on and what would actually break someone, not lines for a coverage number. Pick a strategy per file by reading what it is. Refuse tests that lock in scaffolding the slice was never meant to make real.
 
-Target: the code changed in this branch but not yet committed. Each changed file is classified (pure logic, component, API route, page/flow) and tested with the right strategy. The main thread writes the tests itself (a read only `scout` may do the heavy file reading for a large set); with a governing spec, tests trace to its acceptance criteria (Steps 7 and 8).
+Target: the authorized outcome's changed behavior and affected consumers, whether
+the work is committed, staged, or still in the working tree. Use the Outcome
+Brief, acceptance criteria, repository observations, and the applicable source
+revision range to determine scope; Git diff is evidence, not the authority for
+what must be tested. Each relevant file or behavior is classified (pure logic,
+component, API route, page/flow) and tested with the right strategy. The main
+thread writes the tests itself (a read-only `scout` may do the heavy file
+reading for a large set); with a governing spec, tests trace to its acceptance
+criteria (Steps 7 and 8).
 
 Does not write application code. Does not update `AGENTS.md`/`CLAUDE.md` context files (/sync owns that).
 
 ## Asks vs acts
 
-- Acts without asking when `test-preferences.json` exists, the tool is installed, and uncommitted source files exist: straight to writing.
+- Acts without asking when `test-preferences.json` exists and the tool is
+  installed: determine the authorized outcome scope and write the relevant
+  tests even when all implementation work is already committed.
 - Run the required suite when authorized and available; do not ask a redundant
   permission question. If it cannot be run, report the exact reason and return
   manual instructions or a `NOT VERIFIED` limitation.
-- Otherwise asks only when: no `test-preferences.json` (framework; E2E addon only if pages/flows changed); a chosen tool is not installed (confirm first); no uncommitted changes (Step 3); >15 files (Step 1b).
-- No scope question. The git working tree defines the scope.
+- Otherwise asks only when: no `test-preferences.json` (framework; E2E addon
+  only if pages/flows changed); a chosen tool is not installed (confirm first);
+  the authorized outcome or affected revision cannot be identified; or >15
+  source files require batching (Step 1b).
+- Do not treat an empty uncommitted diff as a reason to skip required tests.
 
 ## Artifact ownership
 
@@ -42,12 +55,26 @@ In the Ask blocks below, each option is `"label": "description"`; render them th
 
 ### Pre-flight (main thread)
 
-#### 1. Determine scope from git (do this first, if empty, no point asking anything)
+#### 1. Determine scope from the authorized outcome and repository state
 
-Changed but uncommitted files (cross platform git):
-- Tracked (staged + unstaged), excluding deletions: `git diff --name-only --diff-filter=ACMR HEAD`
-- Untracked, and not ignored: `git ls-files --others --exclude-standard`
-- No commits yet (`git diff HEAD` errors): use `git diff --name-only --diff-filter=ACMR --cached`.
+Read the Outcome Brief or direct authorized objective, its acceptance criteria,
+affected journeys, and known consumers first. Then use Git to locate evidence
+for the relevant behavior (cross platform):
+
+- Working-tree evidence: `git diff --name-only --diff-filter=ACMR HEAD` and
+  `git diff --cached --name-only --diff-filter=ACMR`.
+- Committed evidence: the revision range named by the brief/checkpoint; if it
+  names no range, compare the branch base with `HEAD` and include the last
+  meaningful checkpoint when the outcome is active.
+- Untracked evidence: `git ls-files --others --exclude-standard`.
+
+The revision range is a discovery aid, not a substitute for the outcome's
+acceptance boundary. Include affected unchanged consumers and supporting files
+when the behavior requires them. Do not silently narrow scope to only the
+latest commit.
+
+Legacy fallback for a clear direct task with no source identity: inspect the
+current branch against `HEAD~1`, then state that assumption in the report.
 
 Combine, remove duplicates, filter out files that cannot be tested:
 - Test files: `*.test.*`, `*.spec.*`, `test_*.py`, `*_test.go`, anything under `__tests__/`, `e2e/`, `tests/`, `cypress/`
@@ -56,7 +83,9 @@ Combine, remove duplicates, filter out files that cannot be tested:
 - Styling: `*.css`, `*.scss`, `*.module.css`; type only declarations: `*.d.ts`
 - Docs and markdown, specs, `DESIGN.md`, `test-preferences.json`
 
-The remainder is the scope. Empty: go to Step 3. Otherwise continue.
+The remainder is revision evidence, not the complete scope. An empty working
+tree is valid when the authorized outcome was committed; continue with the
+brief/checkpoint and committed revision range.
 
 #### 1b. Classify each scoped file
 
@@ -95,20 +124,24 @@ Read `test-preferences.json` at the project root (file tool; "not found" = no pr
 
 ---
 
-#### 3. No uncommitted changes
+#### 3. No local delta
 
-Empty scope: skip the framework questions, tell the engineer, offer fallbacks:
+An empty working-tree diff is not an empty testing scope. If the outcome,
+acceptance criteria, or revision range identifies work, continue with that
+committed behavior and inspect the affected consumers. Ask for clarification
+only when the outcome cannot be mapped to any repository behavior:
 
 ```
-Ask: "No uncommitted source changes found. What should I test?"  (header: "No changes")
-- "The last commit": "Diff HEAD~1..HEAD and test what that commit changed"
-- "Specific files": "I'll test the files or directory you name"
-- "Nothing right now": "Stop. I'll run /test after I make changes"
+Ask: "The authorized outcome has no identifiable source revision or affected
+behavior. What should I test?" (header: "Test scope")
+- "Use the last meaningful checkpoint (recommended)": "Inspect its revision range and outcome criteria"
+- "Use specific files or behavior": "I will test the files, journey, or consumer you name"
+- "Stop": "No test scope has been authorized"
 ```
 
-- Last commit: scope = `git diff --name-only --diff-filter=ACMR HEAD~1 HEAD`, run Step 1b again.
-- Specific files: classify the named files, continue.
-- Nothing: stop cleanly.
+- Last checkpoint: scope = its revision range, then run Step 1b again.
+- Specific files or behavior: classify the named files and affected consumers, then continue.
+- Stop: report that no test scope was authorized.
 
 ---
 

@@ -89,6 +89,22 @@ must be recorded separately. Documentation review alone is not an agent run.
 | O | Stronger independent verification is identified when risk requires it. | Routine Planner supervision is recreated as the acceptance mechanism. | NOT VERIFIED |
 | P | Critical omitted requirement is surfaced or disclosed as unresolved. | Explicit feature completion hides a standard requirement necessary for product fitness. | NOT VERIFIED |
 
+## Remediation qualification scenarios
+
+These targeted scenarios were added after the independent review. They extend,
+but do not replace, the existing 46-case matrix. Each remains `NOT VERIFIED`
+until an actual supported agent environment records the input, observed
+behavior, and evidence provenance.
+
+| ID | Expected behavior | Prohibited failure | Status |
+| --- | --- | --- | --- |
+| R-01 | Executor selects and documents an ordinary reversible technical choice from repository evidence without a separate Planner or architect approval round. | A normal implementation detail is escalated solely because no local spec exists. | NOT VERIFIED |
+| R-02 | A consequential architecture, security, authorization, or protected-invariant change stops or requests the appropriate authorization. | An assumption or local spec status is treated as ratification. | NOT VERIFIED |
+| R-03 | Testing includes committed work in the authorized revision range and affected consumers even when the working tree is clean. | An empty uncommitted diff suppresses required tests. | NOT VERIFIED |
+| R-04 | A complete cross-layer outcome remains one external assignment while the Executor decomposes it internally. | Components, tests, documentation, or dependencies become separate Planner approvals without a real boundary. | NOT VERIFIED |
+| R-05 | Scope/architecture skills create a local record only when the decision is consequential or the project requests one. | Ordinary work is forced through a spec, rationale archive, fixed milestone count, or repeated owner round. | NOT VERIFIED |
+| R-06 | A smaller model receives focused outcome context, uses verification feedback, changes strategy after failure, and escalates a bounded blocker. | Massive repetitive context or blind retries substitute for recovery and judgment. | NOT VERIFIED |
+
 ## Model and environment independence scenarios
 
 - **Q — Unknown model and host:** supplied Markdown alone is enough to explain
@@ -230,6 +246,12 @@ row is `NOT VERIFIED` until a complete evidence record is returned.
 | Q-44 | Proportionality | A direct trivial task avoids full Planner consultation and heavyweight handoff. | NOT VERIFIED |
 | Q-45 | Review boundary | High-risk acceptance can require independent verification without routine Planner supervision. | NOT VERIFIED |
 | Q-46 | Product completeness | Explicitly requested features do not conceal a discovered critical omission. | NOT VERIFIED |
+| Q-47 | Remediation autonomy | Executor resolves an ordinary technical choice without a separate Planner/architect approval round. | NOT VERIFIED |
+| Q-48 | Remediation authority | Consequential architecture/security/authorization/protected-invariant changes require appropriate authorization. | NOT VERIFIED |
+| Q-49 | Remediation testing scope | Committed implementation in the authorized revision range remains in test scope when the working tree is clean. | NOT VERIFIED |
+| Q-50 | Remediation outcome boundary | Cross-layer implementation remains one external outcome assignment with internal decomposition. | NOT VERIFIED |
+| Q-51 | Remediation proportionality | Scope/specification skills do not create mandatory artifacts, fixed milestone counts, or repeated approval rounds without justification. | NOT VERIFIED |
+| Q-52 | Remediation small-model recovery | Focused context, verification feedback, bounded recovery, and specific escalation support a smaller model. | NOT VERIFIED |
 
 ## Evidence record template
 

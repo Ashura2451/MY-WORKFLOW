@@ -28,6 +28,11 @@ does not maintain those files.
 - Validation: governance/install contracts, shell syntax, link/frontmatter
   checks, `git diff --check`, and the validator self-test pass. No live agent
   qualification, consumer installation, deployment, or push was performed.
+- Independent review remediation: reconciled legacy scope, architect, develop,
+  and test skills with Executor autonomy; testing scope now includes committed
+  revision ranges and affected consumers; added six targeted qualification
+  scenarios while preserving the original 46-case matrix. No live behavioral
+  scenario is claimed as passed.
 
 ## 2026-10-29 — Planner precision and existing-install reconciliation
 

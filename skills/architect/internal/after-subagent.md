@@ -4,6 +4,12 @@
 
 You wrote the spec yourself on the main thread. Now check your own work for completeness, offer the engineer a cross check, and confirm it. The check and every fix stay on the main thread; the only thing you may delegate is an optional read only cross check the engineer asks for (it reads the spec, returns a critique, writes nothing). Never fetch the spec's links again (fetched once during the conversation, now human facing).
 
+Review and confirmation are proportional. Do not create a mandatory
+independent-review or owner-approval loop for ordinary Executor work. Use the
+cross-check and confirmation flow below for consequential decisions or when
+the engineer requests a durable decision review; otherwise a concise self-check
+and factual report are sufficient.
+
 **First: did the write land?** If the spec file is missing or empty, something went wrong in the write; report it and write it again, never fabricate a spec summary. Only if the file exists, continue:
 
 **Check your own work before presenting**: Read the spec you just wrote again. For a directory spec read both `index.md` and its `rationale.md` (the decision record sections live in `rationale.md`; the single file shape has everything in the one file). Verify all required sections exist across the file(s):
@@ -17,7 +23,7 @@ You wrote the spec yourself on the main thread. Now check your own work for comp
 
 If a required section is missing or a field is blank/placeholder, add this line directly after the spec path in the presentation: `⚠️ Incomplete: [section name] came out blank, e.g. "⚠️ Incomplete: ## Feature design > Security model was left as a placeholder. Request it in your feedback."`
 
-**Cross check (independent read of the spec, especially for decision completeness).** An independent model catches load bearing gaps the author is blind to. **Always ASK; never run it, and never skip it, on the engineer's behalf** (the point is to keep the engineer aware of load bearing decisions, so the decision to run it is theirs). Present the panel below; set the recommended option by the feature's effective workflow tier (its own tier tag if set, else the project default on the scope `**Workflow:**` line, read in pre-flight), and always make the recommendation explicit with a one line why:
+**Cross check (independent read of the spec, especially for decision completeness).** An independent model can catch load-bearing gaps. Offer this panel when the decision is consequential or the engineer requests stronger review; do not make it mandatory for ordinary work or use it as a routine approval gate. If offered, set the recommendation by the feature's effective workflow tier when one exists:
 - **`GA` or `Beta` tier** → recommend `Another model` **strongly**: these are where a load bearing gap does real damage, and the kind of bug that motivates it is typically a `Beta` feature. Recommend it clearly, but the engineer chooses.
 - **`Alpha` tier** → recommend `Another model` for a foundational or risky spec, else offer without a strong push.
 - **`Prototype` tier, or no scope row** → recommend `Skip` (or `Same model` for a foundational spec).
@@ -64,10 +70,14 @@ Act on the pick:
    **Finding the decision box (do not match on one fixed string).** Every feature carries exactly one decision box: the sub task whose label ends with `(spec)`. Its wording varies by feature, `Design it (spec)` on a normal feature and `Decide the stack (spec)` on the Stack and architecture feature, so locate it by that `(spec)` suffix, not by an exact label. Every other sub task is an execution box (`Scaffold from the decision: /develop …`, `Build it: /develop …`, `Verify it`, `Test it`) and is never ticked here.
 
    - **Decision only spec** (ARCHITECTURE stack decision or CROSS-CUTTING standard, no `## Build plan` by rule) → no build tasks to copy. Link the row's `spec` cell (relative path, as below), tick the decision box `[x]`, and leave the execution sub task(s) untouched (e.g. `Scaffold from the decision: /develop …` on the Stack and architecture feature) so `/develop` derives those steps from the decision at build time. Do not write scaffold or implementation steps into the row (the double spec bug this avoids).
-   - **A matching scope feature exists (buildable feature spec)** → update the feature to the built ready shape (the scope's main living update, done every time a spec is captured). Make exactly these edits, nothing else:
+   - **A matching scope feature exists (buildable feature spec)** → update the feature only when the project uses scope tracking for this outcome. A spec capture does not automatically create a build checklist, fixed milestone count, or external approval boundary. If a rollup is useful, keep it outcome-level and proportional; otherwise leave the scope unchanged. Make exactly these edits, nothing else:
      1. Tick the decision box `[x]` (located as above) and remove the `· needs a decision` tag from the heading (it is decided now).
      2. Link the spec on the feature's pointer line, computed as a relative path from the scope file to the spec: from `docs/scope/api/…` to `docs/specs/api/0001-x.md` is `[0001](../../specs/api/0001-x.md)`; to a directory spec (umbrella or single with files), `[0001](../../specs/api/0001-x/index.md)`; single repo `docs/scope/` → `docs/specs/` is `../specs/…`.
-     3. Define the build milestones, a rollup, never the atomic dump: add a `- [ ] Build it: /develop <feature>` box, and under it 2 to 5 milestone sub items rolled up from the spec's `## Build plan` by grouping its atomic tasks into coherent chunks (by AC cluster or by layer), each tagged with the ACs it covers. The atomic tasks and per task detail stay in the spec's `## Build plan`. The 2-to 5 is a guideline you reason about, not a rule: if it won't fit in about five milestones the feature is too big and should be split. Never a fixed milestone list; derive them from THIS spec's Build plan.
+     3. If the project uses scope tracking for this outcome, add a concise
+        outcome-level progress rollup from the spec's `## Build plan`. Do not
+        use a fixed milestone count, expose atomic tasks as external
+        assignments, or split the outcome merely to populate checkboxes. Keep
+        internal task detail in the spec or Executor working state.
      4. Add the closing boxes after Build, per the feature's **effective tier** (its own tier tag if set, else the project `**Workflow:**` default), so every box the feature will run has an owner: `- [ ] Verify it: /check verify <feature>` (Alpha and up) and `- [ ] Test it: /test <feature>` (Beta and up); for a `GA` tier feature also `- [ ] Review it (fresh model): /check review <feature>` and `- [ ] Document it: /document <feature>`. A `Prototype` feature needs none of these (it closes at `/develop`). Match the boxes to the effective tier; if a later tag change moves the tier, reconcile the boxes to it.
      5. Move the feature's status to `in-progress` (designing is progress) in the At a glance table and beside the heading.
      6. Enroll what the spec surfaced: a `## Follow-up` item that is really a separate feature (not part of this one) becomes a new scope feature tagged `from spec NNNN`. Deferred follow ups that block nothing go to the Deferred list.

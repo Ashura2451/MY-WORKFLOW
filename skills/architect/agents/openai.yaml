@@ -3,5 +3,5 @@
 # Agent Skills client installs alongside this file and loads when the skill runs.
 interface:
   display_name: "Architect"
-  short_description: "Design decisions and spec writing"
-  default_prompt: "Run the architect skill: read its SKILL.md, run the design conversation, and write the governing build spec to docs/specs/ before any implementation starts."
+  short_description: "Review consequential architecture decisions"
+  default_prompt: "Run the architect skill when a consequential architecture, security, product, or design decision warrants it; read its SKILL.md, research proportionately, and write an optional decision record without creating routine approval work."

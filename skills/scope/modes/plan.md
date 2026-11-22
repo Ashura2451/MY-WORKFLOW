@@ -14,7 +14,10 @@ Do not read the other plan route files unless the classification changes. After 
 
 ### Step 2: Ask (generated question walk, as decision panels)
 
-Do not follow a fixed script or a set number of rounds. Enumerate the planning dimensions THIS product needs (generate them from the idea and `AGENTS.md`), then ask them one after another as batched decision panels (up to 4 per panel), as many panels as it takes. Infer and skip anything already stated; ask everything else. Never cap the questions to save time, and never end while a load bearing dimension is unasked.
+Do not follow a fixed script or set number of rounds. Enumerate the planning
+dimensions this product needs, then ask only the questions whose answers can
+change product intent, risk, consequential architecture, or outcome boundaries.
+Infer ordinary engineering details and keep the planning pass proportional.
 
 Cover at least these dimension groups (a checklist of what to reach, not an order to recite; add product specific dimensions freely):
 
@@ -55,10 +58,17 @@ From the answers, produce the feature list: foundations first (Step 4), then sli
 - Keep features small: one page or one cohesive unit each (a listing, a product page, and a cart are three features, not one "storefront"); split anything spanning unrelated screens.
 - **Intent (1 to 2 lines)**: what it is and why it matters.
 - **Done when line (acceptance criteria seeds)**: one compact `Done when:` line of observable outcomes (e.g. "user can filter the list and the URL reflects it; empty and error states render"). Seeds, not a spec; `/architect` grows them into the spec's full requirements and acceptance criteria. Load bearing outcomes only.
-- **Workflow tier** (only when it differs from the project default set in Step 5b): `Prototype` / `Alpha` / `Beta` / `GA`, from this feature's risk, scope, and compliance sensitivity. Most features inherit the project default; tag a feature (e.g. `· GA`) only when it warrants more or less rigor than the rest. Higher tier → more likely `Needs spec: yes`.
+- **Workflow tier** (only when it differs from the project default set in Step 5b): `Prototype` / `Alpha` / `Beta` / `GA`, from this feature's risk, scope, and compliance sensitivity. Most features inherit the project default; tag a feature only when it warrants more or less verification. Higher tier may justify stronger review for consequential work, but never makes a spec mandatory for ordinary execution.
 - **Approach (optional per feature override)**: defaults to inherit. Only when genuinely best built differently, run a Build approach panel for THAT feature: `(recommended) inherit the project default` on top, plus the named approaches (Tracer Bullet · Skateboard · Facade (prototype grade) · Journey) as overrides; same panel and no hardcoded tool conventions as Step 3, tag and precedence rules per Step 3.
-- **Needs spec?**: the invent test: would building it require a decision the engineer hasn't made? Yes for a provider/library choice, a data model, a cross cutting pattern, the design system, a whole page/screen with no spec yet, or behavior that is not trivial (search, filtering, recommendations). No only for genuinely pure implementation an existing `DESIGN.md`/spec/convention covers. Unsure → yes; an unflagged decision is the expensive miss. `GA`/`Beta` tier → almost always yes.
-- One decision per spec: multiple distinct decisions in one feature → one `Needs spec: yes` item each, never one lumped "strategy" spec. Several sharing one broad decision that then splits → an umbrella that dependents reference; never mark a dependent `no` when it carries its own decision.
+- **Needs decision record?**: mark yes only for a consequential product,
+  architecture, security/authorization, durable contract, or protected-
+  invariant decision that cannot be resolved within Executor authority. Ordinary
+  provider/library, data, UI, and behavior choices do not automatically need a
+  spec. A record is optional work-state, not a separate assignment or approval
+  gate.
+- One consequential decision per record when a record is useful: do not create
+  a spec merely to separate ordinary implementation choices. Several related
+  material decisions may share one focused record when that improves clarity.
 
 No build task breakdown here. A not yet designed feature gets exactly one checkbox, its entry command: `/architect <feature>` when it `needs a decision`, else `/develop <feature>` (the coding standards and tooling foundation's first box is `/audit`, never `/develop`). Never enumerate UI / data model / API / test sub tasks; `/architect` fills the built ready shape on spec capture (see What this skill does; atomic tasks stay in the spec). The next step is then always the first unticked box, always a command or tracked milestone (no separate `Next:` line). See the lifecycle table in `scope-template.md`.
 
@@ -68,9 +78,9 @@ Analysis/inventory is not a scope row: cataloguing duplication, listing call sit
 
 Now that the features exist, propose the project's default **workflow depth**: how many stages a feature normally runs after `/develop`. Reason from the product (throwaway prototype vs internal tool vs real product vs payments/auth/compliance/regulated/team work) and the mix of feature weights you just assigned, then present a panel with exactly one recommended.
 
-Depth governs only the stages **after** `/develop` (verify, test, review, document). It does **not** turn off the `/architect` gate: at every depth, a feature that needs a load bearing decision still runs `/architect` first (or records an `Assumed` spec). Alpha does not mean "skip architect"; it means lean features are usually `Needs spec: no`, so you rarely reach it.
+Depth governs only the stages **after** `/develop` (verify, test, review, document). A consequential decision may require an authorized decision record or review; ordinary Executor engineering does not automatically run `/architect`. Alpha and Prototype are not loopholes for hiding unresolved load-bearing risk, and higher tiers do not create routine architecture supervision.
 
-- **question**: "How much workflow do you want by default for this project? Each level sets the stages a feature normally runs after `/develop`; a risky feature can still be bumped up, and `/architect` still applies whenever a decision is owed."
+- **question**: "How much workflow do you want by default for this project? Each level sets the stages a feature normally runs after `/develop`; a risky outcome can be bumped up, and a consequential decision can trigger its appropriate authorization review."
 - **header**: "Workflow"
 - **options** (mark exactly one `(recommended)` by the product signals, one line why):
   - `Prototype`: "Just `/develop`. Nothing after it, you rely on `/develop`'s own build time self check (typecheck, and rendering the screen when it can) and your own eye. No `/check verify`, no test suite, no review. `/develop` can mark the feature `done` itself only when no load-bearing `Assumed`, `Unknown`, or `Conflicted` decision remains. Best for throwaway prototypes, experiments, and personal projects."
@@ -80,7 +90,10 @@ Depth governs only the stages **after** `/develop` (verify, test, review, docume
 
 The picker appends a free text Other automatically; in a plain text fallback offer the same four. Recommend by signal: throwaway prototype, experiment, or a personal one off → `Prototype`; a low risk product or internal tool you still want proven → `Alpha`; a normal production product → `Beta`; payments, auth, PII, compliance, regulated, or a team codebase → `GA`.
 
-Each tier also sets what `done` means (see `scope-template.md`); a feature built on a load-bearing `Assumed` spec remains `in-progress` and cannot be `done` or `Accepted` until `/architect` ratifies or supersedes it.
+Each tier also sets what `done` means (see `scope-template.md`); a feature with
+an unresolved consequential decision remains visibly incomplete until the
+appropriate authority resolves it. This is not an automatic `/architect`
+ratification requirement.
 
 Record the pick as the project default in the scope header `**Workflow:**` line (see `scope-template.md`). This default is what `/develop` reads (via the effective tier) to scale the next steps it recommends after a build.
 
@@ -117,4 +130,8 @@ Sources plus web verified links: as Sources only, then verify the links with a r
 
 ### Step 7: Report and hand off
 
-Print the completion report using the `## /scope complete` block in `scope-template.md`, filled with this run's specifics. `/scope` does not run `/architect` or `/develop` for you; it hands you the ordered, coarse, weighted list to walk feature by feature (architect the `Needs spec: yes` ones, then build).
+Print the completion report using the `## /scope complete` block in
+`scope-template.md`, filled with this run's specifics. `/scope` does not run
+other skills for you; it hands you the ordered, coarse, weighted outcomes to
+walk. Use `/architect` only for a consequential decision that warrants it;
+ordinary outcomes may go directly to `/develop`.

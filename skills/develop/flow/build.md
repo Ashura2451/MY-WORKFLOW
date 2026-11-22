@@ -22,8 +22,16 @@ If genuinely ambiguous, ask once: "Is this the UI, the logic behind it, or both?
 ### Step 2: Load the decision and conventions (both tracks)
 
 Read the Outcome Brief first. In the legacy wording below, `packet` means the
-Outcome Brief; it does not create a separate lifecycle or require a Planner
-approval for ordinary implementation.
+Outcome Brief; it does not create a separate lifecycle or require Planner or
+architect approval for ordinary implementation.
+
+If no applicable local spec exists, skip the spec-specific reading and
+completeness gates below. Use the Outcome Brief, canonical truth, nearest
+`AGENTS.md`, existing design guidance, and repository evidence. A spec is
+required only when the authorized outcome or project governance identifies a
+consequential load-bearing decision that cannot be resolved within Executor
+authority. Ordinary technical choices are researched, selected, implemented,
+and documented by the Executor.
 
 Read:
 1. **The governing spec** (feature's `spec` pointer, or Step 0), build spec sections only: `## Requirements` (user stories + IDed acceptance criteria `AC-1…`; the contract, and the source of the Step 4 verify steps), `## Decision`, the design/spec section (`## Feature design` / `## Proposed stack` / spec table), `## Build plan` (ordered tasks tagged "satisfies AC-N"; the data model migration sized to the feature), `## Consequences` (constraints). Skip `## Context`, `## Options considered`, `## Rationale` (decision history, not build input) unless a constraint needs the reasoning. Umbrella `index.md` → read the index (decision + child list; `## Structure` maps every child; the index holds any cross child contract), then only the child spec(s) this sub task touches (usually one; a second only if it truly spans two, never all), build spec sections only. Never read the spec's `rationale.md` for a build. **Check the `Status`** (single file, or umbrella `index.md`; children carry none): `Proposed` → normal for a feature spec `/architect` designed and linked (it means agreed, not yet built; `Accepted` is reserved for shipped), so build it and advance to `In Progress` (Step 3) with no warning. Pause to confirm only for a clearly unconfirmed draft (no scope link) or an unratified standalone decision spec. `Superseded` → use the superseding spec; `Assumed` → build only the bounded reversible portion if the packet explicitly authorizes it, keep the feature `in-progress`, and escalate the unresolved decision before acceptance; never treat the assumption as ratified or allow it to reach `done`/`Accepted`.
@@ -36,19 +44,29 @@ Read:
 
 **Precedence on conflict:** the spec wins for the feature it governs (a feature specific override beats the project default); `AGENTS.md` is the general convention. Flag the conflict ("spec <NNNN> diverges from `AGENTS.md` on X, `/sync` should reconcile") rather than silently picking. spec silent on a point → `AGENTS.md` governs.
 
-**Spec completeness check (before any code, not partway).** Two passes:
+**Spec completeness check (when an applicable spec exists, before any code).**
+For ordinary work without a spec, use the Outcome Brief's acceptance criteria
+and the same outcome/authority reasoning without creating a new document. Two
+passes:
 
 1. **Sections present:** logical → data model, API surface, security model, key invariants; UI → screens and their states. Missing or placeholder → ask (panel below).
 2. **Input coverage (catches the silent decision):** enumerate every value each code path must produce or display for the ACs; for each, confirm the spec names its source (input, DB column, derivation, prior decision, the spec's **Value sourcing** table). A required value with **no named source** is a load bearing gap, the case the builder is tempted to fill as "local wiring": it decides the source of an AC constrained value, so treat it as a missing load bearing section and ask; never invent the source.
 
-A gap → ask. Options depend on whether it is **load bearing** (data model, API surface, security model, provider, feature behavior, or an unnamed source for a required value) or a **local detail** the spec already governs (pagination size, sort order, label):
+A consequential gap → escalate the specific authorization boundary. Options
+depend on whether it is **load bearing** (data model, API surface, security
+model, provider, feature behavior, or an unnamed source for a required value)
+or an **ordinary technical detail** the Executor can resolve from evidence:
 
 - **question**: "The spec for this is missing `<section>`. How do you want to proceed?"
 - **header**: "spec gap"
-- **Load bearing** → `Update the spec first` (recommended: paste ready `/architect <feature>: fill in <section>`) · `Tell me the answer now` (persist it before building, below). `Use your best judgment` is NOT offered here (inventing one of these is `/architect`'s call, and it must be persisted, not left in chat).
-- **Local detail** → the above two, plus `Use your best judgment` (proceed on a stated assumption, surfaced in the report). Local only, never the load bearing list.
+- **Consequential** → `Request the appropriate authorization` (recommended) or `Record a bounded unresolved decision and stop the affected operation`.
+- **Ordinary detail** → `Use evidence-backed Executor judgment` and record the choice in the Completion Report; no Planner or architect round is required.
 
-**Persist a load bearing answer before building** (`Tell me the answer now`), so a known decision never stays only in chat: deliberated spec (`Proposed`/`In Progress`/`Accepted`) → `/develop` can't write its content, route to `/architect <feature>: fill in <section>` and resume. Already `Assumed` → append to its `## Assumption built on` (the one write `/develop` owns), then build. No spec (you passed Step 0 as "no real decision") → a decision is owed after all: back to the Step 0 panel (`Architect it first`, or `Build now, record it as an assumed spec` folding this answer in).
+**Record consequential decisions before relying on them** when authority is
+available. A local spec is one possible record, not a mandatory lifecycle; an
+approved Outcome Brief or project decision record may be sufficient. If the
+decision remains unresolved, keep the affected acceptance incomplete and
+escalate rather than treating an assumption as approval.
 
 ### Step 2.5: Explore before building (isolate the reading)
 
@@ -71,11 +89,20 @@ Only when you genuinely need the current usage/API of a tool the spec already de
 
 ### Step 3: Resume check, then build
 
-**Task source.** Governing spec → its `## Build plan` is the atomic checklist (tasks tagged with their AC; the data model migration sized to the feature, one or sliced per slice): build from it and tick progress there, the resume trail. The scope carries only the milestone rollup under the feature's `Build it: /develop <feature>` box (2 to 5 sub items), updated per Step 4; `Verify it` and `Test it` belong to `/check verify` and `/test`. No spec → the scope checkboxes are the tasks.
+**Task source.** An applicable local spec may provide an internal checklist;
+otherwise use the Outcome Brief, acceptance criteria, repository behavior, and
+your own bounded decomposition. Scope checkboxes are optional work-state, not
+the task authority. Do not create fixed milestone counts or separate external
+assignments for internal steps.
 
 **Build the coherent slice the approach calls for; don't silently skip surface.** Assemble as a senior build engineer per the Step 2 approach, and let the approach visibly shape the slice, not the same build relabeled (each strategy per Step 2). Reason from the principle, not a recipe; none recorded → the Step 2 end to end default. Cross check the task list against `## Requirements` (`AC-1…`) and the spec's API/UI surface before building: required but uncovered → flag it and add the task. Every `AC-N` is satisfied by a task you build, or explicitly deferred with the engineer's agreement.
 
-**Resume first; never rebuild what's done.** Use the Step 0 scope file only (the workspace's, in a monorepo). Status **`existing`** (shipped) or **`dropped`** (dropped from scope) → not active: don't build it automatically; say it's marked `<status>` and confirm reviving/modifying (a new task, possibly needing a spec). Else find the first unchecked `[ ]` in the spec's `## Build plan` (or the scope checkboxes, no spec); `[x]` tasks are already built, don't redo them. Say where you pick up: "This feature is 4/10 done, resuming at *data integration*." Set the feature's status to `in-progress` (At a glance table and heading); a governing spec's `**Status**:` line advances `Proposed` → `In Progress` surgically per Artifact ownership (read it again first; not `Proposed` → flag, don't clobber). An **`Assumed`** spec is the exception: leave its status `Assumed` (do not advance it to `In Progress`), because the decision is not deliberated yet; only `/architect` ratification clears `Assumed`. No scope → just build the requested task.
+**Resume first; never rebuild what's done.** Reconcile any checkpoint, local
+work-state, and current repository reality with the Outcome Brief. A local
+status or unchecked box is a progress hint, not an approval gate. Preserve
+unresolved consequential assumptions and report them; do not route ordinary
+continuation to `/architect`. No scope or spec → just build the authorized
+outcome.
 
 **Gather remaining inline answers** (the Step 2 spec gap answer, UI asset and design direction questions, an ambiguous business rule) before any build handoff; they need the engineer.
 
@@ -93,7 +120,12 @@ Tracks:
   4. **Partial progress; don't migrate only halfway**: if you stop before every site is done, keep the old code, leave the feature `in-progress`, report migrated versus pending sites explicitly (which files landed, which remain), and say running `/develop` again resumes the pending sites (it detects and skips migrated ones; idempotent and resumable). The old code comes out on the run where the last site lands green.
 - **Both** → track order follows the build approach, not a fixed rule. Default (and for an end to end / tracer bullet slice): logical interface first so the UI binds to something real, then UI. Facade (UI shell first): UI on placeholder data first, wire the logical layer after.
 
-**Spec wrong partway through the build → update the spec before patching; never silently diverge.** The spec proves wrong or incomplete partway through the build (e.g. the decided data model can't hold, or an acceptance criterion contradicts the API surface): if building correctly means deviating from the spec, STOP before coding the deviation, route to `/architect` to update or supersede the spec (paste ready `/architect <feature>: <what the spec got wrong>`), resume once the spec reflects reality.
+**Decision record wrong partway through the build → preserve evidence and
+reconcile the boundary.** If an applicable record proves wrong or incomplete,
+stop only the deviation that changes a consequential decision. Route it to the
+appropriate authorized architecture/security/Business Owner process; for an
+ordinary implementation detail, correct it within the Outcome Brief and report
+the change. Never silently conceal a material divergence.
 
 **A data layer build isn't done until its migration is applied and verified**: generate the migration, run it against the target DB, confirm the schema is live (tables/columns/relationships exist; query the DB or its introspection, not just the migration file) before ticking. Generated but unapplied = not done. (`logical-guide.md`, Phase 2.)
 
@@ -103,32 +135,35 @@ Tracks:
 
 ### Step 4: Update the scope and report
 
+Verification steps and `verify.md` are optional durable artifacts. Create them
+when the outcome, project conventions, or risk makes reuse valuable; otherwise
+include concise steps in the Completion Report. Do not create a manual save
+approval round for every routine execution.
+
 - **Only mark what actually landed.** Confirm first: files written, code present and typechecking; data layer task → migration applied and schema confirmed live, not merely generated. Interrupted or half done sub task → leave the task unchecked, keep the feature `in-progress`, report exactly what's incomplete and why. Never mark a task `done` on an unverified or incomplete build.
-- **Tick atomic tasks in the spec, milestones in the scope** (only what you verified built, only in the Step 0 scope file): each completed `## Build plan` task in the spec; a milestone sub box when its spec tasks are done; the `Build it` box when all milestones are done; fill the pointer line (`code in <path>`). No spec feature → tick its scope checkbox(es) directly. **Closing gate: report what you ticked in each file** (scope boxes + spec tasks/status), or say no scope row matched; never finish silently.
-- **`done` is the engineer's call only after applicable authorization gates clear.** Tick what you built. Then, once it landed and self checked (typecheck/build green; UI rendered if you could; migration applied and schema live), offer the appropriate next step. If the feature has no `Verify it`/`Test it` box (a foundation or decision plus scaffold feature, or a `Prototype` build), `done` is the natural next move only when no load-bearing `Assumed`, `Unknown`, or `Conflicted` decision remains. If such a decision remains, keep the feature `in-progress`, record the blocker, and route to `/architect`; never let a warning substitute for ratification.
+- **Update optional work-state only when useful**: record verified progress in
+  the applicable local scope/spec or Completion Report. Do not create or tick
+  internal checklists solely to satisfy this skill. If no local work-state
+  applies, report the delivered outcome and evidence directly.
+- **Completion is evidence-based.** Report what landed and self-checked
+  (typecheck/build, rendered UI, migration/schema, and applicable journey
+  evidence). If a consequential decision remains unresolved, keep the affected
+  acceptance incomplete and escalate to its proper authority; do not call an
+  assumption accepted or route every ordinary task to `/architect`.
 - **Mirror `done` onto the governing spec.** When the engineer marks the feature `done`, advance the `**Status**:` line `In Progress` → `Accepted`, surgically per Artifact ownership (read it again first; not `In Progress`, e.g. `Accepted`/`Superseded`/`Assumed` → flag, don't clobber). Whichever skill sets `done` mirrors this; if the engineer runs verify/test after `/develop`, that skill does it instead.
-- **Emit verify steps, then ASK where they go (every run, never save automatically).** Derive concrete steps from the ACs, specific and each tied to its `AC-N` (e.g. "visit `/signup` → sign up → expect redirect to `/auth/verify-email` → AC-1"). **Also one step per row of the spec's Value sourcing table**, so the behavioral layer (the real correctness guarantee; the gate is only design time) exercises each value's source, especially the edge that breaks if it is wrong (vary the input, timezone, locale, currency, or tenant and check the output). This catches a mis sourced value (e.g. a day computed in the wrong timezone) even if the gate missed it. Present this panel; write `verify.md` only on "Save" (`AskUserQuestion` on Claude Code):
-  - **question**: "Save these verify steps to the feature's `verify.md`, or just show them in this summary?"
-  - **header**: "Save verify steps?"
-  - **options**:
-    1. `Save to verify.md`: "Recommended for data, auth, or higher risk features: a durable checklist `/check verify` can run and `/test` can later lock." → write/append the steps to `verify.md` (below).
-    2. `Just show in summary`: "Keep them inline in this report only; don't write a file." → include them in the report and stop.
-
-  The tool appends "Other" as a free text option automatically. On **Save**, write/append `verify.md` beside the spec. Single file spec → promote it to a directory, `docs/specs/NNNN-feature.md` → `docs/specs/NNNN-feature/{index.md, rationale.md, verify.md}` (split the decision record sections Context/Options considered/Rationale/References into `rationale.md`, keep the build spec in `index.md`, never double the name), and repoint the scope feature's `spec` link to the new `…/index.md` path. Directory spec → drop `verify.md` in. Existing `verify.md` → append, don't clobber. Format (so `/check verify` can consume it and `/test` can lock the durable steps):
-
-  ```markdown
-  # Verify: <feature> · spec NNNN · updated <date>
-  _Steps derived from spec NNNN acceptance criteria. `/check verify` runs these; `/test` locks the durable ones._
-  ## UI / manual
-  - [ ] <action> → <expected>        → AC-N
-  ## Commands
-  - [ ] `<command>` → <expected>     → AC-N
-  ## Acceptance-criteria coverage
-  - AC-1 … covered by step … · AC-2 … · …
-  ```
+- **Emit verify steps when they add value.** Derive concise steps from the
+  acceptance criteria and affected behavior, tied to criterion IDs when they
+  exist. Save `verify.md` only when the project or outcome benefits from a
+  durable checklist; otherwise include the steps in the Completion Report. Do
+  not create a manual save approval round for every routine execution.
+  If a durable checklist is selected, use the project's existing verification
+  format and location. Do not promote a single-file spec, create a new spec
+  directory, or append a verification archive merely to save routine steps.
 - Relay the track's report (the `## /develop complete` block from `ui-guide.md` and/or `logical-guide.md`).
 - **Suggest the next step from the scope; make clear it is optional.** Phrase it as an offer the engineer can take or skip, e.g. "Suggested next: `/check verify <feature>`, or mark it done and move to the next thing, your call." The suggestion is this feature's **first unticked box**; all boxes ticked → point to the next feature. A feature with no `Verify it`/`Test it` box has none to suggest, just move on. Never present a stage as required, and never suggest a stage whose box is not on the feature.
-  - **If the spec is `Assumed`**, suggest ratification first: `/architect <feature>: ratify the assumed <decision>` (it can catch a wrong assumption before you build further on it), but it is still the engineer's call.
+  - **If a consequential assumption remains**, suggest the appropriate
+    authorized decision owner or review process; do not automatically suggest
+    `/architect`, and never treat the assumption as accepted.
   - **No scope at all** (a one off `/develop`) → there are no boxes to read, so infer the tail from the effective tier (feature tier tag, else project `**Workflow:**` default, else the risk of the change): stop after the build for a throwaway change, else point to `/check verify`, and to `/test` and a fresh model `/check review` as the risk rises.
   - `/sync` at merge promotes new area conventions into `AGENTS.md`.
 

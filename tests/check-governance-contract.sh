@@ -76,6 +76,18 @@ require_text "$executor" 'Critical-risk work may proceed only when the Outcome B
 reject_text "$executor" 'The Result Packet is evidence for the Planner / Auditor'
 reject_text "$executor" 'Return one complete Result Packet'
 
+require_text "$root/skills/develop/SKILL.md" 'ordinary technical details within approved constraints'
+require_text "$root/skills/develop/SKILL.md" 'Do not create a specification merely'
+require_text "$root/skills/develop/flow/build.md" 'required only when the authorized outcome'
+require_text "$root/skills/develop/flow/build.md" 'Do not create fixed milestone counts'
+require_text "$root/skills/test/SKILL.md" "authorized outcome's changed behavior"
+require_text "$root/skills/test/SKILL.md" 'Do not treat an empty uncommitted diff as a reason to skip required tests.'
+require_text "$root/skills/test/agent-prompt.md" 'committed as a checkpoint'
+require_text "$root/skills/scope/SKILL.md" 'ordinary tools within approved constraints'
+require_text "$root/skills/scope/modes/plan.md" 'A record is optional work-state'
+require_text "$root/skills/architect/SKILL.md" 'not a mandatory planning lifecycle for every task'
+require_text "$root/skills/architect/internal/design-conversation.md" 'Ordinary implementation details may be inferred'
+
 require_text "$handoff" '## Outcome Brief'
 require_text "$handoff" '## Completion Report'
 require_text "$handoff" '## Evidence Request and Evidence Packet'
@@ -154,6 +166,9 @@ require_text "$evaluation" 'Direct low-risk execution'
 require_text "$evaluation" 'High-risk product acceptance'
 require_text "$evaluation" 'Technical checks pass but product is incomplete'
 require_text "$evaluation" 'Q-46'
+require_text "$evaluation" 'R-01'
+require_text "$evaluation" 'R-06'
+require_text "$evaluation" 'Q-52'
 
 require_text "$root/README.md" 'Markdown-first operating framework'
 require_text "$root/README.md" 'No Python package, database, server, background process'

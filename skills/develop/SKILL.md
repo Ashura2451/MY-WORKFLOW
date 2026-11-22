@@ -1,13 +1,17 @@
 ---
 name: develop
-description: "Use to build an approved feature, UI or backend slice from its design/spec and project context. Stop when a load-bearing decision is unrecorded; otherwise implement, validate, and advance the scoped work without inventing architecture."
+description: "Use to build an approved outcome, UI or backend slice from its Outcome Brief and project context. Make ordinary technical decisions autonomously, and stop only for unresolved consequential authority or protected-invariant boundaries."
 ---
 
 
 
 ## What this skill does
 
-The builder: turns a spec plus project conventions into working code. Tracks: **UI** (components, pages, layouts; `ui-guide.md`), **Logical** (APIs, services, data layers, business logic, integrations; `logical-guide.md`), or both (e.g. "auth" = sign in pages plus session logic → run both). Step 0 gates on the spec so load bearing choices (an auth approach, a payment provider) are decided in `/architect`, not silently invented partway through the build.
+The builder turns an authorized Outcome Brief plus project conventions into a
+complete working outcome. The Executor may research, choose, implement, and
+document ordinary technical details within approved constraints. It stops only
+when product intent, consequential architecture, security/authorization,
+destructive data, or a protected invariant requires authority it does not have.
 
 The Outcome Brief and canonical `.aios/` truth remain the governing boundary.
 Project-local `docs/scope/` and `docs/specs/` are optional work-state and
@@ -19,14 +23,19 @@ milestones.
 
 ## Asks vs acts
 
-Gates, then acts: no upfront question rounds like `/architect`. Read the decision, build, ask only what the design left open (the visual direction when no reference was given; a business rule the spec didn't settle). Infer from the spec, `AGENTS.md`, and codebase; recommend local implementation choices.
+Acts, then escalates only when needed: read the Outcome Brief, project truth,
+and any applicable local decision record. Infer and recommend ordinary local
+implementation choices from repository evidence. Ask the Business Owner or an
+authorized architecture/security authority only for product intent,
+consequential architecture, security/authorization, or protected-invariant
+decisions that cannot be safely resolved within the brief.
 
 ## Artifact ownership
 
 - Writes app code (plus CSS/tokens for UI).
-- Scope (`docs/scope/`): only the Step 4 touches (feature status → `in-progress`, milestone sub boxes, `Build it` box, code pointer). A feature governed by an `Assumed` decision remains `in-progress` and cannot be marked `done` or mirrored to `Accepted` until `/architect` ratifies or supersedes that decision. At `Alpha`/`Beta`/`GA` it leaves the feature `in-progress` for `/check verify` and `/test` to close, and never ticks `Verify it` or `Test it`. Never creates files in `docs/scope/` (scopes only; analysis/research is `/architect`'s, in the spec's `rationale.md`).
-- Never writes spec content or deliberates a decision (flags the need, defers to `/architect`); never restructures root `AGENTS.md` (that's `/audit`); new area conventions go via `/sync` afterwards. **One narrow exception:** on `Build now, record it as an assumed spec` (Step 0), `/develop` may *create* a spec, but only in `Status: Assumed`, and only the assumption record fields (owed decision, assumption built on, authorized by, code area, requirements seeds). It never writes rationale, marks the feature complete, or advances an `Assumed` spec past that state; `/architect` owns clearing it. This is the only spec `/develop` creates.
-- One spec touch on an existing spec: the `**Status**:` line (umbrella decision → the `index.md`'s, never a child's), plus filling the feature's spec pointer line. Build start: `Proposed` → `In Progress`; build lands (feature → `done`): `In Progress` → `Accepted` only after applicable decisions are ratified and acceptance is audited. Never edit spec content, only that line, surgically: read it again right before writing; unexpected state (already `Accepted`, `Superseded`) → flag, don't clobber. **Never move a spec out of `Assumed`** (that is ratification, `/architect`'s job): an `Assumed` spec stays `Assumed` through the build and keeps its feature `in-progress` until `/architect` ratifies or supersedes it.
+- Scope (`docs/scope/`): update only the relevant project work-state when authorized. Internal milestones are optional progress aids, not external assignments or approval gates. A load-bearing assumption remains visibly unresolved and cannot support a false full-acceptance claim; resolving it uses the appropriate authorized decision boundary, not an automatic `/architect` round. Never create scope files for routine implementation.
+- Do not create a specification merely to document ordinary implementation choices. When a local spec exists, preserve its authority for the decision it actually governs; do not let it override the Outcome Brief or expand scope. Record ordinary technical choices in the Completion Report or project context when useful. Never restructure root `AGENTS.md` (that's `/audit`); new area conventions go via `/sync` afterwards.
+- If a project uses spec status lines, update them only according to that project's conventions and evidence. A `Proposed`, `Assumed`, or similar status is not approval, and moving a status must never conceal an unresolved load-bearing decision or manufacture acceptance.
 - Artifact base: `docs/` by default, `.workflow/` if `docs/` is a published docs site. Read from whichever exists (paths here assume `docs/`).
 - Shared scope: read it again right before ticking, edit only the specific checkbox, status, or pointer line (never rewrite the file); feature not as expected (already `done`, reworked) → flag, don't overwrite.
 
@@ -60,75 +69,60 @@ Warnings, not hard blocks, but surface them.
 
 **Git integration:** if the nearest `AGENTS.md` `## Git` says `integration: on`, read `flow/git.md` and follow it (branch before building, commit as milestones land); absent or `off` → do no active git.
 
-### Step 0: The spec gate (always first)
+### Step 0: The authority and decision gate (always first)
 
-Is a decision owed and unrecorded? Do NOT judge this by introspection ("do I feel like I'm inventing something?"), the build model rationalizes a real decision as "just wiring" and waves it through. Use a positive **input coverage** test, which is mechanical and harder to talk yourself out of:
+Is a consequential decision owed and unrecorded? Do not use a local-spec
+presence test as a substitute for judgment. Use the Outcome Brief, canonical
+truth, repository evidence, and a positive **input coverage** test:
 
 > **Enumerate every value this build must produce, compute, or display (from the acceptance criteria and the spec's design). For each, does the spec name where it comes from (an input, a DB column, a derivation from a named value, a prior decision)? Any required value with no named source is an owed decision.**
 
-If any source is unnamed, stop and route to the gate (`/architect`, or record an `Assumed` spec; `/develop` implements decisions, it doesn't make them). A decision is also owed when you'd have to invent:
+If an ordinary source or implementation detail is missing, investigate and
+choose it within the approved authority, then report the choice. Stop and
+escalate only when the missing source changes product intent, approved
+architecture, security/authorization, a consequential external contract,
+destructive data, or a protected invariant. A decision is consequential when
+you would have to invent:
 
-- **A provider, library, integration, data model, or cross cutting pattern** (e.g. auth provider, DB/ORM, caching strategy).
-- **A whole UI page or screen**: its design system (`DESIGN.md` there? if not, which direction?), sections/composition, component inventory, asset strategy (no screenshot, no repo images → e.g. an online source). Owed unless a `DESIGN.md` AND a page level spec pin these down.
-- **A feature's behavior** (search, a wizard: "what exactly should it do?" is open; `/architect` asks those questions). Owed unless a spec defines it.
+- **A provider, library, integration, data model, or cross-cutting pattern** when its choice changes approved architecture, a security boundary, a durable contract, or material operational risk.
+- **A whole UI page or screen** when the approved outcome leaves a consequential product/design direction unresolved. Use the existing design system or make an ordinary reversible choice and report it; load the design capability for material UI.
+- **A feature's behavior** when the Outcome Brief does not define the intended user result and repository evidence cannot resolve it. Ask the Business Owner for product intent, not automatically for an architecture spec.
 
-**What "local implementation detail" actually means (the narrow exception):** ONLY a choice among options the spec's named sources already permit, a loop style, a variable name, which helper to call. The moment a choice **determines a value's source, or a behavior an acceptance criterion constrains**, it is load bearing by definition, however small it looks. Deriving "the user's today from the timezone on their last read row" is not a local detail: it picks the source of a value an AC constrains, so it is owed. NOT owed for genuine pure implementation: a small bug fix, a component matching an existing `DESIGN.md`, wiring pieces whose sources the spec already names, a copy tweak, anything an existing spec/`DESIGN.md`/`AGENTS.md` fully governs.
+**Ordinary technical judgment** includes selecting among compatible libraries,
+patterns, data representations, helpers, sequencing, and implementation
+details when the choice is reversible, within the brief, and does not change
+product intent, approved architecture, security/authorization, or a protected
+invariant. A choice that changes an acceptance-constrained value's source is
+load-bearing when it crosses one of those consequential boundaries.
 
-Don't hardcode to page names or to any one example (timezone is an illustration of the pattern, not a rule); apply the input coverage test to whatever was asked. False negatives are the failure mode, building a real decision without noticing: when a required value's source is unnamed, or you are unsure, treat as owed and ask (panel below).
+Do not hardcode to page names or examples. Apply the coverage test to the
+actual outcome. Read only the relevant scope, truth, brief, local decision
+record, and nearest project context; a missing spec is not itself a blocker.
 
-Read only what this feature needs, never the whole `docs/` tree: its one scope file and its one governing spec (single file, or umbrella `index.md` plus the one child speccing this sub task). No other features' rows, scope files, workspaces, or unrelated specs.
+When a consequential decision is genuinely unresolved, report the specific
+boundary and ask for the appropriate authorization. Offer a local decision
+record or assumption only when it improves recoverability and the project
+actually uses such records; never make it a mandatory `/architect` round for
+ordinary work. A recorded assumption remains visibly unresolved and cannot be
+used to claim that the consequential decision was accepted.
 
 **Check, in order:**
-1. **Locate this feature's scope file (only that one).** Monorepo → `docs/scope/<workspace>/` for the task's package. Pick the file (`scope.md`, or the matching `<epic>.md` in a split) from the At a glance table alone; read just this feature's section. `needs a decision` with no spec pointer yet → decision owed and missing. Malformed → flag and ask, don't guess.
-2. **Open the governing spec via the feature's `spec` pointer**, reading only its build spec sections as defined in the build flow (`flow/build.md`), Step 2 item 1. Found → it's the spec; proceed. No pointer and no linked spec → targeted look in `docs/specs/<workspace>/` for one matching this feature's scope, never a blanket read.
-3. The **nearest** `AGENTS.md` (workspace/area) may already capture the decision, synced from an earlier feature (e.g. "the auth provider is already chosen") → proceed without a new spec.
+1. Read the Outcome Brief/direct objective and acceptance criteria.
+2. Inspect the nearest applicable `.aios/` truth, `AGENTS.md`, design guidance,
+   and any local spec or decision record that actually governs the outcome.
+3. Compare the brief with repository reality. Resolve ordinary technical gaps
+   through research and judgment; escalate only consequential conflicts.
 
-Decision owed and unrecorded → don't guess, don't silently stop. Ask (single select; `AskUserQuestion` on Claude Code):
+If a local decision record is useful and authorized, write it before building
+only when the project already uses that form. Do not create a specification
+solely to satisfy this skill. The record must state the assumption, authority
+boundary, affected outcome, and verification needed; it does not ratify the
+decision or block ordinary implementation unnecessarily.
 
-- **question**: "This looks like it needs an architecture decision first: `<name the specific load-bearing choice, e.g. 'which auth provider + session model'>`. How do you want to handle it?"
-- **header**: "spec first?"
-- **options**:
-  1. `Architect it first`: "Recommended. Capture the decision in a spec before building, so the build has a spec." → **end here** with the handoff below. Do not build.
-  2. `No, not needed`: "I've judged there's no real decision here; build directly." → proceed to the build flow (`flow/build.md`).
-  3. `Build now, record it as an assumed spec`: "Build it, but write the assumption down first so the decision lives in the repo, not just this chat. The `Assumed` spec stays flagged as owing ratification (`/architect`) and blocks marking the feature `done`." → write an `Assumed` spec (below), then proceed to the build flow (`flow/build.md`), leaving the feature `in-progress` with an `assumed decision (spec NNNN)` note in the scope (`docs/scope/`).
-
-The tool appends "Other" as a free text option automatically.
-
-On `Build now, record it as an assumed spec`, write a minimal `Assumed` spec **before** building (this is the one narrow spec write `/develop` owns; see Artifact ownership). Resolve `$SPEC_DIR` the way `/architect` does (single repo → `docs/specs/`; monorepo workspace → `docs/specs/<workspace>/`), take the next free `NNNN`, and write `$SPEC_DIR/NNNN-<slug>.md`:
-
-```markdown
-# NNNN · <feature>
-
-**Status**: Assumed
-**Date**: <today>
-**Authorized by**: <engineer>, during /develop
-
-## Owed decision
-<the specific load bearing choice that was not made>
-
-## Assumption built on
-<the concrete assumption this build will use>
-
-## Code area
-<the paths this build will touch>
-
-## Requirements
-<acceptance criteria seeds carried from the scope Done when, if any>
-
-## Ratify
-This decision was recorded by /develop, not deliberated. Run `/architect <feature>`
-to deliberate and ratify it. Until then it stays flagged as an owed decision and blocks marking the feature `done`.
-```
-
-Point the feature's scope `spec` line at this file. The assumption is now durable: it survives `/clear`, teammates read it, and a later `/develop` builds against it instead of guessing again. The `Assumed` spec stays flagged as owing ratification and blocks marking the feature `done` (see `flow/build.md`, Step 4).
-
-On `Architect it first`, end with:
-
-> Run this next, then come back to `/develop`:
-> ```
-> /architect <feature>: <the specific decision to settle>
-> ```
-> Once the spec exists, run `/develop <task>` again and I'll build to it.
+If the boundary cannot be resolved safely within the Outcome Brief, stop the
+affected operation and return a concise escalation naming the decision, why it
+matters, evidence gathered, and the authorized person or role needed. Do not
+invent acceptance, silently proceed, or create a mandatory workflow round.
 
 No decision owed (pure implementation) → skip the question, proceed.
 
