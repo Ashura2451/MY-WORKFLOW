@@ -9,14 +9,22 @@ With file tools (not shell utilities), determine:
 - Language and framework: `package.json` for `next`/`vite`/`nuxt`/`svelte`/`react`; `pyproject.toml` (pytest/unittest) → Python; `go.mod` → Go; `Cargo.toml` → Rust.
 - Installed test tools: `vitest`/`jest`/`@playwright/test`/`cypress`/`@testing-library/*` in `package.json`. A different runner already in use (`bun test`, `node:test`, `ava`, `deno test`, etc.): detect and use it instead of installing a new one.
 
-**Q0: No test setup at all? Don't assume they want one.** No test tool installed (whole repo, or this package in a monorepo): first check for a deliberate no test runner convention.
+**Q0: No test setup at all? Investigate and recommend first.** No test tool
+installed (whole repo, or this package in a monorepo): first check for a
+deliberate no-test-runner convention, inspect the stack and existing commands,
+and recommend the smallest appropriate strategy in plain language. Do not make
+the novice select a framework without expert guidance.
 - Stated in the nearest `AGENTS.md` or governing spec (e.g. "no test runner, typecheck + `/check verify` is the gate"): respect it, don't push a framework. Save the **gate shape** of `test-preferences.json` (Step 6), run the project's typecheck/lint as the gate, point to `/check verify` for behavior. Report: "This project gates on typecheck + `/check verify`, not a test suite. Ran the typecheck gate; use `/check verify` to confirm behavior."
-- Not stated: ask (don't default to installing): "This has no test setup. How do you want to gate changes here?" → `Set up a test framework` (→ Q1, install with confirmation) · `No test runner, typecheck + /check verify` (→ save the gate shape, run typecheck, defer behavior to `/check verify`; never install) · `Just typecheck for now` (→ also the gate shape).
+- Not stated: recommend a framework and explain the tradeoff, then request
+  authorization before installing dependencies or changing configuration. If
+  authorization is not granted, preserve the recommended strategy and mark
+  affected behavioral verification `NOT VERIFIED` or `BLOCKED`; never silently
+  downgrade required journey verification to typechecking.
 - Per package in a monorepo: a package with no tests by design gates on typecheck/`/check verify` even if a sibling has a full suite; apply per resolved package root.
 
 Skip Q1 unless the engineer chose "set up a framework".
 
-**Q1: Framework for unit/integration** (first run, engineer opted to set up tests)
+**Q1: Framework for unit/integration** (first run, after the Executor's recommendation and installation authorization)
 
 Filter by detected language. List an already installed tool first with `(already installed)` appended and treat it as recommended. The `(recommended)` tags below mark today's common default per language, not a mandate: prefer whatever the project or team already uses, and the picker's Other slot takes any choice.
 

@@ -31,7 +31,7 @@ https://github.com/Ashura2451/MY-WORKFLOW.git
 ## Universal delivery
 
 The universal fallback is manual delivery. Give the selected Planner
-environment `PLANNER.md` and the selected Executor environment the packet plus
+environment `PLANNER.md` and the selected Executor environment the Outcome Brief plus
 the relevant `EXECUTOR.md`, `HANDOFF.md`, `SKILL.md` files, and referenced
 support files. No proprietary discovery mechanism, subscription, operating
 system, or host application is required.
@@ -351,5 +351,32 @@ separate project setup procedure.
    justify changing application code.
 
 If an update cannot be reconciled safely, leave local files intact and return a
-Result Packet describing the conflict. ORCHESTRA intentionally has no
+Completion Report describing the conflict. ORCHESTRA intentionally has no
 silent-overwrite synchronization command.
+
+## Migrate the legacy Planner-supervised workflow
+
+Older installations may describe the handoff as an `Execution Packet` and
+`Result Packet`, require the Planner to audit every result, or split one user
+outcome into separate implementation assignments. These are legacy names and
+procedures, not a second supported architecture.
+
+During an update:
+
+1. Preserve owner-authored instructions, local truth, and unrelated files.
+2. Map the old packet fields into the Outcome Brief in `HANDOFF.md`; retain
+   requirements, decisions, exclusions, authorization, and source identity.
+3. Map the old result fields into a Completion Report; retain actual commands,
+   evidence, failures, risks, and unverified criteria.
+4. Remove or reconcile only confirmed framework-owned instructions that force
+   routine Planner approval, component-level milestones, duplicated evidence
+   archives, or unnecessary worktrees. If ownership is uncertain, leave the
+   content in place and report the conflict.
+5. Treat Planner review as optional/product-fitness review for consequential
+   boundaries. The Executor owns ordinary in-scope implementation and
+   remediation after the outcome is authorized.
+
+No migration step changes the local-only policy for `.aios/`, `.orchestra/`,
+or provider-specific AI setup. A migration is complete only when the active
+entrypoint points to the updated context, owner modifications remain intact,
+and any unresolved legacy conflict is explicitly reported.

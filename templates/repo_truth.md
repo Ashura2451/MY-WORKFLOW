@@ -15,6 +15,14 @@ signature; it does not inspect project semantics.
 - Layout signature: `[recorded during initialization]`
 - Initialization scope: metadata snapshot only; project semantics not inspected
 
+## Freshness and Contradictions
+
+Record when an observation may be stale, what source was compared, and which
+source currently appears to describe reality. Keep contradictions visible;
+do not overwrite intended architecture or business intent merely because the
+repository differs. Each contradiction should identify the owner or decision
+needed to resolve it.
+
 ## Repository Shape
 
 Record languages, frameworks, build systems, package managers, and major

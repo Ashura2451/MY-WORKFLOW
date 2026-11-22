@@ -3,6 +3,11 @@
 This is implementation evidence for `ORCHESTRA-CAPABILITY-MASTERY-001`, not
 canonical project truth or a claim of live Planner/Executor qualification.
 
+This is historical baseline evidence. Its `packet` terminology and references
+to continuous Planner audit describe the superseded 2026-10-29 architecture;
+the current handoff is the Outcome Brief / Completion Report model documented
+in [HANDOFF.md](../HANDOFF.md).
+
 ## Baseline inspected
 
 - Repository: `Ashura2451/MY-WORKFLOW`, branch `main`, revision `b751266` at

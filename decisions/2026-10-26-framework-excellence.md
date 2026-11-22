@@ -42,3 +42,13 @@ impact analysis, data integrity, release safety, domain research,
 performance-measurement validity, documentation, learning, and source-control
 checkpoint guidance. These are activated proportionally by the Executor and
 audited by the Planner rather than routed by code.
+
+## Supersession note — 2026-11-22
+
+The historical decision above remains an accurate record of the architecture
+ratified on 2026-10-26. The active handoff vocabulary and authority model were
+later refined by the Outcome Brief redesign: see
+[SYSTEM_CHANGELOG.md](../SYSTEM_CHANGELOG.md) and
+[HANDOFF.md](../HANDOFF.md). The current model keeps the Markdown-first,
+human-mediated boundary but gives the Executor ordinary autonomy and makes
+Planner product-fitness review optional and proportional.

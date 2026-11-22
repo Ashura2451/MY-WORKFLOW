@@ -7,7 +7,17 @@ description: "Use when choosing between approaches, designing a feature or page,
 
 ## What this skill does
 
-Runs structured discovery, weighs options, and writes or updates a build spec in `docs/specs/`. The main thread writes; it offloads only reading the codebase or fetching the web to a cheap subagent (see *Subagents*). Four modes:
+Runs proportionate discovery and weighs options for consequential architecture,
+security, product, or design decisions. It may write or update an optional
+local decision record in `docs/specs/`; it is not required for ordinary
+Executor engineering. The main thread writes; it offloads only reading the
+codebase or fetching the web to a cheap subagent (see *Subagents*). Four modes:
+
+This capability is selected only when a load-bearing decision or consequential
+design warrants it. It is not a mandatory planning lifecycle for every task.
+The Planner's Outcome Brief remains the human handoff; a project-local spec is
+supporting decision context and cannot require routine Planner approval or
+replace Executor autonomy.
 
 | Mode | When | Design behaviour |
 |---|---|---|
@@ -16,19 +26,29 @@ Runs structured discovery, weighs options, and writes or updates a build spec in
 | `ENHANCEMENT` | Improving, replacing, or scaling something that already exists | Read existing code + specs, focused option comparison |
 | `CROSS-CUTTING` | Standardising a pattern across the whole codebase (error handling, logging, auth, naming) | Sample current state, define the standard precisely, recommend enforcement |
 
-- **Create**: new decision → new spec with status `Proposed`
+- **Create**: a consequential decision that benefits from a durable record → new spec with status `Proposed`
 - **Update**: evolving an existing decision → edit existing spec in place
 - **Supersede**: replacing a past decision → new spec + update old spec's status line
-- **Ratify**: deliberating an `Assumed` spec that `/develop` recorded when the engineer chose to build before deciding → see *Ratify an assumed decision* below
+- **Review an unresolved decision**: deliberating an `Assumed` record when the
+  project requests architecture review; this is not required for ordinary
+  Executor choices → see *Ratify an assumed decision* below
 
-Spec status behaves one of two ways, decided by whether a buildable scope feature links the spec (a `docs/scope/` row whose `spec` cell points to it):
+When a spec exists, its status behaves one of two ways, decided by whether a
+buildable scope feature links it (a `docs/scope/` row whose `spec` cell points
+to it). A spec is not an approval lifecycle for ordinary implementation:
 
-- **Feature linked spec** (typical FEATURE/ENHANCEMENT, or an ARCHITECTURE foundation that has a scope row): status mirrors the feature lifecycle. /architect creates it as `Proposed` and owns its content but never advances the status; /develop advances it to `In Progress` when the feature goes in-progress, then `Accepted` when built, verified, and all load-bearing decisions are ratified (scope `done`). Engineer confirmation ratifies content only; `Accepted` means shipped.
-- **Standalone decision spec** (foundational/stack or cross cutting standard, no scope row links it): decision status. `Proposed` when written, `Accepted` only after the responsible architecture authority ratifies it on confirmation. /develop does not advance it.
+- **Feature linked spec** (typical FEATURE/ENHANCEMENT, or an ARCHITECTURE foundation that has a scope row): status may mirror the feature lifecycle when the project uses that convention. `/architect` creates or updates the record; `/develop` and verification evidence may advance work-state. `Accepted` requires the applicable authority and outcome evidence, not routine Planner approval.
+- **Standalone decision spec** (foundational/stack or cross cutting standard, no scope row links it): decision status. `Proposed` when written; `Accepted` only after the responsible authority resolves the consequential decision. `/develop` does not silently advance it.
 
 A spec documenting already shipped work (the "already built" path, or a linked feature already `existing`) is born `Accepted`.
 
-**The `Assumed` status.** `/develop` may create a spec in status `Assumed` when the engineer chooses to build before a load bearing decision is deliberated. It records the assumption the build used, not a deliberated decision. The feature remains `in-progress` and cannot be marked `done` or accepted while the assumption is load-bearing. Only `/architect` clears the `Assumed` status, by ratifying or superseding it (below). `/architect` never creates an `Assumed` spec; it only deliberates one that already exists.
+**The `Assumed` status.** A project may record an assumption when work must
+proceed before a consequential decision is settled. It records the assumption,
+not approval. The affected outcome cannot claim full acceptance while the
+load-bearing uncertainty remains. Resolution belongs to the appropriate
+authorized architecture, security, or Business Owner process; it is not
+automatically an `/architect` task. `/architect` may deliberate an existing
+assumption when selected, but ordinary Executor choices do not require one.
 
 Writes no code. Never updates `AGENTS.md`/`CLAUDE.md` (/sync owns that).
 
@@ -38,17 +58,18 @@ The main thread runs the conversation and writes the spec; it never hands the wr
 
 - **Read the codebase**: a read-only scan of existing code when the repository is large (ENHANCEMENT/CROSS-CUTTING), using an efficient model and read-only helper supported by the current executor. Returns a compact map, never file dumps.
 - **Fetch from the web**: current tool-landscape and Agent Skill / MCP discovery during the design conversation (Stage c), when a decision needs current facts. Use a research helper and efficient supported model when available. Returns a compact summary, never raw pages.
-- **Cross check the drafted spec** (its primary job is decision completeness: finding values an action must produce whose source the spec never names, and decisions the builder would otherwise invent): a read only pass that reads the finished spec and returns a critique, writing nothing. `/architect` **always asks** whether to run it (never runs or skips it on the engineer's behalf), recommending `Another model` strongly at `GA`/`Beta` (the tiers where these bugs live), offering it at `Alpha`, and recommending `Skip` at `Prototype`; any gap it finds is presented to the engineer with a recommended fix for them to decide, not auto resolved. See *After the spec is written*.
+- **Cross check the drafted spec** (its primary job is decision completeness: finding values an action must produce whose source the spec never names, and decisions the builder would otherwise invent): a read-only pass that reads the finished spec and returns a critique, writing nothing. Offer it when the decision is consequential or the engineer requests stronger review; do not make it a mandatory approval step for ordinary work. Any gap it finds is presented with a recommendation, not silently resolved. See *After the spec is written*.
 
 Web fetching happens once, when a decision needs it (the Stage (c) landscape and tool discovery checks). The links it returns go into the spec's References for a human to follow; the AI never fetches them again (not in the cross check, `/develop`, or `/audit`).
 
 ## Asks vs acts
 
-Ask targeted questions before you write the spec (and before spawning any read/fetch helper); spend the budget on substance. Sort every question:
+Ask targeted questions before writing a spec only when a consequential decision
+needs owner input. Spend the budget on substance. Sort every question:
 
 - **INFER**: anything the prompt or codebase reveals (feature vs architecture, the stack, UI in scope, an already chosen provider). Derive, never ask.
 - **ASK**: only what the engineer alone knows (requirements, preferences, business rules, compliance scope).
-- **RECOMMEND**: anything expertise settles (which provider/library/pattern fits). State the pick, a one line why, and the runner up; they may override. Never a neutral menu, never a silent decision.
+- **RECOMMEND**: anything expertise settles, including ordinary provider/library/pattern choices within approved constraints. State the pick, why, and runner-up in the record; do not turn an Executor implementation detail into a required owner choice.
 
 Never bundle a complete data model, full stack, or ready made acceptance criteria set into one accept or change panel, and never silently decide a tool, provider, or setup choice for them.
 

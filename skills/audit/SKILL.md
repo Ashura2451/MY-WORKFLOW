@@ -7,11 +7,11 @@ description: "Use for repository inspection and context bootstrap when a project
 
 ## What this skill does
 
-When selected by an Executor packet, this is repository inspection and
-context-bootstrap work. It returns bounded repository evidence; it does not
-ratify an implementation, accept a Result Packet, or replace the Planner's
-final audit and continuation decision. The Planner's `audit` capability owns
-acceptance from transported evidence.
+When selected by an Executor's Outcome Brief, this is repository inspection
+and context-bootstrap work. It returns bounded repository evidence; it does
+not replace the Executor's technical delivery, create a separate planning
+lifecycle, or act as an independent product-fitness review. Any later Planner
+review is optional and uses the returned Completion Report.
 
 The context bootstrapper: writes the `AGENTS.md` files every later skill and AI tool reads.
 

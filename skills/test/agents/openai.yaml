@@ -4,4 +4,4 @@
 interface:
   display_name: "Test"
   short_description: "Write focused regression test suites"
-  default_prompt: "Run the test skill: read its SKILL.md, then write focused tests for the current uncommitted change."
+  default_prompt: "Run the test skill: read its SKILL.md, determine the authorized outcome and relevant revision range, then write focused risk-based tests for the affected behavior even when implementation is already committed."

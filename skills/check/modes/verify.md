@@ -38,7 +38,12 @@ Only in refactor mode. It drives the app twice and holds two output sets, so run
   capabilities needed for the comparison.
 - Its job:
   1. Identify the affected surfaces from the diff (endpoints, queries, jobs, pages). Pick representative ones per changed area, favoring output that is most observable and most likely to reveal a behavior shift.
-  2. Capture BEFORE (the state before the change). Prefer a throwaway git worktree at the ref before the change (the base branch, or the commit before the refactor): `git worktree add <tmp> <ref>`, start the app in that worktree, hit each surface, save the raw outputs, `git worktree remove <tmp>`. Only if worktrees aren't available, fall back to `git stash --include-untracked` (plain `git stash` leaves new files behind and contaminates the "before"), restore with `git stash pop` after.
+  2. Capture BEFORE (the state before the change). Reuse the approved workspace
+     when it can safely provide the comparison. Create a throwaway worktree
+     only when the refactor is risky, parallel work makes reuse unsafe, or the
+     host requires isolation; record the reason and remove only that temporary
+     worktree afterward. Otherwise use the project's existing reversible
+     before/after mechanism and preserve unrelated changes.
   3. Capture AFTER: with the change applied, start the app, hit the same surfaces the same way, save the outputs.
   4. Diff before vs after per surface. For a behavior preserving change they must be byte identical (modulo intentional, documented differences). Report any diff as a regression.
 - Relay: surfaces diffed, identical vs differing, the exact diff for any that changed → run `/debug`. Then stop (skip the feature mode steps).

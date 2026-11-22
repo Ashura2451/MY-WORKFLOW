@@ -9,9 +9,21 @@ description: "Use to turn a product idea into a living coarse scope in docs/scop
 
 Turns an idea into an ordered, coarse, living plan and keeps it honest as the product ships. Answers what to build, in what order, how heavy, which need a decision first, not how to build one thing (that is `/architect` and `/develop`).
 
-Scope shape, coarse and small: a slim At a glance table (`# · Feature · Phase · Status`) + feature sections grouped by phase (see `scope-template.md`). Each section: heading `### N. Name` with short tags only when they matter (`needs a decision`, an approach override, a workflow tier override like `· GA`), a 1 to 2 line intent, one `Done when:` line (acceptance criteria seeds, the WHAT), checkbox steps.
+This is an optional consumer-project work-state aid. It projects approved
+product outcomes; it does not replace ORCHESTRA's Outcome Brief, canonical
+`.aios/` truth, or the Business Owner's authority. A scope row, spec, or
+checkbox cannot create a new Planner approval gate or turn a component into an
+externally assigned milestone. The Executor may use this material internally
+while completing one authorized outcome.
 
-Feature shape lifecycle: not yet designed → one box, its entry command. On spec capture, `/architect` fills the built ready shape: `Design it (spec)` ticked, spec linked, `Build it: /develop <feature>` with 2 to 5 milestone sub items rolled up from the spec's `## Build plan`, then `Verify it: /check verify <feature>` and `Test it: /test <feature>`. Atomic build tasks stay in the spec's `## Build plan`, never here; every box is a command or tracked milestone. Status: in the table and beside the heading; spec and code pointers once they exist.
+Scope shape, coarse and small: a slim At a glance table (`# · Feature · Phase · Status`) plus outcome-level feature sections grouped by phase. Each section may include a short intent, one `Done when:` line, and optional progress checkboxes. These are project work-state aids, not mandatory handoffs or approval gates.
+
+Feature shape lifecycle: a clear ordinary outcome may go directly to
+`/develop`; a consequential decision may use `/architect` and a local spec.
+When a spec or scope rollup is useful, keep it outcome-level and proportional;
+do not require a fixed number of milestone boxes or make each internal step a
+handoff. Atomic work remains internal to the Executor. Status and pointers are
+updated only when the project uses this work-state.
 
 One command, inferred intent (`/scope [what]`, never a subcommand):
 - **plan** (default): no scope yet + a product sized idea, or asking for the next slice. Full pass: ask → decompose into coarse feature sections → order + phase → write.
@@ -20,13 +32,20 @@ One command, inferred intent (`/scope [what]`, never a subcommand):
 
 ## Asks vs acts
 
-Senior product engineer. Same infer / ask / recommend discipline as `/architect`: INFER what the idea states (category, obvious capabilities); ASK what cannot be inferred across business, product, go to market in batched rounds (up to 4 questions per round; see Decision panels); RECOMMEND build approach, build order, the workflow tier (project default and any per feature override), which need a spec (expert calls: present them, let the engineer override).
+Senior product engineer. Same infer / ask / recommend discipline as `/architect`: INFER what the idea states; ASK only what the Business Owner must decide about product intent, priorities, or consequential risk; RECOMMEND build approach, build order, workflow depth, and whether a consequential decision record is useful.
 
-Never pick tools: no provider, library, ORM, host, or BaaS chosen or named; that is `/architect`'s job per feature in the spec. A feature implying a tool choice is exactly `Needs spec: yes`. Keep the scope tool agnostic so it doesn't rot.
+Keep the scope tool agnostic, but do not imply that every provider, library,
+ORM, host, or BaaS choice requires `/architect`. The Executor may select and
+document ordinary tools within approved constraints. Use a decision record only
+when the choice is consequential or the project explicitly wants one.
 
-## Decision panels (every user facing choice)
+## Decision panels (consequential product choices)
 
-Every choice is an options panel, never a neutral menu: 2 to 4 concrete options real to this product; exactly one marked `(recommended)` with a one line why (make the call, let them override). Never add your own Other option, the picker appends a free text Other automatically; offer free text yourself only in a plain text fallback with no picker. Capability first: use the current agent's native picker when available; otherwise present the same options as plain text. Use the same rule for batched rounds, up to 4 per round.
+For consequential product choices, use a small options panel: 2 to 4 concrete
+options with one recommended and a one-line tradeoff. Ordinary engineering
+details are inferred or recommended without an owner panel. Preserve the
+capability-first and free-text fallback behavior when a panel is actually
+warranted.
 
 ## Artifact ownership
 
@@ -40,14 +59,20 @@ File shape:
 
 Status lifecycle (`/scope` sets initial status; the pipeline advances it):
 - New features start `planned`. Brownfield: also enroll features that are already there as `existing` (complete) or `in-progress` (partial), the only other statuses `/scope` writes.
-- `/develop` advances pipeline built work (`planned` → `in-progress` → `done`); `/sync` reconciles against the diff. A feature built on an **assumed decision** (its governing spec is `Assumed`, recorded by `/develop` when the engineer chose to build before deciding) remains `in-progress` until `/architect` ratifies or supersedes the decision; it cannot be presented as a completed or accepted outcome while the load-bearing decision is unresolved.
+- `/develop` advances pipeline built work (`planned` → `in-progress` → `done`); `/sync` reconciles against repository evidence. A feature with an **assumed consequential decision** remains visibly unresolved until the appropriate authorized decision owner resolves it; it cannot claim full acceptance while that load-bearing risk remains. This is not an automatic `/architect` route.
 - `done` ≠ `existing`: `done` = this pipeline built and verified it; `existing` predates the workflow; `/develop` and `/sync` never touch `existing` rows.
 - `replan` may set a feature dropped from scope to `dropped`, never deletes rows; `dropped` keeps history, excluded from active counts and work; `/develop` and `/sync` skip it.
 
 Workflow tier (one rigor dial per feature, `Prototype` · `Alpha` · `Beta` · `GA`): how much process a feature warrants. ONE project default (recommended once, plan Step 5b, recorded on the scope header `**Workflow:**` line) and a per feature override (a tag beside the heading, e.g. `· GA`, only when a feature differs from the default; no tag = inherit). What the tier drives:
-- **Design time**: higher tier → more likely `Needs spec: yes`, and the spec's cross model decision critic runs (auto at `GA`/`Beta`). `Prototype`/`Alpha` features are often `Needs spec: no`.
+- **Design time**: higher tier may justify stronger review or a decision record
+  for consequential work. No workflow tier makes a local spec mandatory for
+  ordinary implementation.
 - **After `/develop`** (the verification tail): `Prototype` = nothing (rely on `/develop`'s own build time self check); `Alpha` = `/check verify`; `Beta` = `/check verify` + `/test`; `GA` = adds a fresh model `/check review` + `/document`.
-- **What closes `done`** (the last required stage marks it): `Prototype` → `/develop` (build + self check); `Alpha` → `/check verify`; `Beta`/`GA` → `/test`. A load-bearing `Assumed` spec blocks `done` at every tier until `/architect` ratifies or supersedes it; ordinary implementation details do not require a spec.
+- **What closes `done`** (the last applicable stage marks it): `Prototype` →
+  `/develop` (build + self check); `Alpha` → `/check verify`; `Beta`/`GA` →
+  `/test`. An unresolved consequential decision blocks a full acceptance claim
+  until the appropriate authority resolves it; ordinary implementation details
+  do not require a spec.
 
 `/scope` recommends the project default from the risk and size of the feature mix (Step 5b), the same signals `/architect` and `/develop` read; `/develop` reads the effective tier (feature override, else project default, else inferred) to scale the next steps it recommends, so a `Prototype` project is not told to run verify and a `Alpha` project is not told to run a full review chain.
 

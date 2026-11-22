@@ -1,81 +1,83 @@
 # Human-mediated workflow
 
-ORCHESTRA has no executable control loop. Its operating loop is a deliberate
-exchange of Markdown between a Business Owner, a Planner environment, and an
-Executor environment:
+ORCHESTRA has no executable control loop. Its operating model is a small,
+human-mediated exchange between a Business Owner, a Planner environment, and
+an Executor environment:
 
-1. The Business Owner supplies intent, decisions, project truth, and any prior
-   Result Packet to the Planner.
-2. The Planner reasons, researches when useful, chooses the next objective,
-   selects applicable skills, and writes one Execution Packet.
-3. The Business Owner copies that packet into the repository-capable Executor.
-4. The Executor reads the local instructions, inspects repository reality,
-   implements the approved scope, runs the project's real checks, and writes
-   one Result Packet.
-5. The Business Owner copies the Result Packet back to the Planner.
-6. The Planner audits evidence, distinguishes accepted from unverified work,
-   requests remediation or escalation when needed, and selects the next
-   objective.
+1. The Business Owner supplies intent and any available project truth.
+2. The Planner researches proportionately, discovers product gaps, compares
+   meaningful solutions when needed, and selects one outcome.
+3. The Planner gives the Executor an Outcome Brief with success criteria,
+   boundaries, risks, and authorization conditions.
+4. The Executor inspects the real repository, researches technical questions,
+   implements the complete outcome, verifies it, repairs in-scope failures,
+   maintains affected local truth, and returns a Completion Report.
+5. The Business Owner may request a Planner product-fitness review for a
+   consequential outcome, or the Planner may use the report to recommend the
+   next outcome. Routine technical completion does not wait for that review.
+
+For a clear, trivial, low-risk task, the owner may send a direct objective to
+the Executor. Evidence Requests and Evidence Packets are used only when a
+missing repository fact materially affects planning.
 
 ## Gates expressed in Markdown
 
-- Missing or contradictory business authority stops planning.
+- Missing or contradictory business authority stops or narrows planning.
 - Missing repository facts become a bounded Evidence Request, not an invented
   fact.
-- Missing load-bearing architecture decisions stop implementation.
-- Security, data, integration-contract, reliability, AI-product, release,
-  shared-component, domain, performance, and material UI concerns activate
-  their focused skills.
-- Material work requires criterion-level evidence. A test count is not visual,
-  functional, staging, production, or Business Owner proof.
-- The Executor reports evidence; the Planner owns final technical acceptance;
-  the Business Owner owns final business approval.
-- Remediation is bounded by the packet's scope and stop conditions. The
-  Executor may diagnose, fix, and rerun routine failures caused by its own
-  changes within that assignment; persistent, pre-existing, unrelated,
-  architectural, or scope-expanding failures become an escalation rather than
-  a new routine assignment.
+- Missing load-bearing architecture or domain knowledge becomes research,
+  escalation, or a safe stop.
+- Security, data, integration, reliability, AI-product, release, shared,
+  domain, performance, and material UI concerns activate only the focused
+  skills relevant to the outcome.
+- Complete user journeys, persistence, authorization, recovery, and rendered
+  behavior are verified when applicable; tests and status codes are supporting
+  evidence, not universal proof.
+- The Executor reports what was observed. A Planner product-fitness review is
+  optional/proportional and does not recreate routine supervision.
+- Missing capabilities remain `BLOCKED` or `NOT VERIFIED`.
+- Remediation of ordinary failures caused by the change is in scope. Scope,
+  architecture, authority, destructive, production, or protected-invariant
+  conflicts are escalated with useful evidence.
 
 ## Truth and synchronization
 
 `.aios/vision.md`, `.aios/architecture.md`, and `.aios/repo_truth.md` are the
-consumer project's canonical truth artifacts. The Planner never edits them
-directly. An authorized truth update is carried in the Execution Packet; the
-Executor applies it, validates the diff, and reports the evidence. There is no
-metadata-only synchronization command.
+consumer's canonical truth, with separate authority domains. The Planner never
+edits them. The Executor updates only affected sections from observed facts
+when authorized and preserves contradictions and freshness limitations.
 
-`.orchestra/` is installed Executor guidance. It is not project truth and must
-not become a second architecture store. Updates are a reviewed copy/update
-procedure described in [INSTALL.md](../INSTALL.md); locally modified files are
-not silently overwritten.
+`.orchestra/` contains installed operational context, not project truth. The
+conflict-aware procedure in [INSTALL.md](../INSTALL.md) synchronizes it only
+when relevant. Consumer `.aios/`, `.orchestra/`, and known provider-specific AI
+setup remain local-only; framework Markdown sources remain distributable.
 
-## Proportionality
+## Proportionality and efficiency
 
-A small documentation or isolated source correction can use a short packet,
-focused validation, and concise result. Consequential work expands only the
-skills, evidence, review, and approval needed for its actual risk. Markdown
-guides behavior and interpretation; it does not technically guarantee that an
-AI follows every rule.
+A tiny correction uses focused context, a direct objective or short brief, and
+concise checks/reporting. A meaningful outcome uses a complete journey and
+criterion-level evidence. Consequential or unfamiliar work expands research,
+alternatives, recovery, security, operations, or independent review only where
+the risk justifies it.
+
+Prefer deterministic regression checks, compact results, reusable journeys,
+targeted agentic exploration, and failure-focused diagnostics. Do not create
+worktrees, evidence archives, or repeated Planner rounds without a concrete
+isolation, acceptance, regulatory, or recovery reason.
 
 ## Escaped-defect learning
 
-When a defect escapes the planned checks or acceptance, run a narrow,
-evidence-based postmortem before closing the follow-up:
+When a defect escapes planned checks or acceptance, run a narrow follow-up:
 
-1. Record the immediate cause and the business or safety invariant that was
-   violated.
-2. Explain why the behavior was missed: requirements omission, discovered
-   behavior not reconciled, inadequate check, check not executed, misleading
-   evidence, or an authority/continuity failure.
-3. Identify related operations, roles, states, consumers, and failure paths
-   that may share the defect; bound the inspection to evidence of exposure.
-4. Add or adjust the smallest useful regression, acceptance criterion, packet
-   field, or skill guidance, and rerun the affected checks.
-5. Record whether architecture, canonical truth, or workflow guidance needs a
-   synchronized change. Do not convert one escaped defect into an unbounded
-   process expansion.
+1. record the immediate cause and violated user, business, or safety invariant;
+2. identify whether the miss was a requirement gap, omitted discovered
+   behavior, inadequate or unexecuted check, misleading evidence, or authority
+   failure;
+3. inspect related states, roles, consumers, and failure paths only as far as
+   evidence indicates exposure;
+4. add the smallest useful regression, criterion, product-gap note, or skill
+   correction and rerun the affected checks;
+5. synchronize canonical truth or guidance only when the evidence warrants it.
 
-The learning record preserves the defect, cause, missed control, corrective
-action, evidence, owner, and remaining uncertainty. It is evidence for a
-future task, not a replacement for the canonical architecture or business
-decision.
+The learning record is evidence for a future outcome, not a new mandatory
+process layer.

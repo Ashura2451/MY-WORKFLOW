@@ -1,7 +1,10 @@
 # Acceptance Contract
 
 This contract defines the smallest common language for completion proof. It
-does not replace Planner judgment or Business Owner approval.
+does not create a mandatory Planner approval loop or replace Business Owner
+approval where the owner retains that authority. The Executor uses it to
+verify the approved outcome; an optional Planner product-fitness review may
+use the resulting evidence for consequential boundaries.
 
 ## Acceptance dimensions
 
@@ -58,7 +61,8 @@ acceptance.
 
 ## Coverage reconciliation
 
-For material objectives, compare three views before declaring acceptance:
+For material objectives, compare three views before reporting completion or
+requesting a product-fitness review:
 
 | View | Required contents |
 |---|---|
@@ -76,7 +80,7 @@ Classify every material discrepancy as applicable, including:
 - contradicted by repository or runtime reality;
 - known affected behavior not covered by acceptance.
 
-No material discrepancy may be treated as a pass without an explicit
+No material discrepancy may be silently treated as a pass. Give it an explicit
 disposition, owner, and evidence requirement. `No evidence` is not the same
 claim as `No behavior`; preserve that distinction in the acceptance matrix.
 

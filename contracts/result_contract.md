@@ -1,106 +1,89 @@
-# Result Contract
+# Completion Report Contract
 
-> Canonical successor to the v1 implementation report schema.
+This file retains the historical `result_contract.md` path for compatible
+installations. The active report is the proportional Completion Report in
+[HANDOFF.md](../HANDOFF.md). It is human-readable evidence, not a machine
+protocol and not a mandatory Planner approval gate.
 
-Every executor result must be structured enough for audit without reopening the whole repository.
+## Status values
 
-This is a human-readable Result Packet schema. It is the authority for the
-fields the Planner needs from an Executor; it is not a machine protocol and
-does not require preprocessing.
+- `Completed`
+- `Completed with Follow-up Required`
+- `Partially Completed`
+- `Blocked`
+- `Failed`
+- `Cancelled`
 
-## Required Fields
+## Required report content
 
-- Task ID
-- Status
-- Summary
-- Actual Scope
-- Files Changed
-- Architecture Impact
-- Runtime Impact
-- Research Performed, including sources/paths, observations, versions or
-  context, and limitations
-- Findings Applied to Design/Implementation Decisions
-- Alternatives and Tradeoffs, when material
-- Affected Screens, Interactions, Workflows, and Backend Operations Validated,
-  when applicable
-- Validation Evidence
-- Failures
-- Risks
-- Unknowns
-- Technical Debt Created
-- Technical Debt Removed
-- Architectural Drift
-- Decisions Required
-- Recommendation
-- AIOS Handoff
-- Scope Assessment, source, and supporting evidence when scope is semantic
-- Learning: assumptions proven or disproven, truth/architecture implications,
-  debt changes, and bounded follow-up actions
-- Unresolved Research Questions and Source Limitations
-- Specified / Discovered / Observed Coverage Reconciliation
-- Verification Source State: Starting Revision, State Under Test, Final Reviewed State, Working Tree / Diff Identity, and Environment
-- Unchanged Consumers and Regression Surfaces Considered
-- Independent Challenge: Reviewer Identity or Relationship, or Explicitly Unavailable
-- Capability Resolution and Application: selected/added capability, local path
-  or `MISSING`, decision/check changed, and evidence or limitation
+The Executor reports only what it actually did and observed:
 
-## Status Values
+- outcome identity, status, delivered capability, actual scope, and files
+  changed;
+- material technical decisions, alternatives, architecture/runtime/data
+  impact, and task-related cleanup;
+- independent research, sources/paths, findings applied, limitations, and
+  unresolved questions;
+- user journeys or system operations actually exercised;
+- commands actually executed, results, failures, bounded recovery, risks,
+  unknowns, and missing capabilities;
+- updates to local truth or operational context, if authorized;
+- source-state identity: starting revision, state tested, final reviewed state,
+  working-tree/diff identity, and environment;
+- specified/discovered/observed reconciliation and unchanged consumers or
+  regression surfaces considered;
+- next safe action and decisions requiring Business Owner authorization.
 
-- Completed
-- Completed with Follow-up Required
-- Partially Completed
-- Blocked
-- Failed
-- Cancelled
+## Criterion evidence
 
-## Evidence Rules
+For material outcomes, each mandatory criterion has a stable ID and a record:
 
-For material work, `acceptance_evidence` is a criterion-level matrix. Each
-record names a stable criterion, state (`PASS`, `FAIL`, `BLOCKED`, `SKIPPED`,
-or `NOT VERIFIED`), method, environment, observed result, and provenance.
-Aggregate test counts do not satisfy a required workflow. Simulated evidence
-must remain labeled as simulated and cannot be reported as live functional,
-experience, operational, or Business Owner proof. A missing or blocked
-mandatory criterion prevents full acceptance.
+```text
+criterion_id | PASS | FAIL | BLOCKED | SKIPPED | NOT VERIFIED
+method:
+environment:
+observed result:
+provenance / reviewer relationship:
+```
 
-For material work, the Result Packet must preserve the specified/discovered/
-observed reconciliation and every material discrepancy's disposition. It must
-also identify the verification source state: starting revision, state actually
-tested, final reviewed state, working-tree or diff identity, and environment.
-Later changes invalidate affected evidence until the relevant checks are
-rerun. A commit hash identifies a revision; it does not authenticate a person,
-tool, or review. A same-model self-review must not be reported as an
-independent challenge. If an independent challenge was unavailable, say so.
+`PASS` requires an observed result and provenance. A command, test count,
+successful HTTP response, mock, screenshot, or report structure alone does not
+prove the intended user or business outcome. Simulated evidence cannot be
+reported as live functional, experience, operational, or owner proof. A missing
+browser, runtime, credential, external service, domain expert, or owner check
+keeps the affected criterion `BLOCKED` or `NOT VERIFIED`.
 
-The research report must distinguish Planner findings from the Executor's
-independent investigation and show how relevant findings affected the selected
-approach. A claim that research occurred or a URL list without decision evidence
-is insufficient. Material UI and backend criteria require outcome evidence
-from the affected experience or operation; if the necessary environment or
-source is unavailable, state the limitation and keep the affected criterion
-blocked or not verified.
+## Coverage reconciliation
 
-- Completed results must contain substantive Actual Scope, Validation Evidence,
-  and AIOS Handoff content.
-- Files Changed is required for implementation/documentation work unless task
-  semantics explicitly allow a no-code result.
-- Risks and Unknowns must either list real issues or explicitly state none
-  identified; empty lists are not enough for completed work.
-- Validation evidence must list only commands actually executed.
-- Evidence from an earlier revision or pre-change working tree is not evidence
-  for later changed content unless the affected validation was rerun.
-- Each validation record must identify the executed command, a positive result
-  (or successful exit code), `observed: true`, and an `observed_by` or
-  `evidence_origin` source. String values such as `"false"` do not count as
-  observed. Recognized sources are classified separately as executor-reported,
-  control-plane-observed, independently re-run, independent-review, or
-  reference simulation; a provenance label describes a claim and does not
-  authenticate it.
-- Audit checks Result Contract task identity against the Task Contract ID.
-- Explicit included and excluded paths are evaluated against declared changed
-  paths. Semantic scope needs an assessment, supporting evidence, and a
-  recognized source; missing or unsupported evidence cannot pass.
-- Failed or skipped validation must be explicit.
-- Unknowns are acceptable; hidden assumptions are not.
-- Technical debt must be classified as None, Intentional, Transitional, Accidental, or Unknown.
-- Recommendations are evidence for audit, not final architectural decisions.
+For a meaningful outcome, compare:
+
+| View | Required contents |
+| --- | --- |
+| `SPECIFIED` | brief, approved truth, decisions, and success criteria |
+| `DISCOVERED` | repository/domain inventory, roles, states, consumers, and failure paths |
+| `OBSERVED` | executed checks, runtime/rendered observation, and review evidence |
+
+Classify each material discrepancy as specified-but-not-implemented,
+implemented-but-not-verified, discovered-but-omitted, simulated-only,
+unauthorized, contradicted by reality, or uncovered affected behavior. Give it
+an explicit disposition; `No evidence` is not the same claim as `No behavior`.
+
+## Research and independence
+
+The report distinguishes Planner context from Executor investigation and states
+how findings changed the implementation or design. A list of URLs is not
+research evidence. A same-model or same-thread self-review is not independent;
+name the independent reviewer or say that the challenge was unavailable.
+
+The report is a factual technical delivery record. Routine completion does not
+need Planner ratification. A separately requested product-fitness review may
+use the report to identify gaps, acceptance advice, or the next outcome.
+
+## Proportionality
+
+Trivial work may use a short report with the objective, files, checks, result,
+and limitation. Consequential work expands the evidence to the dimensions that
+can affect its outcome: implementation, engineering, functional, experience,
+security, operational, data integrity, performance, or Business Owner approval.
+Do not create a duplicate evidence archive unless a regulatory, security,
+migration, release, operational, or similarly material boundary justifies it.

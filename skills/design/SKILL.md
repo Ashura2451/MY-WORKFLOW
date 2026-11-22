@@ -5,8 +5,8 @@ description: "Research design direction, create or update DESIGN.md, validate UI
 
 # Design skill
 
-This file is the canonical `design` capability. The Execution Packet names the
-capability and points the Executor to the full project-local material under
+This file is the canonical `design` capability. The Outcome Brief may name the
+capability and point the Executor to the full project-local material under
 `.orchestra/`. This skill is progressive-disclosure guidance, not a second
 capability definition or a code-routed implementation.
 

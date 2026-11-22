@@ -10,7 +10,9 @@ framework.
 ## Stage
 
 The executable control plane has been removed; the Markdown workflow is the
-maintained operating model.
+maintained operating model. Outcome Briefs and Completion Reports are the
+default handoff, and routine Executor delivery does not wait for Planner
+ratification.
 
 ## Pending Decisions
 

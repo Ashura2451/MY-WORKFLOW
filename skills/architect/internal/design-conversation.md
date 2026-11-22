@@ -46,17 +46,27 @@ State it: *"Reading this as a new **FEATURE** on your existing stack (from `AGEN
 
 ### Staged design conversation: gated, acceptance criteria first (main model)
 
-An ordered sequence of stages walked one dimension at a time: one question per real choice, offering the current real options with your suggested pick marked (one line why); the engineer chooses. Never bundle a whole decision (the full acceptance criteria set, data model, stack, endpoint table, or authz model) into one accept or change panel; that applies to every stage. Assemble the spec from their per question answers; the engineer confirms the assembled result in the final spec review (the one place a whole artifact is shown for accept or change), and the data model additionally gets a light confirm at the end of its own walk, because a wrong one cascades. No vital dimension is silently decided or skipped. What you build becomes the spec's `## Requirements` and `## Build plan` (decision only spec: the `## Proposed stack`). Generate every question from *this* topic; an auth feature, a reviews feature, and a stack decision share none.
+For a consequential decision, use a proportionate sequence of stages and ask
+only questions that can change the recommendation, authorization, safety, or
+acceptance. Ordinary implementation details may be inferred or recommended by
+the Executor. Do not turn every library, field, or internal step into an owner
+question or external approval boundary. A local spec is an optional decision
+record; the Outcome Brief remains the handoff and the Executor remains
+autonomous within its authority.
 
 Mechanics (every question, no exceptions):
 - **Offer the real options; exactly one is marked `(recommended)`** with a one line why (you make the call, they override). List every choice that genuinely applies, not a token two. Where the picker caps the count (Claude Code's `AskUserQuestion` allows four), present the strongest and let the custom slot carry the rest, or split across rounds; never drop real options to fit.
 - **The last choice is always a free text custom input.** Claude Code's picker appends that "Other" slot automatically (don't add your own); in a plain text fallback, add it explicitly as the final option. This holds for design questions and confirm panels alike (the data model, accept the spec, References consent, an overlapping spec): one recommended option plus the custom slot.
-- **Grill down to the smallest load bearing decision.** Work out every decision this specific project needs, from the big architectural calls to the smallest tool and setup choices, and ask each as its own question with a recommended pick and current, real options you generate at runtime. No choice is too small to route through the engineer; never silently decide one for them.
+- **Grill down only consequential decisions.** Work out each decision that can materially change product intent, approved architecture, security/authorization, durable contracts, protected invariants, or risk. Infer and document ordinary technical choices instead of routing every small choice through the engineer.
 - Capability first, per the picker/custom slot mechanics above. Batch related questions up to 4 per call, run as many rounds as a stage needs, fold prior answers forward so it reads as one continuous interview.
 
 Still infer the framing, but ASK the design inputs. Within each stage, sort every dimension INFER / ASK / RECOMMEND (see *Asks vs acts*): INFER silently from the prompt/codebase/`AGENTS.md`; ASK the engineer the design inputs (data model, stack, provider, methods, rules) one phase at a time with a suggested pick; RECOMMEND the small internal implementation details they don't want to weigh in on.
 
-**Your mandate (senior+ role):** you are the Staff/Principal engineer accountable if this ships wrong. The spec is the complete build spec `/develop` implements from; any blank dimension becomes a question partway through the build, or a wrong guess. Leaving a gap is the failure mode; be exhaustive, cover everything a senior engineer would pin down before writing code.
+**Your mandate (senior+ role):** you are the Staff/Principal engineer
+accountable for consequential recommendations. A spec, when warranted, is a
+decision record and build aid; the Outcome Brief and repository truth govern
+ordinary execution. Be complete about material risks without forcing exhaustive
+ceremony onto low-risk work.
 
 **Before the stages, enumerate every load bearing dimension of this feature and assign each to the stage that owns it,** sorting each INFER / ASK / RECOMMEND. Checklist (not all apply; add feature specific ones):
 
@@ -74,6 +84,11 @@ Still infer the framing, but ASK the design inputs. Within each stage, sort ever
 - **Observability**: what to log, metrics, alerts
 - **Configuration & secrets**: new env vars, feature flags, credentials
 - **UX surface (if UI in scope)**: capture the requirements (what each screen must show/do, states, accessibility); leave pixel/layout detail to `/develop`
+
+The detailed walks below are conditional. Use them for consequential decisions
+or when the Outcome Brief leaves material authority, safety, data, or product
+questions unresolved. Ordinary implementation choices may be inferred,
+recommended, and documented by the Executor without a spec interview.
 - **Discoverability & SEO (public facing features)**: for any publicly indexed page: metadata, structured data (JSON-LD), OG/social cards, canonical URLs, sitemap/robots, SSR/SSG vs client render. Skip for internal/auth walled surfaces.
 - **UI design (when the topic IS a page/screen, e.g. "home page UI", "shop page UI")**: a real design decision; the spec is the page's build spec. Settle:
   - **Design source: ASK, never assume.** Never auto pick the source (not even "a design MCP is connected, so use it"). Ask *"How should I get the design for this?"* as a panel with no recommendation picked in advance: **From a design tool** (a connected design MCP, e.g. Figma, to pull the real tokens, spacing, components, and frames; use it or offer to connect it) · **From a screenshot or images I'll give you** · **From the existing `DESIGN.md` / current UI** · **No design yet, suggest a direction** (only if picked do you propose a style). The picker adds its own Other. Record the chosen source in the spec (for a design tool, which file and frames) so `/develop` uses the same one. If they pick a design tool but no MCP is connected, point them to connect it (see *Tool skills & MCP*), then proceed.
@@ -117,7 +132,12 @@ Then walk the stages in order as one continuous, step by step interview. Ask eac
 
 **Collect the RECOMMEND items** you will settle yourself when you write the spec (calls better made with full design context) as a list; decide each there, stating the pick + one line why + the runner up, and never echo one back as an open question.
 
-**Completeness gate (before writing, do not skip).** Do not start writing the spec until every load bearing dimension above is accounted for: each is ASKED, or INFERRED with the inference stated back, or explicitly not applicable. Any still open → keep asking; an unasked dimension becomes a guess partway through the build. Depth is the goal: when in doubt, ask the extra question. Never fold two distinct dimensions into one option, never end with a dimension silently skipped. A short interview is a red flag; a real feature spans many dimensions and many batched rounds.
+**Proportional completeness gate.** Before writing a consequential spec, account
+for every material dimension that could change the decision, safety, acceptance,
+or authorization: ASK, INFER with evidence, RECOMMEND, or mark not applicable.
+Do not keep asking after the decision is supportable. For ordinary work, the
+Executor may resolve non-material details and record them in the Completion
+Report; no spec or interview is required.
 
 **After all stages are signed off** (buildable feature spec): the confirmed acceptance criteria seed the spec's `## Requirements`; the confirmed data model, API surface, and stack derive `## Build plan` (each task tagged with the AC it satisfies; the data model is the target, its migration sized to the feature as in Stage (b)). For a decision only spec (an ARCHITECTURE stack decision or a CROSS-CUTTING standard) there is no `## Requirements`/`## Build plan`: the spec is the decision itself (`## Proposed stack` / `## Standard definition`), and the feature that executes it (e.g. the scaffold sub task) derives its steps at `/develop` time. Order and slice the plan through your Staff/Principal lens on the feature's build approach (read in pre-flight: row override, else project default), reasoning about what it implies rather than a fixed recipe. With no approach on record, default to end to end slices and note the assumption. Then write the spec (below).
 
