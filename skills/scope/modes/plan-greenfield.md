@@ -27,4 +27,7 @@ Then the feature slices, ordered and phased per Step 3. Phasing column: `Foundat
 
 Shape the slices exactly as the chosen approach's persona directs (`approaches/<name>.md`, already read in Step 3 of `plan.md`, whose role you have adopted). The approach changes WHAT the slices are, not just labels: every capability as its own fully built feature with `Slice 1 … Slice N` stapled on has NOT honored the approach. Follow the persona's decomposition rule, its first slice or deliverable, its real vs deferred split, and its sequencing, and let its worked example calibrate the shape.
 
-Whatever the approach, most rows do NOT each need their own spec: the early slice rests on the foundational specs (data model, auth), and later slices usually extend a decided pattern. Still apply the invent test per row, but expect far fewer `Needs spec: yes` rows than a flat feature list; nearly every row needing one means you decomposed into full features, slice again.
+Whatever the approach, most rows do NOT each need their own decision record:
+the early slice may reuse a consequential foundation decision, and later
+slices usually extend a decided pattern. Use records only where a material
+boundary warrants them; ordinary rows go directly to Executor implementation.
