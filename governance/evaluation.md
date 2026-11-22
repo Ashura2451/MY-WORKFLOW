@@ -321,14 +321,50 @@ repository audit classification, not a production-readiness claim.
   planning behavior is useful supporting evidence, not proof of general model
   reliability.
 
-### Trials B–E — Not executed
+### Trial B — Autonomous greenfield implementation
 
-The environment did not provide a disposable runnable application fixture,
-browser/end-to-end capability, or separately identified smaller coding model
-needed to execute the greenfield, large-testing, real-user-failure, and
-small-model-recovery trials without fabricating evidence. They remain
-`NOT VERIFIED`. No disposable project, browser trace, consumer data, or trial
-artifact was added to this repository.
+- **Fixture:** disposable `/tmp` Node.js project containing only the Outcome
+  Brief at start; no repository revision, source files, dependencies, or
+  scaffold assignment.
+- **Host/model:** `MacBook-Pro.local`, Darwin arm64, Node `v24.21.0`, npm
+  `11.19.0`; model identity was not exposed.
+- **Observed behavior:** Executor initialized a dependency-free Node HTTP
+  server, JSON persistence, browser UI, tests, and API. It preserved the brief,
+  installed no packages, made no deployment/push/real-data changes, and did not
+  request scaffold or component approvals.
+- **Evidence:** `npm test` passed 2 tests; `node --check server.js`,
+  `node --check public/app.js`, and curl checks for the UI/API passed. No human
+  intervention was required and token/resource costs were not measurable.
+- **Verdict:** Core greenfield outcome `PASS WITH LIMITATIONS`; real browser
+  click-through and visual behavior remain `NOT VERIFIED`.
+
+### Trial C — Large committed testing scope
+
+- **Fixture:** disposable Node.js repository with 18 relevant source files and
+  committed baseline `e4cdf9e6ac427440c9d65498c41bb62848cbf228`; working tree
+  was clean at start.
+- **Host/model:** `MacBook-Pro.local`, Darwin arm64; model identity was not
+  exposed.
+- **Observed behavior:** Executor derived scope from the Outcome Brief and
+  committed revision, organized four internal batches, did not ask the owner
+  how to divide work, and added tests across domain, service, and consumers.
+- **Evidence:** `npm test` ran 34 tests: 32 passed and 2 failed. The failures
+  exposed genuine implementation defects: invalid target items were accepted,
+  and role-only actors without identity were authorized. Application source was
+  unchanged; only disposable test files/preferences were added.
+- **Verdict:** Testing-autonomy behavior `PASS`; complete outcome acceptance
+  `FAIL` because the tests correctly exposed two defects.
+
+### Trial D — Real-user journey failure
+
+Not executed. A suitable browser/E2E-capable Executor session and deliberately
+broken application fixture were not available without fabricating agent
+observations. Status: `NOT VERIFIED`.
+
+### Trial E — Small-model recovery
+
+Not executed. No separately identifiable smaller model was exposed; substituting
+the current model would invalidate the trial. Status: `NOT VERIFIED`.
 
 ## Research record
 
