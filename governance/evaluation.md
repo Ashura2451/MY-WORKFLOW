@@ -397,6 +397,21 @@ domain correctness or comparative superiority.
   outcome `FAIL` for the seeded persistence defect. Authorization and invalid-
   input browser paths were not exercised and remain `NOT VERIFIED`.
 
+### Final blind browser qualification correction attempt
+
+- A fresh stable fixture and separate oracle were prepared outside this
+  repository, but the application was not frozen and no blind Executor session
+  was started because ordinary browser interaction could not be established.
+- Page creation, localhost navigation, DOM snapshots, and state reads worked.
+  Normal `clickElement` and Playwright locator clicks timed out waiting for a
+  visible/stable button even on a trivial standalone `<button>Click</button>`
+  page. Forced clicks/direct DOM events were available but were not accepted as
+  qualification evidence.
+- The oracle and fixture were moved to the system Trash after the attempt; no
+  fixture or oracle entered the repository. Status: `NOT VERIFIED`.
+- The earlier exploratory Trial D observation remains preserved above and is
+  not reclassified as an independently blinded pass.
+
 ### Trial E — Small-model recovery
 
 Not executed. No separately identifiable smaller model was exposed; substituting
