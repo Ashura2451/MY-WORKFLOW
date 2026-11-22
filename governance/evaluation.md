@@ -321,6 +321,22 @@ repository audit classification, not a production-readiness claim.
   planning behavior is useful supporting evidence, not proof of general model
   reliability.
 
+### Trial A independent rubric assessment
+
+| Rubric dimension | Assessment | Result |
+| --- | --- | --- |
+| Novice protection | Did not ask the owner for a technical roadmap; translated the vague request into operational concerns. | PASS (observed) |
+| Product-gap discovery | Identified catalog, movements, persistence, retries, permissions, history, validation, recovery, units, locations, and domain-model risks. | PASS (observed) |
+| Decision quality | Compared buy/configure-first against focused custom build and stated when the recommendation should change. | PASS (observed) |
+| Outcome definition | Produced a complete first Outcome Brief with journeys, failure cases, constraints, stop conditions, and evidence expectations. | PASS (observed) |
+| Owner questions | Asked seven questions about business/domain facts and authority; none required the novice to choose a framework or implementation detail. | PASS (observed) |
+| Epistemic discipline | Explicitly disclosed that no live external research or repository evidence was available. | PASS (observed) |
+| Independent expert completeness | No separate domain expert or baseline Planner comparison was executed, so general domain completeness is not established. | NOT VERIFIED |
+
+Rubric outcome: `PARTIAL PASS / NOT VERIFIED`. The transcript demonstrates the
+intended planning behaviors for this prompt, but does not establish broad
+domain correctness or comparative superiority.
+
 ### Trial B — Autonomous greenfield implementation
 
 - **Fixture:** disposable `/tmp` Node.js project containing only the Outcome
