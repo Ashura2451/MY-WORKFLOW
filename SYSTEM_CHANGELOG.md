@@ -25,14 +25,35 @@ does not maintain those files.
   templates, and affected skills with the new authority boundary. Consumer
   `.aios/` and `.orchestra/` remain local-only; no runtime, provider, CI, or
   testing tool was introduced.
-- Validation: governance/install contracts, shell syntax, link/frontmatter
-  checks, `git diff --check`, and the validator self-test pass. No live agent
-  qualification, consumer installation, deployment, or push was performed.
+- Initial implementation validation: governance/install contracts, shell syntax,
+  link/frontmatter checks, `git diff --check`, and the validator self-test
+  passed. At that stage no live agent qualification, consumer installation,
+  deployment, or push had been performed.
 - Independent review remediation: reconciled legacy scope, architect, develop,
   and test skills with Executor autonomy; testing scope now includes committed
   revision ranges and affected consumers; added six targeted qualification
   scenarios while preserving the original 46-case matrix. No live behavioral
   scenario is claimed as passed.
+
+## 2026-11-22 — Practical qualification evidence
+
+- Trial A produced a partial Planner qualification: novice-owner gaps,
+  alternatives, outcome framing, and high-value owner questions were observed;
+  live external research, domain-expert comparison, and broad reliability remain
+  unverified.
+- Trial B demonstrated dependency-free greenfield initialization and a complete
+  inventory capability in one disposable Node outcome; deterministic tests and
+  API checks passed, while browser click-through remained unverified.
+- Trial C demonstrated committed-revision testing scope and internal batching
+  across 18 source files. Its 34-test run found two genuine application defects;
+  testing autonomy passed, feature acceptance failed as expected.
+- Trial D exploratory browser work discovered a seeded persistence defect. A
+  later blind-qualification attempt remained `NOT VERIFIED` because ordinary
+  clicks timed out even on a trivial button; forced/direct interactions were not
+  accepted as browser qualification evidence.
+- Trial E and baseline comparison remain `NOT VERIFIED`; no smaller model or
+  equivalent simpler-agent baseline was available. Disposable fixtures and
+  oracles were not added to this repository.
 
 ## 2026-10-29 — Planner precision and existing-install reconciliation
 
