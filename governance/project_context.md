@@ -37,7 +37,8 @@ These files may guide execution, but they do not override canonical truth, gover
 - The Planner reasons only over project context and repository evidence supplied
   or transported to it; it has no direct consumer-repository access.
 - The Executor inspects repository context and returns requested facts through
-  the existing EvidencePacket and implementation results through ResultPacket.
+  an optional Evidence Packet and implementation results through a Completion
+  Report.
 - Root project context should stay global and short.
 - Nested context is allowed when a subtree has distinct conventions.
 - Executor-specific files should point to canonical or tool-agnostic context instead of duplicating it.

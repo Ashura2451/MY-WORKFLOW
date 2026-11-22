@@ -9,8 +9,9 @@ description: "Confirm a change before merge by verifying observable behavior aga
 
 ## What this skill does
 
-Verification and review produce evidence for the Planner; they do not by
-themselves ratify business acceptance. For material work, map every mandatory
+Verification and review produce evidence for the Executor's Completion Report
+and any optional product-fitness review; they do not by themselves ratify
+business acceptance. For material work, map every mandatory
 criterion to `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, or `NOT VERIFIED` with
 method, environment, observed result, and provenance.
 

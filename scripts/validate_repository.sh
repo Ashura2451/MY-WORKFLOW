@@ -18,8 +18,9 @@ reject_text() {
 }
 
 check_core_policy() {
-    grep -Fq '## Requirements completeness and coverage challenge' "$1" &&
-        grep -Fq 'specified, discovered, and observed' "$1"
+    grep -Fq '## Proactive product-gap discovery' "$1" &&
+        grep -Fq '## Verification and real user journeys' "$1" &&
+        grep -Fq 'If a required capability' "$1"
 }
 
 check_skill() {
@@ -95,13 +96,13 @@ done
 for skill in "$ROOT"/skills/*/SKILL.md; do check_skill "$skill"; done
 for markdown in $(git -C "$ROOT" ls-files '*.md'); do check_links "$ROOT/$markdown"; done
 
-check_core_policy "$ROOT/PLANNER.md" || fail 'missing Planner completeness policy'
-require_text "$ROOT/EXECUTOR.md" '## Behavior inventory before implementation'
-require_text "$ROOT/EXECUTOR.md" '## Verification source integrity'
+check_core_policy "$ROOT/PLANNER.md" || fail 'missing Planner product-gap and journey policy'
+require_text "$ROOT/EXECUTOR.md" '## Behavior inventory and product completeness'
+require_text "$ROOT/EXECUTOR.md" '## Verification and agentic testing'
 require_text "$ROOT/contracts/acceptance_contract.md" '## Coverage reconciliation'
-require_text "$ROOT/contracts/result_contract.md" 'Verification Source State'
-require_text "$ROOT/HANDOFF.md" 'Coverage reconciliation requirements:'
-require_text "$ROOT/HANDOFF.md" 'Verification source state (start / tested / final / working tree / environment):'
+require_text "$ROOT/contracts/result_contract.md" 'source-state identity'
+require_text "$ROOT/HANDOFF.md" 'Specified / discovered / observed reconciliation:'
+require_text "$ROOT/HANDOFF.md" 'Verification source state: start | tested | final | working tree/diff | environment'
 require_text "$ROOT/governance/control_loop.md" '## Escaped-defect learning'
 require_text "$ROOT/governance/evaluation.md" '## Gap register'
 require_text "$ROOT/governance/evaluation.md" '## Coverage qualification matrix'
@@ -122,7 +123,7 @@ test ! -e "$ROOT/.github/workflows" || fail 'GitHub Actions workflow directory i
 if test "$SELF_TEST" -eq 1; then
     tmp=$(mktemp -d "${TMPDIR:-/tmp}/orchestra-validate.XXXXXX")
     trap 'rm -rf "$tmp"' EXIT HUP INT TERM
-    sed '/^## Requirements completeness and coverage challenge$/,/^## Infer, research, recommend, ask, escalate$/d' \
+    sed '/^## Proactive product-gap discovery$/,/^## Compare meaningful solutions$/d' \
         "$ROOT/PLANNER.md" > "$tmp/PLANNER.md"
     if check_core_policy "$tmp/PLANNER.md"; then
         fail '--self-test did not detect a missing coverage policy'

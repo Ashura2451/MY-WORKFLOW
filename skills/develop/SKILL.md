@@ -9,6 +9,14 @@ description: "Use to build an approved feature, UI or backend slice from its des
 
 The builder: turns a spec plus project conventions into working code. Tracks: **UI** (components, pages, layouts; `ui-guide.md`), **Logical** (APIs, services, data layers, business logic, integrations; `logical-guide.md`), or both (e.g. "auth" = sign in pages plus session logic → run both). Step 0 gates on the spec so load bearing choices (an auth approach, a payment provider) are decided in `/architect`, not silently invented partway through the build.
 
+The Outcome Brief and canonical `.aios/` truth remain the governing boundary.
+Project-local `docs/scope/` and `docs/specs/` are optional work-state and
+decision records, not ORCHESTRA truth or a competing handoff lifecycle. A
+clear low-risk task may have no spec. A material outcome may use one spec for a
+load-bearing decision while the Executor still completes all layers in one
+assignment; component checkboxes are internal progress, not separate Planner
+milestones.
+
 ## Asks vs acts
 
 Gates, then acts: no upfront question rounds like `/architect`. Read the decision, build, ask only what the design left open (the visual direction when no reference was given; a business rule the spec didn't settle). Infer from the spec, `AGENTS.md`, and codebase; recommend local implementation choices.

@@ -1,109 +1,96 @@
 # ORCHESTRA
 
 ORCHESTRA is a vendor-neutral, Markdown-first operating framework for a
-human-mediated workflow between two independent AI environments:
+human-mediated workflow between a Business Owner, a Planner, and an Executor.
 
 ```text
-Business Owner → Planner environment → Execution Packet → Executor environment
-       ↑                                      ↓
-       └──────────── Result Packet ──────────┘
+Business Owner → Planner → Outcome Brief → Executor → Completion Report
+       ↑                                                ↓
+       └──────── optional product-fitness review ───────┘
 ```
 
 It is not an orchestration service, agent runtime, scheduler, CLI, or shared
-memory system. No Python package, database, background process, or framework
-dependency is required for normal use.
+memory system. No Python package, database, server, background process, or
+framework dependency is required.
 
-## The two environments
+## Roles
 
-The Planner receives [PLANNER.md](PLANNER.md) manually in any suitable
-conversational model or host. It reasons from business intent, project truth,
-and evidence supplied by the Business Owner. For every task it performs a
-proportionate research pass from supplied truth and transported evidence, uses
-the findings to select and justify the next objective, creates a copyable
-Execution Packet, and audits the returned Result Packet. It does not inspect
-the consumer repository or run coding-agent tools.
+The Planner is a substantive product and engineering partner. It researches
+the relevant domain, protects novice owners from important omissions, compares
+meaningful alternatives, defines complete outcome-level acceptance, and
+produces an Outcome Brief. It does not inspect the consumer repository or
+supervise routine coding.
 
-The Executor is any model and host environment with the repository access and
-tools required by the packet. It independently researches the relevant
-repository and decision context before choosing an approach; Planner research
-does not replace this pass. It reads the consumer project's instructions,
-`EXECUTOR.md`, the relevant handoff contract, and only the skills selected by
-task evidence. It inspects, implements, tests, verifies actual outcomes, and
-returns a Result Packet when those capabilities exist; otherwise it reports
-the limitation or works from manually supplied evidence. It does not
-automatically communicate with the Planner.
+The Executor is any repository-capable model and host. It independently
+inspects the real repository, researches technical questions, owns ordinary
+implementation decisions, completes the approved outcome across layers,
+verifies relevant user journeys, maintains local truth, and returns a factual
+Completion Report. It does not need Planner approval for routine debugging,
+refactoring, or technical completion.
 
-The Business Owner manually transfers packets between environments and keeps
-final authority over product intent, consequential choices, and approval.
+The Business Owner manually transfers Markdown between environments and keeps
+authority over product intent, commercial choices, material risk, and
+consequential authorization. A Planner review is optional/proportional except
+where the owner requests a product-fitness review at an important boundary.
 
 ## Start a project
 
-1. In the consumer repository, follow [INSTALL.md](INSTALL.md) once. That
-   procedure installs the selected Executor entrypoint, skills, `.orchestra/`
-   context, and the comprehensive AI-specific local-only `.gitignore` policy,
-   and creates `.aios/` from the canonical [templates/](templates/) when it is
-   absent. Existing `.aios/` files are preserved and only missing required
-   templates are added.
-2. Give [PLANNER.md](PLANNER.md) to a conversational AI and provide the
-   consumer's approved `.aios/` truth when relevant. Newly installed templates
-   remain explicitly uninitialized; they are scaffolding, not evidence of
-   project intent, architecture, or repository facts.
-3. Ask the Planner for an Execution Packet.
-4. Copy the packet into the selected Executor environment.
-5. Copy the complete Result Packet back to the Planner for acceptance or the
-   next objective.
+1. In the consumer repository, follow [INSTALL.md](INSTALL.md) once. It
+   installs the selected Executor context and skills, initializes missing
+   `.aios/` templates, and applies the local-only AI setup policy without
+   overwriting owner-authored files. Fresh templates are scaffolding, not evidence of approved intent, architecture, or repository reality.
+2. Give [PLANNER.md](PLANNER.md) to a conversational AI and provide approved
+   `.aios/` truth or other evidence relevant to the outcome.
+3. Ask the Planner for an Outcome Brief, or send a clear trivial task directly
+   to the Executor.
+4. Copy the brief into the selected Executor environment.
+5. Receive a Completion Report. Request Planner product-fitness review only
+   when its risk or business significance justifies it.
 
 ## Framework source layout
 
-- [PLANNER.md](PLANNER.md): self-sufficient Planner, Architect, Expert, and
-  Auditor instructions for a conversational reasoning environment.
-- [EXECUTOR.md](EXECUTOR.md): provider-neutral Executor operating
-  instructions.
-- [HANDOFF.md](HANDOFF.md): copy-and-paste Execution Packet and Result Packet
-  format.
-- [contracts/](contracts/): human-readable packet, acceptance, and decision
+- [PLANNER.md](PLANNER.md): standalone Planner/product-intelligence guidance.
+- [EXECUTOR.md](EXECUTOR.md): repository-capable implementation guidance.
+- [HANDOFF.md](HANDOFF.md): Outcome Brief, Completion Report, and optional
+  evidence formats.
+- [contracts/](contracts/): human-readable outcome, acceptance, and decision
   contracts.
-- [governance/](governance/): authority, risk, project-context, workflow, and
-  evaluation guidance.
-- [skills/](skills/): progressive-disclosure Agent Skills. The Executor
-  selects them through reasoning and repository evidence; there is no code
-  router.
+- [governance/](governance/): authority, risk, context, workflow, and
+  qualification guidance.
+- [skills/](skills/): progressive-disclosure specialist procedures.
 - [templates/](templates/): generic `.aios/` truth scaffolding only.
-- [compatibility/](compatibility/): optional native-entrypoint projections
-  that keep always-loaded instructions small. The universal fallback is
-  manual Markdown delivery; native skill directories are conveniences, not
-  the definition of supported environments.
+- [compatibility/](compatibility/): optional native-entrypoint projections.
 
-The framework repository retains its distributable skills, templates,
-compatibility files, and installation sources; the consumer-only ignore policy
-is applied to consumer repositories, not to those source assets. The
-consumer's `.aios/`, `.orchestra/`, and known AI-provider instruction,
-configuration, prompt, steering, and skill locations are local-only under
-[INSTALL.md](INSTALL.md). They are intentionally not distributed by cloning
-the application repository. Existing tracked paths require explicit owner
-remediation because `.gitignore` does not untrack them. Installed ORCHESTRA
-files are working instructions, never a replacement for project truth.
+Manual Markdown delivery is the complete fallback. Native entrypoints and
+Agent Skills are conveniences, never universal requirements. The framework
+retains its distributable source assets; consumer `.aios/`, `.orchestra/`, and
+known AI-specific setup remain local-only under [INSTALL.md](INSTALL.md).
 
-## Proportional governance
+## Proportional verification
 
-Every task requires research, but not every task needs every skill. The
-Executor selects focused guidance when the objective involves material UI,
-security or privacy, shared components, data integrity, API/event/third-party
-integration contracts, reliability or recovery, AI-powered product behavior,
-release operations, specialized domains, or performance. Design tasks require independent design research and visual
-verification. Consequential tasks require criterion-level evidence with clear
-distinctions between observed, reported, simulated, blocked, and unverified
-results. A material UI task requires design research even when `DESIGN.md`
-already exists, and frontend/backend acceptance is based on affected
-experiences and operations rather than test counts or status codes. Small
-corrections remain small and use a focused research pass.
+Every task receives a proportionate research pass, but not every task needs
+every skill. Meaningful outcomes verify complete relevant journeys, including
+persistence, authorization, error/recovery, and rendered behavior when
+applicable. Agentic testing may use browser, mobile, accessibility, API,
+integration, visual, data-integrity, security, performance, reliability, or
+AI-product tools available in the host. No particular vendor or test framework
+is required. Missing capability is `BLOCKED` or `NOT VERIFIED`, never an
+invented pass.
 
-See [ORCHESTRA-GUIDE.md](ORCHESTRA-GUIDE.md) for reusable packet examples and
-[SYSTEM_CHANGELOG.md](SYSTEM_CHANGELOG.md) for project history.
+Prefer deterministic regression checks, compact results, reusable journeys,
+targeted exploration, and failure-focused diagnostics. Routine work does not
+create new worktrees, evidence archives, or Planner rounds without a concrete
+reason.
+
+The adaptive development workflow remains:
+
+```text
+idea → scope → audit → architect → design → develop → check/verify
+     → test → check/review → document → sync
+```
 
 ## Local validation
 
 Maintainers can run `bash scripts/validate_repository.sh --self-test` for the
 repository's structural, contract, link, frontmatter, and negative-fixture
-checks. It runs existing shell tests and `git diff --check`; it is local-only
-and does not add CI, a runtime, or a deployment check.
+checks. It is local-only and does not add CI, a runtime, or a deployment check.

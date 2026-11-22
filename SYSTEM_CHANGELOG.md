@@ -6,6 +6,29 @@ Consumer-project canonical truth remains `.aios/vision.md`,
 `.aios/architecture.md`, and `.aios/repo_truth.md`; this framework checkout
 does not maintain those files.
 
+## 2026-11-22 — Outcome handoffs and autonomous Executor delivery
+
+- Replaced the active heavyweight Execution Packet / Result Packet lifecycle
+  with proportional Outcome Brief and Completion Report formats, while keeping
+  the old names only as upgrade aliases.
+- Strengthened the Planner as a novice-protecting product partner: it now
+  performs explicit product-gap discovery, outcome-level milestone planning,
+  decision-oriented research, and meaningful alternative comparison without
+  supervising routine implementation.
+- Made the Executor responsible for the complete authorized technical outcome,
+  including cross-layer implementation, bounded failure recovery, complete
+  journey verification, local truth maintenance, and factual reporting.
+- Added explicit tool-agnostic, token-efficient agentic testing guidance and
+  clarified `BLOCKED` / `NOT VERIFIED` behavior when browser, runtime, domain,
+  staging, or other evidence is unavailable.
+- Reconciled governance, installation migration, qualification scenarios,
+  templates, and affected skills with the new authority boundary. Consumer
+  `.aios/` and `.orchestra/` remain local-only; no runtime, provider, CI, or
+  testing tool was introduced.
+- Validation: governance/install contracts, shell syntax, link/frontmatter
+  checks, `git diff --check`, and the validator self-test pass. No live agent
+  qualification, consumer installation, deployment, or push was performed.
+
 ## 2026-10-29 — Planner precision and existing-install reconciliation
 
 - Distinguished ordinary conversational explanation from formal Planner

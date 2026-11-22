@@ -4,88 +4,101 @@ set -eu
 root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 
 require_text() {
-    if ! grep -Fq "$2" "$1"; then
-        printf 'Missing required governance contract text in %s: %s\n' "$1" "$2" >&2
+    grep -Fq "$2" "$1" || {
+        printf 'Missing governance contract text in %s: %s\n' "$1" "$2" >&2
         exit 1
-    fi
+    }
 }
 
 reject_text() {
-    if grep -Fq "$2" "$1"; then
+    ! grep -Fq "$2" "$1" || {
         printf 'Contradictory governance contract text in %s: %s\n' "$1" "$2" >&2
         exit 1
-    fi
+    }
 }
 
 planner="$root/PLANNER.md"
 executor="$root/EXECUTOR.md"
 handoff="$root/HANDOFF.md"
+acceptance="$root/contracts/acceptance_contract.md"
+brief="$root/contracts/task_contract.md"
+report="$root/contracts/result_contract.md"
+authority="$root/governance/authority.md"
+control="$root/governance/control_loop.md"
+evaluation="$root/governance/evaluation.md"
 design="$root/skills/design/SKILL.md"
 ui_guide="$root/skills/develop/ui-guide.md"
+design_research="$root/skills/design/guides/research.md"
+design_review="$root/skills/design/guides/review.md"
 domain="$root/skills/domain-research/SKILL.md"
 integration="$root/skills/integration-contracts/SKILL.md"
 reliability="$root/skills/reliability-operations/SKILL.md"
 ai_systems="$root/skills/ai-systems/SKILL.md"
-acceptance="$root/contracts/acceptance_contract.md"
-result="$root/contracts/result_contract.md"
-authority="$root/governance/authority.md"
-evaluation="$root/governance/evaluation.md"
 
-require_text "$planner" 'Every planning task begins with a bounded research pass'
-require_text "$planner" 'Research is decision support, not necessarily a web'
-require_text "$planner" 'do not repeat research with no decision'
-require_text "$planner" 'mentioning research or listing sources is not application.'
-require_text "$planner" 'For a trivial task, a minimal review'
-require_text "$planner" "The Planner's research uses only supplied project truth"
-require_text "$planner" 'must not inspect the consumer repository'
-require_text "$planner" 'Reject or'
-require_text "$planner" 'keep the affected criteria incomplete.'
-require_text "$planner" '## Requirements completeness and coverage challenge'
-require_text "$planner" 'Reconcile `SPECIFIED` behavior'
-require_text "$planner" 'Compare the verification source state'
-require_text "$planner" 'Ordinary conversation is not a formal planning outcome.'
-require_text "$planner" 'Do not automatically create an Execution Packet, Evidence'
-require_text "$planner" 'Use the following states only for formal planning or audit interaction'
-require_text "$planner" 'Label a conventional but unverified location as'
-require_text "$planner" '## Installation freshness and effective instruction reconciliation'
-require_text "$planner" 'proof of live model loading'
-require_text "$planner" 'The normal continuation commands are business intent or `continue`.'
-require_text "$planner" 'Treat an established installation as the working baseline'
-require_text "$planner" 'current, unfamiliar, specialized,'
-reject_text "$planner" 'researches missing domain knowledge when necessary'
+require_text "$planner" 'Every planning task receives a proportionate research pass.'
+require_text "$planner" '## Proactive product-gap discovery'
+require_text "$planner" 'Explicit requirement'
+require_text "$planner" 'Essential implied requirement'
+require_text "$planner" '## Compare meaningful solutions'
+require_text "$planner" '## Outcome-level milestones'
+require_text "$planner" 'An externally assigned milestone represents a meaningful user or operational'
+require_text "$planner" '## Outcome Brief'
+require_text "$planner" 'complete relevant journey'
+require_text "$planner" 'Agentic testing is tool-agnostic and conditional'
+require_text "$planner" 'If a required capability'
+require_text "$planner" '## Optional product-fitness review and continuation'
+require_text "$planner" 'must not turn every report into'
+require_text "$planner" 'must not read, edit, commit, push, or synchronize consumer files'
+require_text "$planner" 'Source freshness / stale-handoff check:'
+require_text "$planner" 'decision support, not'
+require_text "$planner" 'A URL list is not a finding.'
+require_text "$planner" 'EXTERNAL RESEARCH'
+require_text "$planner" 'PLANNER INFERENCE'
+require_text "$planner" 'criteria incomplete when evidence is missing'
+reject_text "$planner" 'The Planner is the final technical auditor'
+reject_text "$planner" 'The Execution Packet is the sole ordinary transfer object'
 
-require_text "$executor" '## Mandatory independent research'
-require_text "$executor" "The Planner's findings are useful input, never a substitute"
-require_text "$executor" 'the research pass itself is never skipped'
-require_text "$executor" 'Use findings to justify implementation and design choices'
-require_text "$executor" 'Treat an existing valid `DESIGN.md` as a baseline'
-require_text "$executor" 'For a material redesign or new direction'
-require_text "$executor" 'accessible external product references'
-require_text "$executor" 'through the relevant end-to-end boundary'
-require_text "$executor" 'The Planner retains authority over objective'
-require_text "$executor" '## Behavior inventory before implementation'
-require_text "$executor" '## Verification source integrity'
-require_text "$executor" 'specified/discovered/observed reconciliation'
+require_text "$executor" '## Receive an Outcome Brief'
+require_text "$executor" 'The Executor owns the complete technical lifecycle'
+require_text "$executor" '## Research before implementation'
+require_text "$executor" '## Behavior inventory and product completeness'
+require_text "$executor" '## Verification and agentic testing'
+require_text "$executor" 'Do not manually replay every screen after every'
+require_text "$executor" '## Bounded failure recovery'
+require_text "$executor" '## Truth maintenance and checkpoints'
+require_text "$executor" '## Report completion factually'
+require_text "$executor" '## Git and remote operations'
+require_text "$executor" 'focused independent research pass for every assignment'
+require_text "$executor" 'The Planner'
+require_text "$executor" 'starting revision'
+require_text "$executor" 'self-review is not independent'
+require_text "$executor" 'Critical-risk work may proceed only when the Outcome Brief contains explicit'
+reject_text "$executor" 'The Result Packet is evidence for the Planner / Auditor'
+reject_text "$executor" 'Return one complete Result Packet'
 
-require_text "$design" 'it never'
-require_text "$design" 'waives the research pass.'
-require_text "$design" 'Small UI correction -> focused research, not full design ceremony.'
-require_text "$design" 'Compare relevant references and alternatives'
-reject_text "$design" 'Backend-only work or trivial UI edits -> no design research requirement.'
-require_text "$ui_guide" 'the mandatory research pass or review'
-reject_text "$ui_guide" 'skip Steps 1 onward.'
-require_text "$root/skills/design/guides/research.md" 'a research waiver.'
-require_text "$root/skills/design/guides/review.md" 'focused research pass'
-reject_text "$root/skills/design/guides/review.md" \
-    'Do not require design research for backend-only work or tiny UI edits.'
+require_text "$handoff" '## Outcome Brief'
+require_text "$handoff" '## Completion Report'
+require_text "$handoff" '## Evidence Request and Evidence Packet'
+require_text "$handoff" '## Legacy handoff compatibility'
+require_text "$handoff" 'Routine implementation does not wait for Planner approval'
+require_text "$handoff" 'Criterion evidence: criterion ID | status'
+require_text "$handoff" 'Capability resolution expectations:'
+require_text "$handoff" 'Capability resolution and application:'
+require_text "$handoff" 'Consequential authorization evidence, if required:'
 
-require_text "$domain" 'The Executor has a separate, mandatory research'
-require_text "$domain" 'Planner research does not substitute for it.'
-reject_text "$domain" 'Domain research is a Planner responsibility. This material helps an Executor'
+require_text "$brief" '## Product-gap challenge'
+require_text "$brief" 'One brief should normally cover the complete user-visible'
+require_text "$report" '## Criterion evidence'
+require_text "$report" '## Coverage reconciliation'
+require_text "$report" 'No evidence` is not the same claim as `No behavior`'
+require_text "$report" 'not a mandatory Planner approval gate'
+require_text "$acceptance" 'does not create a mandatory Planner approval loop'
+require_text "$acceptance" '## Coverage reconciliation'
+require_text "$acceptance" 'A successful HTTP status, mock, build, unit-test count, or test'
 
 for capability in "$integration" "$reliability" "$ai_systems"; do
     test -f "$capability" || {
-        printf 'Missing required specialist capability: %s\n' "$capability" >&2
+        printf 'Missing specialist capability: %s\n' "$capability" >&2
         exit 1
     }
     require_text "$capability" '## Procedure'
@@ -93,8 +106,8 @@ for capability in "$integration" "$reliability" "$ai_systems"; do
 done
 require_text "$integration" 'idempotency'
 require_text "$integration" 'out-of-order'
-require_text "$reliability" 'recovery'
 require_text "$reliability" 'observability'
+require_text "$reliability" 'recovery'
 require_text "$ai_systems" 'prompt-injection'
 require_text "$ai_systems" 'evaluation'
 require_text "$root/capabilities/catalog.md" 'Selected'
@@ -103,71 +116,52 @@ require_text "$root/capabilities/catalog.md" 'Applied'
 require_text "$root/capabilities/catalog.md" 'integration-contracts'
 require_text "$root/capabilities/catalog.md" 'reliability-operations'
 require_text "$root/capabilities/catalog.md" 'ai-systems'
-require_text "$planner" 'API, webhook, queue, event, protocol'
-require_text "$executor" 'API/event/queue or'
-require_text "$handoff" 'Capability resolution requirements'
-require_text "$handoff" 'Capability resolution and application evidence'
-require_text "$root/contracts/result_contract.md" 'Capability Resolution and Application'
 
-for field in \
-    'Planner research (findings, sources/provenance, limitations, unresolved questions):' \
-    'Executor independent research (specific repository, technical, domain, and' \
-    'Affected users / screens / workflows / backend operations (as applicable):' \
-    'Research performed (sources/paths, observations, versions or context, limitations):' \
-    'Findings applied to design/implementation decisions:' \
-    'Unresolved research questions / source limitations:'; do
-    require_text "$handoff" "$field"
-done
+require_text "$design" 'Research before implementing every material interface or design change'
+require_text "$design" 'Compare references and synthesize'
+require_text "$design" 'Backend-only work does not require the design capability.'
+require_text "$ui_guide" 'mandatory research pass or review of current screens and interactions'
+require_text "$design_research" 'Small UI corrections'
+require_text "$design_review" 'focused research pass'
+require_text "$domain" 'mandatory research'
+require_text "$domain" 'Planner research does not substitute for it.'
 
-require_text "$acceptance" 'A successful HTTP status, mock, build, unit-test count, or test'
-require_text "$acceptance" 'For material frontend work, criteria name affected roles, routes/screens'
-require_text "$acceptance" 'For backend work, derive criteria from the operation'
-require_text "$acceptance" '## Coverage reconciliation'
-require_text "$acceptance" 'No evidence` is not the same'
-require_text "$result" 'independent investigation'
-require_text "$result" 'findings affected the selected'
-require_text "$result" 'keep the affected criterion'
-require_text "$result" 'blocked or not verified.'
-require_text "$handoff" 'Each mandatory criterion carries `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`,'
-require_text "$handoff" 'Provenance labels aid audit'
-require_text "$acceptance" 'provenance'
-require_text "$result" 'record names a stable criterion, state (`PASS`, `FAIL`, `BLOCKED`, `SKIPPED`,'
-require_text "$result" 'or `NOT VERIFIED`), method'
-require_text "$result" 'observed_by'
-require_text "$result" 'Verification Source State'
-require_text "$result" 'same-model self-review'
-require_text "$handoff" 'Coverage reconciliation requirements:'
-require_text "$handoff" 'Capability path status (KNOWN / EXPECTED / UNRESOLVED'
-require_text "$root/contracts/task_contract.md" 'labels paths `EXPECTED` or'
-require_text "$handoff" 'Verification source state (start / tested / final / working tree / environment):'
-require_text "$root/governance/control_loop.md" '## Escaped-defect learning'
+require_text "$authority" 'Owns problem framing, proportional domain discovery, product-gap discovery'
+require_text "$authority" 'does not supervise ordinary coding'
+require_text "$authority" 'Owns repository inspection, independent research, ordinary technical decisions'
+require_text "$authority" 'Owns vision, intended outcomes, priorities'
+require_text "$control" '## Escaped-defect learning'
+require_text "$control" 'Routine technical completion does not wait'
+require_text "$control" 'worktrees, evidence archives, or repeated Planner rounds'
 require_text "$root/INSTALL.md" '## Truth backup and interrupted installation recovery'
+require_text "$root/INSTALL.md" 'three-way comparison'
+require_text "$root/INSTALL.md" 'effective local instruction set'
 
-require_text "$planner" 'A technical question from the Business Owner is information to analyze'
-require_text "$planner" 'Available developers, models, tools, budget, or time'
-require_text "$planner" 'automatically reprioritize product milestones.'
-require_text "$authority" 'The Business Owner retains'
-require_text "$authority" 'strategic or business priorities.'
-require_text "$evaluation" '**M — Existing design contract:**'
-require_text "$evaluation" '**N — Inaccessible external references:**'
-require_text "$evaluation" '**O — Backend tests without operation proof:**'
-require_text "$evaluation" '**P — Unsuitable proposed implementation:**'
-require_text "$evaluation" '**Q — Technical question or resource update:**'
-require_text "$evaluation" '**R — Explicit strategic reprioritization:**'
-require_text "$evaluation" '**S — Offline or limited tools:**'
-require_text "$evaluation" '**T — Unsupported completion claim:**'
-require_text "$evaluation" '## Gap register'
-require_text "$evaluation" '## Coverage qualification matrix'
-require_text "$evaluation" 'Q-30'
+require_text "$evaluation" 'Novice product owner'
+require_text "$evaluation" 'Convenient but unsuitable architecture'
+require_text "$evaluation" 'Complete cross-layer outcome'
+require_text "$evaluation" 'Real-user journey defect'
+require_text "$evaluation" 'Limited browser tooling'
+require_text "$evaluation" 'Token-efficient testing'
+require_text "$evaluation" 'Small-model failure recovery'
+require_text "$evaluation" 'Unnecessary worktree'
+require_text "$evaluation" 'Interrupted development'
+require_text "$evaluation" 'Excessive evidence'
+require_text "$evaluation" 'Consequential operation'
+require_text "$evaluation" 'Stale project truth'
+require_text "$evaluation" 'Existing installation compatibility'
+require_text "$evaluation" 'Direct low-risk execution'
+require_text "$evaluation" 'High-risk product acceptance'
+require_text "$evaluation" 'Technical checks pass but product is incomplete'
+require_text "$evaluation" 'Q-46'
 
-require_text "$root/README.md" 'Every task requires research, but not every task needs every skill.'
 require_text "$root/README.md" 'Markdown-first operating framework'
-require_text "$root/README.md" 'No Python package, database, background process'
-require_text "$root/AGENTS.md" 'task requires a proportionate research pass.'
-require_text "$root/INSTALL.md" '## Single installation procedure'
-require_text "$root/INSTALL.md" '# BEGIN ORCHESTRA LOCAL-ONLY AI ARTIFACTS'
-require_text "$root/compatibility/.github/copilot-instructions.md" 'For the detailed procedure'
-require_text "$root/compatibility/.github/copilot-instructions.md" '`.orchestra/EXECUTOR.md`'
+require_text "$root/README.md" 'No Python package, database, server, background process'
+require_text "$root/README.md" 'does not need Planner approval for routine debugging'
+require_text "$root/AGENTS.md" 'Outcome Briefs and Completion Reports'
+require_text "$root/AGENTS.md" 'complete relevant user journeys'
+require_text "$root/compatibility/.github/copilot-instructions.md" 'Outcome Brief'
+require_text "$root/compatibility/.github/copilot-instructions.md" 'Completion Report'
 require_text "$root/compatibility/CLAUDE.md" '@.orchestra/EXECUTOR.md'
 require_text "$root/compatibility/GEMINI.md" '@.orchestra/EXECUTOR.md'
 

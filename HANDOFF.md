@@ -1,154 +1,122 @@
 # ORCHESTRA Handoff
 
-This is the human transport boundary between Planner and Executor. It is not
-canonical project truth and it is not a second orchestration model.
+This is the human transport boundary between independent Planner and Executor
+environments. It is not canonical project truth, a runtime protocol, or a
+second orchestration model. Manual Markdown delivery is always supported.
 
-The workflow is intentionally simple:
-
-Planner -> Execution Packet -> Executor -> Result Packet -> Planner / Auditor
-
-The contracts are human-readable Markdown schemas. The human boundary is the
-packet: no Python preprocessing, shared memory, or postprocessing is needed.
-The packet preserves the fields the Planner needs to audit without direct
-repository access. Repository access belongs to the Executor. The human
-transports project truth, Evidence Requests, EvidencePackets, and ResultPackets
-between the roles.
-
-## Execution Packet
-
-Copy one Execution Packet from the Planner to the Executor. It normally covers
-one complete coherent objective: investigation, implementation, validation,
-in-scope remediation, documentation/changelog updates, affected local truth,
-required `.orchestra/` synchronization, final review, and acceptance evidence.
-It includes the approved objective, scope, selected capabilities, constraints,
-acceptance criteria, validation requirements, and any truth-sync instructions.
-Each packet carries the Planner's decision-relevant research and the Executor's
-independent research obligations; the Result Packet records what was
-investigated and how findings affected decisions.
+The default flow is:
 
 ```text
-Execution Packet
-Task ID:
-Parent objective:
-Split reason / completed / remaining / settled decisions (when applicable):
-Objective:
-Approved scope:
-Approved paths:
-Excluded paths:
-Selected capabilities:
-Why each capability is needed:
-Capability path status (KNOWN / EXPECTED / UNRESOLVED; Executor resolves actual source):
-Capability resolution requirements (selected / resolved path or MISSING / applied evidence):
-Architectural decision state:
-Architecture authorization:
-Decision rationale:
-Planner research (findings, sources/provenance, limitations, unresolved questions):
-Executor independent research (specific repository, technical, domain, and
-design questions; alternatives to evaluate):
-Affected users / screens / workflows / backend operations (as applicable):
-Acceptance criteria:
-Validation requirements:
-Escalation rules:
-Truth sync instructions:
-Local truth and operational-context requirements:
-Commit boundary and staged-path review:
-Security-sensitive:
-Task-bound approval evidence (when required):
-Acceptance dimensions / criterion IDs (when material):
-Specified behavior / intended operation:
-Discovered behavior to inventory:
-Coverage reconciliation requirements:
-Verification revision / worktree state:
-Independent challenge / review requirement:
+Business Owner → Outcome Brief → Executor → Completion Report
+       ↑                                      ↓
+       └──── optional product-fitness review / next outcome ────┘
 ```
 
-## Result Packet
+Routine implementation does not wait for Planner approval. A Planner review is
+optional and proportional, or required only when the Business Owner chooses a
+consequential product/acceptance boundary.
 
-When the Executor finishes, return one Result Packet. It states what actually
-happened, which files changed, what validation ran, what remains open, and
-what follow-up or truth synchronization is required.
+## Outcome Brief
+
+Use one brief for one meaningful user or system outcome. Omit fields that are
+not applicable; do not split ordinary implementation work into separate
+briefs merely because it crosses files or layers.
 
 ```text
-Result Packet
-Task ID:
-Status:
-Summary:
-Actual scope:
+OUTCOME BRIEF
+Outcome ID:
+Parent outcome / split reason (only when genuinely split):
+Intended user or system capability:
+Context and current evidence (with source/freshness):
+Explicit requirements:
+Essential implied requirements:
+Optional enhancements / explicit exclusions:
+Critical user journeys and relevant states:
+Product-gap findings and dispositions:
+Observable success criteria / required evidence:
+Settled decisions and meaningful alternatives:
+Assumptions / unresolved questions:
+Required capabilities or Executor research questions:
+Capability resolution expectations: selected capability | resolved path or MISSING | applied decision/check | evidence or limitation
+Consequential authorization evidence, if required:
+Approved constraints and authorization boundaries:
+Stop, escalation, rollback, and recovery conditions:
+Truth-sync instruction, if explicitly authorized:
+Source identity / stale-handoff check:
+END OUTCOME BRIEF
+```
+
+The brief states the result to achieve, not a prescribed coding sequence. The
+Executor inspects the repository, researches technical details, resolves
+ordinary dependencies, and reports any material conflict or limitation.
+
+## Completion Report
+
+Return one report after the Executor's complete technical attempt. It may be
+short for trivial work and detailed for consequential work.
+
+```text
+COMPLETION REPORT
+Outcome ID / parent outcome:
+Status: Completed | Completed with Follow-up Required | Partially Completed |
+        Blocked | Failed | Cancelled
+Delivered capability:
+Actual scope and exclusions:
+Meaningful technical decisions / alternatives:
+Research performed, findings applied, and limitations:
 Files changed:
-Architecture impact:
-Runtime impact:
-Research performed (sources/paths, observations, versions or context, limitations):
-Findings applied to design/implementation decisions:
-Alternatives and tradeoffs (when material):
-Affected screens / interactions / workflows / backend operations validated:
-Validation evidence:
-Capability resolution and application evidence:
-Failures:
-Risks:
-Unknowns:
-Technical debt created:
-Technical debt removed:
-Architectural drift:
-Decisions required:
-Recommendation:
-AIOS handoff / next action:
-Architecture changed:
-Repo truth materially changed:
-Truth synchronized:
-Validation passed:
-Actual result:
-Scope assessment / source / evidence:
-Acceptance evidence / status by criterion:
+Architecture / runtime / data impact:
+User journeys or system operations actually exercised:
+Validation commands actually run and results:
+Criterion evidence: criterion ID | status | method | environment | observed result | provenance
 Specified / discovered / observed reconciliation:
-Verification source state (start / tested / final / working tree / environment):
+Failures, bounded recovery, and remaining risks:
+Unverified requirements and missing capabilities:
+Capability resolution and application: selected capability | resolved path or MISSING | applied decision/check | evidence or limitation
+Truth files / operational context synchronized:
+Verification source state: start | tested | final | working tree/diff | environment
 Unchanged consumers / regression surfaces considered:
-Independent challenge or review (and relationship to implementer):
-Unresolved research questions / source limitations:
+Independent challenge or review, or explicitly unavailable:
+Decisions requiring Business Owner authorization:
+Technical debt / cleanup performed or deferred:
+Next safe action:
+END COMPLETION REPORT
 ```
 
-Validation evidence must distinguish the source of each claim, include an
-explicit successful outcome, and list only commands actually executed.
-Provenance labels aid audit but do not authenticate the claimed executor or
-command. Explicit path scope is checked against reported changed paths; semantic
-scope requires an assessment and supporting evidence.
+Validation evidence lists only commands actually executed. A criterion is not
+`PASS` without an observed result and provenance. Use `BLOCKED` or `NOT
+VERIFIED` when browser, mobile, staging, production, external service,
+credentials, domain expertise, or owner evidence was unavailable. Do not
+present a report as independent proof merely because it has structured fields.
 
-For material work, acceptance evidence is criterion-level rather than a test
-count. Each mandatory criterion carries `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`,
-or `NOT VERIFIED`, the method, environment, observed result, and provenance.
-Do not report simulated, local, staging, or Business Owner evidence as a later
-completion state. The Planner / Auditor decides whether the matrix supports
-acceptance.
+## Evidence Request and Evidence Packet
 
-The research fields distinguish the Planner's supplied findings from the
-Executor's independent investigation. A source list or statement that research
-occurred is not evidence that findings informed the approach. For material UI
-or backend work, report the actual screens, states, interactions, operations,
-and outcomes observed; include unverified requirements and remaining
-uncertainty. A material completion claim without mandatory research evidence or
-required outcome evidence remains incomplete for Planner acceptance.
-
-## Evidence exchange
-
-When supplied project truth and evidence do not answer a repository question,
-the Planner issues a focused Evidence Request. The human gives it to the
-repository-capable Executor. The Executor inspects the bounded scope and returns
-an EvidencePacket containing facts, inspected paths, commands, and unknowns; the
-human then supplies that packet to the Planner for analysis.
+Use this optional exchange when the Planner lacks a repository fact needed for
+a planning decision. It is not a routine implementation loop.
 
 ```text
-Evidence Packet
-Scope:
-Inspected paths:
-Commands:
-Facts:
-Unknowns:
+EVIDENCE REQUEST
+Question / fact needed:
+Why it matters:
+Bounded paths, symbols, or operations to inspect:
+Return format:
+Stopping bound:
+END EVIDENCE REQUEST
+
+EVIDENCE PACKET
+Question addressed:
+Inspected paths and commands:
+Observed facts:
+Relevant runtime/test observations:
+Unknowns, contradictions, and limitations:
+Source revision / working-tree identity:
+END EVIDENCE PACKET
 ```
 
-No additional handoff document is required for ordinary work. The packets are
-the user-facing boundaries.
+## Legacy handoff compatibility
 
-The Executor resolves each selected capability against the skill location named
-in the packet, whether that is a native directory such as `.github/skills/`,
-`.claude/skills/`, or `.agents/skills/`, an ordinary `skills/` directory, or
-manually supplied Markdown. The packet does not carry duplicate skill bodies
-and does not depend on automatic discovery or a deterministic code router.
+Older installations may call an Outcome Brief an `Execution Packet` and a
+Completion Report a `Result Packet`. Those names are compatibility aliases,
+not separate lifecycles. On upgrade, preserve owner-authored content, map the
+old fields into the lighter formats, and remove only confirmed framework-owned
+instructions that require routine Planner approval or technical ratification.

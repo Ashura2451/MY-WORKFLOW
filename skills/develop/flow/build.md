@@ -1,4 +1,9 @@
-# Develop: build flow (Steps 1-4, after the Step 0 spec gate passes)
+# Develop: build flow (Steps 1-4, after the Step 0 decision/context gate passes)
+
+The Outcome Brief, canonical project truth, and applicable project-local
+decision record define the boundary. A local spec is useful for load-bearing
+decisions but is not required for every clear task and never turns the
+Executor's internal build steps into separate Planner assignments.
 
 Read this once the Step 0 gate in `SKILL.md` clears (a decision is not owed, or the engineer chose to build anyway). Tracks are additive: a feature can be UI, Logical, or both (and may also carry a tooling sub task); classify in Step 1 and run each part.
 
@@ -15,6 +20,10 @@ Guide paths below (`ui-guide.md`, `logical-guide.md`, `checklist.md`) are relati
 If genuinely ambiguous, ask once: "Is this the UI, the logic behind it, or both?"
 
 ### Step 2: Load the decision and conventions (both tracks)
+
+Read the Outcome Brief first. In the legacy wording below, `packet` means the
+Outcome Brief; it does not create a separate lifecycle or require a Planner
+approval for ordinary implementation.
 
 Read:
 1. **The governing spec** (feature's `spec` pointer, or Step 0), build spec sections only: `## Requirements` (user stories + IDed acceptance criteria `AC-1…`; the contract, and the source of the Step 4 verify steps), `## Decision`, the design/spec section (`## Feature design` / `## Proposed stack` / spec table), `## Build plan` (ordered tasks tagged "satisfies AC-N"; the data model migration sized to the feature), `## Consequences` (constraints). Skip `## Context`, `## Options considered`, `## Rationale` (decision history, not build input) unless a constraint needs the reasoning. Umbrella `index.md` → read the index (decision + child list; `## Structure` maps every child; the index holds any cross child contract), then only the child spec(s) this sub task touches (usually one; a second only if it truly spans two, never all), build spec sections only. Never read the spec's `rationale.md` for a build. **Check the `Status`** (single file, or umbrella `index.md`; children carry none): `Proposed` → normal for a feature spec `/architect` designed and linked (it means agreed, not yet built; `Accepted` is reserved for shipped), so build it and advance to `In Progress` (Step 3) with no warning. Pause to confirm only for a clearly unconfirmed draft (no scope link) or an unratified standalone decision spec. `Superseded` → use the superseding spec; `Assumed` → build only the bounded reversible portion if the packet explicitly authorizes it, keep the feature `in-progress`, and escalate the unresolved decision before acceptance; never treat the assumption as ratified or allow it to reach `done`/`Accepted`.

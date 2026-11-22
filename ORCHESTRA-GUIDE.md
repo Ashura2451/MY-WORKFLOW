@@ -1,142 +1,123 @@
 # ORCHESTRA Guide
 
-This guide describes the real operating model: a Business Owner manually
-transfers Markdown packets between a Planner environment and an Executor
-environment. Product names and host types are optional examples, not workflow
-requirements.
+ORCHESTRA is a human-mediated Markdown workflow. Product names, model names,
+host types, and testing tools are optional examples, not requirements.
 
 ## 1. Give the Planner its source
 
-Copy [PLANNER.md](PLANNER.md) into any suitable conversational model or host.
-The Planner can work from supplied project truth and transported repository
-evidence; it must not require access to the Executor's filesystem, shell, Git,
-or `.orchestra` files.
+Copy [PLANNER.md](PLANNER.md) into a conversational environment and provide
+the Business Owner's intent plus the relevant approved `.aios/` truth or
+transported evidence. The Planner cannot inspect the Executor filesystem,
+shell, Git, or local truth directly.
 
-For a new project, first follow [INSTALL.md](INSTALL.md) in the consumer
-repository. That single procedure creates the required `.aios/` templates
-alongside the Executor installation; they remain uninitialized until the
-project's facts and decisions are actually reviewed. Mark unknowns honestly.
+For an unfamiliar or consequential domain, the Planner researches terminology,
+roles, workflows, risks, and relevant standards before choosing an outcome. It
+also asks what would make the proposed product fail even if the requested
+features worked. Optional features remain recommendations unless the owner
+approves them.
 
-## 2. Install Executor instructions
+## 2. Install Executor context
 
-In the consumer repository, give the selected Executor environment
-[INSTALL.md](INSTALL.md), or follow it yourself once. That single procedure
-initializes missing `.aios/` templates, installs common Executor guidance
-into `.orchestra/`, copies skills into one selected skill directory when
-useful, installs the comprehensive local-only `.gitignore` policy for
-ORCHESTRA and other known AI-specific setup, records the source commit, and
-stops for review when a managed file has local edits. It does not install
-Python, run an application, modify product code, or copy Planner instructions.
+Follow [INSTALL.md](INSTALL.md) once in the consumer repository. The procedure
+initializes missing `.aios/` templates, installs `.orchestra/` Executor context
+and one selected skill directory, preserves owner modifications, and applies
+the local-only policy for consumer truth and known AI setup. It does not copy
+Planner instructions, install a runtime, or modify product code.
 
-The consumer policy keeps `.aios/` as actively maintained local project truth
-and `.orchestra/` as generated operational context. The comprehensive,
-root-anchored local-only policy in [INSTALL.md](INSTALL.md) covers known
-provider instructions, prompts, skills, and local configuration regardless of
-which tool created them. These files are intentionally not distributed by
-cloning the application repository; an ignore rule does not protect an
-already-tracked path. ORCHESTRA's own skills, templates, compatibility files,
-and installation sources remain distributable framework assets.
+The local-only policy applies regardless of which provider created the files;
+an ignore rule does not protect an already-tracked path.
 
-If the environment cannot read repository files, manually supply the relevant
-`EXECUTOR.md`, `HANDOFF.md`, selected `SKILL.md` files and references, plus the
-packet. If it cannot edit or run commands, it may still inspect supplied files,
-prepare a bounded change or instruction set for an authorized operator, and
-return `BLOCKED` or `NOT VERIFIED` for actions it could not perform.
+If the environment cannot read or modify the repository, supply the relevant
+Markdown manually and report unavailable actions as `BLOCKED` or `NOT VERIFIED`.
+Do not assume a Markdown link automatically loads another file.
 
-Use a native entrypoint when the selected environment supports one. Existing
-examples include a concise Copilot core, explicit Claude imports, `AGENTS.md`,
-and Gemini imports with their documented skill locations. Otherwise read the
-same canonical files directly or receive them through manual Markdown
-delivery. Do not assume a Markdown link automatically imports another file.
+## 3. Send an Outcome Brief
 
-## 3. Send an Execution Packet
-
-The Planner should return one isolated block that the Business Owner can copy
-without preprocessing:
+For a meaningful outcome, copy one brief from [HANDOFF.md](HANDOFF.md):
 
 ```text
-EXECUTOR INPUT
-TASK ID: project-123
-OBJECTIVE: ...
-BUSINESS OUTCOME: ...
-AUTHORITATIVE TRUTH SUPPLIED: ...
-REPOSITORY EVIDENCE SUPPLIED: ...
-DECISIONS AND ASSUMPTIONS: ...
-REQUIRED CAPABILITIES: design | security | ...
-IN SCOPE: ...
-OUT OF SCOPE: ...
-PLANNER RESEARCH / SOURCES / LIMITATIONS: ...
-EXECUTOR INDEPENDENT RESEARCH QUESTIONS: ...
-AFFECTED USERS / SCREENS / WORKFLOWS / OPERATIONS: ...
-ACCEPTANCE CRITERIA AND REQUIRED OUTCOME EVIDENCE: ...
-VALIDATION: ...
-STOP CONDITIONS: ...
-EXPECTED RESULT PACKET: ...
-END EXECUTOR INPUT
+OUTCOME BRIEF
+Outcome ID: checkout-journey
+Intended capability: An authorized customer can complete a purchase, receive
+confirmation, and find an accurate purchase record.
+Context and current evidence: ...
+Essential implied requirements: persistence, duplicate-submit handling,
+authorization, failure recovery, and confirmation accuracy.
+Critical journeys and product-gap findings: ...
+Success criteria and required outcome evidence: ...
+Approved constraints and exclusions: ...
+Decisions, alternatives, and assumptions: ...
+Capabilities / Executor research questions: ...
+Authorization and stop conditions: ...
+END OUTCOME BRIEF
 ```
 
-The Executor reads the actual repository when it can, checks the packet against
-reality, selects only applicable skills, implements the approved scope when it
-has the required capabilities, and does not silently invent missing product or
-architecture decisions. It performs its own research before selecting an
-implementation approach and continues when new evidence exposes uncertainty.
+The Executor reads the actual repository, resolves ordinary technical
+dependencies, chooses its internal implementation sequence, and challenges
+stale assumptions. The brief defines the outcome and boundary; it does not
+turn the Planner into a coding supervisor.
 
-## 4. Return a Result Packet
+For a clear, trivial, low-risk correction, the owner may send a direct
+objective with a success check and stop condition. No full brief is required.
 
-The Executor returns one ordinary Markdown block using [HANDOFF.md](HANDOFF.md).
-It reports the research actually performed, sources and limitations, findings
-applied to decisions, material alternatives, actual scope, changed files,
-commands actually run, observed outcomes, failures, risks, unknowns, and
-criterion-level acceptance evidence. A passing unit test or HTTP status does
-not prove a user journey, business operation, persistence, visual quality,
-staging deployment, production readiness, or Business Owner approval.
+## 4. Implement and verify the complete outcome
 
-Copy the complete Result Packet back to the Planner. The Planner audits it
-against the original packet and chooses accepted, remediation, replan, block,
-escalation, or the next objective. The Planner is the final technical auditor;
-the Business Owner retains final business approval.
+The Executor owns investigation, implementation across affected layers,
+debugging, relevant documentation, local truth maintenance, tests, and
+verification. It should verify the complete relevant user journey or system
+operation, not only isolated components. Use available browser/mobile,
+accessibility, API/integration, visual, data-integrity, security, performance,
+reliability, or AI-product tools when applicable. No specific vendor or
+framework is required.
 
-## 5. Skill selection
+Prefer deterministic checks and compact results, then targeted agentic
+exploration where uncertainty or escaped defects are likely. If a capability
+is unavailable, report the affected criterion as `BLOCKED` or `NOT VERIFIED`.
+Never claim an unexecuted journey passed.
 
-Skills are Agent Skills under `skills/<name>/SKILL.md`. Their frontmatter says
-when to activate them. The Executor uses repository evidence and the packet to
-select skills; there is no deterministic router and no need to load every
-skill. Use at least:
+## 5. Return a Completion Report
 
-- `design` for material interface changes, independent research, and visual
-  review;
+The Executor returns one report using [HANDOFF.md](HANDOFF.md). It records the
+delivered capability, actual scope, decisions, research findings applied,
+files, commands actually run, observed behavior, failures, risks, unverified
+requirements, truth changes, source-state identity, and next action. Material
+work uses criterion-level evidence with `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`,
+or `NOT VERIFIED` plus method, environment, observed result, and provenance.
+
+Routine technical work is complete when the Executor has performed its
+authorized lifecycle and reported accurately. The Planner does not audit every
+report or approve each fix. The Business Owner may request a product-fitness
+review for a consequential outcome; that review should focus on intent, gaps,
+and risk rather than recreating implementation supervision.
+
+## 6. Select only relevant skills
+
+Skills are progressive-disclosure procedures under `skills/<name>/SKILL.md`.
+Use repository evidence and the brief to select only applicable guidance:
+
+- `design` for material UI or interaction work and visual verification;
 - `security` for trust boundaries, authorization, privacy, secrets, or abuse;
 - `impact-analysis` for shared components and cross-cutting changes;
-- `data-integrity` for schemas, migrations, persistence, and durable workflows;
-- `release` for deployment, environment, rollback, or operational changes;
-- `domain-research` for unfamiliar or regulated domains;
-- `performance` when meaningful performance outcomes must be measured.
+- `data-integrity` for persistence, schema, migration, or durable workflows;
+- `integration-contracts` for API, webhook, queue, event, or service boundaries;
+- `reliability-operations` for recovery, observability, capacity, or degradation;
+- `domain-research` for unfamiliar, regulated, or consequential domains;
+- `performance`, `ai-systems`, or `release` when their outcomes are material.
 
-The ordinary workflow remains adaptive:
+Skills extend the contracts; they cannot create a competing planning lifecycle,
+require routine Planner approval, impose a vendor tool, or replace canonical
+truth. Missing specialist capability is reported as a limitation.
 
-```text
-idea → scope → audit → architect → design → develop → check/verify
-     → test → check/review → document → sync
-```
+## 7. Maintain truth and resources safely
 
-## 6. Incomplete evidence
+`.aios/vision.md` is business intent, `.aios/architecture.md` is intended
+architecture, and `.aios/repo_truth.md` is observed reality. The Executor
+updates only affected sections from evidence and preserves contradictions.
+`.orchestra/` is operational context. These consumer-local paths are not
+committed or uploaded. Reuse the approved workspace by default; create a
+worktree or duplicate environment only for justified isolation. Do not create
+routine evidence archives, delete unrelated files, push, deploy, or perform
+destructive operations without authorization.
 
-Keep these states separate:
-
-`IMPLEMENTED`, `LOCALLY TESTED`, `FUNCTIONALLY ACCEPTED`, `VISUALLY ACCEPTED`,
-`BUSINESS OWNER APPROVED`, `RELEASE CANDIDATE READY`, `STAGING DEPLOYED`,
-`STAGING VERIFIED`, `PRODUCTION READY`, `PRODUCTION DEPLOYED`.
-
-The Planner must reject a result that claims completion or a later state
-without mandatory research evidence and the corresponding outcome evidence.
-Mark unavailable browser, staging, production, or owner evidence as `BLOCKED`
-or `NOT VERIFIED`; do not simulate it.
-
-## 7. Simple versus consequential work
-
-A small source correction still needs a focused research pass on the affected
-component, surrounding use, and relevant terminology or behavior, followed by
-a concise Result Packet. A shared, security-sensitive, data, UI, release,
-domain, or performance task requires relevant skill guidance and proportionate
-criterion-level outcome evidence. Governance guides judgment; it does not
-pretend that Markdown can technically enforce an AI's behavior.
+Historical installations may use `Execution Packet` and `Result Packet`. They
+map to Outcome Brief and Completion Report; they are not separate workflows.

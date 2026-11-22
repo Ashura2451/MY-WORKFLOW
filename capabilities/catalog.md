@@ -2,7 +2,7 @@
 
 This catalog is the capability-selection aid, not an executable router or a
 second source of project truth. The Planner names the capabilities required by
-the approved objective. The Executor verifies the packet against repository
+the approved objective. The Executor verifies the brief against repository
 reality, resolves only the relevant installed procedures, and reports a
 material capability gap rather than silently omitting it or expanding scope.
 
@@ -11,7 +11,7 @@ material capability gap rather than silently omitting it or expanding scope.
 For every non-trivial objective, classify the changed behavior, its boundaries,
 and the consequence of being wrong. Select a capability only when it changes
 the investigation, implementation, or acceptance evidence. For each selected
-capability, the packet and result record:
+capability, the Outcome Brief and Completion Report record:
 
 - **Selected** — why the objective requires it and the risk it addresses.
 - **Resolved** — exact local path or manually supplied file, or `MISSING`.
@@ -50,8 +50,8 @@ prevents a required acceptance criterion is `BLOCKED` or `NOT VERIFIED`.
 
 Skill frontmatter in `skills/` is the source for activation wording; detailed
 procedures are progressively loaded from the selected skill directory. Generic
-or inherited workflow instructions inside a skill never override the Execution
-Packet, `PLANNER.md`/`EXECUTOR.md`, canonical `.aios/` ownership, or the
+or inherited workflow instructions inside a skill never override the Outcome
+Brief, `PLANNER.md`/`EXECUTOR.md`, canonical `.aios/` ownership, or the
 human-mediated handoff model. In particular, a skill must not create an
 unapproved planning system, substitute `docs/specs/` or a progress tracker for
 `.aios/` truth, claim Planner authority, or require a provider-specific tool.
@@ -60,7 +60,7 @@ Detailed reusable behavior is copied, after review, into the consumer's
 selected skill location, such as a native `.github/skills/`, `.claude/skills/`,
 or `.agents/skills/` directory, an ordinary `skills/` directory, or supplied
 manually. Supporting files are loaded only when their selected skill needs
-them; a packet names capabilities and paths rather than carrying duplicate
+them; a brief names capabilities and paths rather than carrying duplicate
 skill bodies.
 
 See [agent_skills_compatibility.md](agent_skills_compatibility.md) for the

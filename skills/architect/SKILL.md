@@ -9,6 +9,12 @@ description: "Use when choosing between approaches, designing a feature or page,
 
 Runs structured discovery, weighs options, and writes or updates a build spec in `docs/specs/`. The main thread writes; it offloads only reading the codebase or fetching the web to a cheap subagent (see *Subagents*). Four modes:
 
+This capability is selected only when a load-bearing decision or consequential
+design warrants it. It is not a mandatory planning lifecycle for every task.
+The Planner's Outcome Brief remains the human handoff; a project-local spec is
+supporting decision context and cannot require routine Planner approval or
+replace Executor autonomy.
+
 | Mode | When | Design behaviour |
 |---|---|---|
 | `FEATURE` | Designing a new feature from scratch, with or without existing code | First principles design, best practices, minimal code reading |

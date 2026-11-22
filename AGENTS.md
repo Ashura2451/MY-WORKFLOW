@@ -22,7 +22,15 @@ corrections use focused research without full design ceremony.
 
 - Keep canonical truth as the only authoritative architecture and repository reality sources.
 - Treat `AGENTS.md` as project context, not source truth.
-- Preserve executor independence and avoid vendor-specific branching.
+- Preserve Executor independence: an approved outcome gives it ordinary
+  technical autonomy without requiring routine Planner approval or a separate
+  assignment for each implementation component.
+- Use Outcome Briefs and Completion Reports as the default human handoff; keep
+  product-fitness review optional and proportional.
+- Treat complete relevant user journeys, failure recovery, and actual observed
+  evidence as the acceptance center; do not equate tests or status codes with
+  product fitness.
+- Avoid vendor-specific branching.
 - Under the consumer policy, known AI-specific consumer setup is local-only;
   follow `INSTALL.md` for the authoritative ignore rules and tracked-path
   checks. This framework checkout retains its own distribution sources.
@@ -31,7 +39,7 @@ corrections use focused research without full design ceremony.
 
 ## Validation
 
-- review Markdown links, packet examples, and skill frontmatter;
+- review Markdown links, handoff examples, and skill frontmatter;
 - perform the consumer project's own checks when installing or updating;
 - run `git diff --check` for repository changes.
 - maintainers may run `bash scripts/validate_repository.sh --self-test` for

@@ -2,7 +2,8 @@
 
 > Routing guidance, not canonical truth.
 
-Workflow depth is a practical way to scale effort. It is subordinate to AIOS risk and autonomy policy.
+Workflow depth is a practical way to scale effort. It is subordinate to
+ORCHESTRA risk and autonomy policy and never creates extra Planner approvals.
 
 ## Depths
 
@@ -18,12 +19,15 @@ Workflow depth is a practical way to scale effort. It is subordinate to AIOS ris
 - Facade: build the visible shell first, often with placeholder data, then wire behavior later.
 - Journey: complete one full user path before moving to the next.
 
+These are internal Executor delivery strategies. The externally assigned unit
+is the complete outcome, not a component, page, endpoint, test, or document.
+
 ## AIOS Mapping
 
 - Depth helps select capabilities.
 - Delivery strategy helps order implementation tasks.
 - Risk and autonomy still decide approval gates, validation strength, and escalation.
-- Skipped stages must be recorded honestly in the Result Contract.
+- Skipped stages must be recorded honestly in the Completion Report.
 
 Acceptance depth is separate from test count. Select the minimum applicable
 dimensions from the acceptance contract and record each mandatory criterion;

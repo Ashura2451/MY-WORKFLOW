@@ -28,4 +28,4 @@ description: Measure meaningful user and system performance with reproducible me
 5. Re-measure the changed behavior and meaningful regression surface. Report
    methodology, baseline and changed results, variance, environment, workload,
    tradeoffs, limits, and unverified capacity or production conditions in the
-   Result Packet.
+   Completion Report.
