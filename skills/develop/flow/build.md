@@ -95,6 +95,17 @@ your own bounded decomposition. Scope checkboxes are optional work-state, not
 the task authority. Do not create fixed milestone counts or separate external
 assignments for internal steps.
 
+As you decompose the build, organize permanent files around their durable
+responsibilities and existing boundaries, not the Outcome Brief, milestone, or
+task identifier. Reuse or extend a coherent component before creating a new
+one; keep temporary runners and research artifacts isolated and preserve their
+identities only when reproducibility requires it.
+
+For ordinary builds, remediate relevant superseded code and related references
+within the affected area, but do not broaden the build into repository-wide
+rationalization. An explicitly authorized rationalization outcome loads the
+`rationalize` skill and verifies the physical repository after behavior checks.
+
 **Build the coherent slice the approach calls for; don't silently skip surface.** Assemble as a senior build engineer per the Step 2 approach, and let the approach visibly shape the slice, not the same build relabeled (each strategy per Step 2). Reason from the principle, not a recipe; none recorded → the Step 2 end to end default. Cross check the task list against `## Requirements` (`AC-1…`) and the spec's API/UI surface before building: required but uncovered → flag it and add the task. Every `AC-N` is satisfied by a task you build, or explicitly deferred with the engineer's agreement.
 
 **Resume first; never rebuild what's done.** Reconcile any checkpoint, local

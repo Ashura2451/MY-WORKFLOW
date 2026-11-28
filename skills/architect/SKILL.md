@@ -75,6 +75,21 @@ Never bundle a complete data model, full stack, or ready made acceptance criteri
 
 Recommendations align with the stack in use (on a BaaS, prefer its auth/storage over new external tools; reuse beats sprawl). Web or mobile alike: infer the platform, never assume web.
 
+Architecture names enduring responsibilities and boundaries, not temporary
+workflow assignments. Outcome, continuation, task, and milestone identifiers
+are traceability metadata rather than default identities for permanent modules,
+tests, services, commands, or APIs. When reviewing existing task-named code,
+inspect its actual responsibility and compatibility surfaces before proposing a
+proportionate correction; do not prescribe speculative consolidation or erase
+research identifiers whose reproducibility depends on them.
+
+Use architecture work to surface material drift, duplicate implementations,
+retired functionality, or fragmentation and compare focused remediation,
+incremental consolidation, and full rationalization when cost or risk differs.
+Do not turn old files or a preferred style into an automatic repository-wide
+refactor. Comprehensive rationalization requires explicit Business Owner
+authorization; once authorized, the Executor owns the technical remediation.
+
 That is the intent, not the procedure. How to run the questioning lives in `internal/design-conversation.md`, which Execution below makes you read in full before you ask a single design question.
 
 ## Artifact ownership

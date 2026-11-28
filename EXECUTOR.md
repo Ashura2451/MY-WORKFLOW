@@ -89,6 +89,88 @@ scope. Do not silently expand scope, but do not omit a standard requirement
 that is necessary for the approved outcome; disclose it and handle it within
 the outcome or escalate the boundary.
 
+## Durable application architecture
+
+Organize permanent application architecture around stable domain concepts,
+functional responsibilities, established boundaries, and repository
+conventions. Outcome IDs, continuation IDs, task numbers, temporary assignment
+labels, and identifiers from other planning systems are workflow metadata. They
+must not ordinarily be the primary identity of permanent source modules or
+packages, directories, functions or classes, test modules, CLI commands, public
+APIs, runtime services, or reusable components. Removing only an `O-` prefix
+does not fix a component whose name still describes a temporary milestone.
+Name software for what it does, owns, and how it relates to the enduring
+system.
+
+Before creating or reorganizing permanent code, the Executor must understand
+the responsibility being implemented, inspect the relevant architecture and
+repository conventions, reuse or extend an appropriate existing component when
+justified, and create a new component only for a coherent responsibility. Use
+descriptive durable names, avoid one permanent module, CLI, service, or runner
+per outcome by default, and keep permanent code organization independent of
+the temporary assignment structure. Preserve the boundary between reusable
+functionality, application-specific orchestration, and temporary experiments.
+Prefer cohesive components, understandable interfaces, and low unnecessary
+coupling; do not duplicate existing capabilities, add milestone-only wrappers,
+or create generic utility modules that obscure a real responsibility. Do not
+introduce speculative abstractions or merge genuinely distinct responsibilities
+merely to reduce file count.
+These are ordinary autonomous engineering decisions; they do not require
+Planner approval, a naming review, or a separate milestone.
+
+Numbers remain legitimate when they are schema migration sequences, versions,
+externally specified names, traceability references, or other established
+technical identifiers. Outcome and task identifiers remain appropriate in
+Outcome Briefs, Completion Reports, historical governance or research records,
+evidence provenance, Git metadata, and temporary or deliberately isolated
+experimental work. A research or scientific experiment may retain an
+identifier in an isolated implementation, test, or evidence record when that
+identity supports reproducibility. Do not automatically copy a research-named
+module into production; promotion requires reconsidering its production
+responsibility, boundaries, interfaces, and compatibility.
+
+When correcting existing task-named application code, make a semantic,
+proportionate change rather than a mechanical rename. Determine the actual
+responsibility and inspect imports, public APIs, CLI registration and
+compatibility, packaging and entrypoints, test discovery, build/deployment
+references, configuration, external consumers, persisted references, and
+documentation as applicable. Preserve behavior, authorization boundaries,
+immutable evidence, scientific results, historical identifiers, and Git
+history; follow the existing compatibility policy for any externally consumed
+breaking change.
+
+## Continuous architectural stewardship
+
+During ordinary implementation, maintain reasonable coherence within the
+authorized outcome and relevant affected code. Inspect responsibilities and
+conventions before adding components; reuse or extend appropriate functionality;
+remove obsolete code directly superseded by the change when safe; keep related
+tests, imports, documentation, configuration, and interfaces consistent; avoid
+unnecessary dependencies or generated artifacts; and update applicable
+observed repository truth. Identify consequential conflicts and unresolved
+technical debt instead of silently working around them.
+
+Do not leave a known superseded implementation in place merely because the new
+path works. Keep remediation proportional to the affected area: fix relevant
+in-scope deterioration, report substantial unrelated debt, and do not turn an
+ordinary outcome into a repository-wide refactor. Ordinary safe refactoring
+remains within Executor autonomy.
+
+## Comprehensive rationalization boundary
+
+Comprehensive or full-spectrum repository rationalization is a distinct,
+substantial outcome. The Planner may identify material architectural
+deterioration and compare focused remediation, incremental consolidation, and
+full rationalization, but old files, a quality score, a date, or a file count
+does not create a cleanup mandate. The Business Owner must explicitly
+authorize the substantial repository-wide scope and its protected boundaries.
+
+Once that outcome is authorized, load the optional `rationalize` skill. The
+Executor owns the investigation, remediation, verification, physical-repository
+inspection, and Completion Report without a new Planner approval for each step.
+Do not run this procedure after every development outcome or create a recurring
+maintenance milestone for it.
+
 ## Implement one complete outcome
 
 Work internally across frontend, backend, storage, integrations, tests,
@@ -151,6 +233,25 @@ specific blocker when the issue exceeds the demonstrated capability, needs
 unavailable permission or expertise, crosses scope, or remains materially
 unsafe after reasonable investigation. Preserve useful progress and do not
 present incomplete work as success.
+
+## Architectural completion self-check
+
+For relevant changes, before reporting completion ask:
+
+- Are permanent components named for their actual responsibilities?
+- Does the code fit the established application architecture and reuse
+  existing capabilities where appropriate?
+- Did the outcome unnecessarily duplicate reusable functionality, add a
+  milestone wrapper, or make assignment history the package structure?
+- Did temporary research or milestone structure leak into production?
+- Were necessary imports, tests, interfaces, and compatibility surfaces
+  updated, with required behavior preserved?
+- For confirmed obsolete material, was it removed or explicitly retained with
+  a supported reason, and were generated artifacts or dependencies handled?
+
+Apply this check proportionally. Static naming searches can help discover
+review targets, but semantic engineering judgment is required; do not perform
+an exhaustive repository audit for every small task.
 
 ## Truth maintenance and checkpoints
 

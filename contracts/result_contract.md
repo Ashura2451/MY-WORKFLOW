@@ -34,6 +34,10 @@ The Executor reports only what it actually did and observed:
   regression surfaces considered;
 - next safe action and decisions requiring Business Owner authorization.
 
+Outcome identity is traceability metadata for the report. It does not imply
+that permanent source files, tests, or components should carry the same
+identifier.
+
 ## Criterion evidence
 
 For material outcomes, each mandatory criterion has a stable ID and a record:

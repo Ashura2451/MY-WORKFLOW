@@ -57,6 +57,10 @@ dependencies, chooses its internal implementation sequence, and challenges
 stale assumptions. The brief defines the outcome and boundary; it does not
 turn the Planner into a coding supervisor.
 
+The Outcome ID is traceability metadata, not a production module or test name.
+Permanent code follows durable responsibilities and existing architecture;
+isolated research may retain identifiers needed for reproducibility.
+
 For a clear, trivial, low-risk correction, the owner may send a direct
 objective with a success check and stop condition. No full brief is required.
 
@@ -69,6 +73,10 @@ operation, not only isolated components. Use available browser/mobile,
 accessibility, API/integration, visual, data-integrity, security, performance,
 reliability, or AI-product tools when applicable. No specific vendor or
 framework is required.
+
+Ordinary outcomes include proportional architectural stewardship in the
+affected area. A repository-wide rationalization is separate: it requires
+explicit Business Owner authorization and the optional rationalization skill.
 
 Prefer deterministic checks and compact results, then targeted agentic
 exploration where uncertainty or escaped defects are likely. If a capability
@@ -102,6 +110,8 @@ Use repository evidence and the brief to select only applicable guidance:
 - `integration-contracts` for API, webhook, queue, event, or service boundaries;
 - `reliability-operations` for recovery, observability, capacity, or degradation;
 - `domain-research` for unfamiliar, regulated, or consequential domains;
+- `rationalize` only for an explicitly authorized substantial repository-wide
+  remediation;
 - `performance`, `ai-systems`, or `release` when their outcomes are material.
 
 Skills extend the contracts; they cannot create a competing planning lifecycle,

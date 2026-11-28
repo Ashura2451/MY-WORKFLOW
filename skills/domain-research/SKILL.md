@@ -14,6 +14,12 @@ question as part of its independent pass and returns actual sources and
 limitations. External research is not repository truth and must never be
 promoted into `.aios/` without repository evidence and appropriate approval.
 
+If research produces code or tests, preserve identifiers that establish
+experimental identity and reproducibility in the isolated research artifact.
+Do not treat that identity as the responsibility of reusable production code or
+copy research-named modules into the application without reconsidering the
+production boundary and interface.
+
 ## Procedure
 
 1. State the decision the research must support, the minimum facts needed, and

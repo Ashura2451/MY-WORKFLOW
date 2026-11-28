@@ -21,6 +21,19 @@ screens/states; for backend work, verify applicable contracts, persistence,
 authorization, and failure behavior. Tests and status codes support but do not
 replace outcome evidence.
 
+When a change affects permanent code organization or renames components,
+include a proportional architecture check: names and boundaries reflect actual
+responsibilities, existing reusable capability was considered, temporary
+assignment or research identity did not leak into production, and affected
+interfaces and compatibility surfaces remain intact. Use semantic review;
+static naming searches are discovery aids, not enforcement.
+
+For an authorized comprehensive rationalization, verification must also inspect
+the relevant physical repository after behavior checks: confirmed obsolete
+material is absent, compatibility and protected data remain intact, and normal
+build/test/runtime workflows do not recreate retired artifacts. A passing test
+suite or clean Git status is not sufficient by itself.
+
 `/check` is the gate before merge. Two modes, separate jobs, usually both, verify first:
 
 - **`verify`** (runtime proof): run the real app and watch the change behave. Proves it works and conforms to the spec (every acceptance criterion met, every specced surface built), which green tests never reveal. Read only on code, no durable files, main thread. Typically after `/develop`.
