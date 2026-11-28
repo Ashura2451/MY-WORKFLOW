@@ -30,6 +30,22 @@ authorized architecture/security authority only for product intent,
 consequential architecture, security/authorization, or protected-invariant
 decisions that cannot be safely resolved within the brief.
 
+Implementation organization follows the Executor's durable application
+architecture rule: inspect existing boundaries and conventions, reuse or
+extend a coherent responsibility when possible, and choose durable names for
+what the code does. Do not make an Outcome ID, milestone, continuation, or task
+identifier the primary identity of permanent application code or tests, or
+create one permanent runner per outcome by default. Keep isolated research and
+temporary orchestration separate from reusable production functionality.
+
+Ordinary development also includes proportional stewardship in the affected
+area: remove code directly superseded by the change, keep related consumers and
+documentation consistent, avoid unnecessary dependencies or generated output,
+and report substantial unrelated debt. Do not expand this into a repository-wide
+cleanup. If the authorized outcome is explicitly comprehensive, load the
+`rationalize` skill and follow its stronger authority, safety, and physical-
+repository verification requirements.
+
 ## Artifact ownership
 
 - Writes app code (plus CSS/tokens for UI).

@@ -50,6 +50,17 @@ The brief states the result to achieve, not a prescribed coding sequence. The
 Executor inspects the repository, researches technical details, resolves
 ordinary dependencies, and reports any material conflict or limitation.
 
+The Outcome ID is traceability metadata, not a mandate for source-file naming
+or component boundaries. Permanent code should use durable responsibility-based
+names; research, historical, externally specified, or deliberately isolated
+experimental identifiers may remain where their identity is part of the
+evidence or contract.
+
+For a comprehensive rationalization outcome, state the repository boundary,
+explicit Business Owner authorization, protected behavior/data/compatibility
+constraints, and required evidence. This is optional for ordinary outcomes and
+does not create a per-step approval loop.
+
 ## Completion Report
 
 Return one report after the Executor's complete technical attempt. It may be
@@ -88,6 +99,10 @@ Validation evidence lists only commands actually executed. A criterion is not
 VERIFIED` when browser, mobile, staging, production, external service,
 credentials, domain expertise, or owner evidence was unavailable. Do not
 present a report as independent proof merely because it has structured fields.
+
+For rationalization, the Completion Report must also distinguish retained,
+consolidated, retired, compatibility-preserved, isolated, and protected
+material, and state whether normal workflows recreated retired artifacts.
 
 ## Evidence Request and Evidence Packet
 

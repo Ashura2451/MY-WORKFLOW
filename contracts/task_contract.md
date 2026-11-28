@@ -5,6 +5,10 @@ installations. The active contract is the lightweight Outcome Brief described
 in [HANDOFF.md](../HANDOFF.md). It is a human-readable planning aid, not a
 runtime schema or a requirement to split implementation into technical tasks.
 
+The Outcome ID provides traceability only. It does not prescribe permanent
+source names, package structure, test modules, or component boundaries; those
+follow the enduring responsibility and the repository's architecture.
+
 ## Required reasoning
 
 For meaningful work, the Planner records enough of the following to make the

@@ -19,6 +19,13 @@ thread writes the tests itself (a read-only `scout` may do the heavy file
 reading for a large set); with a governing spec, tests trace to its acceptance
 criteria (Steps 7 and 8).
 
+Test files and suites should normally be named for the capability or behavior
+they verify, not for an Outcome ID, milestone, continuation, or temporary task.
+Preserve legitimate research, reproducibility, historical, and externally
+specified identifiers when they are part of the test's evidence or contract;
+otherwise extend the relevant existing capability test rather than creating an
+outcome-specific test module.
+
 Does not write application code. Does not update `AGENTS.md`/`CLAUDE.md` context files (/sync owns that).
 
 ## Asks vs acts

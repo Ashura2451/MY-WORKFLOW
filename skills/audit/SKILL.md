@@ -21,6 +21,11 @@ The context bootstrapper: writes the `AGENTS.md` files every later skill and AI 
 
 Does not create specs (/architect owns those), maintain files after changes (/sync owns that), or write the feature scope (/scope owns `docs/scope/`).
 
+`audit` maps repository reality and context; it does not authorize deletion or
+perform comprehensive cleanup. An explicitly authorized repository-wide
+rationalization uses the `rationalize` skill after the relevant evidence is
+understood.
+
 ## Context file convention (AGENTS.md is canonical)
 
 Durable context lives in the tool agnostic `AGENTS.md` (root and nested); every compatible agent reads it. Provider-specific entrypoint files are optional pointers to `AGENTS.md`, created or maintained only when already present, explicitly requested, or required by a selected provider adapter. Content is never duplicated across `AGENTS.md` and a provider pointer.

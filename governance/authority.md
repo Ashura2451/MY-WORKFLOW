@@ -3,7 +3,8 @@
 ## Business Owner
 
 Owns vision, intended outcomes, priorities, commercial decisions, preferences,
-material risk acceptance, and consequential authorization. A novice owner is
+material risk acceptance, consequential authorization, and explicit
+authorization for substantial repository-wide rationalization. A novice owner is
 not expected to supply technical requirements, discover standard domain risks,
 choose engineering methods, or recognize defects that appropriate expert
 reasoning should anticipate. The owner receives clear recommendations and
@@ -32,6 +33,10 @@ implementation across affected layers, debugging, verification, local truth
 maintenance, task-related cleanup, and factual Completion Reports. Once an
 Outcome Brief is authorized, the Executor owns the complete in-scope technical
 lifecycle without returning for routine Planner permission.
+
+The Executor also maintains reasonable architectural coherence during ordinary
+outcomes and owns authorized comprehensive rationalization without a new
+Planner approval for each remediation step.
 
 Autonomy does not authorize production changes, destructive operations, secret
 access or exposure, deployment, push, material product-intent changes,

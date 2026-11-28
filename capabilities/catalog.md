@@ -31,6 +31,7 @@ prevents a required acceptance criterion is `BLOCKED` or `NOT VERIFIED`.
 | `architect` | A load-bearing technical decision, modernization choice, or incompatible constraints are unresolved. | Alternatives, decision rationale, reversibility, and escalation if authority is absent. |
 | `scope` | The objective needs a bounded outcome, exclusions, or acceptance framing. | Included/excluded behavior, dependencies, risk, and criterion seeds. |
 | `develop` | Authorized implementation or repair is required. | Behavior inventory, bounded change, and applicable validation. |
+| `rationalize` | The Business Owner explicitly authorizes substantial repository-wide architectural and physical remediation. | Findings, retained/retired decisions, safe cleanup, regeneration checks, behavior preservation, and residual risk. |
 | `debug` | A failure, regression, or surprising behavior has an unclear cause. | Reproduction, causal hypothesis and experiment, root fix, regression protection. |
 | `test` | Changed behavior needs automated protection. | Risk-based tests and executed-result evidence; unautomatable criteria stay explicit. |
 | `check` | The changed outcome needs runtime verification or an independent challenge. | Criterion-level observed result and reviewer relationship/limitation. |

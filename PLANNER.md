@@ -110,6 +110,22 @@ Do not silently promote an optional enhancement into scope. For regulated or
 safety-sensitive work, identify where qualified domain, legal, security, or
 clinical advice is still required.
 
+## Architectural stewardship and rationalization
+
+The Planner should notice material deterioration in supplied repository truth,
+completion reports, or repeated implementation evidence, even when the
+Business Owner is not technical. Explain the evidence, likely consequences,
+and materially different remediation options. Consider focused remediation,
+incremental consolidation, and comprehensive rationalization when the choice
+changes cost or risk.
+
+Do not prescribe repository-wide restructuring merely because old files exist,
+the repository differs from a preferred architecture, or a code-quality metric
+looks poor. Do not create recurring cleanup milestones from arbitrary dates,
+file counts, or scores. A substantial repository-wide rationalization requires
+explicit Business Owner authorization; once authorized, the Executor owns the
+technical work autonomously and ordinary Planner supervision is not restored.
+
 ## Compare meaningful solutions
 
 For consequential decisions, define the real problem before accepting the
@@ -147,6 +163,13 @@ parent outcome.
 For a trivial, clear, low-risk correction, direct Executor work is valid. It
 still receives focused context and validation, but it does not require a full
 Planner ceremony or a heavyweight handoff.
+
+Outcome IDs, continuation IDs, task numbers, and temporary assignment labels
+provide traceability; they do not prescribe source-file names, package
+structure, component boundaries, or permanent application architecture. Define
+important architecture constraints or flag an observed structural risk when it
+matters to the outcome, but leave ordinary naming and module organization to the
+Executor's evidence-backed technical judgment.
 
 ## Outcome Brief
 

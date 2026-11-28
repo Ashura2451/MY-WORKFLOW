@@ -57,6 +57,11 @@ File shape:
 - Promote on demand: start single file; when `scope.md` outgrows a comfortable scan (roughly a dozen plus features across clearly distinct areas), rename to `index.md` (keep table + per epic rollup), move each area's sections into its own `<epic>.md`. Never split it early. Names semantic (`scope.md` / `index.md` / `<epic>.md`), never numbered.
 - Keep every file coarse and small; a long epic file needs finer features and tighter intent, not a build task dump.
 
+Scope and outcome identifiers remain work-state metadata. They do not become
+the primary names of permanent application modules, tests, commands, or
+services; code organization belongs to the enduring responsibility and the
+repository architecture.
+
 Status lifecycle (`/scope` sets initial status; the pipeline advances it):
 - New features start `planned`. Brownfield: also enroll features that are already there as `existing` (complete) or `in-progress` (partial), the only other statuses `/scope` writes.
 - `/develop` advances pipeline built work (`planned` → `in-progress` → `done`); `/sync` reconciles against repository evidence. A feature with an **assumed consequential decision** remains visibly unresolved until the appropriate authorized decision owner resolves it; it cannot claim full acceptance while that load-bearing risk remains. This is not an automatic `/architect` route.
