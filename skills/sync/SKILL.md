@@ -58,7 +58,12 @@ Owns exactly what the Boundaries table grants and writes nothing else. As the **
 
 ### 1. Scope the change set (cheap, with per file status)
 
-**Freshness first (teams):** `git fetch --quiet`; if `git rev-list --count HEAD..origin/$BASE` > 0 you are behind `origin/$BASE`, warn the engineer to pull first, a teammate may have already synced these docs.
+**Freshness first (teams):** when the assignment and applicable project policy
+authorize remote synchronization, run `git fetch --quiet`; if `git rev-list
+--count HEAD..origin/$BASE` > 0 you are behind `origin/$BASE`, warn the
+engineer to pull first because a teammate may have already synced these docs.
+Without remote authorization, inspect local refs and report remote freshness as
+unverified; do not contact the remote merely to check.
 
 Base: `main` if `git rev-parse --verify main` succeeds, else `master`. Current branch: `git rev-parse --abbrev-ref HEAD`. Use `--name-status` (not `--name-only`); the net new area and orphan cleanup logic need **A**dded vs **M**odified vs **D**eleted per file.
 

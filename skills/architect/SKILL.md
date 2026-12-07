@@ -133,7 +133,13 @@ Wait for the answer; use it as the design topic before pre-flight.
 
 Run these steps (the `git` commands are literal; everything else uses your agent's file tools):
 
-- **Freshness (teams):** `git fetch` quietly, pick the base branch (`main` if `git rev-parse --verify main` succeeds, else `master`), count commits behind with `git rev-list --count HEAD..origin/<base>`. If >0, warn "pull first" before deciding (a teammate may have added specs or changed this feature).
+- **Freshness (teams):** when the assignment and applicable project policy
+  authorize remote synchronization, `git fetch` quietly, pick the base branch
+  (`main` if `git rev-parse --verify main` succeeds, else `master`), and count
+  commits behind with `git rev-list --count HEAD..origin/<base>`. If >0, warn
+  "pull first" before deciding (a teammate may have added specs or changed
+  this feature). Without remote authorization, inspect local refs and report
+  remote freshness as unverified; do not contact the remote merely to check.
 - **Resolve the spec location** (`SPEC_DIR`) = the scope workspace mirrored into `docs/specs/`: single repo → `docs/specs/`; monorepo workspace → `docs/specs/<workspace>/`; repo wide → `docs/specs/_root/`. Determine `<workspace>` as the scope does (topic/path/scope row). Create the directory if missing.
 - **Today's date**: use today's date (inject it into the spec).
 - **List existing specs in this location**: files named `NNNN-*.md` plus any `index.md` in `$SPEC_DIR`, for numbering (per location) and related decision detection.
