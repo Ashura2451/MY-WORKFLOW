@@ -49,6 +49,36 @@ quality requirement and report the limitation as `BLOCKED` or `NOT VERIFIED`.
 Use a bounded Evidence Request, supplied files, or an authorized human/tool
 operator where appropriate.
 
+## Git capability and migration
+
+Git is an existing host capability, not an installation-managed service. Before
+copying or updating context, inspect the approved workspace read-only: detect
+whether Git is usable and whether an existing repository is present. Do not
+create a repository, branch, worktree, clone, or commit as part of installation
+merely because Git is available.
+
+For an existing consumer:
+
+- Preserve an explicit `## Git` block and every owner setting byte-for-byte.
+  `integration: off` is an explicit prohibition on local Git writes and must
+  remain effective. A legacy `integration: on` marker may remain, but it is
+  not required to enable ordinary local Git behavior.
+- If the block or `integration` field is absent, do not add one and do not
+  treat the absence as `off`. An approved Executor assignment may use the
+  existing repository for ordinary local inspection and checkpoints under the
+  normal owner/project authorization rules.
+- Do not infer authorization from prior commits or metadata, and do not infer
+  prohibition from their absence. If an applicable instruction is malformed or
+  contradictory, report the specific conflict and classify only the affected
+  consequential operation as `unresolved`; do not disable unrelated local
+  work.
+
+For a new consumer, do not generate a Git activation field. Leave optional Git
+preferences absent unless the owner wants to record them, and record an
+explicit `integration: off` only when the owner intentionally prohibits local
+Git writes. Installation and update still preserve existing user work and do
+not perform remote or destructive Git operations.
+
 ## Optional native Executor profiles
 
 Install the common context plus one native skill location only when the
@@ -90,6 +120,9 @@ In the consumer repository:
    overwrite existing instructions, skills, execution context, or truth files.
    Identify the selected native profile and inspect `.gitignore`,
    `.aios/`, `.orchestra/`, the native skill directory, and the entrypoint.
+   Inspect Git capability and the applicable owner/project policy using the
+   migration section above. No activation setting is required for an existing
+   repository.
    Record any paths that the local-only policy below covers if they are
    already tracked by Git before changing files.
 2. Obtain the source repository at the requested release, tag, or commit. If
@@ -263,7 +296,8 @@ In the consumer repository:
      commit history, and users can deliberately override an ignore rule.
    - Review the final diff and confirm no product source or unrelated user
      content was changed. Report any unresolved context, skill, entrypoint,
-     ignore, or tracked-path conflict explicitly.
+     ignore, tracked-path, or Git policy conflict explicitly. Report Git
+     capability, repository presence, and any explicit prohibition separately.
 
 The consumer's `.aios/` remains the only canonical project-truth directory.
 It is actively maintained local truth: update only affected sections and
@@ -312,6 +346,10 @@ separate project setup procedure.
    are neither automatically active nor automatically harmless; classify them
    as active, dormant, superseded, or uncertain from the selected host's
    documented discovery behavior.
+   Reinspect Git capability and applicable policy using the migration section
+   above. Preserve an explicit prohibition or legacy marker; an absent setting
+   remains absent and does not disable ordinary local Git behavior or require a
+   new owner activation choice.
 3. Obtain the requested newer source commit and perform a three-way comparison
    of prior source, local installation, and target source for every managed
    file before replacement. Use `git diff --no-index` or the IDE's file

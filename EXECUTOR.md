@@ -310,12 +310,46 @@ may request a strategic/product-fitness review for consequential outcomes.
 
 ## Git and remote operations
 
-Use the existing Git identity. If local checkpoints or a commit are authorized,
-inspect the final diff and stage only intended paths. Before committing, review
-`git diff --cached --name-only --` and confirm `.aios/**`, `.orchestra/**`, and
-other consumer-local AI paths are absent. Do not alter Git identity, add AI
-attribution, push, publish, or deploy without explicit authorization.
+Git is an existing host capability, not an ORCHESTRA activation service. At the
+start of an assignment, detect whether `git` is usable and whether the approved
+workspace is already a repository (`git rev-parse ...`). If it is, inspect its
+status, current branch, relevant history, and diffs. If Git or a repository is
+unavailable, report `MISSING` or no repository and continue without creating,
+cloning, or initializing one. Availability does not grant authority.
 
-If a local-only path is already tracked, report the exact conflict; do not
-silently untrack it or rewrite history. A clean working tree, commit hash, or
-provenance label does not authenticate an agent, command, or independent review.
+Authorization and preferences are separate:
+
+- An approved development assignment in an existing repository covers ordinary
+  local inspection, staging intended assignment changes, and meaningful local
+  checkpoint commits unless the owner or project policy explicitly prohibits
+  Git writes. These routine checkpoints do not require a separate activation
+  step or repeated Business Owner approval.
+- A legacy `## Git` entry with `integration: on` is accepted as an enabled
+  compatibility marker; it is not required. `integration: off` is an explicit
+  prohibition on active Git writes and must be preserved. An absent block or
+  absent `integration` field means no preference or prohibition; it does not
+  mean `off` and does not require an activation request.
+- Optional `branch prefix` and `commit` values are preferences only. `manual`
+  means leave commits to the engineer; otherwise use the stated checkpoint
+  cadence, defaulting to meaningful local checkpoints. A malformed or
+  contradictory policy is `unresolved` only for the operation it genuinely
+  affects; do not disable unrelated local work merely because a value is
+  missing.
+
+Reuse the current branch and project conventions. Do not create a branch,
+worktree, clone, repository, or identity merely because Git is available.
+Before a local commit, inspect the final diff and stage only intended paths.
+Review `git diff --cached --name-only --` and confirm `.aios/**`,
+`.orchestra/**`, and other consumer-local AI paths are absent. Preserve
+unrelated uncommitted work and report any tracked local-only path conflict; do
+not silently untrack it or rewrite history.
+
+Automatic local capability does not authorize remote or destructive actions.
+Fetch or pull only when the assignment and applicable policy authorize remote
+read/synchronization. Pushes, publication, remote branch creation or deletion,
+protected-branch changes, force-pushes, rebases or other history rewrites,
+destructive resets or cleaning, and operations that overwrite another
+contributor's work require their existing explicit authorization. Do not alter
+Git identity, add AI attribution, push, publish, or deploy without it. A clean
+working tree, commit hash, or provenance label does not authenticate an agent,
+command, or independent review.

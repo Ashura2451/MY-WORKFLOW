@@ -6,6 +6,19 @@ Consumer-project canonical truth remains `.aios/vision.md`,
 `.aios/architecture.md`, and `.aios/repo_truth.md`; this framework checkout
 does not maintain those files.
 
+## 2026-12-07 — Restore automatic Git capability detection
+
+- Confirmed that the explicit `integration: on` gate was introduced by commit
+  `8ae6bed` on 2026-09-02, not by the 2026-11-28 source update. Before that
+  framework integration, the workflow did not require a consumer Git block.
+- Restored automatic use of an existing repository for ordinary local Git work
+  covered by an approved development assignment. A missing setting is now no
+  preference, not `off`; the legacy `integration: on` marker remains accepted.
+- Preserved `integration: off` as an explicit local-write prohibition and kept
+  remote, history-rewriting, destructive, protected-branch, and unrelated-work
+  boundaries separate. Installation and update guidance no longer asks
+  consumers to add activation configuration.
+
 ## 2026-11-22 — Outcome handoffs and autonomous Executor delivery
 
 - Replaced the active heavyweight Execution Packet / Result Packet lifecycle

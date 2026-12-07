@@ -77,7 +77,10 @@ files, install only dependencies necessary for the approved outcome, request
 authorization before dependency installation or consequential configuration,
 and use the repository's existing Git policy. Do not create a separate
 scaffold assignment, workspace, or approval round merely because the directory
-started empty. Confirm the initialized application runs, then continue through
+started empty. If the scaffold makes no repository, initialize Git only when
+the scaffold assignment explicitly authorizes repository creation and the
+intended initial scope; Git availability or a missing preference is not
+authorization. Confirm the initialized application runs, then continue through
 the complete outcome.
 
 If the outcome does not authorize greenfield initialization and no project
@@ -86,7 +89,14 @@ not invent a product, stack, or destructive initialization.
 
 ### Before you build: freshness & collaboration (don't build on stale state or over a teammate)
 
-Before mutating anything (skip silently if solo, offline, or not using git): `git fetch` quietly; base = `main`, else `master`; behind count (`git rev-list --count HEAD..origin/<base>`); uncommitted work (`git status --short`).
+Before mutating anything when Git is usable and the approved workspace is an
+existing repository, inspect local state: the current branch, `git status
+--short`, the relevant history, and the local diff. Do not run `git fetch` or
+`git pull` merely as a freshness check; those contact a remote and require the
+assignment or applicable project policy to authorize remote synchronization.
+When such authorization exists, record the fetch result and use the repository
+base (`main`, else `master`) for the behind check. If remote freshness was not
+authorized or cannot be checked, report that limitation.
 
 - Behind (count > 0) → stop and warn: "You're N commits behind `origin/$BASE`. A teammate may have already changed or shipped this. Pull first, then run again."
 - Uncommitted work in the area you'll touch → warn: "You have uncommitted changes here. Commit or stash first so this build doesn't tangle with them." Let them proceed if they insist.
@@ -94,7 +104,15 @@ Before mutating anything (skip silently if solo, offline, or not using git): `gi
 
 Warnings, not hard blocks, but surface them.
 
-**Git integration:** if the nearest `AGENTS.md` `## Git` says `integration: on`, read `flow/git.md` and follow it (branch before building, commit as milestones land); absent or `off` → do no active git.
+**Git capability:** when `git` is usable and the approved workspace is an
+existing repository, read `flow/git.md` and use it for ordinary local
+operations covered by the assignment. `integration: off` in the applicable
+owner/project policy explicitly prohibits local Git writes. A missing block or
+missing `integration` field is automatic capability detection, not `off` and
+not a reason to request activation; `integration: on` is a supported legacy
+compatibility marker. A malformed or contradictory policy is unresolved only
+for the affected operation. If no repository exists, report it and do not
+initialize one without the separate authorization described above.
 
 ### Step 0: The authority and decision gate (always first)
 
