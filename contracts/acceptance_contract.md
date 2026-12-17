@@ -6,6 +6,21 @@ approval where the owner retains that authority. The Executor uses it to
 verify the approved outcome; an optional Planner product-fitness review may
 use the resulting evidence for consequential boundaries.
 
+## Outcome fit, not instruction compliance
+
+Acceptance checks the approved outcome, not merely the completion of listed
+implementation steps. For material behavioral changes, exercise a representative
+user or system outcome and compare the observed result with the approved objective.
+For trivial or non-behavioral work, verify the proportionate observable result
+(for example, the intended document, configuration, or code change) without
+inventing a user journey. Instructions, screenshots, test counts, and completed
+checkboxes are evidence inputs, not substitutes for the intended result. If the
+steps were followed but the material outcome is ineffective, incomplete,
+confusing, or materially different from the objective, record the discrepancy
+and keep the affected criterion failed or unverified. Do not silently rewrite
+the objective or expand scope; resolve a genuine product-intent conflict with
+the responsible authority.
+
 ## Acceptance dimensions
 
 Use only dimensions that can affect the objective:
@@ -58,6 +73,15 @@ Simulation may prove a control-plane fixture but cannot prove a live user,
 experience, operational, or Business Owner outcome. A mandatory criterion that
 is skipped, blocked, not verified, or missing evidence prevents full
 acceptance.
+
+When a criterion relies on a generated or packaged evidence artifact, verify
+that each relied-on artifact exists, is non-empty, opens or decodes as its
+claimed type, and contains the expected evidence. Inspect every screenshot
+used for visual acceptance and confirm its route, state, viewport, and tested
+source revision. For an archive, validate the archive and its expected entries,
+then inspect the files relied on inside it. A capture count, file name, or
+archive integrity check alone is not proof. Reuse evidence while its source
+and relevant state remain unchanged.
 
 ## Coverage reconciliation
 

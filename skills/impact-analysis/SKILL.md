@@ -21,6 +21,10 @@ unrelated parts of the repository.
    persistence, and failure behavior for each material consumer.
 4. Use the inventory to select focused regression and runtime checks. A few
    screenshots or one passing unit test do not prove a shared change is safe.
+   When the change owns document-level styling, global theme state, the shared
+   shell, or routing, include direct loading and a representative in-app
+   navigation/return journey so an isolated render cannot hide a broken
+   cross-route experience.
 5. Report inspected paths, search method, affected surfaces, unverified
    consumers, and criterion-level evidence.
 

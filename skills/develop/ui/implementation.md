@@ -59,27 +59,49 @@ When the real source lands (the feature's data integration task, or the Facade w
 
 ## Implementation phases
 
-### Phase 0: Design the full product surface (the gate, screen builds)
+### Phase 0: Settle the in-scope composition
 
-Pass 1 from the guide's bar: design before you integrate. A gate, not advice, on every screen (auth, dashboard, feed, pricing, profile, detail, list/search, onboarding, settings, checkout, empty state, 404). No markup until the whole surface is designed; not done until it clears the bar's disqualifiers. You are a senior product designer, not a form wirer.
+For a material screen build or redesign, define the complete composition of the
+affected screen before integrating production markup. For a small correction
+or reusable component, design only the affected surface and its surrounding
+states. Do not repeat whole-page design work for an isolated change.
 
-**Commit the composition first, in writing.** List the sections top to bottom and the brand, copy, and content in each, in the design system's language. Ship to the ambition of a standalone product; never the bare functional widget (a lone form, an unstyled table, a raw list with no header), the exact stub the bar disqualifies.
+Record the screen's purpose, user and primary task; its major content regions
+and hierarchy; the main action and return path; relevant data and interaction
+states; responsive changes; and any reference or prototype the implementation
+must preserve. Keep the specification concise and specific to this product.
 
-A complete product screen carries, cohesive and branded:
-- **Brand**: logo/wordmark, consistent; none → derive one from the product name, never an empty corner.
-- **Context and copy**: real product specific copy (headline, supporting line, honest microcopy) from the product's purpose (`AGENTS.md`, spec intent, scope), never lorem ipsum.
-- **A considered layout, not a lone box.** Compose the whole page. Calibrate to what a senior designer ships for THIS screen; the list is a sample, not a checklist:
-  - **Auth**: branded card or two pane (brand/value/visual + form), secondary links, light social proof.
-  - **Dashboard / feed**: app shell (header, nav, user menu), title/context, real hierarchy, a proper empty state.
-  - **List / table / search**: header, filters/search, the collection with hierarchy and pagination, empty and no results states.
-  - **Detail / profile**: identity header + key actions, grouped sections, related content.
-  - **Landing**: hero (headline, subcopy, CTA, visual), supporting sections, footer.
-  - **Settings / forms / onboarding / checkout**: grouped labelled sections with help text, clear progress/save.
-  - **Any other** (pricing, 404, confirmation): same treatment, brand + context + real layout + the functional core.
-- **Supporting content**: value prop/trust signals where they fit, secondary CTAs, a footer where the page type warrants.
-- **The functional core**: the form/table/flow itself, done well (validation, Phase 4 states, Phase 5 accessibility).
+A complete screen contains what its users need for the approved task, not a
+fixed list of sections:
+- **Identity and context**: preserve the established brand and explain the
+  screen's purpose. Do not invent a logo, wordmark, trust claim, testimonial,
+  statistic, or marketing message to occupy space.
+- **Content and hierarchy**: use real product terminology and the content
+  needed to make decisions or complete the task. Use honest, actionable copy;
+  do not add filler.
+- **Composition**: place the primary task, supporting information, imagery,
+  navigation, and secondary actions according to their actual importance.
+  Use intentional negative space; do not add repeated cards or decorative
+  blocks to make the screen appear fuller.
+- **Relevant states and recovery**: include loading, empty, validation, error,
+  success, disabled, cancellation, or recovery states where the screen's
+  behavior requires them.
+- **Functional core**: make the principal form, table, workflow, or control
+  usable, with the semantic and accessibility requirements in later phases.
 
-Composition (completeness), not look, the design source decides the visual language. Nothing provided → derive a wordmark, use a tasteful visual (gradient, pattern, illustration, or a placeholder via *Asset resolution*) over blank space, write real copy from purpose. Invent tastefully, but **surface everything invented** (brand, copy, placeholder assets) in the report for correction. If `/architect`'s page design stage already settled the composition, execute that; this phase fills the gap only when it didn't. Real, not busy: every element earns its place.
+Examples are prompts for judgment, not templates: an authentication screen
+may need a clear sign-in purpose, branded context, form, and recovery links;
+a dashboard may need an app shell, actionable summary, and a meaningful empty
+state; a data list may need search/filter and no-results behavior; a landing
+page may need a hero and only those supporting sections that substantiate its
+message. Social proof, pagination, footers, and secondary CTAs are included
+only when the product and task warrant them.
+
+If a material visual target is supplied or established during design research,
+implement its defining visual relationships, not just its image assets or
+individual components. When none is needed, use the current system and
+evidence-backed product direction. Surface any unavoidable invented content
+or unresolved visual assumption in the Completion Report.
 
 ### Phase 1: Semantic structure
 
@@ -91,7 +113,7 @@ Build from the platform's semantic, accessible primitives: for each piece of con
 
 (On web this is semantic HTML: one `<main>` and one `<h1>`, `<button>` vs `<a href>`, `<ul>`/`<ol>`, `<table>` with headers and scope, `<figure>`, `<time>`, `<details>`/`<dialog>`, `<progress>`/`<meter>`; other platforms have their equivalents.)
 
-**Component build type application:** *Component*: props contract first, exported the codebase's way, no layout wrapper, no navigation imports. *Screen*: include the primary content region, integrate with the platform's navigation system, loading / error / empty states at top level.
+**Component build type application:** *Component*: props contract first, exported the codebase's way, no layout wrapper, no navigation imports. *Screen*: include the primary content region, integrate with the platform's navigation system, and implement loading / error / empty states at top level only when the affected workflow can enter them.
 
 ---
 
@@ -118,23 +140,29 @@ Adapt the layout to the container/screen size using the platform's layout system
 
 ### Phase 4: States and motion
 
-Every interactive element needs a visible, distinct treatment for each state its platform supports:
-- **Default**: base token styles.
-- **Hover** (where a pointer exists): a token driven shift; keep the affordance.
-- **Focus visible**: a clear focus ring/indicator using an accent token, on keyboard/assistive focus.
-- **Active / pressed**: a deeper token shift.
-- **Disabled**: muted token styles, and expose the disabled state through the platform's accessibility API.
-- **Loading**: skeleton or spinner, and announce it through the platform's live region/status mechanism.
-- **Error**: an error token treatment with the message tied to the field through the accessibility API.
-- **Empty**: an informative empty state, never blank space.
+Define visible and accessible states for the behavior a control or surface can
+actually enter. Do not invent unsupported states or force loading, error, or
+empty-state UI onto a static component that cannot reach them.
 
-Motion uses token durations/easings (fast for colour/opacity, normal for layout reveals, slower for large panels). Always respect the platform's reduced motion setting and cut or minimise motion when it is on; some users get motion sickness.
+- **Default**: the normal state, styled with project tokens.
+- **Hover** (where a pointer exists): provide a clear affordance without
+  relying on hover as the only way to reveal essential information.
+- **Focus visible**: show a clear keyboard/assistive focus indicator.
+- **Active / pressed**: distinguish activation where the platform supports it.
+- **Disabled**: show and expose the state when an action is unavailable.
+- **Loading**: show progress for an asynchronous action or data operation,
+  and announce it through the platform's status mechanism when appropriate.
+- **Error**: show actionable feedback when validation or an operation fails;
+  associate field errors with their controls through the accessibility API.
+- **Empty**: provide an informative empty or no-results state for a
+  data-bearing collection or query surface when it has no content.
 
----
+Motion uses the project's tokens and platform conventions. Respect reduced
+motion preferences and minimise or remove non-essential motion when enabled.
 
 ### Phase 5: Accessibility (platform native)
 
-Not an end of build checklist; it is built into every decision in Phases 1 to 4. Review and enforce here, checking light and dark themes separately.
+Not an end of build checklist; it is built into every decision in Phases 1 to 4. Review and enforce here, checking every theme the product supports, including light and dark where available.
 
 **This section and `checklist.md` do different jobs.** This is the reference for HOW to build it; `checklist.md` is the pass/fail gate you work through before reporting, and it owns the thresholds (contrast ratios, touch target sizes, focus indicator). Read them there rather than restating them here.
 
@@ -152,7 +180,7 @@ Build accessibility with the platform's own semantic primitives and accessibilit
 
 The build is not done until you have checked it. This step catches a build that quietly fell back to bare minimum.
 
-- **Audit against the bar's disqualifiers** (guide top) and this page's `DESIGN.md` mandate: lone form, dead space, naked or unstyled elements, default only styling, missing states, orphaned controls, a widget where a full surface was owed. Any hit → fix it, do not report around it.
+- **Audit against the product-fit bar** and the affected `DESIGN.md` rules: the screen or component serves its intended task, hierarchy and actions are clear, applicable states are handled, the result is accessible and responsive, and material visual targets are respected. A focused form or component, intentional negative space, and deliberate low-chrome styling are valid when they serve the product. Fix actual usability, consistency, accessibility, and rendering defects rather than adding page furniture.
 - **Look at it, if you can.** Render it and actually look, on whatever the platform gives you (a browser or screenshot on web, a simulator/preview on mobile), at a couple of representative sizes. Fix any visual defect you see: a stray unstyled bar, broken spacing, a blank half screen, a collapsed element. This is the only reliable catch for a render defect the code did not reveal.
 - **Report the audit.** State what you checked, and if you rendered it, what you saw and fixed.
 

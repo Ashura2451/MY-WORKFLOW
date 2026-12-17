@@ -21,6 +21,8 @@ planner="$root/PLANNER.md"
 executor="$root/EXECUTOR.md"
 handoff="$root/HANDOFF.md"
 acceptance="$root/contracts/acceptance_contract.md"
+decision="$root/contracts/architectural_decision_contract.md"
+verify="$root/skills/check/modes/verify.md"
 brief="$root/contracts/task_contract.md"
 report="$root/contracts/result_contract.md"
 authority="$root/governance/authority.md"
@@ -28,6 +30,8 @@ control="$root/governance/control_loop.md"
 evaluation="$root/governance/evaluation.md"
 design="$root/skills/design/SKILL.md"
 ui_guide="$root/skills/develop/ui-guide.md"
+ui_existing="$root/skills/develop/ui/existing.md"
+ui_implementation="$root/skills/develop/ui/implementation.md"
 design_research="$root/skills/design/guides/research.md"
 design_review="$root/skills/design/guides/review.md"
 domain="$root/skills/domain-research/SKILL.md"
@@ -151,6 +155,11 @@ require_text "$report" 'not a mandatory Planner approval gate'
 require_text "$acceptance" 'does not create a mandatory Planner approval loop'
 require_text "$acceptance" '## Coverage reconciliation'
 require_text "$acceptance" 'A successful HTTP status, mock, build, unit-test count, or test'
+require_text "$acceptance" 'Outcome fit, not instruction compliance'
+require_text "$acceptance" 'each relied-on artifact exists, is non-empty'
+require_text "$decision" "ORCHESTRA's default operating roles are Business Owner, Planner, and Executor."
+require_text "$decision" 'An independent reviewer supplies challenge and evidence, not decision'
+reject_text "$decision" 'Architect + Auditor owns architectural decision authority'
 
 for capability in "$integration" "$reliability" "$ai_systems"; do
     test -f "$capability" || {
@@ -178,6 +187,33 @@ require_text "$design" 'Research before implementing every material interface or
 require_text "$design" 'Compare references and synthesize'
 require_text "$design" 'Backend-only work does not require the design capability.'
 require_text "$ui_guide" 'mandatory research pass or review of current screens and interactions'
+require_text "$ui_guide" 'complete for its assigned responsibility'
+require_text "$ui_guide" 'inspectable composition target'
+require_text "$ui_guide" 'Pause only for a consequential owner decision'
+require_text "$ui_guide" 'Do not add a new theme solely because a screen is being built'
+require_text "$root/skills/develop/ui/generate.md" 'do not create a project-wide document merely'
+require_text "$design" 'for an isolated component or one-off surface, keep the direction in task context'
+require_text "$ui_implementation" 'checking every theme the product supports'
+require_text "$ui_existing" 'A focused form, data table, confirmation view'
+require_text "$ui_existing" 'Implement proportionately'
+reject_text "$ui_existing" 'full professional product surface'
+require_text "$ui_implementation" 'a control or surface can'
+require_text "$ui_implementation" 'data-bearing collection or query surface'
+require_text "$ui_implementation" 'only when the affected workflow can enter them'
+require_text "$design" 'Applicable empty, loading, and error states and recovery patterns'
+require_text "$ui_implementation" 'A focused form or component'
+reject_text "$ui_implementation" 'lone form, dead space, naked or unstyled elements'
+reject_text "$ui_guide" 'full chat app treatment'
+reject_text "$ui_guide" 'maximalist'
+reject_text "$ui_guide" 'ask the owner to choose an extraction method'
+reject_text "$ui_guide" 'confirm before building'
+require_text "$root/skills/develop/ui/generate.md" 'product-fit direction'
+reject_text "$root/skills/develop/ui/generate.md" 'Maximalist, never a lone form'
+require_text "$design_research" 'An image file or palette alone is not a'
+require_text "$design_review" 'composition fidelity'
+require_text "$verify" 'Inspect every screenshot'
+require_text "$verify" 'including its return path;'
+require_text "$root/skills/impact-analysis/SKILL.md" 'global theme state, the shared'
 require_text "$design_research" 'Small UI corrections'
 require_text "$design_review" 'focused research pass'
 require_text "$domain" 'mandatory research'
@@ -216,6 +252,11 @@ require_text "$evaluation" 'R-06'
 require_text "$evaluation" 'R-07'
 require_text "$evaluation" 'R-08'
 require_text "$evaluation" 'R-09'
+require_text "$evaluation" 'R-10'
+require_text "$evaluation" 'R-11'
+require_text "$evaluation" 'R-12'
+require_text "$evaluation" 'R-13'
+require_text "$evaluation" 'not a per-task or per-PR mandatory live-agent trial'
 require_text "$evaluation" 'Q-52'
 require_text "$evaluation" 'Q-55'
 require_text "$evaluation" 'Preventive stewardship'

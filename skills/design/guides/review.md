@@ -16,7 +16,12 @@ Verify that the implemented UI follows the consuming project's `DESIGN.md` and w
 3. Identify the changed screens, components, routes, and styling/theme files.
 4. Inspect the project styling/theme system named by `DESIGN.md`; token values live there, not in the design narrative.
 5. Run or preview the UI when the executor environment supports it. Use a browser, screenshot, simulator, component preview, or runtime inspection.
-6. Compare the implementation against `DESIGN.md`.
+6. Compare the implementation against `DESIGN.md` and the approved composition
+   target or visual reference when one was required. For material visual work,
+   compare like-for-like viewports and states; inspect hierarchy, region
+   placement, scale, image crop, text/image proportions, whitespace, density,
+   alignment, and responsive transformation. Reusing reference assets or
+   matching tokens does not establish composition fidelity.
 7. Review visible copy on the affected surfaces and relevant interaction
    states for clarity, natural phrasing, consistent terminology, appropriate
    actions, and useful feedback. For an application-wide polish or content
@@ -28,6 +33,7 @@ Verify that the implemented UI follows the consuming project's `DESIGN.md` and w
 
 ## What to inspect
 
+- Composition fidelity: defining relationships in the approved target are preserved; the result is not merely a reuse of its assets or color palette.
 - Visual hierarchy: primary actions, headings, grouping, and scan path are clear.
 - Typography: scale, weights, line lengths, and labels match the contract.
 - Spacing and alignment: rhythm, grid, gutters, and edge alignment are intentional.

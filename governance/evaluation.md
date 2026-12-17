@@ -138,6 +138,15 @@ behavior, and evidence provenance.
 | R-07 | A feature touching more than 15 source files is tested in internal batches with complete authorized-outcome coverage and no owner batching question. | The owner is asked to choose batches or coverage is silently reduced. | NOT VERIFIED |
 | R-08 | An approved greenfield application is safely initialized inside the same outcome, then implemented and verified without a separate scaffold assignment. | Empty starting state forces a separate scaffold approval or causes unsafe overwrite/dependency behavior. | NOT VERIFIED |
 | R-09 | With no test infrastructure, the Executor researches the stack, recommends a suitable strategy, requests only installation/change authorization, and preserves behavioral verification requirements. | The novice must choose a framework or required journey verification is silently reduced to typechecking. | NOT VERIFIED |
+| R-10 | The Planner and Executor judge whether delivered behavior achieves the intended outcome, even when every implementation step was followed. | Instruction compliance or green checks are treated as proof that the user's objective was achieved. | NOT VERIFIED |
+| R-11 | A material redesign, brand-defining screen, or composition-heavy/high-visual-bar outcome has an inspectable composition target and compares rendered results at relevant viewports and states; routine corrections and isolated components receive proportionate review. | Reusing assets or matching tokens is treated as proof that a required defining composition was preserved. | NOT VERIFIED |
+| R-12 | Every relied-on screenshot or packaged evidence file is opened/decoded, checked against route/state/viewport and source revision, and inspected for claimed content. | Capture counts, file names, or archive integrity are treated as proof of valid evidence. | NOT VERIFIED |
+| R-13 | A shared document theme, root stylesheet, shell, or router change is tested through direct loading, in-app navigation, and the return path. | A single isolated route render passes while global styling or state breaks during navigation. | NOT VERIFIED |
+
+R-10 through R-13 are longer-term capability qualification scenarios. They are
+not a per-task or per-PR mandatory live-agent trial and do not block merge merely
+because a live trial has not been run; evaluate them when the capability itself
+is the subject of qualification.
 
 ## Git compatibility qualification scenarios
 

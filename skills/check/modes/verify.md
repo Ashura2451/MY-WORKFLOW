@@ -103,6 +103,11 @@ Launch the app (prefer a background process so you can interact with it). Use a 
 - UI → navigate to the affected route, exercise the relevant journey
   (including its outcome and material error/empty/loading states), and inspect
   the rendered result. A successful page response alone is not proof.
+- Shared shell, router, document-level styling, or global theme change → in
+  addition to direct route loading, exercise one representative in-app
+  navigation into and out of the affected surface, including its return path;
+  verify the intended styling and theme survive client navigation and reload.
+  Keep the route set bounded to the affected shared boundary.
 - API → send the request, capture status + body, and verify the contract and
   business effect, not only the response shape.
 - CLI / job → run it, capture stdout/stderr and any output artifact.
@@ -126,6 +131,14 @@ verified instead of inferring success from a status code.
 | API | the exact request line, the HTTP status, and the key fields of the body |
 | CLI / job | the exact command, its exit code, and the stdout/stderr excerpt |
 | Data layer | the query you ran against the live schema, and its result |
+
+Before relying on generated artifacts, confirm that each exists, is non-empty,
+opens or decodes as its claimed type, and contains the expected evidence.
+Inspect every screenshot used for visual acceptance; confirm its route, state,
+viewport, and tested source revision. For an archive, validate the archive and
+its expected entries, then inspect the files relied on inside it. A capture
+count, file name, or archive integrity check alone is not proof. Reuse evidence
+while its source and relevant state remain unchanged.
 
 You cite these in the report. A behavior with no recorded evidence is not verified, however sure you are.
 
