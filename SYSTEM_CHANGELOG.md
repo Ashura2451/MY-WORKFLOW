@@ -6,7 +6,7 @@ Consumer-project canonical truth remains `.aios/vision.md`,
 `.aios/architecture.md`, and `.aios/repo_truth.md`; this framework checkout
 does not maintain those files.
 
-## 2026-12-16 — Outcome fit, visual fidelity, and evidence integrity
+## 2026-12-17 — Outcome fit, visual fidelity, and evidence integrity
 
 - Corrected architectural decision authority: Business Owner, Planner, and
   Executor remain the default roles; independent review contributes challenge
