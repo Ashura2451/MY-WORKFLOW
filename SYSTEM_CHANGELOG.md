@@ -22,12 +22,12 @@ does not maintain those files.
 - Added qualification scenarios R-10 through R-13, all marked NOT VERIFIED;
   they are longer-term capability evaluation, not per-PR merge gates. No live
   Planner/Executor, browser, staging, or production run is claimed.
-
 - Aligned brownfield UI guidance and implementation audits with the
   product-fit standard: infer existing design systems from repository evidence,
   avoid routine design approval checkpoints, and validate only applicable
-  component/screen states. Focused forms and intentional negative space are
-  not defects.
+  component/screen states. Durable design documents and additional themes are
+  created only when product scope justifies them. Focused forms and intentional
+  negative space are not defects.
 
 ## 2026-12-07 — Restore automatic Git capability detection
 

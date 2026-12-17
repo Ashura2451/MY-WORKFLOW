@@ -46,7 +46,7 @@ and state any visual review that was unavailable.
 1. **Figma connected (the spec says use it)** → pull the real design from Figma, build to the frames. Route: `ui/mcp.md`.
 2. **Image provided (pasted in chat, not a repo file)** → replicate it pixel perfect. The image is both the look and the composition, so match it faithfully and do NOT embellish beyond it. Tokenize what you see (values into CSS, character into `DESIGN.md`) and derive the responsive and accessible behavior a single screenshot cannot show. Route: `ui/image.md`.
 3. **A design system already exists** (`DESIGN.md` + tokens in the platform's styling/theme system) → build the in-scope screen or component within that system. Make a screen complete for its user task and a component complete for its responsibility; do not expand a focused surface into a marketing page or add supporting sections the task does not need. Route: `ui/existing.md`.
-4. **No design source** → infer a product-fit direction from the product, users, content, existing interface, and focused research; record the resulting art direction and real tokens, then build to the bar above. Do not default to a stock template or visual recipe. Route: `ui/generate.md`.
+4. **No design source** → infer a product-fit direction from the product, users, content, existing interface, and focused research; record the direction in task context and update `DESIGN.md` only when a durable shared contract is justified. Keep token values in the platform styling/theme system, then build to the bar above. Do not default to a stock template or visual recipe. Route: `ui/generate.md`.
 
 Cases 3 and 4 follow the product's existing or researched direction; case 2 preserves the supplied composition; case 1 follows the connected design frames. Do not substitute a generic chat-app, dashboard, card-grid, or landing-page template for the actual product.
 
@@ -72,7 +72,7 @@ Route on what the spec recorded, using the *Design source* table above:
 - Figma or another design MCP → `ui/mcp.md`.
 - A screenshot or a pasted image → `ui/image.md`.
 - An existing design system, or "extract from existing UI" → **Step 0.1**.
-- A described direction, a brand or site URL, or nothing at all → `ui/generate.md` (B1 finds the direction, B2 derives and verifies the tokens into CSS and the character into `DESIGN.md`), then implement.
+- A described direction, a brand or site URL, or nothing at all → `ui/generate.md` (B1 finds the direction, B2 derives and verifies tokens in the platform styling/theme system, and records durable art direction in `DESIGN.md` when justified), then implement.
 
 No spec governs this UI, or the spec is silent on the design system → inspect the current product and design sources, then use the best-supported existing or researched direction. Ask only when an unresolved brand or product preference would materially change the result and cannot be inferred safely. Do not ask the owner to choose a design tool or invent design vocabulary when expert judgment can settle the direction.
 
@@ -148,7 +148,7 @@ Before building, read what the project already uses, from its manifest, config, 
 - **Platform and UI framework**: web, native mobile, cross platform mobile, or desktop, and the UI toolkit in use. It drives navigation integration, layout primitives, and image and font handling.
 - **Styling and theming system**: how this project expresses styles and design tokens (a CSS framework, CSS modules with custom properties, or CSS in JS on web; the platform's stylesheet or theme system on mobile and desktop). Build styles its way, and put token values there, not in `DESIGN.md`.
 - **Navigation system**: integrate a screen with the project's router or navigator.
-- **Light and dark theme mechanism**: the project's way of switching themes (a class or media query on web; the platform appearance API elsewhere). Support both themes as a first class state, never an afterthought.
+- **Light and dark theme mechanism**: the project's way of switching themes (a class or media query on web; the platform appearance API elsewhere). Preserve and verify every theme the product supports. Do not add a new theme solely because a screen is being built; introduce one only when the product requirements or approved outcome call for it.
 - **Icon set**: use whatever icon system is installed; never emoji or placeholder art. Size icons from a spacing token. Hide decorative icons from assistive tech; give a standalone interactive icon an accessible label.
 
 Nothing installed yet for one of these: pick the platform's conventional, current best fit, note the choice in the report, and do not freeze a product name here.

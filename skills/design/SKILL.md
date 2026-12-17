@@ -50,7 +50,7 @@ This skill establishes or verifies the project design contract for material UI w
 5. If no design direction exists, research credible references, compare
    relevant alternatives, choose a product-fit direction, and record it in
    `DESIGN.md` before major implementation begins.
-6. If no `DESIGN.md` exists and the work is greenfield UI, research, establish direction, create `DESIGN.md`, then develop.
+6. If no `DESIGN.md` exists and the work is greenfield UI, research and establish a product-fit direction. Create `DESIGN.md` when the work establishes reusable direction or a durable product-level contract; for an isolated component or one-off surface, keep the direction in task context and proceed without a project-wide document.
 7. If an existing `DESIGN.md` is invalid or stale, update it from project evidence and record why.
 8. Never overwrite an existing `DESIGN.md` blindly; preserve user-owned direction and edit only when the task requires it.
 9. For substantial copy changes, inspect existing product/brand guidance and
@@ -120,8 +120,9 @@ visual-diff checks from human-level visual judgment.
   waives the research pass.
 - No `DESIGN.md` + existing UI -> inspect the current system and workflow,
   research the decision, and create/update the contract only when justified.
-- No `DESIGN.md` + greenfield UI -> research, establish direction, create
-  `DESIGN.md`, then develop.
+- No `DESIGN.md` + greenfield UI -> research and establish direction; create a
+  project-level `DESIGN.md` only when the scope establishes reusable or durable
+  product direction.
 - Backend-only work -> no design research requirement.
 - Small UI correction -> focused research, not full design ceremony.
 

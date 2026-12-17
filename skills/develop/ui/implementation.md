@@ -162,7 +162,7 @@ motion preferences and minimise or remove non-essential motion when enabled.
 
 ### Phase 5: Accessibility (platform native)
 
-Not an end of build checklist; it is built into every decision in Phases 1 to 4. Review and enforce here, checking light and dark themes separately.
+Not an end of build checklist; it is built into every decision in Phases 1 to 4. Review and enforce here, checking every theme the product supports, including light and dark where available.
 
 **This section and `checklist.md` do different jobs.** This is the reference for HOW to build it; `checklist.md` is the pass/fail gate you work through before reporting, and it owns the thresholds (contrast ratios, touch target sizes, focus indicator). Read them there rather than restating them here.
 

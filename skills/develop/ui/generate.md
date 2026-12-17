@@ -69,10 +69,18 @@ and reduced-motion preferences. Do not impose a fixed number of token steps.
 consistency against the composition target. Put reusable values in the real
 styling/theme system, not scattered literals or a duplicate token list.
 
-## B3: Record the project design contract
+## B3: Record durable design direction when justified
 
-Write or update the consuming project's `DESIGN.md` as art direction, not a
-dump of raw token values. Describe product character, users and context,
+Create or update the consuming project's `DESIGN.md` only when the direction
+will govern reusable components, multiple screens, a material redesign, or
+another durable product-level decision within the approved scope. For an
+isolated component or one-off screen that does not establish a reusable system,
+do not create a project-wide document merely to complete this workflow. Record
+its product-fit direction in the task context and use the existing styling/
+theme system for token values.
+
+When a durable contract is justified, write `DESIGN.md` as art direction, not
+a dump of raw token values. Describe product character, users and context,
 reference evidence, composition patterns, component/usage rules, responsive
 and accessibility direction, and point to the authoritative styling/theme
 files for actual token values. Do not overwrite an existing design direction
