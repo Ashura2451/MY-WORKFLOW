@@ -6,6 +6,21 @@ Consumer-project canonical truth remains `.aios/vision.md`,
 `.aios/architecture.md`, and `.aios/repo_truth.md`; this framework checkout
 does not maintain those files.
 
+## 2026-12-16 — Outcome fit, visual fidelity, and evidence integrity
+
+- Corrected architectural decision authority: Business Owner, Planner, and
+  Executor remain the default roles; independent review contributes challenge
+  and evidence rather than ratification. Assumed decisions remain bounded
+  and unresolved until the responsible authority decides them.
+- Replaced generic maximalist/chat-app prescriptions and fixed visual token
+  recipes with product-fit guidance. Material visual work uses an inspectable
+  composition target where warranted; small corrections remain proportionate.
+- Strengthened acceptance around intended outcomes and the integrity and
+  provenance of relied-on visual/package evidence. Shared theme, shell, and
+  document-style changes include bounded navigation/return verification.
+- Added qualification scenarios R-10 through R-13, all marked NOT VERIFIED.
+  No live Planner/Executor, browser, staging, or production run is claimed.
+
 ## 2026-12-07 — Restore automatic Git capability detection
 
 - Confirmed that the explicit `integration: on` gate was introduced by commit

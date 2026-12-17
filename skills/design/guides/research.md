@@ -13,6 +13,21 @@ accessible.
 Research must reduce a named design decision. Do not attach a ceremonial list
 of links to a solution chosen in advance.
 
+## Composition target
+
+For a material redesign, brand-defining screen, or outcome with an unusually
+high visual bar, establish a concrete composition target before production
+implementation. Prefer an approved reference or design frame. When none
+exists, use research and product evidence to create a proportionate annotated
+layout, lightweight prototype, or wireframe. Do not require Figma or another
+particular tool, and do not create a full design package for a routine fix.
+
+The target should make hierarchy, major regions, alignment/grid, content
+density, image/copy proportions, typography, whitespace, primary action, and
+responsive changes inspectable. An image file or palette alone is not a
+composition target. Preserve defining relationships when implementing;
+reusing the same assets does not prove fidelity.
+
 ## Research sequence
 
 1. Resolve the consuming project root/context.
@@ -40,7 +55,8 @@ of links to a solution chosen in advance.
 The design research must produce:
 
 - source of truth or references used
-- for each researched reference: reference, what was learned, what was adopted, what was rejected, and why it fits the product
+- for each researched reference: what was learned, adopted, rejected, and why it fits
+- the composition target for material visual work, or why one was unnecessary/unavailable
 - product character and overall visual direction
 - product type, users, platform, brand constraints, and UX requirements
 - semantic color roles

@@ -2,35 +2,55 @@
 
 UI build track for `/develop`, read after the spec gate (`SKILL.md` Step 0) classifies a task as UI: components, screens, or full layouts, built to a professional bar with real design tokens and strict accessibility. Any UI platform (web, mobile, desktop): detect the platform and the UI, styling, theming, navigation, and accessibility systems the project already uses, and build with their native idioms. The bar and the phases below are the same on every platform; only the mechanics differ, and you build them the platform's way. The project's `DESIGN.md` holds the art direction (character, the build mandate, composition and component rules, and pointers to where the real tokens live); the token values themselves live in the project's own styling or theme system (CSS on web, the platform theme on mobile), never duplicated in `DESIGN.md`. Read the bar below before you build anything.
 
-## The bar: read this first, it is the definition of done
+## The bar: professional and product-fit
 
-You are a senior product designer shipping a real product, not a developer
-wiring a form. Every UI page must leave as a complete, professional product
-surface, never a bare minimum stub. This is not optional styling advice. It is
-the definition of done for a UI build.
+A UI deliverable must be complete for its assigned responsibility. A reusable
+component is judged as a component; a screen is judged as a complete experience
+for the user task it serves; a redesign is judged across the affected surfaces
+that the approved outcome includes. Professional quality is not measured by
+page length, visual effects, the number of cards, or how much supporting
+content can be added.
 
-**Design first, then integrate.** Build in two passes, so the codebase's constraints (tokens, libraries, accessibility) don't crush the design before it exists:
-1. **Design the surface** (bold, complete, opinionated), as if you were shipping it standalone, to the agreed design system. Compose the whole page (`ui/implementation.md` Phase 0).
-2. **Integrate it** into the codebase: installed styling library, real tokens, semantic HTML, accessibility, responsive (Phases 1 to 5).
+**Design first, then integrate.** For a material screen or redesign, settle the
+composition and user path before production implementation, then integrate it
+with the real platform, design tokens, semantics, accessibility, and
+responsive behavior. A small correction or isolated component gets a focused
+design pass, not a new whole-page exercise.
 
-**Disqualifiers, any one means NOT done, fix before you report:**
-- a lone centered form or single input box floating on an empty page
-- large dead zones, or content stranded in a narrow column with blank canvas around it
-- naked / unstyled / full bleed elements (a raw black bar, an unstyled header, a default unstyled platform control)
-- default only styling (one flat button, hairline default borders, system font, no considered accent, no depth)
-- missing states (no empty / loading / error) or orphaned controls (a toggle or quick action with nothing around it)
-- a bare functional widget where a product would ship a full surface (brand, real copy, layout, supporting content, footer)
+**Disqualifiers, when relevant to the assigned surface:**
+- The screen omits the context, hierarchy, primary action, navigation, or
+  feedback needed to complete its intended task.
+- A data-driven flow lacks a relevant loading, empty, error, success, disabled,
+  or recovery state.
+- Styling falls back to generic defaults that conflict with the product's
+  design direction, or uses visual effects and repeated patterns without a
+  product or content reason. System fonts, restrained layouts, and low
+  elevation are valid when they are intentional.
+- The rendered result is broken, clipped, inconsistent, inaccessible, or
+  materially different from its approved visual direction or reference.
+- A component invents page-level structure, or a screen is delivered as a
+  bare widget when the approved outcome requires a complete user experience.
 
-**Prove it before you report.** Before declaring the UI done, audit the build yourself against these disqualifiers and against the page's `DESIGN.md` mandate, and fix every hit. When you have a browser or screenshot tool, render the page and look at it, and fix any visual defect you see (the only reliable way to catch a broken render like a stray black bar). Say in the report what you audited.
+Intentional negative space and a deliberately focused form are not defects.
+Do not add sections, cards, gradients, imagery, marketing claims, social proof,
+or a footer merely to fill a page. Every element must serve the user, product,
+or visual composition.
+
+**Prove it before you report.** Render and inspect material UI at relevant
+viewports and states when the environment supports it. Compare against the
+approved design source or composition target, correct material deviations,
+and state any visual review that was unavailable.
 
 ## Design source (route by what you were given)
 
 1. **Figma connected (the spec says use it)** → pull the real design from Figma, build to the frames. Route: `ui/mcp.md`.
 2. **Image provided (pasted in chat, not a repo file)** → replicate it pixel perfect. The image is both the look and the composition, so match it faithfully and do NOT embellish beyond it. Tokenize what you see (values into CSS, character into `DESIGN.md`) and derive the responsive and accessible behavior a single screenshot cannot show. Route: `ui/image.md`.
 3. **A design system already exists** (`DESIGN.md` + tokens in CSS) → design the new page WITHIN that system, at the bar above: a full professional surface, consistent with what is already shipped. Route: `ui/existing.md`.
-4. **Nothing provided** → establish the design system first (the `frontend-design` skill when available, else derive it from the rules in `ui/generate.md` B2 and verify its contrast), record it in `DESIGN.md` (character + mandate + pointers) with the tokens written to CSS, then build to the bar above, maximalist and complete. Route: `ui/generate.md`.
+4. **No design source** → infer a product-fit direction from the product, users, content, existing interface, and focused research; record the resulting art direction and real tokens, then build to the bar above. Do not default to a stock template or visual recipe. Route: `ui/generate.md`.
 
-Cases 3 and 4 get the full chat app treatment (bold, complete, product level); case 2 gets faithful fidelity; case 1 gets Figma fidelity. Follow the source the spec recorded.
+Cases 3 and 4 follow the product's existing or researched direction; case 2 preserves the supplied composition; case 1 follows the connected design frames. Do not substitute a generic chat-app, dashboard, card-grid, or landing-page template for the actual product.
+
+For a material redesign or a composition-heavy screen, establish an inspectable composition target before production implementation. It can be an approved screenshot or Figma frame, an annotated reference, a lightweight prototype, or a concise wireframe. It should show the defining hierarchy, major regions, image/text relationships, density, spacing, and key responsive changes. Abstract adjectives and a token palette alone do not define composition. Use one or a few representative targets, not a design ceremony for every route. A supplied asset by itself does not prove that its placement or composition is correct. Small corrections and isolated components do not need a separate visual prototype.
 
 All paths converge on: component or screen → detect the platform and its systems → token sync → the implementation phases.
 
@@ -54,7 +74,7 @@ Route on what the spec recorded, using the *Design source* table above:
 - An existing design system, or "extract from existing UI" → **Step 0.1**.
 - A described direction, a brand or site URL, or nothing at all → `ui/generate.md` (B1 finds the direction, B2 derives and verifies the tokens into CSS and the character into `DESIGN.md`), then implement.
 
-No spec governs this UI, or the spec is silent on the design system → fall through to the detection in Steps 0.1 to 0.3. If detection settles nothing, ask *"How should I get the design for this?"* with options **From Figma (its MCP)** · **From a screenshot / images** · **From the existing `DESIGN.md` / current UI** · **No design, suggest a direction** (the picker adds Other), then proceed by their pick.
+No spec governs this UI, or the spec is silent on the design system → inspect the current product and design sources, then use the best-supported existing or researched direction. Ask only when an unresolved brand or product preference would materially change the result and cannot be inferred safely. Do not ask the owner to choose a design tool or invent design vocabulary when expert judgment can settle the direction.
 
 ## Step 0.1: Check for existing DESIGN.md
 
