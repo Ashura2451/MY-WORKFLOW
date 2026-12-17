@@ -2,22 +2,41 @@
 
 ## DESIGN.md path: existing design system
 
-Case 3: the project already has a design system. Two complementary sources: `DESIGN.md` holds the art direction (character, the build mandate, composition and component rules) and the project's styling/theme system holds the token VALUES (the single source of truth). Read both. Never invent a value; take colors, fonts, spacing, radius, shadows, and motion from those tokens, and any unspecified value from the nearest specified token.
+Case 3: the project already has a design system. `DESIGN.md` holds art
+direction and usage rules; the platform's styling/theme system holds token
+values. Read both. Reuse existing values and patterns where they fit the
+approved work. Do not create a second token system or invent a new visual
+language without evidence.
 
-**Build the new page WITHIN the system, at the bar.** A new page in an existing system is still a full professional product surface (the guide's bar, and `ui/implementation.md` Phase 0), never a bare form: as complete and considered as the pages already shipped, and visually consistent with them. Design first (compose the whole surface in the system's language), then integrate.
-
-**Naming note:** `colors.primary` and `colors.accent` are synonyms for the brand accent. Older systems use `primary`; derived systems use `accent`. Treat them identically.
+**Build the in-scope surface within the existing system.** A screen should
+be complete for its actual user task, and a component for its assigned
+responsibility. Include only the content, hierarchy, actions, and states
+needed for that purpose. A focused form, data table, confirmation view, or
+isolated component can be the complete intended outcome. Preserve intentional
+negative space. Do not add a generic hero, card grid, supporting sections,
+social proof, footer, or other page furniture merely to make the surface look
+fuller. Do not invent brand assets or product claims to occupy blank space.
 
 ### DS1: Read the direction and the tokens
 
-Read `DESIGN.md` in full: character, the build mandate, composition patterns, and every rule in `## Component & usage rules` (do's and don'ts). Then read the real token values from the styling/theme system it points to: colors (light + dark), typography, spacing, radius, shadows, motion. The styling/theme system is the source of truth for values; `DESIGN.md` is the source of truth for direction. (If an older `DESIGN.md` still carries inline token values, treat the styling/theme system as authoritative where they disagree, and note it in the report.)
+Read `DESIGN.md` when it exists and applies to the affected product area.
+Inspect the real token values from the styling/theme system it identifies.
+The styling/theme system is authoritative for values; `DESIGN.md` is the
+source of truth for the project's design direction. If the file is missing
+or stale, infer from existing tokens/components first and create or update it
+only when the material work justifies a durable shared contract.
 
 ### DS2: Confirm token coverage
 
-Detect the platform and its styling/theme and light/dark systems. If the page needs a token that system does not have yet, add it in the system's language (derive from the nearest existing token, follow the `DESIGN.md` rules), never a one off hardcoded value. Never silently overwrite an existing token; a genuine conflict → list it in the report, let the engineer decide.
+Detect the platform and its styling/theme system. Add a token only when a
+durable reusable role is missing and the approved work needs it. Derive it
+from the existing system. Do not silently overwrite a token or create a
+one-off design-system expansion for an isolated value; surface a genuine
+conflict in the report.
 
-### DS3: Implement
+### DS3: Implement proportionately
 
-Run the implementation phases (`ui/implementation.md`): Phase 0 composes the full surface in the existing system, Phases 1 to 5 integrate it, Phase 6 audits the build against the bar. `DESIGN.md` governs direction, the CSS tokens govern values.
-
----
+Run the implementation phases in `ui/implementation.md` proportionately.
+Phase 0 settles only the affected composition; later phases integrate and
+audit the relevant behavior and states. `DESIGN.md` governs direction where
+present; the platform styling/theme system governs token values.

@@ -8,28 +8,38 @@ use the resulting evidence for consequential boundaries.
 
 ## Outcome fit, not instruction compliance
 
-Acceptance measures whether the delivered behavior achieves the approved
-intended capability, not merely whether the listed implementation steps were
-followed. Instructions, screenshots, test counts, and completed checkboxes are
-inputs to evaluation, not substitutes for the intended result. Exercise the
-representative user or system outcome and judge it against the objective. If
-the steps were followed but the outcome is ineffective, incomplete, confusing,
-or materially different from the intended result, record the discrepancy and
-keep the affected criterion failed or unverified. Do not silently rewrite the
-objective or expand scope; resolve a genuine product-intent conflict with the
-responsible authority.
+Acceptance checks the approved outcome, not merely the completion of listed
+implementation steps. For material behavioral changes, exercise a representative
+user or system outcome and compare the observed result with the approved objective.
+For trivial or non-behavioral work, verify the proportionate observable result
+(for example, the intended document, configuration, or code change) without
+inventing a user journey. Instructions, screenshots, test counts, and completed
+checkboxes are evidence inputs, not substitutes for the intended result. If the
+steps were followed but the material outcome is ineffective, incomplete,
+confusing, or materially different from the objective, record the discrepancy
+and keep the affected criterion failed or unverified. Do not silently rewrite
+the objective or expand scope; resolve a genuine product-intent conflict with
+the responsible authority.
 
 ## Acceptance dimensions
 
 Use only dimensions that can affect the objective:
 
-- **Implementation**: the approved change exists in the intended scope.
-- **Engineering**: relevant static checks, tests, and integration contracts pass.
-- **Functional**: users or callers can complete the intended workflow, including applicable API/message contracts, business rules and state transitions, persistence/readback, invalid actions, authorization, and recovery.
-- **Experience**: the interface and interaction are understandable, accessible, responsive, and visually reviewed when the change is material.
-- **Security**: trust boundaries, authorization, privacy, secrets, and data integrity remain protected.
-- **Operational**: the correct environment, artifact, runtime behavior, health checks, configuration, and recovery evidence exist.
-- **Business**: the Business Owner has explicitly approved a decision that is reserved to them. An AI-generated record is not authentication of approval.
+- **Implementation** — the approved change exists in the intended scope.
+- **Engineering** — relevant static checks, tests, and integration contracts
+  pass.
+- **Functional** — users or callers can complete the intended workflow,
+  including applicable API/message contracts, business rules and state
+  transitions, persistence/readback, invalid actions, authorization, and
+  recovery.
+- **Experience** — the interface and interaction are understandable,
+  accessible, responsive, and visually reviewed when the change is material.
+- **Security** — trust boundaries, authorization, privacy, secrets, and data
+  integrity remain protected.
+- **Operational** — the correct environment, artifact, runtime behavior,
+  health checks, configuration, and recovery evidence exist.
+- **Business** — the Business Owner has explicitly approved a decision that is
+  reserved to them. An AI-generated record is not authentication of approval.
 
 Trivial work may use only implementation and engineering. A material UI task
 normally adds functional and experience. Migrations add security/integrity and
@@ -64,15 +74,14 @@ experience, operational, or Business Owner outcome. A mandatory criterion that
 is skipped, blocked, not verified, or missing evidence prevents full
 acceptance.
 
-When a criterion relies on generated files or packaged evidence, verify that
-each relied-on artifact exists, is non-empty, opens or decodes as its claimed
-file type, and actually contains the expected evidence. For visual evidence,
-inspect the rendered image and confirm its route, state, viewport, and source
-revision are the ones being claimed. For an archive, validate both the archive
-and the expected entries; archive integrity or entry count alone does not
-validate the files inside it. A reported capture count is not proof. Reuse
-artifacts when the relevant source and state are unchanged instead of
-recapturing them without a decision-relevant reason.
+When a criterion relies on a generated or packaged evidence artifact, verify
+that each relied-on artifact exists, is non-empty, opens or decodes as its
+claimed type, and contains the expected evidence. Inspect every screenshot
+used for visual acceptance and confirm its route, state, viewport, and tested
+source revision. For an archive, validate the archive and its expected entries,
+then inspect the files relied on inside it. A capture count, file name, or
+archive integrity check alone is not proof. Reuse evidence while its source
+and relevant state remain unchanged.
 
 ## Coverage reconciliation
 

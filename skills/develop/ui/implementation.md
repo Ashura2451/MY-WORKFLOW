@@ -140,19 +140,25 @@ Adapt the layout to the container/screen size using the platform's layout system
 
 ### Phase 4: States and motion
 
-Every interactive element needs a visible, distinct treatment for each state its platform supports:
-- **Default**: base token styles.
-- **Hover** (where a pointer exists): a token driven shift; keep the affordance.
-- **Focus visible**: a clear focus ring/indicator using an accent token, on keyboard/assistive focus.
-- **Active / pressed**: a deeper token shift.
-- **Disabled**: muted token styles, and expose the disabled state through the platform's accessibility API.
-- **Loading**: skeleton or spinner, and announce it through the platform's live region/status mechanism.
-- **Error**: an error token treatment with the message tied to the field through the accessibility API.
-- **Empty**: an informative empty state, never blank space.
+Define visible and accessible states for the behavior a control or surface can
+actually enter. Do not invent unsupported states or force loading, error, or
+empty-state UI onto a static component that cannot reach them.
 
-Motion uses token durations/easings (fast for colour/opacity, normal for layout reveals, slower for large panels). Always respect the platform's reduced motion setting and cut or minimise motion when it is on; some users get motion sickness.
+- **Default**: the normal state, styled with project tokens.
+- **Hover** (where a pointer exists): provide a clear affordance without
+  relying on hover as the only way to reveal essential information.
+- **Focus visible**: show a clear keyboard/assistive focus indicator.
+- **Active / pressed**: distinguish activation where the platform supports it.
+- **Disabled**: show and expose the state when an action is unavailable.
+- **Loading**: show progress for an asynchronous action or data operation,
+  and announce it through the platform's status mechanism when appropriate.
+- **Error**: show actionable feedback when validation or an operation fails;
+  associate field errors with their controls through the accessibility API.
+- **Empty**: provide an informative empty or no-results state for a
+  data-bearing collection or query surface when it has no content.
 
----
+Motion uses the project's tokens and platform conventions. Respect reduced
+motion preferences and minimise or remove non-essential motion when enabled.
 
 ### Phase 5: Accessibility (platform native)
 
@@ -174,7 +180,7 @@ Build accessibility with the platform's own semantic primitives and accessibilit
 
 The build is not done until you have checked it. This step catches a build that quietly fell back to bare minimum.
 
-- **Audit against the bar's disqualifiers** (guide top) and this page's `DESIGN.md` mandate: lone form, dead space, naked or unstyled elements, default only styling, missing states, orphaned controls, a widget where a full surface was owed. Any hit → fix it, do not report around it.
+- **Audit against the product-fit bar** and the affected `DESIGN.md` rules: the screen or component serves its intended task, hierarchy and actions are clear, applicable states are handled, the result is accessible and responsive, and material visual targets are respected. A focused form or component, intentional negative space, and deliberate low-chrome styling are valid when they serve the product. Fix actual usability, consistency, accessibility, and rendering defects rather than adding page furniture.
 - **Look at it, if you can.** Render it and actually look, on whatever the platform gives you (a browser or screenshot on web, a simulator/preview on mobile), at a couple of representative sizes. Fix any visual defect you see: a stray unstyled bar, broken spacing, a blank half screen, a collapsed element. This is the only reliable catch for a render defect the code did not reveal.
 - **Report the audit.** State what you checked, and if you rendered it, what you saw and fixed.
 

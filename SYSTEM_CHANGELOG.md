@@ -15,11 +15,19 @@ does not maintain those files.
 - Replaced generic maximalist/chat-app prescriptions and fixed visual token
   recipes with product-fit guidance. Material visual work uses an inspectable
   composition target where warranted; small corrections remain proportionate.
-- Strengthened acceptance around intended outcomes and the integrity and
-  provenance of relied-on visual/package evidence. Shared theme, shell, and
-  document-style changes include bounded navigation/return verification.
-- Added qualification scenarios R-10 through R-13, all marked NOT VERIFIED.
-  No live Planner/Executor, browser, staging, or production run is claimed.
+- Strengthened acceptance around material outcome fit, while preserving
+  proportionate checks for trivial/non-behavioral work, and validated the
+  integrity and provenance of relied-on visual/package evidence. Shared theme,
+  shell, and document-style changes include bounded navigation/return checks.
+- Added qualification scenarios R-10 through R-13, all marked NOT VERIFIED;
+  they are longer-term capability evaluation, not per-PR merge gates. No live
+  Planner/Executor, browser, staging, or production run is claimed.
+
+- Aligned brownfield UI guidance and implementation audits with the
+  product-fit standard: infer existing design systems from repository evidence,
+  avoid routine design approval checkpoints, and validate only applicable
+  component/screen states. Focused forms and intentional negative space are
+  not defects.
 
 ## 2026-12-07 — Restore automatic Git capability detection
 

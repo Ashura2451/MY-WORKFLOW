@@ -30,6 +30,8 @@ control="$root/governance/control_loop.md"
 evaluation="$root/governance/evaluation.md"
 design="$root/skills/design/SKILL.md"
 ui_guide="$root/skills/develop/ui-guide.md"
+ui_existing="$root/skills/develop/ui/existing.md"
+ui_implementation="$root/skills/develop/ui/implementation.md"
 design_research="$root/skills/design/guides/research.md"
 design_review="$root/skills/design/guides/review.md"
 domain="$root/skills/domain-research/SKILL.md"
@@ -187,8 +189,18 @@ require_text "$design" 'Backend-only work does not require the design capability
 require_text "$ui_guide" 'mandatory research pass or review of current screens and interactions'
 require_text "$ui_guide" 'complete for its assigned responsibility'
 require_text "$ui_guide" 'inspectable composition target'
+require_text "$ui_guide" 'Pause only for a consequential owner decision'
+require_text "$ui_existing" 'A focused form, data table, confirmation view'
+require_text "$ui_existing" 'Implement proportionately'
+reject_text "$ui_existing" 'full professional product surface'
+require_text "$ui_implementation" 'a control or surface can'
+require_text "$ui_implementation" 'data-bearing collection or query surface'
+require_text "$ui_implementation" 'A focused form or component'
+reject_text "$ui_implementation" 'lone form, dead space, naked or unstyled elements'
 reject_text "$ui_guide" 'full chat app treatment'
 reject_text "$ui_guide" 'maximalist'
+reject_text "$ui_guide" 'ask the owner to choose an extraction method'
+reject_text "$ui_guide" 'confirm before building'
 require_text "$root/skills/develop/ui/generate.md" 'product-fit direction'
 reject_text "$root/skills/develop/ui/generate.md" 'Maximalist, never a lone form'
 require_text "$design_research" 'An image file or palette alone is not a'
@@ -238,6 +250,7 @@ require_text "$evaluation" 'R-10'
 require_text "$evaluation" 'R-11'
 require_text "$evaluation" 'R-12'
 require_text "$evaluation" 'R-13'
+require_text "$evaluation" 'not a per-task or per-PR mandatory live-agent trial'
 require_text "$evaluation" 'Q-52'
 require_text "$evaluation" 'Q-55'
 require_text "$evaluation" 'Preventive stewardship'

@@ -45,7 +45,7 @@ and state any visual review that was unavailable.
 
 1. **Figma connected (the spec says use it)** → pull the real design from Figma, build to the frames. Route: `ui/mcp.md`.
 2. **Image provided (pasted in chat, not a repo file)** → replicate it pixel perfect. The image is both the look and the composition, so match it faithfully and do NOT embellish beyond it. Tokenize what you see (values into CSS, character into `DESIGN.md`) and derive the responsive and accessible behavior a single screenshot cannot show. Route: `ui/image.md`.
-3. **A design system already exists** (`DESIGN.md` + tokens in CSS) → design the new page WITHIN that system, at the bar above: a full professional surface, consistent with what is already shipped. Route: `ui/existing.md`.
+3. **A design system already exists** (`DESIGN.md` + tokens in the platform's styling/theme system) → build the in-scope screen or component within that system. Make a screen complete for its user task and a component complete for its responsibility; do not expand a focused surface into a marketing page or add supporting sections the task does not need. Route: `ui/existing.md`.
 4. **No design source** → infer a product-fit direction from the product, users, content, existing interface, and focused research; record the resulting art direction and real tokens, then build to the bar above. Do not default to a stock template or visual recipe. Route: `ui/generate.md`.
 
 Cases 3 and 4 follow the product's existing or researched direction; case 2 preserves the supplied composition; case 1 follows the connected design frames. Do not substitute a generic chat-app, dashboard, card-grid, or landing-page template for the actual product.
@@ -89,25 +89,34 @@ Not found → **Step 0.2 (brownfield check)**.
 
 ## Step 0.2: Brownfield check (no DESIGN.md, but is there existing UI?)
 
-Before generating a fresh design system, check for an existing visual language to match; a new one over an existing app clashes with what's shipped. Search the project (ignoring dependency dirs) for:
-- Styling, token, or theme files: wherever this platform keeps them (a CSS/token/theme file on web, the theme or style module on mobile or desktop).
-- Component directories: the existing component or screen tree.
+Before inventing a new visual language, inspect the existing styling/theme
+system, reusable components, and representative screens. Infer the current
+visual language and determine whether it is coherent enough to reuse. Use
+repository evidence first; ask the owner only when a missing brand or product
+preference materially changes the direction and cannot be inferred safely.
 
-Found (brownfield): ask before proceeding, via the agent's native option picker when available or plain text options with the same choices:
-- **question**: "There's no `DESIGN.md`, but this project already has UI. How should I get the design system?"
-- **header**: "Design system"
-- **options**:
-  1. `Extract from existing code`: "Recommended, capture the design direction from the current tokens/components into `DESIGN.md`, pointing at the existing CSS tokens, so new UI matches what's shipped." → **Step 0.3**.
-  2. `Use a reference`: "I'll give a screenshot, a `DESIGN.md` URL, or a site to work from." → **Step 1**.
-  3. `Match a specific file`: "Build to mirror an existing component/page I name; I'll point you at it." → read that file's styles, treat them as the local source of truth.
+If the system is coherent, use it as the baseline. Route to Step 0.3 only
+when recording or updating a durable `DESIGN.md` would materially help the
+approved work or future implementation.
 
-No existing UI (greenfield) → **Step 0.5**.
+If the existing UI is materially inconsistent, identify the dominant patterns
+and the specific conflict. Recommend a product-fit resolution; do not impose
+a new system merely because no `DESIGN.md` exists.
+
+No existing UI (greenfield) → Step 0.5.
 
 ### Step 0.3: Capture the design direction from existing code
 
-The project's styling or theme system already holds the token values (the source of truth); do not copy them into `DESIGN.md`. Read the token/theme files and 3 to 5 representative components/screens to read the *system*, then write `DESIGN.md` as art direction (per `ui/generate.md` B2's schema): `source: extracted-from-code`, the character you observe, the composition and component patterns the app already uses, the build mandate, and a pointer to where the tokens live. Inconsistent codebase: note the dominant patterns and the variance. Show a short summary, confirm before building, then implement to the direction with that styling/theme system as the token source of truth.
-
----
+The project's styling or theme system holds token values; do not copy raw
+values into `DESIGN.md`. For material work where a durable design contract is
+justified, inspect representative components/screens and record the observed
+character, composition patterns, relevant usage rules, and pointer to the
+authoritative token source. For a focused correction, inspect only the
+affected components and infer existing conventions without creating a new
+design document. Note material inconsistencies and assumptions that could
+change the outcome. Summarize findings in the Completion Report and proceed
+within the approved scope. Pause only for a consequential owner decision
+that cannot be inferred.
 
 ## Step 0.5: Component or screen?
 
@@ -128,7 +137,7 @@ If ambiguous, ask (as above):
 
 **Component rules** (apply throughout all phases): define its props/inputs contract before any markup; export it from its own file the way this codebase does; no navigation imports and no screen level data fetching inside the component; if the project uses a component workbench (stories, previews), add its file alongside; file naming matches the convention of existing components.
 
-**Screen rules** (apply throughout all phases): integrate with the platform's navigation system (its router or navigator); include loading, error, and empty states at screen level; wrap with the existing layout/shell component if the project has one.
+**Screen rules** (apply throughout all phases): integrate with the platform's navigation system (its router or navigator); include applicable loading, error, and empty states at screen level when the screen's data or interaction behavior can enter them; wrap with the existing layout/shell component if the project has one.
 
 ---
 
