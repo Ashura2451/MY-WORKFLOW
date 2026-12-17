@@ -38,11 +38,13 @@ operational considerations. Release work adds operational acceptance.
 For material frontend work, criteria name affected roles, routes/screens,
 journeys, interactions and relevant states, intended outcomes, and the
 observable evidence needed; rendered behavior is reviewed when the environment
-supports it. For backend work, derive criteria from actual business contracts,
-validation/errors, data ownership, persistence, authorization, transactions,
-concurrency, integrations, partial failures, migration/rollback safety and
-recovery. A successful response or test count alone does not demonstrate that
-a business operation succeeded.
+supports it. For backend work, derive criteria from the operation's actual contracts,
+business invariants, validation/errors, data ownership and durable state,
+caller and authorization boundaries, applicable transactions, concurrency,
+retries/idempotency, integrations/queues/background work, partial failures,
+migration/rollback safety, and recovery. State why a material dimension is not
+applicable. A successful HTTP status, mock, build, unit-test count, or test
+count alone does not demonstrate that a business operation succeeded.
 
 ## Criterion evidence
 
