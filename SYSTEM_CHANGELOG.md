@@ -27,7 +27,8 @@ does not maintain those files.
   avoid routine design approval checkpoints, and validate only applicable
   component/screen states. Durable design documents and additional themes are
   created only when product scope justifies them. Focused forms and intentional
-  negative space are not defects.
+  negative space are not defects. Screen-level state requirements now match
+  the conditional state guidance in Phase 4 and the design capability.
 
 ## 2026-12-07 — Restore automatic Git capability detection
 

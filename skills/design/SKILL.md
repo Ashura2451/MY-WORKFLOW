@@ -70,7 +70,7 @@ The design system should provide the following structure in the consuming projec
 - Radius, borders, elevation, and motion
 - Interaction states
 - Components, navigation, forms, tables, and data display patterns
-- Empty, loading, and error states
+- Applicable empty, loading, and error states and recovery patterns
 - Any established content voice, terminology, or user-facing language
   conventions, when the project has them
 - Responsive behavior
