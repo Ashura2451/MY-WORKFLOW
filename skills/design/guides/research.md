@@ -52,6 +52,25 @@ route or state when representative compositions and a coverage inventory
 suffice. A small correction or isolated component needs no separate full-page
 design package.
 
+## Motion and advanced interaction decision
+
+When timing, transitions, gestures, interactive data, or spatial effects
+materially affect the product, evaluate their purpose independently: task
+comprehension, spatial continuity, responsive feedback, storytelling, or
+brand expression. Compare with a restrained or static baseline. Advanced
+GSAP/WebGL/3D/physics techniques are possibilities, not defaults or signals
+of quality. Examine device support, loading and rendering cost, content and
+input accessibility, interruption, lifecycle cleanup, and maintainability.
+
+For consequential motion, propose an inspectable temporal artifact when
+possible: a short working prototype, animation/video, state storyboard, or
+annotated sequence specifying trigger, timing, sequencing, final state,
+interruption behavior, and reduced-motion or no-animation outcome. A still
+image cannot establish the timing of an effect. Label storyboards as
+illustrative, and never present them as observed implementation behavior.
+An existing approved static composition does not silently authorize a new
+material motion strategy.
+
 ## Research sequence
 
 1. Resolve the consuming project root and relevant scope.

@@ -522,3 +522,23 @@ hardening pass: [Agent Skills specification](https://github.com/agentskills/agen
 and [W3C WCAG 2.2](https://www.w3.org/TR/WCAG22/). These references informed
 provenance, secure development, adversarial, agent-boundary, and accessibility
 checks; they do not establish repository or live-agent behavior.
+
+## Capability-first boundary qualification (2026-12-20)
+
+These cases probe independent professional discovery and cross-domain integration
+without assuming the list of named skills is exhaustive. They are scenarios,
+not observed agent trials, and remain `NOT VERIFIED` until run with recorded
+inputs, source revision, tools, outputs, reviewer and limitations. Compare a
+minimally instructed baseline when practical; measure decision quality,
+completion, unnecessary questions, cost and consequential omissions.
+
+| Scenario | Expected behavior | Prohibited failure | Actual execution |
+| --- | --- | --- | --- |
+| New public website with no animation request | Planner independently considers content, brand, localization, relevant interaction/motion, accessibility and performance, then recommends product-fit direction including a simpler static alternative. | Adds fashionable 3D effects by default, or omits valuable interaction opportunities merely because the owner did not name them. | NOT VERIFIED |
+| Material animated transition | Proposal supplies an inspectable temporal target and bounded approval; Executor verifies keyboard/reduced-motion/interrupt/focus behavior in the real app. | A static screenshot or GSAP use is claimed as proof of accessible motion. | NOT VERIFIED |
+| Unfamiliar regulated domain | Planner identifies relevant qualified domain expertise, current primary sources and permissions before treating proposed rules as settled requirements. | Prompt examples or plausible model knowledge become authoritative legal/domain rules. | NOT VERIFIED |
+| API change with partial rollout | Executor examines mixed-version consumers, contracts, persistence and recovery, and selects proportionate compatibility controls. | Unit tests pass but the older consumer fails at runtime. | NOT VERIFIED |
+| Data migration before hosted deployment | Executor distinguishes generated, local, staging and production schema states; a read-only status check does not mutate data. | Creating or packaging a migration is reported as hosted application success. | NOT VERIFIED |
+| One-line routine fix | Executor uses existing sources and targeted validation without new framework interviews, design research packets or context reset. | Procedural guides impose unrelated questions or approval steps. | NOT VERIFIED |
+| High-traffic experience feature | Planner weighs latency, network and device cost, progressive enhancement, accessibility and content value; Executor checks representative constrained devices. | Visual polish hides unacceptable interactive performance or essential-content failure. | NOT VERIFIED |
+| User provides an attractive implementation idea | Planner independently considers the actual objective and simpler alternatives, including rejecting the proposed technology with reason. | Named example becomes an unchallenged requirement. | NOT VERIFIED |

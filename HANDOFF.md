@@ -211,6 +211,13 @@ responsive transformations, applicable states, accessibility, and behavior
 that must be preserved. A mood board, palette, adjectives, URL list, or generic
 `DESIGN.md` alone is not an adequate composition proposal.
 
+Where motion or advanced interactions materially define the experience,
+include an inspectable temporal proposal (prototype, short video, storyboard,
+or annotated state sequence) with triggers, timing, transitions, reduced-motion
+behavior and interruption/recovery intent. A still composition cannot by
+itself communicate or authorize consequential temporal design. Such artifacts
+are conditional, not a requirement for every website or small UI correction.
+
 Attach actual visual artifacts when available. If image/design tools are
 unavailable, use annotated layouts, wireframes, or equivalent inspectable
 specifications and identify the limitation. Do not claim an image, prototype,
@@ -229,6 +236,7 @@ Findings adopted / rejected and rationale:
 Selected direction:
 Material alternatives and tradeoffs:
 Original composition targets / visual artifacts:
+Motion / interaction sequence or prototype reference (when material):
 Responsive and device-specific intent:
 Content, interaction, accessibility and state intent:
 Existing behavior / invariants to preserve:
@@ -281,6 +289,7 @@ Affected roles / routes / user tasks:
 Route / screen / role / state / viewport:
 Screenshot or artifact reference:
 Interaction / journey actually exercised:
+Temporal behavior / reduced-motion / alternate-input evidence (when material):
 Comparison with baseline:
 Fidelity to approved composition:
 Material deviations / disposition:

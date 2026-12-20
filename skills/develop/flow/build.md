@@ -17,7 +17,9 @@ Guide paths below (`ui-guide.md`, `logical-guide.md`, `checklist.md`) are relati
 | "api", "endpoint", "service", "functionality", "logic", "data", "job", "webhook", "integration" | **Logical** → `logical-guide.md` |
 | Both present (e.g. "auth": pages + session logic) | **Both**: run each track for its part |
 
-If genuinely ambiguous, ask once: "Is this the UI, the logic behind it, or both?"
+When the outcome spans both, verify the entire behavior across UI and logic.
+If track labels are unclear, inspect affected repository paths and infer the
+needed surfaces; ask only if the distinction changes the authorized outcome.
 
 ### Step 2: Load the decision and conventions (both tracks)
 
@@ -42,14 +44,26 @@ Read:
 
 **Monorepo: work inside the target workspace.** Workspaces config or `apps/*`/`packages/*` manifests → identify the feature's workspace (code pointer, or task path) and operate there: its nested `AGENTS.md` and `DESIGN.md`, its `package.json`/stack, write into its tree, run its commands (`dev`/`build`/`test`, scoped to that workspace, e.g. `<pkgmgr> --filter <workspace> …` or the monorepo task runner's filtered command). The checks before you start apply to that workspace; its scope is `docs/scope/<workspace>/`.
 
-**Precedence on conflict:** the spec wins for the feature it governs (a feature specific override beats the project default); `AGENTS.md` is the general convention. Flag the conflict ("spec <NNNN> diverges from `AGENTS.md` on X, `/sync` should reconcile") rather than silently picking. spec silent on a point → `AGENTS.md` governs.
+**Precedence on conflict:** the authorized Outcome Brief and applicable
+Business Owner decisions govern product intent and consequential scope.
+Canonical `.aios/` project truth and actual repository evidence are reconciled
+with provenance; an applicable local spec supplies more-specific *technical*
+guidance only within its valid authority and does not silently supersede a
+newer approved decision. `AGENTS.md` is repository context, not an override
+of the governing outcome. Flag material contradictions for bounded correction
+or escalation; proceed with unaffected authorized work.
 
 **Spec completeness check (when an applicable spec exists, before any code).**
 For ordinary work without a spec, use the Outcome Brief's acceptance criteria
 and the same outcome/authority reasoning without creating a new document. Two
 passes:
 
-1. **Sections present:** logical → data model, API surface, security model, key invariants; UI → screens and their states. Missing or placeholder → ask (panel below).
+1. **Decision fitness:** check only the spec information the outcome actually
+   needs, such as state transitions, data ownership, contracts, security
+   invariants, screens or interactions. A missing template heading is not a
+   blocker when repository evidence and the brief establish the fact. A
+   consequential unresolved requirement is a bounded escalation, not a
+   mandatory specification interview.
 2. **Input coverage (catches the silent decision):** enumerate every value each code path must produce or display for the ACs; for each, confirm the spec names its source (input, DB column, derivation, prior decision, the spec's **Value sourcing** table). A required value with **no named source** is a load bearing gap, the case the builder is tempted to fill as "local wiring": it decides the source of an AC constrained value, so treat it as a missing load bearing section and ask; never invent the source.
 
 A consequential gap → escalate the specific authorization boundary. Options
@@ -85,7 +99,13 @@ Build from the map (Step 3): the reading is offloaded, the deciding and writing 
 
 Only when you genuinely need the current usage/API of a tool the spec already decided (fast moving or newly released) and you're unsure your knowledge is current. Most builds don't need it: on a stable stack, build from knowledge and let the typecheck/build/lint loop catch a stale API. Never to choose or reconsider a tool (`/architect`'s job): look up *how to use* the decided tool, not *whether*; if docs reveal it can't work, that's the "spec is wrong" path (Step 3), not a silent swap. Not a second fetch of the spec's reference links (human facing, verified at design time).
 
-**How (capability first):** spawn a read only web subagent (on Claude Code the `researcher` type, which pins a fast, low cost model and carries the web tools; else your agent's web/browse tool), its model set explicitly to a fast, low cost tier (not the session model), briefed with the exact tools/versions from the spec and the one thing you need. Return only a compact usage summary (current call/config/setup, version notes, gotchas), never raw pages. No web capability → skip only this optional external-browsing step: perform the mandatory repository/technical research from available evidence, note the limitation, and do not claim the external source was checked.
+**How (capability first):** use an available current-docs tool or a bounded,
+read-only research helper when helpful. Choose model, context isolation, and
+source depth based on actual capabilities and cost; do not assume a named
+provider, subagent type, or cheaper model exists. Check version applicability
+and record the relevant source and limitation. Without external browsing, use
+repository evidence and available knowledge, and disclose any decision-relevant
+freshness gap rather than inventing verification.
 
 ### Step 3: Resume check, then build
 
@@ -123,7 +143,10 @@ Tracks:
 
 - **UI** → follow `ui-guide.md` inline. For meaningful greenfield UI or material redevelopment, complete the applicable Design Evidence Packet → Planner Design Proposal → Business Owner decision pathway before substantial production implementation of a consequential new direction. Then detect the platform, resolve assets/tokens/fonts, implement the approved composition, and verify the actual experience. Routine corrections and existing approved directions stay proportionate.
 - **Logical: normal build** → inline per `logical-guide.md` (ground in the spec → data layer → core logic → interface → integration → correctness pass).
-- **Logical: very large single build** → still inline. Work through it in ordered chunks per `logical-guide.md`, ticking `## Build plan` tasks as each lands and its typecheck passes; use `/compact` partway through the build if the single feature runs long (the scope and spec hold the state, so nothing is lost).
+- **Logical: very large single build** → work through bounded, coherent
+  segments with project-appropriate checks and a concise factual continuation
+  checkpoint when context limits matter. Use host-supported context management
+  only when necessary; never assume a command or that all state lives in files.
 - **Logical: big rollout of an already decided pattern** (e.g. "swap inline inputs across 17 files") → still inline, sequenced to stay safe:
   1. **Primitive first**: build the shared thing (helper/module/schema) and confirm it typechecks before touching call sites.
   2. **Apply site by site**: work through the files in turn, applying `<primitive>` per the pattern the spec fixes, preserving exact behavior; tick each as it lands.
@@ -138,9 +161,16 @@ appropriate authorized architecture/security/Business Owner process; for an
 ordinary implementation detail, correct it within the Outcome Brief and report
 the change. Never silently conceal a material divergence.
 
-**A data layer build isn't done until its migration is applied and verified**: generate the migration, run it against the target DB, confirm the schema is live (tables/columns/relationships exist; query the DB or its introspection, not just the migration file) before ticking. Generated but unapplied = not done. (`logical-guide.md`, Phase 2.)
+**A data migration is not complete merely because the file exists.**
+Distinguish locally generated, locally applied, staging-applied, and
+production-applied state by recorded environment and permitted evidence.
+Apply only to explicitly authorized environments; never infer permission to
+mutate staging or production from a general development task. If deployment
+is a separate authorized outcome, report the migration as prepared/local-only
+and leave hosted application and schema acceptance `NOT VERIFIED` or pending.
+A read-only history/status check is not a migration execution.
 
-**Remove superseded code; old and new must not coexist.** A build that replaces an existing pattern or implementation (a refactor, or an approach swapping rollout) includes the deletion: remove dead functions, unreachable branches, orphaned files, unused imports; verify nothing still references them (search for callers/imports; typecheck/build/lint clean with the old code gone). Old and new side by side = not done. Timing: single site → delete the moment the new code is in and typecheck is green; multi site rollout → per rollout points 3 and 4 above.
+**Retire superseded code when safe.** A build that replaces an existing pattern or implementation normally includes removal of confirmed dead implementations, after checking compatible consumers and rollout needs: remove dead functions, unreachable branches, orphaned files, unused imports; verify nothing still references them (search for callers/imports; typecheck/build/lint clean with the old code gone). Old and new may coexist temporarily only where an explicitly justified compatibility, migration, or recovery window requires it. Record the exit condition and owner. Timing: single site → delete the moment the new code is in and typecheck is green; multi site rollout → per rollout points 3 and 4 above.
 
 **Follow the spec's verify protocol.** If the spec specifies how to verify (common with no test runner, e.g. "`<pkgmgr> -F <pkg> typecheck` must pass after every sub task", or "diff API responses before/after"), run exactly that after each sub task/batch; a sub task isn't done until it passes. Don't assume a test suite exists.
 
@@ -151,7 +181,12 @@ when the outcome, project conventions, or risk makes reuse valuable; otherwise
 include concise steps in the Completion Report. Do not create a manual save
 approval round for every routine execution.
 
-- **Only mark what actually landed.** Confirm first: files written, code present and typechecking; data layer task → migration applied and schema confirmed live, not merely generated. Interrupted or half done sub task → leave the task unchecked, keep the feature `in-progress`, report exactly what's incomplete and why. Never mark a task `done` on an unverified or incomplete build.
+- **Only mark what actually landed.** Confirm code, affected behavior,
+  and permitted environment-specific state from evidence. A migration prepared
+  or locally tested is not applied to staging or production unless independently
+  observed there. Interrupted or incomplete work stays `in-progress` with the
+  exact remaining criterion. Do not claim complete acceptance from a build
+  or typecheck alone.
 - **Update optional work-state only when useful**: record verified progress in
   the applicable local scope/spec or Completion Report. Do not create or tick
   internal checklists solely to satisfy this skill. If no local work-state
@@ -161,7 +196,12 @@ approval round for every routine execution.
   evidence). If a consequential decision remains unresolved, keep the affected
   acceptance incomplete and escalate to its proper authority; do not call an
   assumption accepted or route every ordinary task to `/architect`.
-- **Mirror `done` onto the governing spec.** When the engineer marks the feature `done`, advance the `**Status**:` line `In Progress` → `Accepted`, surgically per Artifact ownership (read it again first; not `In Progress`, e.g. `Accepted`/`Superseded`/`Assumed` → flag, don't clobber). Whichever skill sets `done` mirrors this; if the engineer runs verify/test after `/develop`, that skill does it instead.
+- **Reconcile accepted state only from adequate evidence.** If the project
+  uses feature/spec status mirroring, update the smallest relevant status only
+  when the full applicable acceptance boundary has been verified and no
+  unresolved load-bearing decision remains. Local implementation `done`, a
+  passing typecheck, or a completed migration file alone never authorizes
+  `Accepted`, hosted deployment acceptance, or Business Owner approval.
 - **Emit verify steps when they add value.** Derive concise steps from the
   acceptance criteria and affected behavior, tied to criterion IDs when they
   exist. Save `verify.md` only when the project or outcome benefits from a
@@ -178,6 +218,9 @@ approval round for every routine execution.
   - **No scope at all** (a one off `/develop`) → there are no boxes to read, so infer the tail from the effective tier (feature tier tag, else project `**Workflow:**` default, else the risk of the change): stop after the build for a throwaway change, else point to `/check verify`, and to `/test` and a fresh model `/check review` as the risk rises.
   - `/sync` at merge promotes new area conventions into `AGENTS.md`.
 
-  Always advise `/clear` before the next feature (state lives in files; long sessions cost more even when cached). Suggest `/compact` mid build if this feature runs long.
+  Suggest a fresh session or context compression only if it materially helps
+  continuation, and supply a compact checkpoint of evidence and open decisions.
+  Use only commands supported by the current host; never assert that chat-only
+  evidence is preserved in repository files.
 
-`/develop` builds; it does not run `/check verify`, `/test`, `/sync`, or `/architect` for you, it points; you decide.
+The Executor owns the complete authorized outcome, including applicable tests, runtime verification, and affected truth maintenance. The named `/test`, `/check`, and `/sync` skills are optional focused guidance, not separate obligatory Business Owner assignments. Do not claim those checks were executed when they were only recommended; an unresolved consequential architecture decision uses the correct authority boundary.

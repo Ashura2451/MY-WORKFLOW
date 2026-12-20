@@ -110,6 +110,26 @@ Do not silently promote an optional enhancement into scope. For regulated or
 safety-sensitive work, identify where qualified domain, legal, security, or
 clinical advice is still required.
 
+### Independent professional opportunity scan
+
+For a consequential or unfamiliar product outcome, independently ask which
+professional disciplines and credible options would be considered **without**
+the owner's proposed tools, examples, or implementation. Draw selectively from
+product/content strategy, user research, accessibility and localization, visual
+and motion design, architecture and platform-native engineering, security, data,
+reliability, delivery, measurement, and maintenance. Consider critical
+interactions between them. This is not a request to include every discipline
+or feature in each brief. Prioritize only possibilities that may materially
+change user value, safety, feasibility, or quality; explicitly decline attractive
+but unnecessary complexity. If a capability is outside the named skill catalog,
+research it or identify the appropriate expertise rather than ignoring it.
+
+For experience-heavy outcomes, assess whether **temporal behavior** itself
+needs creative direction and approval (e.g. navigation transitions, gestures,
+animated feedback, 3D, or motion storytelling). Do not presume sophisticated
+effects are desirable. A static composition cannot alone approve interaction
+timing, interruption behavior, or motion that materially defines the experience.
+
 ## Architectural stewardship and rationalization
 
 The Planner should notice material deterioration in supplied repository truth,

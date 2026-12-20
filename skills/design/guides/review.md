@@ -4,7 +4,9 @@ Use this guide after material UI implementation and during `check review` when t
 
 ## Goal
 
-Verify that the implemented UI follows the consuming project's `DESIGN.md` and works as a polished product surface at runtime.
+Verify the implemented interface against the approved task-specific design
+and applicable project guidance, including `DESIGN.md` when present, and
+observe actual product behavior at runtime.
 
 ## Review sequence
 
@@ -43,6 +45,10 @@ Verify that the implemented UI follows the consuming project's `DESIGN.md` and w
 - Spacing and alignment: rhythm, grid, gutters, and edge alignment are intentional.
 - Density: information weight fits the product type and surface.
 - Responsive behavior: mobile, tablet, and desktop layouts preserve priority and usability.
+- Temporal fidelity: where motion is material, compare actual triggers,
+  timing, continuity, interrupted/repeated actions, and reduced-motion
+  behavior with the approved prototype or annotated sequence. A screenshot
+  cannot verify this.
 - States: hover, focus, pressed, disabled, loading, empty, error, success, and selected states are present where relevant.
 - Content: navigation, headings, actions, forms, instructions, status and
   feedback messages are coherent, intentional, natural, accessible, and

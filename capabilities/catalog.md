@@ -20,6 +20,28 @@ Brief and Completion Report. A short task may require no skill inventory.
 Reading a skill name is not evidence of applying its guidance. A missing
 optional capability does not block unrelated authorized work.
 
+## Independent capability discovery
+
+Do not treat the named skills or the owner's examples as the full professional
+search space. Before selecting them for a meaningful outcome, reason from what
+would make the result fail in real use. Scan only the applicable dimensions:
+user and business fitness (including content, inclusion, language, and
+measurement); interaction and temporal behavior; domain, architecture,
+integrations and data; security/privacy and abuse; reliability/performance and
+operations; testing, deployment and evolution; and human/AI decision quality.
+Consider cross-boundary effects, such as animated navigation affecting focus,
+route state, runtime cost, and accessibility, or a schema change affecting a
+deployed consumer. This is a thinking aid, **not** an exhaustive checklist,
+a compulsory report, or permission to expand approved scope.
+
+If relevant expertise is not named here, research the problem using current
+authoritative sources and existing project tools, select a fitting method or
+specialist, and make its limitations visible. A technique, library, or industry
+trend mentioned in a prompt is a candidate, not an instruction to adopt it.
+Compare a simpler baseline when sophistication adds dependencies, cost, or
+operational risk. Explain why a significant option was selected or declined.
+Do not create a new permanent skill for a one-off technique.
+
 The Executor may select additional skills independently when repository facts
 expose an in-scope need. Escalate only when the proposed action changes
 product intent, a consequential architecture/security decision, or an

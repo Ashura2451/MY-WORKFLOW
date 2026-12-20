@@ -84,6 +84,8 @@ For meaningful work, make a bounded inventory before editing:
 - state transitions, validation, invalid/repeat/cancelled actions, and errors;
 - data ownership, persistence/readback, retries, idempotency, concurrency,
   integrations, background work, and observability;
+ - relevant content/language, locale, accessibility, interaction timing, and
+   device or input-mode differences when affected;
 - unchanged consumers and compatibility surfaces;
 - recovery paths and the tests or runtime checks that can exercise them.
 

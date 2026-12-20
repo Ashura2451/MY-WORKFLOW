@@ -166,6 +166,23 @@ empty-state UI onto a static component that cannot reach them.
 Motion uses the project's tokens and platform conventions. Respect reduced
 motion preferences and minimise or remove non-essential motion when enabled.
 
+For consequential animation or gesture design, implement against the approved
+**temporal** target as well as the static composition. Prefer existing
+platform-native/CSS motion when sufficient; consider animation libraries,
+GPU rendering, view transitions, or physics only where their benefits justify
+accessibility, bundle, runtime, fallback, and maintenance costs. Avoid
+making essential content, navigation or state changes depend on animation.
+
+Keep semantic content and accessible names stable when visual text or numbers
+are split, scrambled, or transformed. Provide keyboard and single-pointer
+alternatives for applicable gestures and dragging; handle focus before DOM
+removal, route transition, or overlay changes. Respect motion preferences and
+any applicable pause/stop requirements; handle repeated activation, cancellation,
+backgrounding, errors and component unmount without stranded UI state or
+uncleared animations. Test with animations reduced or unavailable, not only
+with ideal pointer input. Do not claim WCAG conformance from using an animation
+framework or a single media query.
+
 ### Phase 5: Accessibility (platform native)
 
 Not an end of build checklist; it is built into every decision in Phases 1 to 4. Review and enforce here, checking every theme the product supports, including light and dark where available.
