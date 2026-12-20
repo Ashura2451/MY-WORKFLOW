@@ -59,7 +59,10 @@ repository verification requirements.
 
 ## Portability (any OS, any agent)
 
-Any Agent Skills client, macOS/Linux/Windows. Detection snippets are POSIX reference; use your agent's own cross platform file tools. Builds inline on the main thread (Step 3); the only subagents are a read only `scout` that explores code (Step 2.5) and a read only `researcher` for a doc check (Step 2.6), both on the cheapest model. If web capability is unavailable, the optional external doc check is skipped only after the mandatory repository and technical research is performed and the limitation is recorded. Bundled guides (`ui-guide.md`, `logical-guide.md`, `checklist.md`) and the build flow after the gate (`flow/build.md`) are paths relative to this skill's folder; the main thread reads them. No interactive question picker → ask the prompts as plain text with the same options.
+Any Agent Skills client, macOS/Linux/Windows. Detection snippets are POSIX reference; use your agent's own cross platform file tools. The Executor owns the result and may use bounded read-only helpers or
+  delegated implementation when the host supports it and integration
+  responsibility remains clear; do not mandate a particular subagent type,
+  number, or model tier. If web capability is unavailable, the optional external doc check is skipped only after the mandatory repository and technical research is performed and the limitation is recorded. Bundled guides (`ui-guide.md`, `logical-guide.md`, `checklist.md`) and the build flow after the gate (`flow/build.md`) are paths relative to this skill's folder; the main thread reads them. No interactive question picker → ask the prompts as plain text with the same options.
 
 ## Execution
 

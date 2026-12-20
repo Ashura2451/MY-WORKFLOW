@@ -8,6 +8,14 @@ Your role: the acceptance engineer. Trust observed behavior over green checkmark
 
 Spec conformance gate: when a governing spec has IDed acceptance criteria (`## Requirements`, `AC-1…`), also prove conformance: every criterion met, every specced surface (page, route, table) actually built. Green tests and a working happy path never reveal a specced but unbuilt surface, or an unapplied migration. See Step 0b and Step 4b.
 
+For interactions where animation materially affects the approved outcome,
+inspect the actual sequence and alternate behavior, not just still images.
+Exercise relevant reduced-motion settings, keyboard and pointer alternatives,
+focus after route/state changes, repeated or interrupted gestures, animation
+cleanup and fallback when animation cannot run. A prototype or storyboard is
+a design target, not verification that the shipped code behaves correctly.
+Only apply these checks when temporal behavior matters to the outcome.
+
 ## Asks vs acts
 
 Acts: scopes from git, works out the launch, runs, observes, reports. Asks only when it cannot determine how to start the app or which flow to exercise (e.g. a route needing seeded data or credentials). Never modifies application code; report breakage and point to `/debug` or `/develop`.
@@ -76,7 +84,13 @@ The judgment: what did this slice promise to make real, and what is it still all
 
 ### Step 1: Scope the observable behaviors *(feature mode)*
 
-Base branch `BASE`: `git rev-parse --verify main`; on success use `main`, otherwise `master`. List changed files: `git diff --name-status "$BASE"...HEAD` and `git diff --name-status` (uncommitted too).
+Determine the relevant comparison base from the repository's configured
+upstream, approved task base, actual remote default-branch metadata, or an
+explicit revision range. Do not assume `main`/`master`, silently fetch, or
+interpret an empty uncommitted diff as no changed work. Include committed
+changes, uncommitted changes, and affected consumers. If the base is unknown,
+verify from the authorized outcome, observed source, and available changes,
+then state the coverage limitation.
 
 Spec contract loaded (Step 0b)? The checklist is your scope: each `verify.md` step / `AC-N` is an observable behavior to exercise, each specced surface (page, route, table, migration) a thing to confirm was built. Don't narrow to only the changed files: an AC or surface with no implementation is exactly the miss this gate catches; keep it listed and let Step 4b flag it. Use the git diff to locate where each is (or isn't) implemented.
 
@@ -158,7 +172,9 @@ Roll observations into a per criterion and per surface verdict. For every `AC-N`
 
 - met ✅: the check passed / the surface exists and behaves as specced.
 - specced but missing 🚫: specced but no implementation at all; never built, nothing to exercise. Name the exact spec item and the fix, e.g. "the spec requires `/auth/verify-email`, page not found (no route, no file); build it before this is done."
-- specced but not applied ⚠️: the code exists but its runtime check fails. Classic case: a written but un applied migration, e.g. "Migration `0007_add_verified_at.sql` is committed but the column isn't in the live schema; run the migration."
+- specced but not applied ⚠️: the code exists but its runtime check fails. Example: a migration is committed but the required column is not present in
+the *identified* environment. Report the schema discrepancy and safe next
+action; never infer authorization to execute it.
 - blocked ⚠️: couldn't be exercised (missing data/creds/env); say what's needed. Not applied is a confirmed runtime failure; blocked is unknown.
 
 Missing = never built (a scope miss); not applied = built but not live/correct at runtime (a wiring miss). Both block "done"; report them separately so the fix is obvious. Conformance is PASS only when every `AC-N` is met and every specced surface exists; one missing or not applied item makes the overall verdict FAIL.

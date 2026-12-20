@@ -1,6 +1,6 @@
 ---
 name: design
-description: "Research design direction, create or update DESIGN.md, validate UI against the design system, and decide when a task materially needs visual system evidence before implementation."
+description: "Research and establish appropriate visual and temporal design direction, inspectable compositions, interaction behavior, accessibility and product-fit acceptance. Maintain DESIGN.md only when durable shared guidance is justified."
 ---
 
 # Design skill
@@ -10,7 +10,10 @@ capability and point the Executor to the full project-local material under
 `.orchestra/`. This skill is progressive-disclosure guidance, not a second
 capability definition or a code-routed implementation.
 
-This skill establishes or verifies the project design contract for material UI work. It is intentionally portable: it resolves the consuming project's root/context first, writes or reads that project's `DESIGN.md`, and does not assume one framework, one brand, one service, or one AI executor.
+This skill establishes or verifies the applicable design authority for
+material UI work, including task-specific compositions and consequential
+motion behavior. It is portable and does not assume one framework, brand,
+service, AI executor, or mandatory `DESIGN.md` artifact.
 
 ## What this skill does
 
@@ -18,6 +21,9 @@ This skill establishes or verifies the project design contract for material UI w
 - Determine whether a valid project-root `DESIGN.md` already exists.
 - Inspect existing UI, styling, theme tokens, components, routes, and representative screens for brownfield projects.
 - Identify product type, users, platform, brand constraints, and UX requirements.
+- Identify whether timing, gestures, transitions, animations, spatial effects,
+  and interaction feedback materially define the product experience. If they
+  do, establish inspectable **temporal** direction as well as static layouts.
 - Establish the appropriate content voice and terminology from product
   evidence before substantial UI copy changes; do not impose a universal voice.
 - Research before implementing every material interface or design change; an
@@ -31,7 +37,9 @@ This skill establishes or verifies the project design contract for material UI w
 - Prepare or refine a task-specific, inspectable design proposal for material new visual direction; the Planner owns this creative proposal unless the Business Owner has explicitly delegated it.
 - Create or update the consuming project's `DESIGN.md` only when the approved direction establishes durable shared product guidance; it is not a substitute for a task-specific composition or approval record.
 - Ensure implementation reads the approved proposal and any applicable `DESIGN.md` before building.
-- Verify runtime UI against `DESIGN.md`, not only against source code or tests.
+- Verify runtime UI and material interaction behavior against the approved
+  task-specific direction and applicable durable design rules, not merely
+  against `DESIGN.md`, source code, or tests.
 - Preserve before/after rendered evidence for material changes when browser or
   preview access exists, and record what could not be inspected.
 

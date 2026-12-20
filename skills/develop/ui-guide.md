@@ -147,14 +147,12 @@ Determines prop API design, routing integration, file placement.
 |---|---|
 | "screen", "page", "layout", "route", "dashboard", "view" | **Screen** |
 | "component", "button", "card", "input", "modal", "badge", "dropdown", "toggle", "chip" | **Component** |
-| Ambiguous | Ask |
+| Ambiguous | Infer from the intended responsibility and repository conventions; ask only when an unresolved product boundary materially changes the outcome. |
 
-If ambiguous, ask (as above):
-```
-"Is this a reusable component or a full page?"
-  - Reusable component: isolated, takes props, no routing
-  - Full page / screen: owns layout, integrates with router
-```
+Do not ask a component-versus-screen classification question merely because
+the prompt lacks those words. Infer responsibility from the user task and
+existing architecture; ask for the intended experience only when the choice
+would change product behavior or accepted scope.
 
 **Component rules** (apply throughout all phases): define its props/inputs contract before any markup; export it from its own file the way this codebase does; no navigation imports and no screen level data fetching inside the component; if the project uses a component workbench (stories, previews), add its file alongside; file naming matches the convention of existing components.
 

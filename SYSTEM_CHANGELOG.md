@@ -1,3 +1,21 @@
+# SYSTEM_CHANGELOG
+
+> Operational evidence. This file is not canonical truth.
+
+Consumer-project canonical truth remains `.aios/vision.md`,
+`.aios/architecture.md`, and `.aios/repo_truth.md`; this framework checkout
+does not maintain those files.
+
+## 2026-12-20: Capability-first discovery and execution coherence (offline source review)
+
+- Introduced a proportional independent professional opportunity scan that is not constrained by the owner's examples or ORCHESTRA's named skills, without making an exhaustive per-task checklist mandatory.
+- Integrated material motion/temporal design into the existing Planner-led proposal, owner approval, Executor implementation, and runtime acceptance pathway. Rejects tool-first spectacle and unsupported accessibility claims.
+- Reconciled legacy development guidance on spec and owner authority, migration environment identity, accepted-state evidence, conditional specialist research, context management, and end-to-end verification ownership.
+- Fixed hard-coded verification base branch assumptions and automatic component/screen interview prompts; retained targeted professional risk and cross-consumer checks.
+- Expanded unverified qualification scenarios to cover independent capability discovery and cross-disciplinary failure modes, without claiming live-agent trial passes.
+- Updated the governance-contract text checker only where old wording conflicted with the revised research distinction; all other existing assertions were retained.
+- Reviewed from a previously uploaded integrated PR #5 snapshot without remote Git history. Structural validation is not proof of actual agent behavior or latest remote equivalence.
+
 ## 2026-12-20: Independent whole-framework coherence refinement (local working archive)
 
 - Corrected a malformed bundled sync prompt containing an accidental provider-specific example and a broken relative Markdown link.
@@ -11,14 +29,6 @@
 - Kept release authority, canonical `.aios/` truth, local-only policy, existing Planner/Executor separation, and approved design review boundaries unchanged.
 - Fixed the governance section-check helper's negative self-test so that it actually evaluates the missing-principle case.
 - This entry reports source changes and local structural validation only. It does not claim live multi-agent trials.
-
-# SYSTEM_CHANGELOG
-
-> Operational evidence. This file is not canonical truth.
-
-Consumer-project canonical truth remains `.aios/vision.md`,
-`.aios/architecture.md`, and `.aios/repo_truth.md`; this framework checkout
-does not maintain those files.
 
 ## 2026-12-19 — Whole-framework effectiveness audit remediation
 

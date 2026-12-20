@@ -6,9 +6,10 @@ description: Perform bounded, decision-oriented research for unfamiliar, regulat
 # Domain research capability
 
 The Planner owns domain and planning research from supplied project truth and
-transported evidence. The Executor has a separate, mandatory research
-obligation for every assignment, including repository, technical, design, and
-implementation investigation; Planner research does not substitute for it.
+transported evidence. The Executor independently inspects repository and technical evidence
+proportionately for every assignment, and performs focused external research
+when a material decision requires changing or specialist information; Planner
+research does not substitute for this evidence-based judgment.
 When the Outcome Brief requests domain evidence, the Executor researches that bounded
 question as part of its independent pass and returns actual sources and
 limitations. External research is not repository truth and must never be

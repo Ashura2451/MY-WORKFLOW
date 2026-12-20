@@ -143,9 +143,14 @@ Lead with what the pass produced and the first step; the approach, tier, and ful
 ## /scope <plan | replan | add> · <product, one line>
 
 **<N> features planned (<M> already on the scope, <K> deferred), build approach <name>, workflow <tier>.**
-Next: /clear, then <the first justified action, often `/develop <outcome>`; use `/architect` only when a consequential decision warrants it>
+Next: <the first justified action; use the consuming host's available
+workflow, and seek an architecture decision only when consequential>
 Heads up: <a feature bumped to a higher tier, a `needs a decision` foundation, or a genuine risk>   (omit if none)
 Scope written to <docs/scope/scope.md>.
 ```
 
-_Context hygiene: the scope, the specs, and `AGENTS.md` are the durable state, so the workflow hands off through files, not the chat. Advise `/clear` between units (after `/scope`, after each `/architect`, between features) and `/compact` mid unit if one run gets long. On Claude Code use `/clear` / `/compact`; use your agent's fresh session equivalent elsewhere._
+_Context hygiene: preserve factual completion status, accepted decisions,
+source revision, and unresolved blockers in the appropriate existing record or
+a concise continuation note when needed. Do not assume all relevant evidence
+exists in files, require a context reset between tasks, or prescribe
+provider-specific commands._
