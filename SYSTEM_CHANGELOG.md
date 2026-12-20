@@ -8,6 +8,9 @@ does not maintain those files.
 
 ## 2026-12-19 — Whole-framework effectiveness audit remediation
 
+- Made section-scoped governance assertions tolerant of Markdown line wrapping while still bounded by the selected heading, with a negative fixture for cross-section matches.
+
+
 - Applied immutable source revision pinning to both initial installation
   and updates; installation metadata advances only after a reconciled,
   validated update.

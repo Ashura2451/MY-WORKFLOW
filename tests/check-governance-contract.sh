@@ -20,7 +20,10 @@ require_section_text() {
     awk -v heading="$2" -v expected="$3" '
         $0 == heading { in_section = 1; next }
         /^## / && in_section { exit }
-        in_section && index($0, expected) { found = 1; exit }
+        in_section {
+            section_text = section_text " " $0
+            if (index(section_text, expected)) { found = 1; exit }
+        }
         END { exit !found }
     ' "$1" || {
         printf 'Missing governance principle in %s (%s): %s\n' "$1" "$2" "$3" >&2
