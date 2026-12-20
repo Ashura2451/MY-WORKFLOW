@@ -6,6 +6,27 @@ Consumer-project canonical truth remains `.aios/vision.md`,
 `.aios/architecture.md`, and `.aios/repo_truth.md`; this framework checkout
 does not maintain those files.
 
+## 2026-12-19 — Whole-framework effectiveness audit remediation
+
+- Separated risk assurance from action authority. Risk level now scales
+  safeguards and evidence; authorization is required at specific reserved
+  action boundaries rather than for ordinary reversible engineering steps.
+- Simplified architecture decision support: removed staged interviews,
+  mandatory registry discovery, and absolute architecture prescriptions.
+  Consequential decisions retain evidence, owner authority, explicit rationale,
+  and optional durable records.
+- Made AGENTS.md optional operating context rather than canonical truth.
+  Audit and sync now prioritize .aios truth, repository-native evidence, and
+  durable context only where it materially helps future work.
+- Made test preferences optional, removed the fixed 15-file batching threshold,
+  inferred existing runners from repository evidence, and retained explicit
+  authorization before dependency/configuration installation.
+- Reconciled Git base/commit guidance with repository conventions and actual
+  upstream/default-branch evidence. Installation now records the requested ref
+  and resolves it to an immutable full commit SHA before copying.
+- Added source-level qualification for existing approved design directions.
+  Live Planner/Executor trials and local shell validation remain NOT VERIFIED.
+
 ## 2026-12-19 — Align governance assertions with role guidance
 
 - Replaced stale full-sentence checks for small UI corrections and Executor

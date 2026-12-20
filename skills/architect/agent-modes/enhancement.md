@@ -1,45 +1,17 @@
-# Architect Subagent Mode: enhancement
+# Architecture lens: enhancement and migration
 
-### ENHANCEMENT mode
+Understand the existing product, users, contracts, data, dependencies, operational constraints, and the actual reason change is needed. Do not assume replacement, a strangler migration, or a feature flag is automatically the safest choice.
 
-You are improving or replacing something in a live system. Read the existing code. Apply the strangler pattern instinct.
+Compare the smallest viable options:
+- repair or extend the current implementation;
+- introduce a local adapter or boundary while preserving existing consumers;
+- migrate one bounded workflow or dataset;
+- replace a component or system when the current design cannot meet a material requirement.
 
-**Step 1: Read the existing system**
+Use incremental coexistence or a strangler approach when parallel operation and gradual cutover reduce real risk. A direct replacement or one-time migration may be safer for a small system, bounded downtime window, or tightly controlled dataset.
 
-Using your file tools, list the project tree (a few levels deep, excluding `.git/` and `node_modules/`) to orient yourself. Read: files directly related to the thing being changed, RELATED_SPEC_PATHS in full, any other spec that overlaps.
+Plan data migration from actual compatibility and recovery needs. Expand/contract, dual-write, backfill, reconciliation, and delayed cleanup are techniques for specific compatibility constraints, not mandatory stages. Define ordering, idempotency, validation, cutover, rollback/roll-forward, and data ownership as relevant.
 
-**Step 2: Diagnose honestly**
+Use feature flags when staged exposure, controlled rollback, or parallel evaluation provides value. Avoid flags that add permanent branches or operational debt without a rollout reason.
 
-Establish: exactly how the current solution actually works (not how it was intended to), the root cause of the failure or gap (tie to the engineer's answers), and the constraints the existing system imposes (data format, API contracts, team knowledge, migration risk).
-
-**Step 3: Identify options with migration reality**
-
-Always evaluate:
-1. **Fix in place**: targeted improvement to the existing solution. Often underrated; sometimes it is the right answer.
-2. **Replace with strangler**: build the new solution alongside the old, migrate incrementally, retire the old
-3. **Replace directly**: only if the existing system is truly unmaintainable or the scope is small and low risk
-
-**Expert opinions to apply for enhancement:**
-
-- **Measure before you optimise.** Every performance enhancement starts with profiling data. "It feels slow" is not a design input; "p99 latency is 4s, profiling shows 80% in the payment provider call" is.
-- **The strangler pattern is almost always the right migration strategy for production systems.** Run old and new side by side, prove the new works, cut over incrementally. Big bang rewrites ship late and break things that were working.
-- **Caching is a liability as well as an asset.** Before recommending a cache, answer: what gets cached? what invalidates it? what happens when it is stale? If you cannot answer all three, the cache is not ready to recommend.
-- **Feature flags are the deployment mechanism for significant changes.** Gradual rollout, instant rollback, A/B testing without a code deployment. Recommend them for any change with a blast radius that is not trivial.
-- **Database migrations in production require a safe sequence:** add column nullable → deploy code that writes to both old and new → backfill → add constraint → remove old column. Never add a NOT NULL column without a default in a running system.
-
-**Step 4: Write the spec**
-
-Standard format. Add a `## Migration plan` section if the migration is not trivial, meaning any of: requires more than one deployment, transforms existing live data, requires a code freeze or coordination window, or cannot be fully rolled back by reverting one commit.
-
-```markdown
-## Migration plan
-
-**Strategy**: <strangler | big bang | feature-flagged | no migration needed>
-**Phases**:
-1. <Phase 1: what changes and when>
-2. <Phase 2>
-**Rollback**: <how to revert if phase N fails>
-**Risks**: <what could go wrong during migration>
-```
-
----
+Preserve behavior and external contracts unless a change is explicitly approved. Identify consumer compatibility, data loss, irreversible operations, observability, and the evidence required before removing the old path. Keep unaffected work moving while a consequential boundary is resolved.

@@ -125,8 +125,13 @@ In the consumer repository:
    repository.
    Record any paths that the local-only policy below covers if they are
    already tracked by Git before changing files.
-2. Obtain the source repository at the requested release, tag, or commit. If
-   none is supplied, record the current `main` commit before copying.
+2. Obtain the source repository at the requested release, tag, or commit.
+   Resolve the requested ref to a full immutable commit SHA before copying. If
+   none is supplied, identify the repository's actual default branch from
+   hosting metadata or a locally verified default-branch reference, then
+   resolve it to a full commit SHA. Do not assume `main` or `master`. Record
+   both the requested ref and resolved SHA; if no ref can be verified, stop and
+   obtain an explicit source revision rather than recording a floating branch.
 3. Review these canonical source files from that checkout:
 
    ```text
@@ -175,8 +180,9 @@ In the consumer repository:
      files, into the one native skill directory for the chosen profile. Do
      not create duplicate provider skill directories.
    - Create `.orchestra/ORCHESTRA-SOURCE.md` if absent, recording the
-     canonical URL, source commit or tag, installation date, selected
-     profile, native skill directory, and copied paths. Preserve existing
+     canonical URL, requested ref (tag, branch, or commit), resolved full
+     source commit SHA, installation date, selected profile, native skill
+     directory, and copied paths. Preserve existing
      metadata; reconcile it explicitly when it describes another install.
      This is installation metadata, not project truth.
 

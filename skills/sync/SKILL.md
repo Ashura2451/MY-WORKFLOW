@@ -9,13 +9,23 @@ Closes the loop on a completed change: syncs AGENTS.md files, the scope, and lin
 
 **`agent-prompt.md`** is the single source of truth for the maintenance rules; SKILL.md covers only orchestration. The main thread reads it and does the maintenance itself (see Step 3).
 
-**Canonical file:** durable context lives in the tool agnostic **`AGENTS.md`**. Provider-specific entrypoint files, when present or explicitly requested, are pointer projections of `AGENTS.md`; /sync may maintain those pointers as targets, never as a change source. Do not create a provider-specific pointer by default.
+**Project context:** `AGENTS.md` is an optional tool-agnostic home for concise,
+durable operating context when it adds value beyond manifests, scripts,
+canonical truth, and existing documentation. It is not canonical project truth
+and is not required in every repository. Provider-specific entrypoint files
+are optional pointers; create or maintain them only when already present,
+requested, or required by a selected provider adapter. Do not duplicate
+project truth across context files.
 
 When a Planner identifies a required update to canonical project truth, that
 decision travels in a Truth Sync Instruction. The repository-capable Executor
 applies and validates the repository-file mutation; this skill does not grant
 the Planner repository-writing authority. Canonical truth remains exactly
 `.aios/vision.md`, `.aios/architecture.md`, and `.aios/repo_truth.md`.
+A missing `AGENTS.md` is not a context gap by itself. Add or update one only
+when the change reveals durable, non-obvious knowledge that future work cannot
+reliably infer from the repository, existing documentation, or canonical truth.
+
 
 ## Boundaries
 
@@ -24,8 +34,8 @@ the Planner repository-writing authority. Canonical truth remains exactly
 | Edit existing root/nested AGENTS.md                                                                                                                                                                                                                 | ✅ maintains                                                                                                               | /sync      |
 | Reconcile root AGENTS.md's `## Build approach` line to the scope header's approach (surgical single line edit, like the stack)                                                                                                                      | ✅ maintains; flags a curated divergence                                                                                   | /sync      |
 | Add a one line pointer to `DESIGN.md` (the UI design system) in the nearest AGENTS.md when a change establishes one                                                                                                                                 | ✅ maintains (pointer only)                                                                                                | /sync      |
-| Create nested `<area>/AGENTS.md` for an area **net new in this change**                                                                                                                                                                             | ✅ creates (diff = full area context) + adds root pointer                                                                  | /sync      |
-| Create nested doc for an **already existing** undocumented area (only sliced by the diff)                                                                                                                                                           | ❌ flags "run /audit"                                                                                                      | /audit     |
+| Consider nested `<area>/AGENTS.md` only for a net-new area with distinct durable context                                                                                                                                                               | ✅ optional when future work cannot infer it and a pointer is useful                                                                  | /sync      |
+| Add context to an already existing undocumented area | Do not create an automatic context file; recommend one only when justified | /audit |
 | Create or restructure the **root** AGENTS.md                                                                                                                                                                                                        | ❌ flags "run /audit"                                                                                                      | /audit     |
 | Reconcile a spec's `**Status**:` line to its feature's scope status (`planned`→`Proposed`, `in-progress`→`In Progress`, `done`→`Accepted`; an `Assumed` spec is the exception: leave it `Assumed` and surface it, never reconcile it to `Accepted`) | ✅ Status line only                                                                                                        | /sync      |
 | Clear an `Assumed` spec (move it out of `Assumed`)                                                                                                                                                                                                  | ❌ flags as decision debt "run /architect to ratify" (never reconciled to the feature status; only ratification clears it) | /architect |
@@ -58,14 +68,16 @@ Owns exactly what the Boundaries table grants and writes nothing else. As the **
 
 ### 1. Scope the change set (cheap, with per file status)
 
-**Freshness first (teams):** when the assignment and applicable project policy
-authorize remote synchronization, run `git fetch --quiet`; if `git rev-list
---count HEAD..origin/$BASE` > 0 you are behind `origin/$BASE`, warn the
-engineer to pull first because a teammate may have already synced these docs.
-Without remote authorization, inspect local refs and report remote freshness as
+**Freshness (teams):** when the assignment and applicable project policy
+authorize remote synchronization, fetch the configured upstream and compare
+HEAD with that actual tracking ref. Do not hardcode a remote name or base
+branch. If behind, inspect whether incoming changes overlap the paths or
+assumptions being synchronized. Warn and avoid overwriting teammate work;
+request a pull or reconciliation only when overlap makes it necessary. Without
+remote authorization, inspect local refs and report remote freshness as
 unverified; do not contact the remote merely to check.
 
-Base: `main` if `git rev-parse --verify main` succeeds, else `master`. Current branch: `git rev-parse --abbrev-ref HEAD`. Use `--name-status` (not `--name-only`); the net new area and orphan cleanup logic need **A**dded vs **M**odified vs **D**eleted per file.
+Current branch: `git rev-parse --abbrev-ref HEAD`. Resolve the base using an explicit task/PR base, hosting metadata, or a locally known remote default-branch reference, then the configured upstream when it is the intended comparison target. Do not assume `main` or `master`; do not contact a remote merely to discover a base. Use `--name-status` (not `--name-only`); the net new area and orphan cleanup logic need **A**dded vs **M**odified vs **D**eleted per file.
 
 - Current branch **is** the base, mode `uncommitted`: `git diff --name-status HEAD`.
 - Otherwise, mode `branch`: `git merge-base "$BASE" HEAD`, then `git diff --name-status <merge-base>`.
@@ -90,30 +102,29 @@ Using your agent's file search/glob tools:
 - Find all specs under `docs/specs/` whose names start with a digit, sorted.
 - Find the scope file(s) whose workspace/features the diff actually touches (in a monorepo, a changed file's workspace `apps/<x>/…` selects `docs/scope/<x>/`); never read or pass all of `docs/scope/`.
 
-Note the **paths** plus the changed file list and diff command; read the files at write time. Read root AGENTS.md contents now (short and useful to anchor on). For each changed file, note its nearest enclosing directory with a `AGENTS.md` (root or nested); that's the context file most likely to need an update.
+Note the **paths** plus the changed file list and diff command; read the files at write time. Read root AGENTS.md contents, if present, as project context only (short and useful to anchor on). Check the relevant `.aios/` truth separately when the task touches business intent, architecture, or repository reality. For each changed file, note its nearest enclosing directory with a `AGENTS.md` (root or nested); that's the context file most likely to need an update.
 
-### 2.5 Discover Agent Skills and optional MCPs for newly added tools
+### 2.5 Optional capability discovery
 
-Run only when dependency manifests changed or the diff clearly adds a significant external tool. Skip ordinary utility libraries unless they define a durable workflow or integration.
+Consider discovery only when a significant new dependency introduces conventions
+or a capability gap that existing project documentation and connected tools do
+not cover, or when the owner asks for Agent Skills/MCP candidates. Do not make
+registry search or a consent questionnaire a mandatory step for every manifest
+change.
 
-- Identify newly added significant packages/tools from the manifest diff, not the full lockfile: framework, router, styling/UI kit, database, ORM/query layer, auth/session, payments, email/notifications, storage/uploads, search, queue/background jobs, AI provider/vector DB, browser/runtime testing, observability, hosting/deploy. Include package names and common aliases from manifests. Do not stop after the first technology.
-- Filter out anything already covered by installed skills, connected MCPs, or `AGENTS.md` declined entries.
-- **Ask before you search.**
+Inspect existing manifests, skills, connected tools, and project context first.
+Search only the specific capability that could materially improve the authorized
+work. Prefer official registries and documentation. A candidate is not authority:
+explain what it adds and its access, data, cost, portability, and maintenance
+implications. Never install a skill, connect an MCP, or grant permissions without
+the owner's explicit action and required authorization. If no relevant
+discovery capability exists, continue and record the limitation only when it
+matters.
 
-  <!-- TOOL-CONSENT:START (identical in /architect, /audit and /sync; edit all or none) -->
-
-  **Asking is mandatory. Searching is not.** Nothing is searched, fetched, installed, or spawned for Agent Skill and MCP discovery until the engineer has picked. Offer four choices: find them for me, I will name the ones I want, no and record the decline, or not now. Only the first may run a search command. Never silently skip the offer, and never run a search before the engineer agrees to one.
-  <!-- TOOL-CONSENT:END -->
-
-  Name the tools this change added, say in one line that an Agent Skill gives the agent that tool's real conventions and an MCP server gives it live access to the real system, then ask: "Want me to find Agent Skills and MCP servers for the tools this change added?" (header `Agent skills`), with `Yes, find them for me` (recommended) · `I'll name the ones I want` · `No, skip it` · `Not now, later`. On `Yes` continue below. On `I'll name the ones I want`, take the list and go straight to the install step, searching for nothing. On `No, skip it` run nothing and record the decline. On `Not now, later` run nothing and note the candidate tools in the report.
-
-- **Isolate the searches in a read-only helper (capability first, only after `Yes`).** Hand the remaining set to a discovery helper rather than searching on the main thread: use background execution when supported, otherwise run it synchronously; select a fast, low-cost model supported by the current executor without inheriting the session model or assuming a provider-specific helper type. It returns only the compact candidate list. This keeps the search output out of `/sync`'s bounded context. No helper → search inline; no search capability → skip and note it. The offer panel stays on the main thread.
-- For each remaining item, run `npx skills find <tool-or-package>`; if weak, retry aliases from package/org names. Collect every credible Agent Skill candidate and confirm with `npx skills add <owner>/<repo> --list` when practical. If the CLI is interactive/unavailable, search `"<tool>" "agent skill"` and confirm before offering.
-- MCP search is optional: connector list first, else `"<tool>" "MCP server"` per item. MCP is recommended upside, not required.
-- Keep discovery capped and cacheable: max 5 web searches and 8 fetched pages total, official registry/docs first. Reuse `docs/.agent-cache/tool-discovery/<slug>.md` when under 30 days old, after filtering installed/declined items.
-- Offer all Agent Skill matches in one multi select panel, grouped by technology: "Install relevant Agent Skills for newly added tools?" plus skip/decline. Then offer MCPs separately: "Optional MCP servers that could help these tools" plus skip/decline. Never install or connect automatically.
-- Install selected skills with `npx skills add <owner>/<repo> -y`. For MCPs, point to the user's connector/MCP settings; once connected the tools are used automatically.
-- Carry the result as `INSTALLED_SKILLS_OR_NONE`, `MCP_SERVERS_OR_NONE`, and `DECLINED_TOOLS_OR_NONE` and record durable lines in the right `AGENTS.md` file when you write. If nothing was found or no capability exists, treat as `none`.
+Record a newly selected capability in project context only when a useful
+context file exists or is being written for an independent reason. Do not
+create AGENTS.md solely to list tools; if no appropriate context file exists,
+summarize the candidate in the completion report instead.
 
 ### 3. Do the maintenance (main thread)
 

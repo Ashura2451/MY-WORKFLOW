@@ -1,6 +1,6 @@
 # Test Writing Template (main thread)
 
-You, the main thread, read and follow this at write time (Step 8). Read each ALL_CAPS placeholder as the matching input you gathered in pre-flight and the question rounds.
+You, the main thread, read and follow this at write time (Step 8). Read each ALL_CAPS placeholder as the matching input you gathered during repository inspection.
 
 Read `writing-guide.md` alongside this: the detailed rules, strategies, iteration loop, and report format live there; read it in full before writing.
 
@@ -25,7 +25,7 @@ criteria; do not let an empty uncommitted diff suppress required verification.
 - **Unit/integration tool**: TOOL
 - **E2E tool**: E2E_TOOL
 - **Additional tools**: ADDITIONAL_TOOLS
-- **Install state**: INSTALL_STATE  (installed = ready; deferred = write complete tests, they run after the engineer installs)
+- **Execution capability**: EXECUTION_CAPABILITY  (available | unavailable | not authorized | not run)
 - **Test directory**: TEST_DIR
 - **File pattern**: FILE_PATTERN
 - **Package manager**: PACKAGE_MANAGER
@@ -44,7 +44,9 @@ SCOPE_CLASSIFIED
 - app/api/orders/route.ts       [api/server]
 -->
 
-## Project context (AGENTS.md, inlined because it is short)
+## Project context (optional operating context)
+
+This is operating context, not canonical truth. Include relevant `.aios/` truth separately when it governs the changed behavior.
 
 PROJECT_CONTEXT
 

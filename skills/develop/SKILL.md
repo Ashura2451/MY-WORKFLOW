@@ -50,7 +50,7 @@ repository verification requirements.
 
 - Writes app code (plus CSS/tokens for UI).
 - Scope (`docs/scope/`): update only the relevant project work-state when authorized. Internal milestones are optional progress aids, not external assignments or approval gates. A load-bearing assumption remains visibly unresolved and cannot support a false full-acceptance claim; resolving it uses the appropriate authorized decision boundary, not an automatic `/architect` round. Never create scope files for routine implementation.
-- Do not create a specification merely to document ordinary implementation choices. When a local spec exists, preserve its authority for the decision it actually governs; do not let it override the Outcome Brief or expand scope. Record ordinary technical choices in the Completion Report or project context when useful. Never restructure root `AGENTS.md` (that's `/audit`); new area conventions go via `/sync` afterwards.
+- Do not create a specification merely to document ordinary implementation choices. When a local spec exists, preserve its authority for the decision it actually governs; do not let it override the Outcome Brief or expand scope. Record ordinary technical choices in the Completion Report or project context when useful. Never restructure root `AGENTS.md` (that's `/audit`). Durable new-area context may be considered through `/sync` only when it adds non-obvious value; a new folder alone does not justify a context file.
 - If a project uses spec status lines, update them only according to that project's conventions and evidence. A `Proposed`, `Assumed`, or similar status is not approval, and moving a status must never conceal an unresolved load-bearing decision or manufacture acceptance.
 - Artifact base: `docs/` by default, `.workflow/` if `docs/` is a published docs site. Read from whichever exists (paths here assume `docs/`).
 - Shared scope: read it again right before ticking, edit only the specific checkbox, status, or pointer line (never rewrite the file); feature not as expected (already `done`, reworked) → flag, don't overwrite.
@@ -94,11 +94,19 @@ existing repository, inspect local state: the current branch, `git status
 --short`, the relevant history, and the local diff. Do not run `git fetch` or
 `git pull` merely as a freshness check; those contact a remote and require the
 assignment or applicable project policy to authorize remote synchronization.
-When such authorization exists, record the fetch result and use the repository
-base (`main`, else `master`) for the behind check. If remote freshness was not
-authorized or cannot be checked, report that limitation.
+When such authorization exists, record the fetch result and use the actual
+repository default/base branch identified from project or hosting metadata, a
+locally known remote default-branch reference, or the current branch's configured
+upstream as appropriate to the task. Do not assume `main` or `master`. If no
+reliable base can be established, report the comparison limitation rather than
+silently choosing a branch. If remote freshness was not authorized or cannot be
+checked, report that limitation.
 
-- Behind (count > 0) → stop and warn: "You're N commits behind `origin/$BASE`. A teammate may have already changed or shipped this. Pull first, then run again."
+- Behind (count > 0) → report the actual upstream and divergence. Inspect
+  incoming changed paths and their relationship to the authorized work. Do not
+  pull automatically. Pause only when overlap or changed assumptions make the
+  current work unsafe; otherwise continue on disjoint, reversible work and
+  report that the branch remains behind.
 - Uncommitted work in the area you'll touch → warn: "You have uncommitted changes here. Commit or stash first so this build doesn't tangle with them." Let them proceed if they insist.
 - Feature `in-progress` in the scope AND its code area (pointer line's path) has recent commits by another author (`git log --format='%an' -- <area>`) → warn: "*<feature>* looks like it's partway through the build by someone else. Coordinate before continuing it." Confirm before proceeding.
 

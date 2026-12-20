@@ -129,6 +129,7 @@ if test "$SELF_TEST" -eq 1; then
         fail '--self-test did not detect a missing coverage policy'
     fi
     printf 'Self-test negative fixture passed.\n'
+    ORCHESTRA_GOVERNANCE_HELPER_SELF_TEST=1 sh "$ROOT/tests/check-governance-contract.sh"
 fi
 
 printf 'Repository validation passed.\n'

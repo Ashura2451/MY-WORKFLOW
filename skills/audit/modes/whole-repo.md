@@ -1,5 +1,13 @@
-# Audit Mode: whole-repo scan (Phase 2: root + judged nested)
+# Audit mode: whole-repository inspection
 
-Trigger: pre-flight classified the repo as clearly established (real feature code, real history, no in-progress workflow setup), or Phase 0 → `Existing codebase`. Run the Tool skills sweep (`modes/tool-skills.md`, web/registry discovery in a `researcher` subagent) once the scan has identified the stack, before/with writing `AGENTS.md`.
+Trigger: an established repository needs a whole-repository context map or gap analysis.
 
-The main thread writes root + nested `AGENTS.md` itself, following the WHOLE-REPO phase in `agent-prompt.md`. The scan reads across the codebase, the one expensive part: for a large repo, offload just the reading to a read-only helper using an efficient model supported by the current executor, without inheriting the session model; brief it to return a compact map (stack, commands, major areas, conventions, gotchas), and write from that map. For a small repo, read it directly. The inputs to apply: `PHASE=whole-repo`, root AGENTS.md noted as MISSING, `MONOREPO_OR_NO`. Read `agent-prompt.md` at write time.
+1. Inspect the root and workspace structure, relevant manifests, executable scripts, CI/deployment configuration, entrypoints, representative code areas, tests, and existing instructions.
+2. Follow repository boundaries. In a monorepo, identify workspaces and shared packages, but do not create a stub document for every workspace.
+3. Summarize actual stack, commands, major components, data/integration/security boundaries, and non-obvious conventions. Separate observed facts from inference.
+4. Compare the summary with .aios truth, existing specs, AGENTS.md and provider instructions. Report contradictions with source paths and evidence.
+5. Recommend AGENTS.md only when durable, non-obvious context would otherwise be repeatedly rediscovered or a recurring failure prevented. Create or update only when requested or authorized; absence alone is not a gap.
+6. Add nested context only for distinct areas with important local knowledge. Prefer source links over copied inventories, and never one file per folder.
+7. Do not turn this scan into a repository-wide refactor, tool-install sweep, dependency audit, or cleanup unless separately authorized.
+
+Read agent-prompt.md when writing context. Report scanned areas, unavailable areas, context files changed/proposed, and remaining uncertainty. Do not imply that a static scan verified live runtime behavior.

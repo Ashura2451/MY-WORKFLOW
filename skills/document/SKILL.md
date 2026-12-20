@@ -49,7 +49,7 @@ Written for any Agent Skills client on macOS, Linux, or Windows:
 ### 1. Determine the document type
 
 - If passed as an argument (`pr`, `changelog`, `release-note`, `postmortem`): use it.
-- Otherwise infer from context where obvious (on a feature branch ahead of base → `pr`; just tagged a version → `release-note`), then **confirm or ask** with one question. Mark the inferred type `(recommended)`; the picker adds a free text custom slot last automatically. Present these through the agent's native option picker when available, or as plain text options with the same choices (custom option last):
+- Otherwise infer from context where obvious (on a feature branch ahead of its base → `pr`; just tagged a version → `release-note`) and proceed. Ask one question only when the type cannot be inferred. Mark the inferred type `(recommended)`; the picker adds a free text custom slot last automatically. Present these through the agent's native option picker when available, or as plain text options with the same choices (custom option last):
 
 ```
 "What should I write?"
@@ -67,11 +67,13 @@ Collect the lightweight history below, then read the diff and files yourself at 
 
 Run these `git`/`gh` commands as shown; do the steps that are not commands with your agent's own file tools and your own branching logic.
 
+Resolve BASE from an explicit PR/task base, hosting metadata, or a locally known remote default-branch reference. Use the configured upstream only when that is the intended comparison target. Do not assume `main` or `master`; do not contact a remote just to discover the base. If no reliable base is available, state the unknown range and ask only when it materially changes the document.
+
 ```bash
-# base branch: use `main` if it exists, otherwise `master`
-git rev-parse --verify main
-# current branch
+# current branch and locally available upstream/default refs
 git rev-parse --abbrev-ref HEAD
+git rev-parse --abbrev-ref --symbolic-full-name '@{upstream}'
+git for-each-ref --format='%(refname:short) %(symref)' refs/remotes
 
 # pr / changelog: the branch change set (BASE = the base branch above)
 git log --oneline "BASE..HEAD"
@@ -89,7 +91,7 @@ git tag --sort=-creatordate
 
 **Per type edge handling the main thread resolves before writing:**
 - **`release-note` range**: if tags exist, the range is `<previous-tag>..<latest-tag>` (or a range the engineer named). **If `NO_TAGS`**, don't guess, ask: "No version tags found. Give me a version name and range (e.g. `v1.0.0`, covering `<commit>..HEAD`), or I'll cover all commits since the first one." Pass the resolved range/version to the subagent.
-- **pr + gh**: only offer to create/update the PR via `gh` when **`GH_INSTALLED` and `HAS_REMOTE`**. If `PR_EXISTS`, the action is `gh pr edit` (update the body), **not** `gh pr create`. If gh isn't usable or no remote, the PR text is chat only, don't attempt `gh`. **Always confirm before running `gh` and require explicit Business Owner authorization before any push** (opening/updating a PR is an outward action): show the body, then ask. This holds regardless of the `AGENTS.md` `## Git` setting. An explicit `integration: off` or owner prohibition means produce the text and do not drive publication unless the Business Owner separately authorizes that outward action; an absent setting does not authorize publication, and it does not disable ordinary local checkpoints.
+- **pr + gh**: create/update the PR via `gh` only when the tool and remote are available and the specific outward action is authorized. If `PR_EXISTS`, use `gh pr edit`, not `gh pr create`. If gh is unavailable or no remote exists, provide the text in chat. Explicit user instruction to create or update this PR is authorization for that specific PR action; do not ask for a redundant confirmation. Otherwise show the proposed body and request authorization before publication. Explicit `integration: off` or an owner prohibition blocks publication unless the Business Owner separately authorizes that outward action; an absent setting does not authorize publication, and it does not disable ordinary local checkpoints.
 - **postmortem**: git won't contain the incident narrative. Ask the engineer for the essentials if not already provided: what broke, when (with timezone), user impact, how it was detected, and the root cause/fix (point them to any `/debug` output if it exists). Pass their account as the incident facts. The subagent must not invent timeline entries or causes beyond what they give.
 
 ### 3. Write the document (main thread)
@@ -98,8 +100,8 @@ Resolve this skill's folder to an absolute path (you already resolve these relat
 
 The inputs to apply:
   1. Document type + its template (the chosen one only; read it)
-  2. Source: commit list, diff command, and (postmortem) the incident facts. Read the diff yourself; for a very large diff (e.g. >25 files), offload the reading to a read-only subagent using an efficient supported model that returns a compact summary by file group/feature, and write from that
-  3. Project context contents (project name, conventions), read `AGENTS.md`, or `CLAUDE.md` fallback, + recent spec paths for the "why"
+  2. Source: commit list, diff command, and (postmortem) the incident facts. Read the diff yourself; when the diff's size or dependency structure would overwhelm the available context, offload the reading to a read-only subagent using an efficient supported model that returns a compact summary by file group/feature, and write from that
+  3. Project context contents (project name, conventions), read applicable `AGENTS.md` or selected provider entrypoint when present, relevant `.aios/` truth, and recent spec paths for the "why"
   4. Output target for the type and today's date
   5. **pr**: the gh action, `none (chat-only)` | `gh pr create` | `gh pr edit` (from the `GH_INSTALLED`/`HAS_REMOTE`/`PR_EXISTS` checks)
   6. **changelog**: **match the existing `CHANGELOG.md` format** if the file exists (don't impose Keep a Changelog over a different established style)

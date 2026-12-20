@@ -26,26 +26,41 @@ specified identifiers when they are part of the test's evidence or contract;
 otherwise extend the relevant existing capability test rather than creating an
 outcome-specific test module.
 
-Does not write application code. Does not update `AGENTS.md`/`CLAUDE.md` context files (/sync owns that).
+Does not write application code. Does not update project context files (/sync owns authorized context maintenance).
 
 ## Asks vs acts
 
-- Acts without asking when `test-preferences.json` exists and the tool is
-  installed: determine the authorized outcome scope and write the relevant
-  tests even when all implementation work is already committed.
-- Run the required suite when authorized and available; do not ask a redundant
-  permission question. If it cannot be run, report the exact reason and return
-  manual instructions or a `NOT VERIFIED` limitation.
-- Otherwise asks only when: no `test-preferences.json` (framework; E2E addon
-  only if pages/flows changed); a chosen tool is not installed (confirm first);
-  the authorized outcome or affected revision cannot be identified; or >15
-  source files require batching (Step 1b).
-- Do not treat an empty uncommitted diff as a reason to skip required tests.
+- Infer the test strategy from the Outcome Brief, canonical project truth,
+  repository conventions, manifests, scripts, test configuration, and existing
+  tests. Use the project's current runner and package manager.
+- `test-preferences.json` is an optional convenience or explicit override,
+  not a prerequisite. When present, check that its choices still match the
+  actual repository. Repository evidence and explicit project policy take
+  precedence over stale preferences.
+- The absence of a preference file is not a reason to ask questions or install
+  a framework. If a suitable runner already exists, use it. If none exists,
+  recommend the smallest appropriate strategy. Obtain authorization before
+  adding dependencies, changing test configuration, or installing browser
+  runtimes; otherwise mark the affected verification `NOT VERIFIED` or
+  `BLOCKED` and explain what would be needed.
+- Choose unit, integration, component, and browser tests from the behavior and
+  risk being changed. Use an existing browser capability when available. Do
+  not ask the owner to choose a test framework or browser tool when repository
+  evidence and professional judgment can settle it.
+- Divide large work internally when context capacity, dependency order, or
+  independent consumers make it useful. There is no source-file-count
+  threshold and no owner batching question. Preserve full outcome coverage
+  across any batches.
+- Run the required suite when it is authorized and available. If it cannot be
+  run, report the exact reason; writing a test is not evidence that it passed.
+- Ask only when the authorized outcome or affected behavior cannot be
+  identified, a genuine business decision is needed, or authorization is
+  required for a material installation/configuration side effect.
 
 ## Artifact ownership
 
 - Test files (`*.test.ts`, `*.spec.ts`, `test_*.py`, `*_test.go`, etc.), created by this skill
-- `test-preferences.json` at the project root, created and maintained by this skill
+- Optional `test-preferences.json`, created only when a persistent local preference is explicitly useful and requested
 
 ---
 
@@ -108,12 +123,11 @@ Classify from path and filename alone, cheaply; if genuinely ambiguous, tag `log
 
 `E2E_RELEVANT = yes` if any file is **page/flow**; otherwise `no`.
 
-Large-scope guard: more than 15 source files triggers internal batching, not an
-owner question. Partition the work by dependency, user journey, affected
-consumer, and risk; preserve a checklist of all batches and coverage gaps.
-Prioritize logic/API foundations and high-risk journeys first, then continue
-through every authorized batch. Escalate only if an actual capability,
-authorization, or resource limit prevents completion.
+Large-scope handling: divide work internally when context capacity, dependency
+order, consumer boundaries, or risk make batching useful. There is no source-file
+count threshold and no owner batching question. Preserve the full authorized
+outcome and track any criterion not verified. Escalate only when an actual
+capability, authorization, or resource limit prevents completion.
 
 ```
 Internal batch plan: <batch 1 foundations and dependencies> → <batch 2 primary
@@ -126,13 +140,25 @@ Monorepo resolution: find each scoped file's nearest enclosing `package.json` (w
 
 ---
 
-#### 2. Load preferences
+#### 2. Load optional preferences
 
-Read `test-preferences.json` at the project root (file tool; "not found" = no prefs). Branch on whether it names a `tool`, not on whether the file exists:
-- **`tool` is set** (the common write path): load `tool`, `additionalTools`, `e2eTool`, `testDir`, `filePattern`, `packageManager`; skip to Step 5.
-- **`tool` is `null` and `gate` is set** (`GATE_ONLY`): this project gates without a test runner, by an earlier deliberate choice. Do not write a suite, do not install a runner, do not ask again, and do not read `modes/setup.md`. Run the project's typecheck/lint gate, then stop and report: "This project gates on `<gate>`, not a test suite. Ran the typecheck gate; use `/check verify` to confirm behavior."
-- **No file** (`NO_PREFS`, first run): read `modes/setup.md` and do its Step 4 (stack detection and framework questions), then return here for Step 5 (installation check), then do its Step 6 (save preferences), then continue at Step 7. Do not read `modes/setup.md` on a write run.
-- **Malformed** (a file with neither `tool` nor `gate`, or unparseable JSON): say so, then treat it as `NO_PREFS` and run setup again, which overwrites it.
+Read `test-preferences.json` only if it exists. It may record a runner,
+additional tools, test directory, file pattern, or an intentional no-runner
+gate. Validate it against the current manifests, commands, configs, and
+installed tools before relying on it.
+
+- A valid configured runner is a useful hint; use the actual project command
+  and current configuration.
+- A deliberate `tool: null` plus `gate` may describe a project convention.
+  Verify that the named gate still exists. Use it without creating a runner,
+  and keep behavioral verification separate.
+- If the file is absent, infer the runner and strategy from the repository.
+  Do not invoke a setup questionnaire or create a preference file by default.
+- If the file is malformed or stale, report the discrepancy and use the
+  strongest current repository evidence. Do not overwrite it silently.
+
+The optional `modes/setup.md` is a reference only when the owner requests a
+persistent preference record or a new runner is genuinely needed.
 
 ---
 
@@ -157,35 +183,30 @@ behavior. What should I test?" (header: "Test scope")
 
 ---
 
-#### 5. Installation check
+#### 5. Check available test execution
 
-Check the chosen unit tool, E2E tool (if any), and addon (if any) with file tools:
-- JS/TS: under `node_modules/<pkg>`, or in `package.json` devDependencies?
-- Python: in `pyproject.toml`/`requirements.txt` (or `pip show <tool>` where Python is available)?
-- Go: `stretchr/testify` in `go.sum`?
+Inspect the actual project command, runner config, package manifest, and
+installed tools for the affected package. Prefer the existing test script and
+package manager. Do not ask the owner to choose a runner when repository
+evidence supports a professional recommendation.
 
-All present → Step 6. Any missing → confirm first:
+- Runner and required dependencies available: record the actual command and
+  proceed.
+- Runner absent but another suitable project-native check exists: use that
+  check and keep behavioral criteria separate.
+- No suitable runner exists: recommend the smallest appropriate strategy.
+  Adding a dependency, modifying configuration, or installing a browser
+  runtime is a side effect. Proceed only when the authorized outcome or owner
+  instruction covers it. Otherwise write what can be prepared safely, report
+  the exact missing capability, and mark execution `NOT VERIFIED` or
+  `BLOCKED`.
+- An existing but unavailable tool (for example, a browser runtime not yet
+  installed) does not justify asking the owner to choose another framework.
+  Explain the capability and authorization needed.
 
-```
-Ask: "<missing tools> not installed. Install now?"  (header: "Install")
-- "Yes, install and continue": "Run the install with the detected package manager, then write tests"
-- "No, write runnable stubs": "Skip install; write tests I can run once I install the tools myself"
-```
-
-Yes: install with the detected package manager, shown here as `<pkgmgr>` (the detected npm / yarn / pnpm / bun; for Python/Go use the language's manager):
-
-```bash
-<pkgmgr> add -D vitest                                            # unit
-<pkgmgr> add -D @testing-library/<framework> @testing-library/user-event @testing-library/jest-dom  # addon
-<pkgmgr> add -D @playwright/test && <pkgmgr> exec playwright install  # E2E (Playwright)
-<pkgmgr> add -D cypress                                          # E2E (Cypress)
-pip install pytest pytest-mock                                    # Python
-go get <testify module path>                                      # Go
-```
-
-"No": record `INSTALL=deferred`; write complete tests anyway, the run command is reported as "run after installing".
-
----
+Do not create a persistent preference file merely because this is the first run.
+If the owner explicitly requests one, record only the current verified runner,
+command, package root, and meaningful no-runner gate.
 
 #### 7. Gather lightweight pointers (do NOT read heavy files here)
 
@@ -195,7 +216,7 @@ With file tools:
 - List the 3 most recently modified spec paths under `docs/specs/` (paths only).
 - Identify the governing spec: the feature dir `docs/specs/NNNN-<feature>/` (or single `docs/specs/NNNN-<feature>.md`) these files implement, matched by branch/feature name or touched surfaces (a `docs/scope/` entry, if present, points to it). Note its path and whether a `verify.md` sits beside it (`docs/specs/NNNN-<feature>/verify.md`). This contract is what tests trace to; it may not be among the 3 recent paths. Set `TRACE_TO_CONTRACT = yes` when a governing spec exists, else `no`.
 - Note whether `DESIGN.md` exists at the project root; use its path only when a **component** or **page/flow** file is in scope, else `none`.
-- Read `AGENTS.md` (canonical; `CLAUDE.md` if absent) as project context (short and cheap). Also note the build approach as one line: the slice shaping approach the team chose, recorded in the scope header (or root `AGENTS.md`), e.g. thin end to end path, thinnest usable whole core loop, UI first shell on placeholders, full user journey per phase. It doesn't branch the logic; it calibrates your judgment when writing (Step 8, rule a).
+- Read applicable project context (often `AGENTS.md`, or the selected provider entrypoint) as context, not canonical truth. Check relevant `.aios/` truth separately. Note the build approach as one line: the slice shaping approach the team chose, recorded in the scope header (or root `AGENTS.md`), e.g. thin end to end path, thinnest usable whole core loop, UI first shell on placeholders, full user journey per phase. It doesn't branch the logic; it calibrates your judgment when writing (Step 8, rule a).
 - Read `package.json`, note `scripts.test`. `RUN_COMMAND` = `<pkgmgr> test` when a `test` script exists (`<pkgmgr> run test` for npm); a raw invocation (e.g. `<pkgmgr> exec vitest run`) only when none does.
 
 ---
@@ -215,7 +236,7 @@ Set `RUN_AFTER = yes | no` and apply it at write time.
 The main thread writes the tests itself. Do not spawn a writer. Resolve this skill's folder to an absolute path and Read `agent-prompt.md` and `writing-guide.md` now (only now, at write time): `agent-prompt.md` is your operating template, `writing-guide.md` is the strategy, tool rules, iteration loop, and report format you follow. Reading the changed files under test is the one expensive part; for a large or unfamiliar set, offload just the reading to a read-only scout subagent using an efficient model supported by the current executor; do not assume or inherit a particular provider or session model. Require a compact map, then write the tests yourself.
 
 The inputs to apply (the labeled values you gathered):
-1. unit tool, E2E tool, additional tools, `INSTALL` state; `testDir`, `filePattern`, package manager, stack/framework, `packageRoot`; the classified scope (each file path with its class: logic / component / page flow / api server / cli); `RUN_COMMAND`, `RUN_AFTER`; project context plus the build approach line; the 3 recent spec paths or `none` (read only if relevant to what you're testing); the DESIGN.md path or `none`; `TRACE_TO_CONTRACT`, the governing spec path, and the `verify.md` path (each `none` if absent).
+1. existing unit/E2E capabilities and availability; `testDir`, `filePattern`, package manager, stack/framework, `packageRoot`; the classified scope (each file path with its class: logic / component / page flow / api server / cli); `RUN_COMMAND`, `RUN_AFTER`; project context plus the build approach line; the 3 recent spec paths or `none` (read only if relevant to what you're testing); the DESIGN.md path or `none`; `TRACE_TO_CONTRACT`, the governing spec path, and the `verify.md` path (each `none` if absent).
 2. Before writing, use the behavior inventory from the Outcome Brief or create a
    bounded one. Include relevant unchanged consumers, adjacent operations,
    state and negative cases, repeat/concurrency/retry/cancel/recovery cases,
@@ -238,7 +259,7 @@ Monorepo (multiple package roots from Step 1b): write each root's suite in turn,
 
 If the write failed or produced no report: say so and do it again; never report a passing or failing suite you didn't actually produce. Otherwise relay the format matching `RUN_AFTER`.
 
-Update optional project work-state only when the suite and applicable evidence support it: if this feature is on the scope (`docs/scope/`) and the suite passes, tick its `Test it` box. A load-bearing `Assumed`, `Unknown`, or `Conflicted` decision still blocks a claim that the outcome is fully accepted; report the exact blocker and route to `/architect` when a decision is required. If tests fail or coverage is partial, leave `Test it` unticked and report. Do not describe completion as pending routine Planner acceptance; only a consequential owner or product-fitness boundary can require that review. No matching scope row → say so, don't finish silently. **Git:** when Git is usable in an existing repository and the assignment permits ordinary local checkpoints, commit only the intended suite files when the optional `commit` preference is not `manual` (default: a meaningful local checkpoint) with a one line subject (`test(<scope>): …`). An explicit `integration: off` or owner prohibition blocks the write; an absent setting does not. Inspect the final diff, stage only intended files, and use the repository owner's existing identity. Do not change Git identity or add AI/tool co-author attribution unless the Business Owner explicitly authorizes that specific attribution; this rule applies to every provider and tool. Never push without explicit Business Owner authorization. (Effective tier = the feature's own tier tag if set, else the project `**Workflow:**` default. `/test` is the closer at `Beta`/`GA`; `Prototype` closes at `/develop`, `Alpha` at `/check verify`, so on those tiers this feature is already `done` or does not use `/test`. Honor an override tag; never default to a fixed chain.)
+Update optional project work-state only when the suite and applicable evidence support it: if this feature is on the scope (`docs/scope/`) and the suite passes, tick its `Test it` box. A load-bearing `Assumed`, `Unknown`, or `Conflicted` decision still blocks a claim that the outcome is fully accepted; report the exact blocker and route to `/architect` when a decision is required. If tests fail or coverage is partial, leave `Test it` unticked and report. Do not describe completion as pending routine Planner acceptance; only a consequential owner or product-fitness boundary can require that review. No matching scope row → say so, don't finish silently. **Git:** when Git is usable in an existing repository and the assignment permits ordinary local checkpoints, commit only the intended suite files when the optional `commit` preference is not `manual` (default: a meaningful local checkpoint) with a one-line subject that follows the repository's established commit convention (or a concise imperative subject when none exists). An explicit `integration: off` or owner prohibition blocks the write; an absent setting does not. Inspect the final diff, stage only intended files, and use the repository owner's existing identity. Do not change Git identity or add AI/tool co-author attribution unless the Business Owner explicitly authorizes that specific attribution; this rule applies to every provider and tool. Never push without explicit Business Owner authorization. (Effective tier = the feature's own tier tag if set, else the project `**Workflow:**` default. `/test` is the closer at `Beta`/`GA`; `Prototype` closes at `/develop`, `Alpha` at `/check verify`, so on those tiers this feature is already `done` or does not use `/test`. Honor an override tag; never default to a fixed chain.)
 
 Lead with the result; the per file list and AC traceability are in the test files (per `docs/conventions.md`). Template:
 
@@ -250,7 +271,7 @@ Next (this feature's next unticked box in the scope): all pass → `/check revie
 Heads up: <bugs the tests caught Â· file:line + the failing expectation> · <uncovered AC-N or area, why>   (omit the whole line if none)
 ```
 
-Only when `RUN_AFTER = no`, append the run steps: `<setup if INSTALL=deferred>` then `<RUN_COMMAND>` (watch one file with `<focused command>`). The framework choice is in `test-preferences.json`; the per test detail and AC traceability live in the test files, so don't reprint them.
+Only when `RUN_AFTER = no`, provide the actual project command and explain why it was not run (for example, unavailable capability, missing permission, or execution environment). The runner is inferred from repository manifests and scripts (an optional `test-preferences.json` may record a useful preference); per-test detail and acceptance-criteria traceability live in the test files, so don't reprint them.
 
 **Not covered** (consider adding):
 - <gap and why>
@@ -265,6 +286,6 @@ This skill is complete after relaying the report: it does not invoke other skill
 
 ## Reference files (in this skill's folder; referenced by relative path)
 
-- `modes/setup.md`: first run only steps (stack detection, framework questions, save preferences); read on the main thread only when `NO_PREFS`
+- `modes/setup.md`: optional guidance when a runner is genuinely absent or a persistent preference record is requested
 - `agent-prompt.md`: the operating template the main thread reads at write time (Step 8)
 - `writing-guide.md`: strategy, tool rules, iteration loop, report format; the main thread reads it at write time too
