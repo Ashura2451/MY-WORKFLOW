@@ -69,7 +69,11 @@ states. Do not repeat whole-page design work for an isolated change.
 Record the screen's purpose, user and primary task; its major content regions
 and hierarchy; the main action and return path; relevant data and interaction
 states; responsive changes; and any reference or prototype the implementation
-must preserve. Keep the specification concise and specific to this product.
+must preserve. For material UI work, use the approved Design Proposal revision
+and compare it with the baseline evidence in HANDOFF.md. The approved proposal
+governs task-specific composition where it explicitly supersedes stale
+DESIGN.md guidance; preserve non-conflicting durable rules and product behavior.
+Keep the specification concise and specific to this product.
 
 A complete screen contains what its users need for the approved task, not a
 fixed list of sections:
@@ -188,14 +192,6 @@ The build is not done until you have checked it. This step catches a build that 
 
 ## Report
 
-Lead with the headline, then Next, then a Heads up only if there is one (per `docs/conventions.md`). Everything else is in the files. Template:
-
-```
-**Built <name> (<file paths>) · <full product surface | component>, WCAG AA, self check passed.**
-Next: /check verify <feature>
-Heads up: invented for you to review, swap for the real thing · <brand/wordmark · tagline · copy · placeholder assets>.   (omit the whole line if nothing was invented)
-```
-
-Say it plainly if the self check found and fixed a defect, or if a token/asset issue needs a manual look; otherwise do not list the passing checks (semantic HTML, keyboard, screen reader, tokens are the guide's bar, not a report field). The design source, stack, fonts, and token file are recorded in `DESIGN.md` and the code, not here. `/test` reads the acceptance criteria and `verify.md`, so it needs no "what to verify" list in this summary.
+Return the Completion Report using the shared structure in `HANDOFF.md`. State the actual UI surfaces and behavior delivered, relevant source paths, checks that were actually run, what was rendered and inspected, and any remaining limitation. For material UI outcomes, identify the baseline evidence and approved Design Proposal revision, reference the final implementation evidence package, compare the observed result against the approved composition, and report material deviations or unverified routes/states/viewports. Keep functional acceptance, visual acceptance, and Business Owner approval distinct. Mention invented content/assets or unresolved assumptions that need owner review. Do not assume a repository-level `docs/conventions.md`, slash command, or test workflow exists; use only the project's actual instructions and capabilities.
 
 ---

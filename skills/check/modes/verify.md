@@ -102,7 +102,10 @@ Can't tell how to launch it? Ask the engineer for the start command before proce
 Launch the app (prefer a background process so you can interact with it). Use a connected MCP where it makes the check real: a browser automation MCP to drive the UI (navigate, click, type, submit, screenshot); a database MCP to confirm the live schema for a data layer criterion (the migration applied check in Step 4b: proof the column really exists, not an assumption). For heavier interaction, spawn a subagent with the tools to drive the browser/CLI and capture evidence, keeping the main context clean. Per scoped behavior:
 - UI → navigate to the affected route, exercise the relevant journey
   (including its outcome and material error/empty/loading states), and inspect
-  the rendered result. A successful page response alone is not proof.
+  the rendered result. For material UI work, compare the actual implementation
+  with the baseline evidence and approved Design Proposal at comparable
+  affected routes, roles, states, and viewports; link the inspected captures to
+  their source revision. A successful page response alone is not proof.
 - Shared shell, router, document-level styling, or global theme change → in
   addition to direct route loading, exercise one representative in-app
   navigation into and out of the affected surface, including its return path;

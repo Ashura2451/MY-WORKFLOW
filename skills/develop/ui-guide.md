@@ -1,6 +1,6 @@
 # /develop: UI track guide
 
-UI build track for `/develop`, read after the spec gate (`SKILL.md` Step 0) classifies a task as UI: components, screens, or full layouts, built to a professional bar with real design tokens and strict accessibility. Any UI platform (web, mobile, desktop): detect the platform and the UI, styling, theming, navigation, and accessibility systems the project already uses, and build with their native idioms. The bar and the phases below are the same on every platform; only the mechanics differ, and you build them the platform's way. The project's `DESIGN.md` holds the art direction (character, the build mandate, composition and component rules, and pointers to where the real tokens live); the token values themselves live in the project's own styling or theme system (CSS on web, the platform theme on mobile), never duplicated in `DESIGN.md`. Read the bar below before you build anything.
+UI build track for `/develop`, read after the spec gate (`SKILL.md` Step 0) classifies a task as UI: components, screens, or full layouts. Detect the platform and use its existing UI, styling, theming, navigation, and accessibility systems. The bar and phases apply across web, mobile, and desktop; implementation mechanics remain platform-native. A project `DESIGN.md` is a durable design contract when one exists, not a required schema: assess its actual product context, visual direction, composition/usage guidance, and pointer to the real token source. Older owner-authored formats remain valid when their substance is clear. Keep token values in the project's own styling or theme system; do not duplicate or rename them merely to fit this guide. A task-specific approved Design Proposal can govern a material composition without requiring a new project-wide `DESIGN.md`. Read the product-fit bar below before building.
 
 ## The bar: professional and product-fit
 
@@ -41,16 +41,32 @@ viewports and states when the environment supports it. Compare against the
 approved design source or composition target, correct material deviations,
 and state any visual review that was unavailable.
 
-## Design source (route by what you were given)
+## Design inputs and implementation routes
 
-1. **Figma connected (the spec says use it)** → pull the real design from Figma, build to the frames. Route: `ui/mcp.md`.
-2. **Image provided (pasted in chat, not a repo file)** → replicate it pixel perfect. The image is both the look and the composition, so match it faithfully and do NOT embellish beyond it. Tokenize what you see (values into CSS, character into `DESIGN.md`) and derive the responsive and accessible behavior a single screenshot cannot show. Route: `ui/image.md`.
-3. **A design system already exists** (`DESIGN.md` + tokens in the platform's styling/theme system) → build the in-scope screen or component within that system. Make a screen complete for its user task and a component complete for its responsibility; do not expand a focused surface into a marketing page or add supporting sections the task does not need. Route: `ui/existing.md`.
-4. **No design source** → infer a product-fit direction from the product, users, content, existing interface, and focused research; record the direction in task context and update `DESIGN.md` only when a durable shared contract is justified. Keep token values in the platform styling/theme system, then build to the bar above. Do not default to a stock template or visual recipe. Route: `ui/generate.md`.
+A design input is not automatically a design authority. Determine whether it is
+an existing-product baseline, an approved visual target, a connected design
+source explicitly authorized by the Outcome Brief, an applicable approved
+project design contract, or research material. The task-specific Design
+Proposal and any Business Owner decision establish consequential new visual
+direction; the presence of an image, design MCP, URL, or `DESIGN.md` does not
+silently create or replace that authority.
 
-Cases 3 and 4 follow the product's existing or researched direction; case 2 preserves the supplied composition; case 1 follows the connected design frames. Do not substitute a generic chat-app, dashboard, card-grid, or landing-page template for the actual product.
+- An authorized and available design MCP source → `ui/mcp.md`.
+- An explicitly approved image or composition target → `ui/image.md`.
+- An existing applicable design contract/current UI within an approved
+  direction → `ui/existing.md`.
+- A new direction that has been explicitly delegated to the Executor, or a
+  previously approved proposal that must be translated into the project's
+  conventions → `ui/generate.md` for implementation guidance.
 
-For a material redesign or a composition-heavy screen, establish an inspectable composition target before production implementation. It can be an approved screenshot or Figma frame, an annotated reference, a lightweight prototype, or a concise wireframe. It should show the defining hierarchy, major regions, image/text relationships, density, spacing, and key responsive changes. Abstract adjectives and a token palette alone do not define composition. Use one or a few representative targets, not a design ceremony for every route. A supplied asset by itself does not prove that its placement or composition is correct. Small corrections and isolated components do not need a separate visual prototype.
+For material new creative direction, the Planner prepares the proposal through
+`HANDOFF.md`; substantial implementation waits for the consequential owner
+decision. Do not convert baseline screenshots into design instructions, assume
+a connected tool is available, or invent approval because one route cannot be
+used. Do not substitute a generic chat-app, dashboard, card-grid, or
+landing-page template for the actual product.
+
+For meaningful greenfield UI and material redevelopment, follow the human-mediated design pathway and optional Design Evidence Packet / Design Proposal / Business Owner decision blocks in `HANDOFF.md`. For existing interfaces, the Executor supplies factual baseline evidence; for greenfield work, no before-build screenshots are required. The Planner develops original inspectable compositions for material new directions. Substantial implementation of a consequential new direction waits for approval of the identified proposal revision or explicit owner delegation. Existing applicable approvals, routine corrections, and isolated components remain proportionate. A task-specific composition target may be an approved frame/image, annotated layout, lightweight prototype, or wireframe. It must show the defining hierarchy, major regions, image/text relationships, density, spacing, and key responsive changes. A mood board, palette, asset, or `DESIGN.md` alone is not a composition target.
 
 All paths converge on: component or screen → detect the platform and its systems → token sync → the implementation phases.
 
@@ -66,7 +82,7 @@ Any Agent Skills client, macOS/Linux/Windows. Detection snippets (`find`, `cat |
 
 ## Step 0: Where the design comes from (one decision, made once)
 
-Check the governing spec first (`/develop` read it in Step 2). The design source is the engineer's choice, so follow what the spec recorded, never ask again, and never default to Figma just because an MCP is connected.
+Check the governing Outcome Brief and human-transported Design Proposal first. The approved proposal or current approved project direction establishes design authority; the Executor chooses the most suitable implementation route within that authority. A connected MCP is an optional capability, not an instruction or a reason to choose a design source.
 
 Route on what the spec recorded, using the *Design source* table above:
 - Figma or another design MCP → `ui/mcp.md`.
@@ -74,11 +90,11 @@ Route on what the spec recorded, using the *Design source* table above:
 - An existing design system, or "extract from existing UI" → **Step 0.1**.
 - A described direction, a brand or site URL, or nothing at all → `ui/generate.md` (B1 finds the direction, B2 derives and verifies tokens in the platform styling/theme system, and records durable art direction in `DESIGN.md` when justified), then implement.
 
-No spec governs this UI, or the spec is silent on the design system → inspect the current product and design sources, then use the best-supported existing or researched direction. Ask only when an unresolved brand or product preference would materially change the result and cannot be inferred safely. Do not ask the owner to choose a design tool or invent design vocabulary when expert judgment can settle the direction.
+No spec governs this UI, or the spec is silent on the design system → inspect the current product and design sources and inherit the best-supported existing approved direction. For a consequential new visual direction, the Planner develops the task-specific proposal through `HANDOFF.md` and the Business Owner decision is obtained before substantial production implementation, unless the owner has already approved or explicitly delegated that decision. The Executor resolves ordinary reversible details within the approved direction. Ask the owner only for a consequential product preference or decision that research and existing authority cannot resolve. Do not ask the owner to choose a design tool or invent design vocabulary when expert judgment can settle the direction.
 
 ## Step 0.1: Check for existing DESIGN.md
 
-File search for `DESIGN.md` within about 3 levels of the project root, ignoring `node_modules`, `.git`, `.claude`. Found: validate; a real one has a `character` and a `## Build mandate` (art direction) and points at the CSS for tokens. Empty, or only a stub: treat as not found and warn the user. (An older `DESIGN.md` that still carries inline `colors:` / `typography:` value blocks is still valid; treat the CSS as authoritative for values.)
+File search for `DESIGN.md` within about 3 levels of the project root, ignoring `node_modules`, `.git`, `.claude`. Judge whether it is substantive and applicable: it should identify the product/users or context, communicate a coherent visual direction and relevant composition/usage rules, and identify the platform styling/theme source for token values when that source exists. Do not require literal headings such as `character` or `## Build mandate`; the repository's `skills/design/templates/design-template.md` and older owner-authored structures use other headings. Empty files and placeholder-only stubs are not usable design authority. Older inline `colors:` / `typography:` blocks remain compatibility context; actual current styling/theme tokens are authoritative for runtime values.
 
 Found and valid → use as the design baseline and assess its fit for the
 affected workflow. This skips only design-contract creation/extraction, not
@@ -100,18 +116,23 @@ when recording or updating a durable `DESIGN.md` would materially help the
 approved work or future implementation.
 
 If the existing UI is materially inconsistent, identify the dominant patterns
-and the specific conflict. Recommend a product-fit resolution; do not impose
-a new system merely because no `DESIGN.md` exists.
+and the specific conflict with repository evidence. For a new material visual
+direction, include those findings in the Design Evidence Packet for the Planner
+to develop a proposal; do not unilaterally replace the approved product
+direction merely because no `DESIGN.md` exists. The Executor may correct
+ordinary in-scope inconsistencies within the already-approved direction.
 
 No existing UI (greenfield) → Step 0.5.
 
 ### Step 0.3: Capture the design direction from existing code
 
 The project's styling or theme system holds token values; do not copy raw
-values into `DESIGN.md`. For material work where a durable design contract is
-justified, inspect representative components/screens and record the observed
-character, composition patterns, relevant usage rules, and pointer to the
-authoritative token source. For a focused correction, inspect only the
+values into `DESIGN.md`. After approval of the task-specific Design Proposal,
+where a durable design contract is justified, inspect representative
+components/screens and record the approved direction's character, composition
+patterns, relevant usage rules, and pointer to the authoritative token source.
+Do not use contract extraction to create a new visual direction or bypass the
+Planner/Business Owner stage. For a focused correction, inspect only the
 affected components and infer existing conventions without creating a new
 design document. Note material inconsistencies and assumptions that could
 change the outcome. Summarize findings in the Completion Report and proceed
@@ -157,18 +178,20 @@ Nothing installed yet for one of these: pick the platform's conventional, curren
 
 ## Step 1: Load the selected UI path
 
-Based on the checks above, read exactly one source file:
+Based on the checks above, read the applicable source guidance; these are implementation routes, not competing design authorities:
 
-- `ui/mcp.md` when Figma or another design MCP is the source.
-- `ui/image.md` when a screenshot or image is the source.
-- `ui/existing.md` when an existing `DESIGN.md` or current UI is the source.
-- `ui/generate.md` when there is no source: it finds a direction, then derives and verifies the system.
+- `ui/mcp.md` only when an authorized, relevant design MCP source is available.
+- `ui/image.md` when an image is explicitly a desired visual reference or approved composition, not merely a screenshot of the current baseline.
+- `ui/existing.md` when an applicable existing `DESIGN.md` or current UI establishes the approved direction.
+- `ui/generate.md` when direction must be established within explicit owner delegation or an approved proposal.
+
+If a material new direction requires Planner creative work or Business Owner approval, use the handoff pathway before production implementation; do not substitute one of these implementation routes for that approval.
 
 After the selected source has resolved tokens, assets, and design direction, read `ui/implementation.md` and follow it through the implementation phases and report. Do not read the other source files unless the source changes.
 
 ## Reference files
 
 - Accessibility checklist: `checklist.md`
-- Project design system: `./DESIGN.md` (art direction and the build mandate; token values live in the platform styling/theme system)
+- Project design contract: `./DESIGN.md` when applicable (format varies; preserve its product direction and use its actual platform styling/theme token references)
 - UI source routes: `ui/mcp.md`, `ui/image.md`, `ui/existing.md`, `ui/generate.md`
 - UI implementation phases and report: `ui/implementation.md`

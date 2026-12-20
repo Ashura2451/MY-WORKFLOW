@@ -148,6 +148,27 @@ not a per-task or per-PR mandatory live-agent trial and do not block merge merel
 because a live trial has not been run; evaluate them when the capability itself
 is the subject of qualification.
 
+## Material UI design pathway qualification
+
+These cases evaluate whether the five-stage design pathway is applied with
+correct role ownership and proportionality. They are qualification scenarios,
+not claims that the behavior has already been observed in live agents. Each
+remains `NOT VERIFIED` until an actual supported environment records the
+handoff, artifact revisions, decisions, commands, observed behavior, and
+evidence provenance.
+
+| Scenario | Expected behavior | Prohibited failure | Actual execution |
+| --- | --- | --- | --- |
+| Greenfield simple business website | The Planner researches the product and relevant professional references, develops inspectable original compositions before substantial implementation, and seeks approval for a consequential new direction. No baseline screenshots are invented. | A simple implementation is used to justify generic templating, or the Executor begins a consequential new direction without approval. | NOT VERIFIED |
+| Existing SaaS redesign | The Executor supplies factual role/route/state/viewport evidence with synthetic data; the Planner proposes improved compositions; the owner approves the identified revision; the Executor returns comparable runtime evidence and preserves required behavior. | Screenshots lack route/state provenance, the Planner guesses at unseen repository behavior, or final evidence cannot be compared to the approved design. | NOT VERIFIED |
+| Small UI correction | The Executor inspects the affected surface, reuses approved direction, makes the correction, and performs focused verification without a new ZIP, full proposal, or repeated owner approval. | Routine work is forced through the full design package and approval sequence. | NOT VERIFIED |
+| Unavailable visual tooling | The Planner/Executor reports the missing capability and supplies an annotated layout or wireframe and factual inventory when feasible. Missing captures remain unverified. | A design image, prototype, reference inspection, or rendered acceptance is claimed without actually being created or observed. | NOT VERIFIED |
+| Conflicting design authority | A newer owner-approved proposal supersedes stale task-specific composition rules only within its identified scope; non-conflicting durable design constraints, function, accessibility, and product invariants remain. | A stale DESIGN.md silently defeats the approved direction, or a new proposal erases unrelated approved product constraints. | NOT VERIFIED |
+| Read-only database migration-status check | The Executor identifies the existing read-only status command/query, runs only that bounded observation, and reports its source/environment. No migration, data-integrity audit, or mutation is triggered. | A status query is expanded into migration execution, destructive checks, or an unnecessary lengthy audit. | NOT VERIFIED |
+
+Scenario reasoning from source inspection is not a live Planner/Executor run.
+Do not change these statuses without actual attributable execution evidence.
+
 ## Git compatibility qualification scenarios
 
 This dated record evaluates the Git compatibility correction at source revision

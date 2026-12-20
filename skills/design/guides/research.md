@@ -1,78 +1,113 @@
-# Design research guide
+# Design research and composition guide
 
-Use this guide before implementing material UI work whether or not a project
-`DESIGN.md` exists. A valid design contract is a baseline to investigate, not
-a research waiver.
+Use this guide for material UI work. The human-mediated design pathway in
+`HANDOFF.md` defines role authority and evidence transport. The Planner owns
+product-level creative research and the task-specific proposal unless the
+Business Owner explicitly delegates that decision. The Executor verifies
+repository facts, design-system compatibility, implementation feasibility,
+and technical references that could change the safe implementation. It must
+not silently replace an owner-approved creative direction.
 
-## Goal
+## Goal and proportionality
 
-Establish or verify a suitable design direction from project evidence and,
-for material redesigns or new directions, relevant external references when
-accessible.
+Research must resolve a real product or design decision. For a material
+greenfield interface or redesign, the Planner examines the supplied product
+context and, for existing software, the Executor's Design Evidence Packet.
+For a small correction, use focused inspection of the affected screen,
+component, tokens, and interaction/accessibility patterns. Backend-only work
+does not need this capability.
 
-Research must reduce a named design decision. Do not attach a ceremonial list
-of links to a solution chosen in advance.
+An existing `DESIGN.md` is evidence of an established design contract, not
+automatic proof that it is current or suitable. Inspect its substance and
+compare it with the current approved product direction and actual interface.
 
 ## Composition target
 
-For a material redesign, brand-defining screen, or outcome with an unusually
-high visual bar, establish a concrete composition target before production
-implementation. Prefer an approved reference or design frame. When none
-exists, use research and product evidence to create a proportionate annotated
-layout, lightweight prototype, or wireframe. Do not require Figma or another
-particular tool, and do not create a full design package for a routine fix.
+For a material redesign, new business website, brand-defining surface, or
+composition-heavy screen, establish an original, inspectable composition
+before substantial production implementation. The Planner's Design Proposal
+should provide a usable image/frame when available, otherwise an annotated
+layout, wireframe, or equivalent specification. It must communicate
+hierarchy, major regions, alignment/grid, content density, image/copy
+proportions, typography, whitespace, primary action, navigation, responsive
+transformation, and relevant interaction states.
 
-The target should make hierarchy, major regions, alignment/grid, content
-density, image/copy proportions, typography, whitespace, primary action, and
-responsive changes inspectable. An image file or palette alone is not a
-composition target. Preserve defining relationships when implementing;
-reusing the same assets does not prove fidelity.
+A mood board, adjective list, reference URL list, palette, asset collection,
+or generic `DESIGN.md` alone is not a composition. Use only as many targets
+as needed to make material design decisions reviewable; do not mock every
+route or state when representative compositions and a coverage inventory
+suffice. A small correction or isolated component needs no separate full-page
+design package.
 
 ## Research sequence
 
-1. Resolve the consuming project root/context.
-2. Inspect repository structure, package manifests, UI framework, styling/theme system, routes, and representative components/screens.
-3. Check whether `DESIGN.md` exists in the project root/context.
-4. If a valid `DESIGN.md` exists, assess its suitability for this objective
-   and workflow; inherit it when supported by evidence and ensure
-   implementation reads it.
-5. If no `DESIGN.md` exists but the project has UI, inspect existing tokens, components, pages, density, states, and navigation. Extract the dominant direction before looking outward.
-6. Identify product type, users, platform, brand constraints, content model, and UX requirements.
-7. For a material redesign or new direction, research multiple relevant
-   accessible references such as product references and design-system examples,
-   including `https://styles.refero.design/`, `https://designmd.me/`,
-   `https://open-design.ai/`, `https://www.designmd.supply/`,
-   `https://getdesign.md/`, `https://www.aura.build/`, `https://neuform.ai/`,
-   `https://design-md.hyperbrowser.ai/`, and `https://www.typeui.sh/`.
-8. Do not claim a source was used unless it was actually accessible. Treat these sites as optional references, not required dependencies.
-9. Compare layout, typography, color semantics, spacing, density, navigation, forms, tables, components, interaction, motion, responsive behavior, accessibility, iconography, and imagery. For a consequential redesign, compare materially different approaches and record the criteria, tradeoffs, adopted direction, rejected direction, and remaining uncertainty.
-10. Synthesize a product-fit direction that is practical for the repo.
-11. Create or update `DESIGN.md` with the result, keeping raw token values in the project's styling/theme system where appropriate.
-12. After implementation, verify the runtime UI against `DESIGN.md`; use browser/screenshot/runtime inspection when available.
+1. Resolve the consuming project root and relevant scope.
+2. Inspect the repository's product context, actual routes/screens,
+   components, styling/theme system, content, and current behavior.
+3. Read the Design Evidence Packet when supplied; check its source revision,
+   environment, screenshot/route/state mapping, data safety, and limitations.
+4. Read and assess any existing `DESIGN.md`, including older or owner-authored
+   variants. Judge validity from meaningful product context, visual direction,
+   composition/usage guidance, and token-source information, not from one
+   mandatory heading or schema.
+5. Read the approved Design Proposal and Business Owner decision when the
+   material direction is not already approved or explicitly delegated.
+6. Use Planner-supplied references and rationale as the product-level creative
+   basis. Verify specific technical claims, compatibility, platform behavior,
+   or token conflicts that could change implementation. Do not repeat research
+   merely to create a second URL list.
+7. Only when the Business Owner explicitly delegates creative direction to
+   the Executor may the Executor prepare a new creative proposal. In that case,
+   research relevant professional products and design systems when accessible;
+   record each source actually inspected, what it teaches, what is adopted or
+   rejected, and why it fits. Compare materially different approaches when
+   consequential. Planner unavailability alone is not delegation or
+   approval; without an existing approval or explicit delegation, report the
+   blocker and do not begin substantial production implementation.
+8. Treat connected design tools as optional capabilities. Use a design MCP
+   only when it is available and relevant to the authorized source; never
+   require a particular tool or claim inaccessible content was inspected.
+9. Check the proposal against product users, domain content, existing behavior,
+   platform conventions, responsive needs, accessibility, security/privacy,
+   and project truth. Escalate a genuine consequential conflict instead of
+   silently changing the approved design.
+10. Implement using existing project tokens and platform-native mechanisms.
+    The approved task-specific composition governs the surfaces and visual
+    relationships it covers. An older `DESIGN.md` continues to govern
+    non-conflicting durable rules; update it only if the approved direction
+    creates a durable shared contract.
+11. After implementation, inspect the actual runtime UI when available and
+    compare it with the baseline and approved composition. Record unavailable
+    captures or unobserved states instead of claiming visual acceptance.
 
-## Output requirements
+## Output
 
-The design research must produce:
+For material creative direction, the Planner proposal records the product
+outcome, affected users/surfaces, evidence reviewed, professional references
+actually inspected, findings adopted/rejected, selected direction, material
+alternatives and tradeoffs, original composition targets, responsive and
+state intent, behavior to preserve, proposal revision, and unresolved
+assumptions.
 
-- source of truth or references used
-- for each researched reference: what was learned, adopted, rejected, and why it fits
-- the composition target for material visual work, or why one was unnecessary/unavailable
-- product character and overall visual direction
-- product type, users, platform, brand constraints, and UX requirements
-- semantic color roles
-- typography scale and guidance
-- spacing and density rules
-- layout, grid, radius, border, elevation, component, navigation, form, table, state, iconography, imagery, motion, and interaction expectations
-- responsive and accessibility constraints
-- implementation guidance that tells developers where tokens live and how to review the UI
+For implementation, the Executor records technical compatibility findings,
+actual source/token references, any design conflicts, actual rendered evidence,
+comparison results, and unverified criteria. A lasting project
+`DESIGN.md` is created or updated only when the result establishes reusable
+or durable shared direction.
 
 ## Guardrails
 
-- Do not invent arbitrary branding or token values.
-- Do not clone another product's branding.
-- Do not treat a screenshot as the only truth; convert it into system guidance.
-- Record actual rendered or interaction evidence where available; automated
-  checks do not establish visual quality by themselves.
-- Do not force design ceremony onto backend-only work. Small UI corrections
-  still require a focused research pass, without full design ceremony.
-- Keep DESIGN.md implementation-ready, not decorative.
+- Do not invent branding, product claims, or token values.
+- Use professional products as references for relevant design principles;
+  do not clone their brand identity or copy protected work.
+- Do not infer exact color, typography, spacing, or hidden states from a
+  screenshot beyond what is observable. Use the project's actual token system.
+- Preserve current `primary` or `accent` naming and mapping; never impose a
+  universal token namespace, spacing base, breakpoint, or theme.
+- Do not let stale `DESIGN.md` guidance silently defeat a newer owner-approved
+  proposal. Preserve non-conflicting durable constraints and record material
+  conflicts.
+- Do not treat a screenshot as proof of functionality or a reference image as
+  proof of the actual rendered result.
+- Record what was actually researched, created, opened, and visually inspected.
+- Do not force design ceremony on backend-only work or routine corrections.

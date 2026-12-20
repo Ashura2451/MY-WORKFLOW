@@ -9,19 +9,23 @@ Verify that the implemented UI follows the consuming project's `DESIGN.md` and w
 ## Review sequence
 
 1. Resolve the consuming project root/context.
-2. Read the project `DESIGN.md` when present and compare it with the affected
-   users, workflow, and current interface. Confirm that the research findings
-   informed the chosen design; if required research is missing, send the task
-   back through design research before approving the UI.
+2. Read the Design Evidence Packet, approved Design Proposal revision, and
+   Business Owner decision when applicable. Read `DESIGN.md` when present,
+   assess its fit against current product truth, and preserve non-conflicting
+   durable rules. A newer owner-approved proposal governs the task-specific
+   composition where it explicitly supersedes stale guidance; do not silently
+   allow an outdated file to override it. If required research or approval is
+   missing for a consequential new direction, keep that criterion unaccepted.
 3. Identify the changed screens, components, routes, and styling/theme files.
 4. Inspect the project styling/theme system named by `DESIGN.md`; token values live there, not in the design narrative.
 5. Run or preview the UI when the executor environment supports it. Use a browser, screenshot, simulator, component preview, or runtime inspection.
-6. Compare the implementation against `DESIGN.md` and the approved composition
-   target or visual reference when one was required. For material visual work,
-   compare like-for-like viewports and states; inspect hierarchy, region
-   placement, scale, image crop, text/image proportions, whitespace, density,
-   alignment, and responsive transformation. Reusing reference assets or
-   matching tokens does not establish composition fidelity.
+6. For material UI outcomes, capture and inspect the actual running interface
+   at comparable affected roles, routes, states, and viewports. Compare against
+   the initial baseline and the approved Design Proposal/composition, not only
+   `DESIGN.md`. Inspect hierarchy, region placement, scale, image crop,
+   text/image proportions, whitespace, density, alignment, responsive
+   transformation, and the user journey. Reusing reference assets or matching
+   tokens does not establish composition fidelity.
 7. Review visible copy on the affected surfaces and relevant interaction
    states for clarity, natural phrasing, consistent terminology, appropriate
    actions, and useful feedback. For an application-wide polish or content
@@ -58,10 +62,16 @@ When review finds a UI issue, capture:
 - Expected behavior
 - Suggested fix
 
-For material changes, include comparable viewport/state evidence when the
-runtime can be rendered. State whether the review was directly observed,
-independently reviewed, reported by the Executor, or unavailable. A screenshot
-that was captured but not inspected is not visual acceptance.
+For material changes, return the final implementation evidence package (a
+coherent directory or archive as appropriate) with comparable viewport/state
+captures, route/state inventory, source revision, environment, and data-safety
+notes when the runtime can be rendered. Identify deviations from the approved
+proposal and the baseline. Correct material deviations before acceptance or
+identify the explicit owner decision that accepts a bounded deviation without
+compromising behavior or protected invariants. State whether the review was
+directly observed, Planner self-review, independently reviewed, reported by
+the Executor, or unavailable. A screenshot that was captured but not
+inspected is not visual acceptance.
 
 ## Guardrails
 

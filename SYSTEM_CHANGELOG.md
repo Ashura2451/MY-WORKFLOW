@@ -6,6 +6,29 @@ Consumer-project canonical truth remains `.aios/vision.md`,
 `.aios/architecture.md`, and `.aios/repo_truth.md`; this framework checkout
 does not maintain those files.
 
+## 2026-12-19 — Planner-led design evidence and approval pathway
+
+- Connected the existing human-mediated Planner/Executor handoff for material
+  UI work: Executor baseline evidence, Planner research and original
+  compositions, Business Owner decision, autonomous Executor implementation,
+  and comparable final evidence. Kept the pathway proportional for routine
+  corrections and already-approved directions.
+- Added optional Design Evidence Packet, Design Proposal, Business Owner
+  decision, and implementation-evidence blocks to `HANDOFF.md`. Existing UI
+  captures use synthetic data, redaction, route/state/viewport mapping, and
+  source/environment provenance; greenfield work does not invent screenshots.
+- Clarified that task-specific approved compositions govern their identified
+  surfaces, while `DESIGN.md` remains a durable project contract only when
+  justified. Preserved non-conflicting design rules and existing token names.
+- Removed inherited fixed-token and automatic design-file assumptions from
+  the image route, made connected design tooling optional, reconciled
+  `DESIGN.md` validity with the actual template and compatibility formats,
+  and replaced stale `/test` / `docs/conventions.md` reporting assumptions.
+- Added six design/operations qualification scenarios as `NOT VERIFIED`,
+  plus focused governance assertions. Corrected the development decision gate
+  and clarified that read-only migration-status inspection does not trigger
+  migration or full data-integrity work. No live agent run is claimed.
+
 ## 2026-12-17 — Outcome fit, visual fidelity, and evidence integrity
 
 - Corrected architectural decision authority: Business Owner, Planner, and

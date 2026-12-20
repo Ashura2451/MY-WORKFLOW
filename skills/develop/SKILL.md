@@ -130,7 +130,7 @@ destructive data, or a protected invariant. A decision is consequential when
 you would have to invent:
 
 - **A provider, library, integration, data model, or cross-cutting pattern** when its choice changes approved architecture, a security boundary, a durable contract, or material operational risk.
-- **A whole UI page or screen** when the approved outcome leaves a consequential product/design direction unresolved. Use the existing design system or make an ordinary reversible choice and report it; load the design capability for material UI.
+- **A consequential new visual direction** for a meaningful greenfield interface or material redevelopment. Use the material UI pathway in `HANDOFF.md`: the Planner prepares an inspectable proposal and the Business Owner approves its identified revision before substantial implementation, unless the direction is already approved or explicitly delegated. The Executor may choose ordinary reversible details within that approved direction; it must not silently invent consequential product/brand direction.
 - **A feature's behavior** when the Outcome Brief does not define the intended user result and repository evidence cannot resolve it. Ask the Business Owner for product intent, not automatically for an architecture spec.
 
 **Ordinary technical judgment** includes selecting among compatible libraries,

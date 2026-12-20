@@ -28,8 +28,9 @@ This skill establishes or verifies the project design contract for material UI w
   approaches when the choice is consequential; a list of URLs is not design
   evidence.
 - Compare references and synthesize a product-specific direction.
-- Create or update the consuming project's `DESIGN.md` as an implementation-ready contract.
-- Ensure implementation reads `DESIGN.md` before building.
+- Prepare or refine a task-specific, inspectable design proposal for material new visual direction; the Planner owns this creative proposal unless the Business Owner has explicitly delegated it.
+- Create or update the consuming project's `DESIGN.md` only when the approved direction establishes durable shared product guidance; it is not a substitute for a task-specific composition or approval record.
+- Ensure implementation reads the approved proposal and any applicable `DESIGN.md` before building.
 - Verify runtime UI against `DESIGN.md`, not only against source code or tests.
 - Preserve before/after rendered evidence for material changes when browser or
   preview access exists, and record what could not be inspected.
@@ -47,9 +48,11 @@ This skill establishes or verifies the project design contract for material UI w
 4. If no `DESIGN.md` exists but UI exists, inspect and extract the current
    design system from tokens/components/screens and research the affected
    workflow before deciding whether to create or update `DESIGN.md`.
-5. If no design direction exists, research credible references, compare
-   relevant alternatives, choose a product-fit direction, and record it in
-   `DESIGN.md` before major implementation begins.
+5. If no design direction exists, research credible references and develop a
+   task-specific Design Proposal with inspectable compositions for material
+   work. Obtain Business Owner approval for a consequential new direction
+   before substantial implementation, unless that decision was explicitly
+   delegated. Update `DESIGN.md` only when the direction is durable and shared.
 6. If no `DESIGN.md` exists and the work is greenfield UI, research and establish a product-fit direction. Create `DESIGN.md` when the work establishes reusable direction or a durable product-level contract; for an isolated component or one-off surface, keep the direction in task context and proceed without a project-wide document.
 7. If an existing `DESIGN.md` is invalid or stale, update it from project evidence and record why.
 8. Never overwrite an existing `DESIGN.md` blindly; preserve user-owned direction and edit only when the task requires it.
@@ -60,7 +63,17 @@ This skill establishes or verifies the project design contract for material UI w
 
 ## Required output
 
-The design system should provide the following structure in the consuming project's `DESIGN.md`:
+For material new visual direction, the task-specific Design Proposal must
+identify its evidence and sources, findings applied, original inspectable
+compositions, major hierarchy and content/image relationships, responsive
+transformations, relevant states, accessibility intent, behavior to preserve,
+open assumptions, and proposal revision. The Business Owner's decision must
+identify that revision and approved scope when approval is required. Visual
+artifacts are attached only when actually created; otherwise provide an
+annotated layout or wireframe and state the tooling limitation.
+
+A persistent `DESIGN.md` is a separate, optional shared contract. When justified,
+it should provide the following structure in the consuming project's file:
 
 - Product character, target users, product type, platform, and UX requirements
 - Visual direction and reference evidence
@@ -98,14 +111,21 @@ The design system should provide the following structure in the consuming projec
    `https://getdesign.md/`, `https://www.aura.build/`, `https://neuform.ai/`,
    `https://design-md.hyperbrowser.ai/`, and `https://www.typeui.sh/`.
 7. Do not claim a source was used unless it was actually accessible. Treat
-   these as reference sources, not mandatory dependencies.
+   these as reference sources, not mandatory dependencies. Planner
+   unavailability alone does not transfer creative authority to the Executor;
+   require explicit Business Owner delegation or report the consequential
+   design-direction blocker.
 8. Compare relevant references and alternatives; record what was learned,
    adopted, or rejected and why it fits the product.
 9. Synthesize a product-specific direction without cloning another product's branding.
 10. Create or update `DESIGN.md` only when evidence and authorized scope
-    justify it; keep token values in the real project styling/theme system
-    where appropriate.
-11. Develop only after completing the research pass and reading the applicable design contract.
+    justify a durable shared contract; it does not replace an approved
+    task-specific composition. Keep token values in the real project
+    styling/theme system where appropriate.
+11. For a consequential new direction, confirm the Business Owner's approval
+    of the proposal revision or explicit delegation before substantial
+    implementation. Develop from that approved proposal and applicable design
+    contract; do not let stale design guidance silently override it.
 
 For consequential redesigns, compare at least two materially different
 directions. For a small adjustment, prefer the established product direction

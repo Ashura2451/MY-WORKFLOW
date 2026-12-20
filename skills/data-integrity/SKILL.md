@@ -5,6 +5,18 @@ description: Protect data invariants and recovery when changing schemas, persist
 
 # Data integrity capability
 
+## Read-only status inspection
+
+A bounded request to inspect migration history/status is not a migration or data
+change. Use the project's existing read-only status command or query, identify
+the target environment/database, report the exact command and observed result,
+and make no writes or schema changes. Do not apply pending migrations, repair
+records, create backups, or expand the request into a full integrity audit.
+Load the full procedure below only when the task actually changes or repairs
+schemas, persisted data, transactions, imports, or durable workflows, or when
+the read-only result reveals a problem requiring such work. Escalate before any
+mutation that is outside the authorized outcome.
+
 ## Procedure
 
 1. Establish the current data owner, source of truth, business invariants,

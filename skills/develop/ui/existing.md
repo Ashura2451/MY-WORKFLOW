@@ -10,6 +10,14 @@ language without evidence.
 
 **Token naming note:** `colors.primary` and `colors.accent` may be synonyms for the brand accent. Older systems may use `primary`; newer systems may use `accent`. Reuse the name and mapping already established by the project.
 
+A task-specific Design Proposal and explicit Business Owner decision, when
+required, are the current authority for the new visual direction. An existing
+`DESIGN.md` governs durable, non-conflicting product rules. Where a newer
+owner-approved proposal explicitly supersedes stale composition guidance,
+follow the approved proposal and update `DESIGN.md` only when the resulting
+direction is durable and shared. Preserve established behavior, accessibility,
+brand constraints, and any rules not superseded.
+
 **Build the in-scope surface within the existing system.** A screen should
 be complete for its actual user task, and a component for its assigned
 responsibility. Include only the content, hierarchy, actions, and states
@@ -24,9 +32,14 @@ fuller. Do not invent brand assets or product claims to occupy blank space.
 Read `DESIGN.md` when it exists and applies to the affected product area.
 Inspect the real token values from the styling/theme system it identifies for the themes the product actually supports, including light and dark where available.
 The styling/theme system is authoritative for values; `DESIGN.md` is the
-source of truth for the project's design direction. If an older `DESIGN.md` also carries inline token values, treat the styling/theme system as authoritative where they disagree and note the discrepancy. If the file is missing
-or stale, infer from existing tokens/components first and create or update it
-only when the material work justifies a durable shared contract.
+source of truth for durable, shared project direction except where a newer
+Business Owner-approved Design Proposal explicitly governs the task-specific
+composition. Preserve non-conflicting `DESIGN.md` rules. If an older
+`DESIGN.md` also carries inline token values, treat the styling/theme system as
+authoritative where they disagree and note the discrepancy. If the file is
+missing or stale, infer repository facts from existing tokens/components and
+apply the approved proposal; create or update the project contract only when
+the material work justifies a durable shared agreement.
 
 ### DS2: Confirm token coverage
 
