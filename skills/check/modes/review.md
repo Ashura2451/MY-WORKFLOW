@@ -10,7 +10,7 @@ Your role: the senior reviewer with fresh eyes, the one who didn't write the cod
 - Read only on code: produces findings, never edits the code under review.
 - Want a different provider? For the most independent review, switch your active model (`/model`, or your other AI tool) and run the review there; a recommendation, not machinery. The skill never sends your code anywhere itself.
 
-Owns review findings (`docs/reviews/`). Does not write code, tests, specs, or the `AGENTS.md`/`CLAUDE.md` context files.
+Owns review findings and their provenance. Use a durable review file only when required by the assignment or the consumer repository; otherwise report findings directly. Do not edit application code, tests, specs, or agent context files.
 
 ## Asks vs acts
 
@@ -20,7 +20,7 @@ Steering: `/check review` (default contrasting model), `/check review with opus`
 
 ## Artifact ownership
 
-`docs/reviews/<YYYY-MM-DD>-<branch>.md`, created by this skill only. The subagent writes it; the main model relays a summary.
+Default output is concise review findings in the Completion Report or chat. If an authorized durable record is required, follow the project’s existing location and conventions; `docs/reviews/<YYYY-MM-DD>-<branch>.md` is an example, not a mandatory path.
 
 Artifact base: findings live under `docs/` by default. If `docs/` is a published docs site (`docusaurus.config.*`, `.vitepress/`, `mkdocs.yml`, Astro Starlight, or Nextra detected), use `.workflow/` instead (`.workflow/reviews/`). Always follow whichever base, `docs/` or `.workflow/`, already exists (paths here assume `docs/`).
 
@@ -123,7 +123,7 @@ Lead with the verdict; show every blocker and major (they are the action); colla
 For a high-stakes change (verdict was Blocked or Changes requested, or the change is high/critical severity), append one line:
 > "For an independent second opinion from a different provider, switch your model with `/model` (or paste the diff into another assistant) and re-run /check review, no API keys needed."
 
-**Tick the scope box (closing gate).** If the reviewed feature has a row in `docs/scope/`, tick its `Review it` box (the review ran; the box marks that, not that it passed) and confirm it in the report: "Scope: ticked `Review it`." No matching row → say so ("no scope row matched `<feature>`, tick it manually or enroll it"). This is the only scope edit review makes; it writes no code, tests, or specs.
+**Project truth and status.** A review does not automatically mark any feature accepted or modify a scope checklist. If the project has a relevant authorized tracking record, report the actual review result to the responsible maintainer or update it only when this assignment explicitly delegates that maintenance. A review performed is not the same as an approved or passing result.
 
 This skill is complete after relaying. It does not fix findings (the implementer does) or invoke other skills; its job is the assessment.
 
