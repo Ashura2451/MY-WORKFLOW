@@ -95,7 +95,10 @@ In order:
    - Library → exercise the public API via a tiny scratch script or the REPL.
    - Background job / worker → trigger the job and watch it run to completion.
 
-Can't tell how to launch it? Ask the engineer for the start command before proceeding.
+First inspect the project's manifests, scripts, documented commands, existing
+runner and environment. Ask for a start command only if it remains genuinely
+unknowable and material to verification. Do not launch or install dependencies
+that require authorization; distinguish unavailable execution from a failed test.
 
 ### Step 3: Run and exercise
 
@@ -182,10 +185,10 @@ On FAIL or BLOCKED, tick nothing and report the gaps. Advise `/clear` before mov
 **Confirm the update as a closing gate** (don't skip it): state in the report exactly what you ticked in each file, e.g. "Scope: ticked `Verify it`. Spec: status → `Accepted`." No matching scope row → say so ("no scope row matched `<feature>`"), don't finish silently.
 
 ```
-Lead with the verdict; list only what failed or is owed; point to verify.md for the rest (per `docs/conventions.md`). Template:
+Lead with the verdict; list only what failed or is owed; point to verify.md for the rest (using the consumer project's actual reporting conventions, if any). Template:
 
 ```
-## /check verify <feature> Â· <PASS | FAIL | BLOCKED>
+## /check verify <feature> · <PASS | FAIL | BLOCKED>
 
 **<PASS: all N behaviors met, every specced surface built · FAIL: M of N failed · BLOCKED: K couldn't be exercised>.**   (never PASS or ✅ if you did not actually run the app; say "not started")
 Next (this feature's next unticked box in the scope): PASS → `/test <feature>` if a `Test it` box remains, else the next feature · FAIL → `/debug <feature>` · missing surface → `/develop <feature>` · BLOCKED → what's needed to run it

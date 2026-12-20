@@ -13,7 +13,11 @@ procedure; never invent a provider-specific command or rollback path.
 1. Identify the target environment, exact artifact/commit and configuration,
    current state, authorization, dependencies, data/schema compatibility,
    rollout order, safe stopping condition, and responsible recovery owner.
-   A command being issued is not proof that promotion occurred.
+   Distinguish migration files included in an artifact, actual migration
+   history in the target database, and the schema required by each deployed
+   application version. A manifest or successful image pull is not evidence
+   that migrations executed, and a command being issued is not proof that
+   promotion occurred.
 2. Check that the artifact is identifiable and was built from the reviewed
    source; configuration/secrets are supplied through approved paths; old and
    new versions can coexist for the planned window; and the deployment does

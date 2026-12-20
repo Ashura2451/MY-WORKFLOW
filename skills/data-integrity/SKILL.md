@@ -12,9 +12,13 @@ change. Use the project's existing read-only status command or query, identify
 the target environment/database, report the exact command and observed result,
 and make no writes or schema changes. Do not apply pending migrations, repair
 records, create backups, or expand the request into a full integrity audit.
-Load the full procedure below only when the task actually changes or repairs
-schemas, persisted data, transactions, imports, or durable workflows, or when
-the read-only result reveals a problem requiring such work. Escalate before any
+Distinguish repository migration inventory from the target database's applied
+migration history; check that the status command is genuinely read-only for
+the installed tool and configured environment. Do not equate local tests,
+release packaging, and hosted schema state. Load the full procedure below
+only when the task actually changes or repairs schemas, persisted data,
+transactions, imports, or durable workflows, or when the read-only result
+reveals a problem requiring such work. Escalate before any
 mutation that is outside the authorized outcome.
 
 ## Procedure

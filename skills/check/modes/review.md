@@ -70,7 +70,10 @@ If the user passed `uncommitted`, force `MODE=uncommitted` regardless of branch.
 
 De-duplicate the file list. Exclude lock files and generated output (`dist/`, `build/`, `.next/`, `coverage/`) from the count, but the subagent still sees the full diff.
 
-If the change set is empty: stop and tell the engineer there's nothing to review (make a change first, or point /check review at a branch). Do not spawn.
+If the change set is empty, check whether the task identifies a specific
+revision, commit, release or patch to review before concluding there is no
+reviewable scope. Do not interpret an empty working tree as evidence that
+nothing changed; do not invent a diff or author revision.
 
 ### 3. Gather lightweight pointers (do NOT read heavy files here)
 
@@ -94,20 +97,25 @@ Resolve this skill's folder to an absolute path (you, the main agent, already re
   3. Project-context contents (inline), `AGENTS.md` or `CLAUDE.md` fallback, the conventions the review must enforce
   4. Recent spec paths (read if relevant), or inline the relevant spec text if your client gives subagents no file access
   5. The test signal (`configured` / `none-by-design` / `none-yet`) so it judges test adequacy correctly; never nag for tests on a `none-by-design` project
-  6. Output path for findings: `docs/reviews/<date>-<branch>.md`
+  6. Optional findings path: the repository's existing review location when
+     relevant, otherwise return concise findings directly without creating a
+     permanent review file
 
 ### 5. Relay the result
 
-If the subagent errored or wrote no findings file, report the failure and offer to re-run; don't relay an empty or fabricated review. Otherwise it writes the findings file and returns a compact summary. Relay:
+If the reviewer failed or produced no identifiable findings or verdict,
+report that limitation; do not claim independent review. A durable findings
+file is required only when the repository or assignment calls for it. Otherwise summarize the grounded findings, with a file link only if a
+review record was actually written. Relay:
 
 ```
-## /check review <feature> Â· <Approve | Approve with nits | Changes requested | Blocked>
+## /check review <feature> · <Approve | Approve with nits | Changes requested | Blocked>
 
-Blockers (<count>) Â· fix before merge:
-- <file:line Â· one line>
+Blockers (<count>) · fix before merge:
+- <file:line · one line>
 Major (<count>):
-- <file:line Â· one line>
-<count> minor/nits · strengths: <one line> · reviewed by <reviewer-model> over <N> files. Full findings in docs/reviews/<date>-<branch>.md.
+- <file:line · one line>
+<count> minor/nits · strengths: <one line> · reviewed by <reviewer-model> over <N> files. Full findings in <actual path, only when written>.
 ```
 
 Lead with the verdict; show every blocker and major (they are the action); collapse minors/nits, strengths, and the reviewer/scope to the one tail line plus the file pointer. Zero blockers and zero majors → just the verdict line and the tail, nothing more.

@@ -1,11 +1,14 @@
 ---
 name: sync
-description: "Use after a change is complete to keep durable project context current. Update root or nested AGENTS.md and reconcile scope from repository evidence with surgical edits only; flag stale specs and never rewrite curated prose."
+description: "Use when an authorized change leaves durable project context, an existing scope record, or an applicable spec status out of date. Reconcile conservatively without inventing context files or overriding canonical truth."
 ---
 
 ## What this skill does
 
-Closes the loop on a completed change: syncs AGENTS.md files, the scope, and linked spec `**Status**:` lines to what the repo now shows, and flags what it must not edit (stale specs, curated prose). The Boundaries table below is the exact contract.
+Closes the loop on a completed change only when material durable context or
+an existing work-state record actually needs reconciliation. No context file,
+scope checkbox or spec is required merely because code changed. The Boundaries
+table limits what may be updated when those artifacts exist.
 
 **`agent-prompt.md`** is the single source of truth for the maintenance rules; SKILL.md covers only orchestration. The main thread reads it and does the maintenance itself (see Step 3).
 
@@ -32,7 +35,7 @@ reliably infer from the repository, existing documentation, or canonical truth.
 | Action                                                                                                                                                                                                                                              | /sync                                                                                                                      | Owner      |
 | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ---------- |
 | Edit existing root/nested AGENTS.md                                                                                                                                                                                                                 | ✅ maintains                                                                                                               | /sync      |
-| Reconcile root AGENTS.md's `## Build approach` line to the scope header's approach (surgical single line edit, like the stack)                                                                                                                      | ✅ maintains; flags a curated divergence                                                                                   | /sync      |
+| Check an existing root AGENTS.md build-approach claim against actual authorized scope; do not require or create a heading                                                                                                                      | ✅ maintains; flags a curated divergence                                                                                   | /sync      |
 | Add a one line pointer to `DESIGN.md` (the UI design system) in the nearest AGENTS.md when a change establishes one                                                                                                                                 | ✅ maintains (pointer only)                                                                                                | /sync      |
 | Consider nested `<area>/AGENTS.md` only for a net-new area with distinct durable context                                                                                                                                                               | ✅ optional when future work cannot infer it and a pointer is useful                                                                  | /sync      |
 | Add context to an already existing undocumented area | Do not create an automatic context file; recommend one only when justified | /audit |
@@ -144,10 +147,10 @@ The inputs to apply:
 
 **If the maintenance failed or produced no parseable summary**, report that and do it again, don't fabricate a result (a genuine `NOTHING_TO_SYNC` is a valid success; a crash or empty output is not). Otherwise relay the compact summary:
 
-Lead with what it reconciled in one line; then list only what needs the engineer (per `docs/conventions.md`). The edits themselves are in the files. Template:
+Lead with what it reconciled in one line; then list only what needs the engineer (using the consumer project's actual reporting conventions, if any). The edits themselves are in the files. Template:
 
 ```
-## /sync complete Â· reconciled <N> changed files
+## /sync complete · reconciled <N> changed files
 
 **Updated <AGENTS.md files · scope features · spec statuses> to match the diff.**   (or "everything already current, nothing to sync")
 Heads up (need you):

@@ -1,3 +1,17 @@
+## 2026-12-20: Independent whole-framework coherence refinement (local working archive)
+
+- Corrected a malformed bundled sync prompt containing an accidental provider-specific example and a broken relative Markdown link.
+- Removed fixed skill-routing and universal `DESIGN.md` assumptions from the always-loaded entrypoint.
+- Made UI font/media sourcing preserve approved compositions, legal asset use, and realistic project constraints rather than force arbitrary substitutions or owner placeholder menus.
+- Replaced rigid component, heading, token and responsive mandates with platform-aware guidance and evidence-based visual verification.
+- Let `/check` infer verification versus review from the task instead of forcing a routine mode-selection question; improved fallback when the working tree is clean.
+- Prevented testing scope from collapsing to the last commit or from ignoring behavior changes in configuration/migrations/styles.
+- Repaired inherited `docs/conventions.md` assumptions in skill report instructions; reporting now uses the consumer's actual conventions when present.
+- Reduced the capability catalog's per-task reporting overhead, corrected optional root-context mirroring, and improved release/schema-state distinction.
+- Kept release authority, canonical `.aios/` truth, local-only policy, existing Planner/Executor separation, and approved design review boundaries unchanged.
+- Fixed the governance section-check helper's negative self-test so that it actually evaluates the missing-principle case.
+- This entry reports source changes and local structural validation only. It does not claim live multi-agent trials.
+
 # SYSTEM_CHANGELOG
 
 > Operational evidence. This file is not canonical truth.

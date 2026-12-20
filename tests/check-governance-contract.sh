@@ -16,7 +16,7 @@ reject_text() {
         exit 1
     }
 }
-require_section_text() {
+section_has_text() {
     awk -v heading="$2" -v expected="$3" '
         $0 == heading { in_section = 1; next }
         /^## / && in_section { exit }
@@ -25,7 +25,10 @@ require_section_text() {
             if (index(section_text, expected)) { found = 1; exit }
         }
         END { exit !found }
-    ' "$1" || {
+    ' "$1"
+}
+require_section_text() {
+    section_has_text "$@" || {
         printf 'Missing governance principle in %s (%s): %s\n' "$1" "$2" "$3" >&2
         exit 1
     }
@@ -36,7 +39,7 @@ if test "${ORCHESTRA_GOVERNANCE_HELPER_SELF_TEST:-0}" = "1"; then
     trap 'rm -f "$tmp"' EXIT HUP INT TERM
     printf '%s\n' '## Target' 'durable principle' '## Following' 'outside target' > "$tmp"
     require_section_text "$tmp" '## Target' 'durable principle'
-    if require_section_text "$tmp" '## Target' 'outside target' >/dev/null 2>&1; then
+    if section_has_text "$tmp" '## Target' 'outside target' >/dev/null 2>&1; then
         printf 'Section assertion escaped its target heading.\n' >&2
         exit 1
     fi
@@ -224,9 +227,9 @@ require_text "$reliability" 'observability'
 require_text "$reliability" 'recovery'
 require_text "$ai_systems" 'prompt-injection'
 require_text "$ai_systems" 'evaluation'
-require_text "$root/capabilities/catalog.md" 'Selected'
-require_text "$root/capabilities/catalog.md" 'Resolved'
-require_text "$root/capabilities/catalog.md" 'Applied'
+require_section_text "$root/capabilities/catalog.md" '## Selection protocol' 'Select specialist capability only where it'
+require_section_text "$root/capabilities/catalog.md" '## Selection protocol' 'Reading a skill name is not evidence of applying'
+require_section_text "$root/capabilities/catalog.md" '## Selection protocol' 'A short task may require no skill inventory.'
 require_text "$root/capabilities/catalog.md" 'integration-contracts'
 require_text "$root/capabilities/catalog.md" 'reliability-operations'
 require_text "$root/capabilities/catalog.md" 'ai-systems'
@@ -277,7 +280,10 @@ require_text "$ui_existing" 'Implement proportionately'
 reject_text "$ui_existing" 'full professional product surface'
 require_text "$ui_implementation" 'a control or surface can'
 require_text "$ui_implementation" 'data-bearing collection or query surface'
-require_text "$ui_implementation" 'only when the affected workflow can enter them'
+require_section_text "$ui_implementation" '### Phase 1: Semantic structure' 'only where the affected behavior can'
+require_section_text "$ui_implementation" '### Phase 2: Token application' 'Use established design tokens'
+require_section_text "$ui_implementation" '## Typography and asset resolution' 'Do not silently substitute'
+reject_text "$ui_implementation" 'Futura / Futura ND | Jost'
 require_text "$design" 'Applicable empty, loading, and error states and recovery patterns'
 require_text "$ui_implementation" 'A focused form or component'
 reject_text "$ui_implementation" 'lone form, dead space, naked or unstyled elements'

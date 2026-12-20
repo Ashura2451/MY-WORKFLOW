@@ -8,22 +8,24 @@ material capability gap rather than silently omitting it or expanding scope.
 
 ## Selection protocol
 
-For every non-trivial objective, classify the changed behavior, its boundaries,
-and the consequence of being wrong. Select a capability only when it changes
-the investigation, implementation, or acceptance evidence. For each selected
-capability, the Outcome Brief and Completion Report record:
+For an objective, identify the actual affected behavior, boundaries, and
+consequence of being wrong. Select specialist capability only where it
+materially improves a decision, implementation, or verification. This is a
+discovery aid, not a mandatory skills checklist or a reason to delay a clear
+local correction.
 
-- **Selected** — why the objective requires it and the risk it addresses.
-- **Resolved** — exact local path or manually supplied file, or `MISSING`.
-- **Applied** — the decision or check it changed; reading a skill name is not
-  application.
-- **Evidence / limitation** — what was verified, and what could not be.
+For consequential work, record which specialized capabilities were used, how
+they changed the result, and the evidence or limitations in the normal Outcome
+Brief and Completion Report. A short task may require no skill inventory.
+Reading a skill name is not evidence of applying its guidance. A missing
+optional capability does not block unrelated authorized work.
 
-The Executor may add a capability when repository evidence exposes a material
-need within the approved objective. It must report that selection and stop for
-Planner/Business Owner direction if it changes product scope, architecture, or
-authority. Missing optional expertise is a limitation; missing expertise that
-prevents a required acceptance criterion is `BLOCKED` or `NOT VERIFIED`.
+The Executor may select additional skills independently when repository facts
+expose an in-scope need. Escalate only when the proposed action changes
+product intent, a consequential architecture/security decision, or an
+existing authority boundary. If a required capability is unavailable, report
+the affected criterion as `BLOCKED` or `NOT VERIFIED` without inventing a
+result.
 
 | Capability | Select when | Minimum output / evidence |
 | --- | --- | --- |

@@ -34,12 +34,17 @@ material is absent, compatibility and protected data remain intact, and normal
 build/test/runtime workflows do not recreate retired artifacts. A passing test
 suite or clean Git status is not sufficient by itself.
 
-`/check` is the gate before merge. Two modes, separate jobs, usually both, verify first:
+`/check` supplies verification and review evidence at the relevant acceptance
+boundary. These are distinct activities, not an obligatory pair on every
+change:
 
-- **`verify`** (runtime proof): run the real app and watch the change behave. Proves it works and conforms to the spec (every acceptance criterion met, every specced surface built), which green tests never reveal. Read only on code, no durable files, main thread. Typically after `/develop`.
-- **`review`** (fresh model code review): a senior read of the diff on a **different model than wrote the code** (a model reviewing its own output shares its blind spots). Writes findings ranked by severity to `docs/reviews/`. Read only. Typically before a PR.
+- **`verify`** (runtime proof): run the real app and watch the change behave. Observes the changed runtime behavior and checks applicable acceptance criteria that static tests cannot establish; report any criterion not exercised. Read only on code, no durable files, main thread. Typically after `/develop`.
+- **`review`** (critical diff review): challenge implementation, compatibility,
+  security, and maintainability, ideally using a genuinely distinct reviewer.
+  Record actionable findings with provenance; a `docs/reviews/` file is optional
+  unless project policy requires it. Typically used for material changes.
 
-For substantial UI work, `verify` and `review` must also check the actual runtime appearance against `DESIGN.md` and the project's design direction. A green test suite is not enough for material visual work.
+For substantial UI work, verification checks the actual runtime appearance against the applicable approved Design Proposal and current product direction, including `DESIGN.md` only when present and relevant. A green test suite is not enough for material visual work.
 
 Neither mode edits code. `verify` points failures at `/debug` or `/develop`; `review` reports findings to fix.
 

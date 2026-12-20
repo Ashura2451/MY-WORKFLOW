@@ -95,10 +95,18 @@ acceptance boundary. Include affected unchanged consumers and supporting files
 when the behavior requires them. Do not silently narrow scope to only the
 latest commit.
 
-Legacy fallback for a clear direct task with no source identity: inspect the
-current branch against `HEAD~1`, then state that assumption in the report.
+For a clear direct task without a specified revision, use the identifiable
+outcome, relevant consumers and available checkpoints. `HEAD~1` may be a useful
+clue but is not a reliable default boundary: the work may span multiple
+commits, predate the current checkout, or have no Git history. State what was
+actually inspected and what cannot be attributed to a revision.
 
-Combine, remove duplicates, filter out files that cannot be tested:
+Combine and de-duplicate paths; classify non-executable files as context
+or configuration rather than treating them as proof that no behavior can be
+tested. Configuration, migrations, styles and documentation can change
+runtime behavior and require targeted verification of their consumers.
+Do not generate unit tests for file types with no executable behavior merely
+to satisfy coverage. Typical file classes to separate are:
 - Test files: `*.test.*`, `*.spec.*`, `test_*.py`, `*_test.go`, anything under `__tests__/`, `e2e/`, `tests/`, `cypress/`
 - Config: `*.config.*`, `.*rc`, `tsconfig*`, `*.json` (except where logic lives in JSON), `Dockerfile`, CI yaml
 - Lock files, `.lock`, generated/build output (`dist/`, `build/`, `.next/`, `coverage/`)
@@ -261,14 +269,14 @@ If the write failed or produced no report: say so and do it again; never report 
 
 Update optional project work-state only when the suite and applicable evidence support it: if this feature is on the scope (`docs/scope/`) and the suite passes, tick its `Test it` box. A load-bearing `Assumed`, `Unknown`, or `Conflicted` decision still blocks a claim that the outcome is fully accepted; report the exact blocker and route to `/architect` when a decision is required. If tests fail or coverage is partial, leave `Test it` unticked and report. Do not describe completion as pending routine Planner acceptance; only a consequential owner or product-fitness boundary can require that review. No matching scope row → say so, don't finish silently. **Git:** when Git is usable in an existing repository and the assignment permits ordinary local checkpoints, commit only the intended suite files when the optional `commit` preference is not `manual` (default: a meaningful local checkpoint) with a one-line subject that follows the repository's established commit convention (or a concise imperative subject when none exists). An explicit `integration: off` or owner prohibition blocks the write; an absent setting does not. Inspect the final diff, stage only intended files, and use the repository owner's existing identity. Do not change Git identity or add AI/tool co-author attribution unless the Business Owner explicitly authorizes that specific attribution; this rule applies to every provider and tool. Never push without explicit Business Owner authorization. (Effective tier = the feature's own tier tag if set, else the project `**Workflow:**` default. `/test` is the closer at `Beta`/`GA`; `Prototype` closes at `/develop`, `Alpha` at `/check verify`, so on those tiers this feature is already `done` or does not use `/test`. Honor an override tag; never default to a fixed chain.)
 
-Lead with the result; the per file list and AC traceability are in the test files (per `docs/conventions.md`). Template:
+Lead with the result; the per file list and AC traceability are in the test files (using the consumer project's actual reporting conventions, if any). Template:
 
 ```
-## /test <feature> Â· <all N passed | Y failed | not run>
+## /test <feature> · <all N passed | Y failed | not run>
 
 **Wrote <N> tests across <M> files (happy path / edges / errors / a11y). <X passed, Y failed via `<RUN_COMMAND>` | not run>.**
 Next (this feature's next unticked box in the scope): all pass → `/check review` if a `Review it` box remains, else `/sync` or the next feature · Y failed → fix them, or `/debug <feature>` if the code is wrong · not run → `<RUN_COMMAND>`
-Heads up: <bugs the tests caught Â· file:line + the failing expectation> · <uncovered AC-N or area, why>   (omit the whole line if none)
+Heads up: <bugs the tests caught · file:line + the failing expectation> · <uncovered AC-N or area, why>   (omit the whole line if none)
 ```
 
 Only when `RUN_AFTER = no`, provide the actual project command and explain why it was not run (for example, unavailable capability, missing permission, or execution environment). The runner is inferred from repository manifests and scripts (an optional `test-preferences.json` may record a useful preference); per-test detail and acceptance-criteria traceability live in the test files, so don't reprint them.
