@@ -16,6 +16,17 @@ reject_text() {
         exit 1
     }
 }
+require_section_text() {
+    awk -v heading="$2" -v expected="$3" '
+        $0 == heading { in_section = 1; next }
+        /^## / && in_section { exit }
+        in_section && index($0, expected) { found = 1; exit }
+        END { exit !found }
+    ' "$1" || {
+        printf 'Missing governance principle in %s (%s): %s\n' "$1" "$2" "$3" >&2
+        exit 1
+    }
+}
 
 planner="$root/PLANNER.md"
 executor="$root/EXECUTOR.md"
@@ -261,15 +272,27 @@ require_text "$design_review" 'composition fidelity'
 require_text "$verify" 'Inspect every screenshot'
 require_text "$verify" 'including its return path;'
 require_text "$root/skills/impact-analysis/SKILL.md" 'global theme state, the shared'
-require_text "$design_research" 'Small UI corrections'
+require_section_text "$design_research" '## Goal and proportionality' 'For a small correction, use focused inspection'
+require_section_text "$design_research" '## Composition target' 'A small correction or isolated component needs no separate full-page'
 require_text "$design_review" 'focused research pass'
 require_text "$domain" 'mandatory research'
 require_text "$domain" 'Planner research does not substitute for it.'
 
 require_text "$authority" 'Owns problem framing, proportional domain discovery, product-gap discovery'
-require_text "$authority" 'does not supervise ordinary coding'
-require_text "$authority" 'Owns repository inspection, independent research, ordinary technical decisions'
-require_text "$authority" 'Owns vision, intended outcomes, priorities'
+require_section_text "$authority" '## Planner / Architect / Expert' 'does not supervise ordinary coding'
+require_section_text "$authority" '## Executor' 'Owns repository inspection'
+require_section_text "$authority" '## Executor' 'baseline UI evidence capture when relevant'
+require_section_text "$authority" '## Executor' 'independent technical research'
+require_section_text "$authority" '## Executor' 'ordinary technical decisions'
+require_section_text "$authority" '## Executor' 'implementation of the approved design direction'
+require_section_text "$authority" '## Executor' 'debugging, verification'
+require_section_text "$authority" '## Executor' 'final rendered-evidence capture when relevant'
+require_section_text "$authority" '## Executor' 'complete in-scope technical'
+require_section_text "$authority" '## Executor' 'without returning for routine Planner permission'
+require_section_text "$authority" '## Executor' 'silently replace a consequential owner-approved visual direction.'
+require_section_text "$authority" '## Business Owner' 'Owns vision, intended outcomes, priorities'
+require_section_text "$authority" '## Business Owner' 'explicitly delegates that'
+require_section_text "$authority" '## Business Owner' 'Existing applicable approvals and routine corrections do not'
 require_text "$control" '## Escaped-defect learning'
 require_text "$control" 'Routine technical completion does not wait'
 require_text "$control" 'worktrees, evidence archives, or repeated Planner rounds'

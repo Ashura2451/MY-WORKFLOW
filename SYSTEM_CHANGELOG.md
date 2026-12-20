@@ -6,6 +6,16 @@ Consumer-project canonical truth remains `.aios/vision.md`,
 `.aios/architecture.md`, and `.aios/repo_truth.md`; this framework checkout
 does not maintain those files.
 
+## 2026-12-19 — Align governance assertions with role guidance
+
+- Replaced stale full-sentence checks for small UI corrections and Executor
+  authority with section-scoped checks of the actual proportionality and role
+  responsibilities. The research guide and authority model already expressed
+  these rules; no redundant source wording was added.
+- Kept Business Owner approval scoped to consequential new visual direction,
+  and asserted that existing approvals and bounded delegation do not restart
+  the gate. Routine corrections remain autonomous.
+
 ## 2026-12-19 — Planner-led design evidence and approval pathway
 
 - Connected the existing human-mediated Planner/Executor handoff for material
