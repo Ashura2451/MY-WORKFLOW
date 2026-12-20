@@ -8,6 +8,11 @@ does not maintain those files.
 
 ## 2026-12-19 — Whole-framework effectiveness audit remediation
 
+- Applied immutable source revision pinning to both initial installation
+  and updates; installation metadata advances only after a reconciled,
+  validated update.
+
+
 - Separated risk assurance from action authority. Risk level now scales
   safeguards and evidence; authorization is required at specific reserved
   action boundaries rather than for ordinary reversible engineering steps.

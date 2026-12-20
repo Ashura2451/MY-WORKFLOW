@@ -356,12 +356,17 @@ separate project setup procedure.
    above. Preserve an explicit prohibition or legacy marker; an absent setting
    remains absent and does not disable ordinary local Git behavior or require a
    new owner activation choice.
-3. Obtain the requested newer source commit and perform a three-way comparison
-   of prior source, local installation, and target source for every managed
-   file before replacement. Use `git diff --no-index` or the IDE's file
-   comparison; do not copy over local changes blindly. When prior source is
-   unavailable, use installed metadata and path/reference evidence, preserve
-   unknown provenance, and report the limitation.
+3. Resolve the requested update ref (tag, branch, or commit) to a full
+   immutable source commit SHA before comparing or copying. Record both the
+   requested ref and resolved SHA. Do not follow a floating branch during the
+   update. Use this exact commit for a three-way comparison of prior source,
+   local installation, and target source for every managed file before
+   replacement. Use `git diff --no-index` or the IDE's file comparison; do
+   not copy over local changes blindly. When prior source is unavailable, use
+   installed metadata and path/reference evidence, preserve unknown provenance,
+   and report the limitation. Advance `.orchestra/ORCHESTRA-SOURCE.md` to the
+   new requested ref and resolved SHA only after the complete update is
+   reconciled and validated; preserve the previous metadata if conflicts remain.
 4. Classify each managed path:
 
    - unchanged locally: safe to update after review;
