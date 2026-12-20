@@ -8,6 +8,10 @@ does not maintain those files.
 
 ## 2026-12-19 — Whole-framework effectiveness audit remediation
 
+- Reconciled remaining exact-text governance assertions with current Git, audit,
+  sync, test, and architecture guidance after a full 268-assertion source check.
+
+
 - Made section-scoped governance assertions tolerant of Markdown line wrapping while still bounded by the selected heading, with a negative fixture for cross-section matches.
 
 
