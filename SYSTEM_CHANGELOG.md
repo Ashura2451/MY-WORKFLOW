@@ -8,6 +8,10 @@ does not maintain those files.
 
 ## 2026-12-19 — Whole-framework effectiveness audit remediation
 
+- Updated the full governance-contract assertion set to match the exact
+  current authority/context wording rather than requiring superseded phrases.
+
+
 - Reconciled remaining exact-text governance assertions with current Git, audit,
   sync, test, and architecture guidance after a full 268-assertion source check.
 
