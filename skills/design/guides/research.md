@@ -26,11 +26,24 @@ compare it with the current approved product direction and actual interface.
 For a material redesign, new business website, brand-defining surface, or
 composition-heavy screen, establish an original, inspectable composition
 before substantial production implementation. The Planner's Design Proposal
-should provide a usable image/frame when available, otherwise an annotated
-layout, wireframe, or equivalent specification. It must communicate
-hierarchy, major regions, alignment/grid, content density, image/copy
-proportions, typography, whitespace, primary action, navigation, responsive
-transformation, and relevant interaction states.
+should provide a usable image/frame of the intended interface composition when
+available, otherwise an annotated layout, wireframe, or equivalent
+specification. It must communicate hierarchy, major regions, alignment/grid,
+content density, image/copy proportions, typography, whitespace, primary
+action, navigation, responsive transformation, and relevant interaction
+states.
+
+An image file or palette alone is not a composition target. A standalone image
+asset, mood board, crop, inspiration image, or color swatch may inform visual
+direction, but does not by itself establish the intended interface's hierarchy,
+major regions, content/image relationships, density, primary action, or
+responsive behavior. A screenshot or frame qualifies as the composition
+target only when it depicts the intended interface at the scope being designed
+and makes those relationships inspectable; identify it as the target in the
+Design Proposal. A separate image asset must be positioned and given context
+by that composition, not substituted for it. Owner approval of a consequential
+new direction remains a separate decision from the existence of the visual
+artifact.
 
 A mood board, adjective list, reference URL list, palette, asset collection,
 or generic `DESIGN.md` alone is not a composition. Use only as many targets

@@ -31,11 +31,14 @@ the Business Owner explicitly delegates that decision. A consequential new
 visual direction requires approval of its identified proposal revision before
 substantial production implementation, unless already approved or delegated.
 For a material redesign or composition-heavy screen, the inspectable target
-may be an approved reference, annotated layout, lightweight prototype, or
-wireframe. It should show the defining hierarchy, major regions, image/copy
-relationships, density, spacing, and responsive changes. Abstract adjectives,
-a palette, or a generic `DESIGN.md` alone do not define composition. Small
-corrections and isolated components do not need a separate prototype.
+may be an approved frame depicting the intended interface, annotated layout,
+lightweight prototype, or wireframe. It should show the defining hierarchy,
+major regions, image/copy relationships, density, spacing, primary action,
+and responsive changes. A standalone image asset, mood board, or palette is a
+visual reference, not a composition target; use it within an inspectable
+interface composition. Abstract adjectives or a generic `DESIGN.md` alone do
+not define composition. Small corrections and isolated components do not need
+a separate prototype.
 
 ## B2: Derive a coherent system, not a stock recipe
 

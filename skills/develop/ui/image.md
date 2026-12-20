@@ -9,10 +9,15 @@ changes the result and cannot be inferred.
 
 ## Interpret the reference
 
-- Preserve defining visible composition relationships when the image is an
-  approved target: hierarchy, regions, alignment, typography character,
-  image/copy proportions, density, whitespace, primary actions, and visible
-  component treatments.
+- Preserve defining visible composition relationships when the image depicts
+  the approved interface target: hierarchy, regions, alignment, typography
+  character, image/copy proportions, density, whitespace, primary actions, and
+  visible component treatments.
+- A standalone image asset, mood board, crop, or palette is a visual input,
+  not an interface composition target. It does not by itself establish where
+  content belongs, the page hierarchy, primary action, or responsive layout.
+  Use it within an approved/annotated composition that supplies those missing
+  relationships; do not promote an asset to page-level design authority.
 - Do not assume a single image reveals responsive behavior, hidden states,
   interactions, exact spacing values, font metadata, or inaccessible content.
   Mark these as unknown or derive them from product/platform evidence.

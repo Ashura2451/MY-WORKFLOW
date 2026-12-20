@@ -20,6 +20,10 @@ does not maintain those files.
 - Clarified that task-specific approved compositions govern their identified
   surfaces, while `DESIGN.md` remains a durable project contract only when
   justified. Preserved non-conflicting design rules and existing token names.
+- Restored the distinction between standalone image assets/palettes and
+  inspectable interface compositions. An image/frame qualifies only when it
+  depicts the intended interface and exposes its structural relationships;
+  aligned the research, UI source guidance, and regression assertions.
 - Removed inherited fixed-token and automatic design-file assumptions from
   the image route, made connected design tooling optional, reconciled
   `DESIGN.md` validity with the actual template and compatibility formats,
