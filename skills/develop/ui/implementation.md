@@ -1,47 +1,36 @@
 # UI Implementation Phases
 
-## Font installation
+## Typography and asset resolution
 
-Identify fonts from `DESIGN.md` `typography.*.fontFamily`. System fonts (`system-ui`, `-apple-system`): no action. Proprietary fonts: check the project for font files (`*.ttf`, `*.otf`, `*.woff2`) first; none found → substitute and inform the user:
+Before implementing a material design, identify the approved typography,
+imagery, licensing, content, and asset sources from the Design Proposal,
+applicable project design contract (if any), repository, and platform. Check
+existing fonts, licensed assets, design components, and documented brand
+conventions first. A named proprietary font is not permission to bundle or
+redistribute it. Do not silently substitute a different family: typography
+changes proportions and can invalidate an approved composition. Prefer the
+project's legal, available equivalent when the approved direction already
+permits it; otherwise show the material fidelity trade-off and seek approval
+only if it changes the consequential design or requires a purchase/license.
+Use the platform's existing font-loading mechanism when one is needed.
 
-| Proprietary | Substitute |
-|---|---|
-| Futura / Futura ND | Jost |
-| Circular | DM Sans |
-| Helvetica Now | Inter |
-| Söhne / Graphik | Inter |
-| GT Walsheim | Nunito |
-| Canela | Playfair Display |
-| Tiempos | Libre Baskerville |
-| SF Pro | Inter |
+Locate required hero, illustration, logo, avatar, and media assets by inspecting
+actual project files and approved references. Do not invent paths, brand claims,
+assets, or URLs. If an asset is missing, independently evaluate legitimate
+options: approved asset libraries, correctly licensed media, original assets
+created with available authorized tools, or a coherent layout without the
+asset where it does not change approved intent. Do not ask the owner to select
+among placeholders by default. Escalate when ownership, licensing, paid
+services, brand direction, or fidelity cannot be resolved within existing
+authority. State any material limitation and do not declare final visual
+acceptance if an essential approved asset is absent.
 
-A proprietary font not in this table: substitute the closest free font of the same classification (geometric sans → Jost/Poppins, grotesque/neo grotesque → Inter/Manrope, humanist sans → Source Sans, transitional/old style serif → nearest free serif) and say what you swapped.
-
-**Loading:** load the family through the platform's font mechanism (its font loader or bundler on web, its font registration/asset system elsewhere), then point the type token (e.g. `--font-sans`) at what loaded.
-
----
-
-## Asset resolution (run before Phase 1 if the UI needs imagery)
-
-Resolve where hero images, avatars, product/gallery photos, logos, illustrations, and background media come from before building markup, so you don't hardcode broken paths or invent files.
-
-**Step 1: Does this build need image/media assets at all?** Pure form, table, or text layout: skip this section.
-
-**Step 2: Look for matching project assets** (your file tools): search (ignoring `node_modules`, `.git`) for directories named `assets`, `images`, `img`, `media`, or `public`; scan them for filenames plausibly matching what the UI needs (hero, avatar, logo, product, …). Also check `DESIGN.md`/the design reference for named or pictured assets.
-
-**Step 3: If no matching assets are found, ask** (as above; never silently invent paths, emoji, or blank boxes):
-- **question**: "This UI needs <list what, e.g. a hero image + 3 product photos> but I found no matching assets in the project. How should I source them?"
-- **header**: "Assets"
-- **options**:
-  1. `I'll add the assets`: "Stop and let me drop real files in. Tell me the exact paths/filenames to reference and I'll wire them when they're added." → list the precise paths you'll expect (e.g. `public/hero.jpg`, `public/products/{1,2,3}.jpg`), then pause for the engineer.
-  2. `Use placeholder service`: "Wire dynamic placeholders from a stock/placeholder service so the layout is real now; swap later." → use a reputable service (below), correct dimensions, descriptive `alt`.
-  3. `Local solid/gradient placeholders`: "No external requests, use CSS gradient/blocks at the right aspect ratios as stand-ins." → design tokens, never raw hex.
-
-The tool appends "Other" automatically.
-
-**Placeholder assets** (option 2), pick per need, correct dimensions, swappable behind one token/constant: use placeholder sources appropriate to the platform (on web, a reputable placeholder or stock photo/avatar service; elsewhere, bundled placeholder assets or the platform's asset catalog). For logos/illustrations use a neutral local placeholder, never a random remote logo.
-
-Placeholder rules: real `width`/`height` (or aspect-ratio box) to avoid layout shift; meaningful `alt` describing the intended content, not "placeholder"; centralise URLs/paths in one constant or token so the swap to real assets is one edit. Note placeholders and where to replace them in the report.
+Use temporary local placeholders only for explicitly provisional work, with
+clear provenance and swappable references; never present them as final
+approved brand or content. External placeholder endpoints are not an assumed
+runtime dependency, especially where privacy, availability, or reliability
+matter. Reserve aspect ratio/dimensions to avoid layout shift; describe real
+content accessibly rather than inventing misleading descriptions.
 
 ---
 
@@ -69,7 +58,11 @@ states. Do not repeat whole-page design work for an isolated change.
 Record the screen's purpose, user and primary task; its major content regions
 and hierarchy; the main action and return path; relevant data and interaction
 states; responsive changes; and any reference or prototype the implementation
-must preserve. Keep the specification concise and specific to this product.
+must preserve. For material UI work, use the approved Design Proposal revision
+and compare it with the baseline evidence in HANDOFF.md. The approved proposal
+governs task-specific composition where it explicitly supersedes stale
+DESIGN.md guidance; preserve non-conflicting durable rules and product behavior.
+Keep the specification concise and specific to this product.
 
 A complete screen contains what its users need for the approved task, not a
 fixed list of sections:
@@ -107,21 +100,36 @@ or unresolved visual assumption in the Completion Report.
 
 Build from the platform's semantic, accessible primitives: for each piece of content use the element or component that most precisely describes it, because that meaning is what assistive tech relies on, not a generic container styled to look right.
 
-- **Landmarks and hierarchy**: one primary content region and one primary title per screen; a correct heading/section order that never skips levels; structure comes from semantics, visual size from styling.
+- **Landmarks and hierarchy**: preserve the screen or document's meaningful
+  navigation and heading hierarchy. On the web, coordinate document-level
+  landmarks and the main heading with the application shell; do not add a
+  second `<main>` or `<h1>` within every nested route/component. Other platforms
+  use their native accessibility structure.
 - **Action vs navigation**: use the platform's real action primitive for anything that acts (submit, toggle, open) and its real navigation primitive for anything that navigates; never fake one with a styled tap target.
 - **Content primitives**: use the platform's list, table, media, time/date, and disclosure (accordion, modal) primitives for those content types rather than repeated generic containers.
 
-(On web this is semantic HTML: one `<main>` and one `<h1>`, `<button>` vs `<a href>`, `<ul>`/`<ol>`, `<table>` with headers and scope, `<figure>`, `<time>`, `<details>`/`<dialog>`, `<progress>`/`<meter>`; other platforms have their equivalents.)
+(On web, use suitable native HTML semantics: action buttons, actual links,
+lists, tables with meaningful headers, and document landmarks at their owning
+level. Other platforms have their own equivalents.)
 
-**Component build type application:** *Component*: props contract first, exported the codebase's way, no layout wrapper, no navigation imports. *Screen*: include the primary content region, integrate with the platform's navigation system, and implement loading / error / empty states at top level only when the affected workflow can enter them.
+**Component boundaries:** prefer clear ownership of layout, navigation, and
+state. Do not prohibit layout wrappers or navigation dependencies universally:
+a reusable link, modal, or route-aware component may legitimately use them.
+Evaluate coupling against the consumer's framework and established patterns.
+Implement loading/error/empty states only where the affected behavior can
+actually reach those states.
 
 ---
 
 ### Phase 2: Token application
 
-Every visual value (colour, font, size, spacing, radius, shadow, duration, easing) comes from a token in the project's styling/theme system. No raw literal that duplicates a token.
-
-Before calling the phase complete, search the changed files for hardcoded values (raw colours, raw sizes) that duplicate a token. Any match that isn't a genuine one off constant is a violation: replace it with the matching token reference. Cross check against `DESIGN.md ## Do's and Don'ts`. Fix every violation before moving on.
+Use established design tokens and theme abstractions where they express
+reusable semantic choices. Preserve the project's existing design system and
+its actual source of styling values. A one-off optical adjustment, fluid layout
+calculation, platform constant, or context-specific measurement need not
+become a global token. Flag duplicate, inconsistent magic values with
+material visual or maintenance consequences rather than enforcing universal
+tokenization. Check `DESIGN.md` only when it exists and applies.
 
 ---
 
@@ -129,12 +137,10 @@ Before calling the phase complete, search the changed files for hardcoded values
 
 Adapt the layout to the container/screen size using the platform's layout system.
 
-- Start from the smallest size and layer up. Use the breakpoints/size classes in `DESIGN.md ## Responsive Behavior` if specified.
-- Path A images at multiple widths: use the layout changes extracted in A0.
-- Minimum touch target for any interactive element: about 44 by 44 (points/px); reach it with padding without changing the visual size.
-- Keep body text readable (about 16px equivalent) at every size.
-- Prefer the platform's layout primitives (grid, stack, flex) over manual margins; constrain the content container's width and center it.
-- Constrain long form text line length (about 60 to 75 characters); never let it stretch full width on large screens.
+- Adapt to relevant viewport, container, zoom/text scaling, orientation, and input modality using platform-native layout primitives; use approved responsive compositions when available.
+- Preserve usable touch/pointer targets and readable text according to the applicable platform and accessibility guidance; common 44-point targets and readable ~16px web body type are useful starting references, not universal pixel mandates.
+- Keep measures, widths and density intentional for the content and device; do not force a centered container or a fixed text line length on data-dense tools, embedded surfaces or other exceptions.
+- Verify actual rendering and interactions at representative sizes, not merely the presence of breakpoints.
 
 ---
 
@@ -188,14 +194,6 @@ The build is not done until you have checked it. This step catches a build that 
 
 ## Report
 
-Lead with the headline, then Next, then a Heads up only if there is one (per `docs/conventions.md`). Everything else is in the files. Template:
-
-```
-**Built <name> (<file paths>) · <full product surface | component>, WCAG AA, self check passed.**
-Next: /check verify <feature>
-Heads up: invented for you to review, swap for the real thing · <brand/wordmark · tagline · copy · placeholder assets>.   (omit the whole line if nothing was invented)
-```
-
-Say it plainly if the self check found and fixed a defect, or if a token/asset issue needs a manual look; otherwise do not list the passing checks (semantic HTML, keyboard, screen reader, tokens are the guide's bar, not a report field). The design source, stack, fonts, and token file are recorded in `DESIGN.md` and the code, not here. `/test` reads the acceptance criteria and `verify.md`, so it needs no "what to verify" list in this summary.
+Return the Completion Report using the shared structure in `HANDOFF.md`. State the actual UI surfaces and behavior delivered, relevant source paths, checks that were actually run, what was rendered and inspected, and any remaining limitation. For material UI outcomes, identify the baseline evidence and approved Design Proposal revision, reference the final implementation evidence package, compare the observed result against the approved composition, and report material deviations or unverified routes/states/viewports. Keep functional acceptance, visual acceptance, and Business Owner approval distinct. Mention invented content/assets or unresolved assumptions that need owner review. Do not assume a repository-level `docs/conventions.md`, slash command, or test workflow exists; use only the project's actual instructions and capabilities.
 
 ---

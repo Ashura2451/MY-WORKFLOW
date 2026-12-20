@@ -20,6 +20,34 @@ For a clear, trivial, low-risk task, the owner may send a direct objective to
 the Executor. Evidence Requests and Evidence Packets are used only when a
 missing repository fact materially affects planning.
 
+## Material UI design pathway
+
+The same human-mediated roles and Outcome Brief / Completion Report carry the
+design stages; no service, shared memory, or second orchestration process is
+introduced. For meaningful greenfield UI and material redevelopment:
+
+1. The Executor supplies a Design Evidence Packet: an existing-interface
+   baseline with affected role/route/state/viewport evidence, or a greenfield
+   product and journey inventory without fabricated screenshots.
+2. The Planner researches relevant professional references and prepares
+   original inspectable compositions through a task-specific Design Proposal.
+3. The Business Owner approves the identified revision, requests changes,
+   declines it, or explicitly delegates the bounded design decision before
+   substantial implementation of a consequential new direction.
+4. The Executor implements the approved direction autonomously, preserving
+   defined product behavior and established constraints.
+5. The Executor returns comparable rendered evidence and journey results. The
+   Planner compares them with the baseline and proposal when requested or
+   required by the approval boundary; the Business Owner retains consequential
+   acceptance authority.
+
+Use the optional handoff blocks in [HANDOFF.md](../HANDOFF.md). This pathway
+does not apply to backend-only work, isolated components, or routine
+corrections within an applicable approved direction. Existing evidence and
+approvals may be reused while still current. If visual tooling is unavailable,
+use an annotated layout or wireframe where possible and state the limitation.
+Do not infer owner approval or label self-review as independent.
+
 ## Gates expressed in Markdown
 
 - Missing or contradictory business authority stops or narrows planning.

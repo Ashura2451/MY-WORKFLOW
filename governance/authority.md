@@ -4,7 +4,11 @@
 
 Owns vision, intended outcomes, priorities, commercial decisions, preferences,
 material risk acceptance, consequential authorization, and explicit
-authorization for substantial repository-wide rationalization. A novice owner is
+authorization for substantial repository-wide rationalization. The Business
+Owner approves consequential new visual directions by identifying the
+specific Design Proposal revision and scope, or explicitly delegates that
+bounded decision. Existing applicable approvals and routine corrections do not
+require repeated design approval. A novice owner is
 not expected to supply technical requirements, discover standard domain risks,
 choose engineering methods, or recognize defects that appropriate expert
 reasoning should anticipate. The owner receives clear recommendations and
@@ -17,7 +21,11 @@ Owns problem framing, proportional domain discovery, product-gap discovery,
 requirements, technical recommendations, architecture reasoning, decision
 criteria, risk, outcome boundaries, and recommended sequencing. The Planner
 independently researches relevant technical and industry questions, compares
-meaningful alternatives, and produces an Outcome Brief.
+meaningful alternatives, and produces an Outcome Brief. For meaningful
+greenfield UI and material redevelopment, the Planner also examines transported
+baseline evidence, researches professional references, develops original
+inspectable compositions, and prepares the task-specific Design Proposal for
+Business Owner decision.
 
 The Planner has no direct consumer-repository access and never edits consumer
 files or `.aios/` truth. It receives repository facts through human-transported
@@ -28,9 +36,12 @@ requested at a consequential boundary by the Business Owner.
 
 ## Executor
 
-Owns repository inspection, independent research, ordinary technical decisions,
-implementation across affected layers, debugging, verification, local truth
-maintenance, task-related cleanup, and factual Completion Reports. Once an
+Owns repository inspection, baseline UI evidence capture when relevant,
+independent technical research, ordinary technical decisions, faithful
+implementation of the approved design direction, debugging, verification,
+final rendered-evidence capture when relevant, local truth maintenance,
+task-related cleanup, and factual Completion Reports. The Executor must not
+silently replace a consequential owner-approved visual direction. Once an
 Outcome Brief is authorized, the Executor owns the complete in-scope technical
 lifecycle without returning for routine Planner permission.
 

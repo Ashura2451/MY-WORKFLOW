@@ -1,12 +1,27 @@
-# Audit Mode: gap-fill (Phase 4: root AGENTS.md already exists)
+# Audit mode: context gap review
 
-Trigger: no area argument, codebase exists, AND root AGENTS.md already exists (including right after a legacy provider-file migration). Audit the whole codebase against what's written and fill the holes, conservatively.
+Trigger: the owner requests a review of existing project context, or the
+repository has a root AGENTS.md and a relevant change makes its facts suspect.
 
-Pre-flight additionally: note root `AGENTS.md`'s path, and list all nested `AGENTS.md` paths (excluding `node_modules` and `.git`) to pass inline.
+This mode checks context, not every aspect of code quality. It is not a
+mandatory phase for each task, and a missing AGENTS.md is not a defect.
 
-The main thread does the gap-fill itself, following the GAP-FILL phase in `agent-prompt.md`. The scan reads the whole codebase against the existing docs: for a large repo, offload the reading to a read-only helper using an efficient model supported by the current executor, without inheriting the session model, and require a compact map before working from it. For a small repo, read it directly. Read `agent-prompt.md` at write time. The inputs to apply: `PHASE=gap-fill`, root AGENTS.md path, nested AGENTS.md paths list.
+1. Read the current root/nested AGENTS.md and selected provider entrypoints,
+   if present, as operating context, not canonical truth.
+2. Read relevant .aios truth, manifests, executable scripts, source evidence,
+   and project docs that own the facts being checked.
+3. Compare statements in context with actual repository reality. Separate
+   confirmed stale instructions, harmless differences, ambiguous ownership,
+   and facts that need live runtime verification.
+4. Correct only clear factual errors in framework-managed context where the
+   task authorizes it. Preserve curated user-owned prose; propose a diff for
+   changes that alter meaning or authority.
+5. Do not create nested files merely because a path has no local instructions.
+   Recommend one only for durable, non-obvious area knowledge that will
+   materially prevent repeated discovery or mistakes.
+6. If no context write is justified, report that explicitly. Do not invent
+   gaps or start a repository-wide cleanup, spec rewrite, or policy migration.
 
-After the scan, handle proposals before applying:
-- Nested docs you created for clearly undocumented areas → already written; list them in the relay.
-- `ROOT_GAPS` and `PROPOSED_ADDITIONS` to existing files → ask (`Add them now` / `Show me the diff` / `Skip for now`) exactly as in the area scan; apply with `Edit` (verbatim, no paraphrase) on `Add them now`.
-- `CONTRADICTIONS` (docs the code disproves) → surface to the engineer, do not auto fix (these touch possibly curated lines). Relay each as "`<doc>` says *X*, but the code/spec shows *Y*" and let them decide (correct it, or update the code). Never silently overwrite.
+Report exact files/sections reviewed, evidence for each material discrepancy,
+changes or proposed changes, and what remains uncertain. Mark runtime facts
+NOT VERIFIED when not actually observed.

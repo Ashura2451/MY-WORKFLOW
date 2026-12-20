@@ -1,41 +1,60 @@
 # UI Source: image
 
-## Step 1: Image vs no image
+Use this route when an image is explicitly supplied as a desired visual
+reference or approved composition. A screenshot captured to document the
+current product baseline is evidence of existing behavior, not automatically
+a design instruction. Resolve the image's purpose and authority from the
+Outcome Brief and Design Proposal; ask only if that distinction materially
+changes the result and cannot be inferred.
 
-**Image attached** → **Path A**.
-**No image** → **Path B**.
+## Interpret the reference
 
----
+- Preserve defining visible composition relationships when the image depicts
+  the approved interface target: hierarchy, regions, alignment, typography
+  character, image/copy proportions, density, whitespace, primary actions, and
+  visible component treatments.
+- A standalone image asset, mood board, crop, or palette is a visual input,
+  not an interface composition target. It does not by itself establish where
+  content belongs, the page hierarchy, primary action, or responsive layout.
+  Use it within an approved/annotated composition that supplies those missing
+  relationships; do not promote an asset to page-level design authority.
+- Do not assume a single image reveals responsive behavior, hidden states,
+  interactions, exact spacing values, font metadata, or inaccessible content.
+  Mark these as unknown or derive them from product/platform evidence.
+- For multiple images, determine whether they show responsive widths,
+  different interface states, themes, alternatives, or unrelated surfaces.
+  Do not assume images belong to one design system without evidence.
+- Distinguish content and data that are part of the design from sensitive or
+  real customer information. Use synthetic content in implementation and
+  redact sensitive values from any evidence transported to another role.
 
-## Path A: Pixel-perfect from image
+## Use the project's real design system
 
-The image was provided in chat (not a repo file); use the one in the conversation. Replicate it faithfully: the image is both the look and the composition, so match it, and do NOT embellish beyond it. The maximalist mandate is for the no-source path; here, fidelity to the reference governs. Tokenize what you see (values into the styling/theme system, character into `DESIGN.md`), and derive the responsive and accessible behavior a single screenshot cannot show (Phases 3 and 5). If the reference itself is a minimal screen, replicate it as given and note in the report that it is minimal.
+Use the actual platform styling/theme system and preserve its existing token
+names, mappings, spacing conventions, breakpoints, and supported themes.
+A screenshot cannot establish exact token values; estimate only where needed,
+then validate against the rendered product and record uncertainty.
 
-### A0: Multiple images?
+Do not impose a universal accent instead of an established primary, a fixed
+4px spacing baseline, a fixed typography size, exact hex extraction, automatic
+dark mode, or any other universal recipe. Reuse existing conventions when
+appropriate. Add or adjust tokens only when the approved design requires a
+durable role and the evidence supports the choice.
 
-If more than one image, identify what each represents before analysis:
-- **Same UI at different widths** → responsive breakpoints: extract layout changes per width, feed Phase 3
-- **Same UI in different states** → default/hover/active/error: extract the visual diff per state, feed Phase 4
-- **One light + one dark** → `colors:` from the light image, `colors-dark:` from the dark
+## Design contract and implementation
 
-Then run A1 on the primary (default/light) image.
+Do not create or overwrite DESIGN.md automatically because an image was
+supplied. Update the project design contract only when the approved change
+establishes durable shared product direction. A task-specific approved
+composition belongs to its Design Proposal and remains authoritative for the
+surfaces it covers. Preserve non-conflicting rules from an existing contract.
 
-### A1: Extract tokens from the image
+If the image conflicts with existing tokens, approved brand constraints, product
+behavior, accessibility, or a newer owner-approved direction, record the
+specific conflict and resolve it according to authority. Do not stop for a
+routine token naming difference; do not silently override a consequential
+owner decision.
 
-Extract exactly what is visible, never fabricate values.
-- **Colors**: canvas, surface(s), ink, body, muted, accent, accent-pressed, border, semantic colors; exact hex, not approximations
-- **Typography**: family name if recognizable, size scale anchored to body = 16px, weights, line-heights, letter-spacing
-- **Spacing**: 4px base unit; pad, gap, section rhythm, max-width
-- **Geometry**: radius per element type, border widths, shadows (`x y blur spread color/opacity`), gradients, backdrop blur
-- **Motion**: infer from context; micro-interactions (~100ms), standard (~200ms), reveals (~350ms), easing character
-- **Mode**: light or dark, contrast level, sharpness
-
-### A2: Tokens to CSS, character to DESIGN.md
-
-Write the extracted token VALUES into the project's styling/theme system, the single source of truth, using `accent` (not `primary`) as the canonical accent name; include dark values if the design has or implies a dark mode. Record the visual character in `DESIGN.md` (art direction, per `ui/generate.md` B2's schema): `source: image`, a character summary, and the pointer to where the tokens live. Do not dump the token values into `DESIGN.md`.
-
-### A3: Token file conflict check
-
-Find existing token files. Conflicts between current values and the image: stop, list them before writing. Offer: `update` / `extend` / `skip`.
-
----
+Before reporting, compare the actual rendered result with the approved image
+and inspect the applicable responsive and interaction states when tools allow.
+State exactly what was observed and what was inferred or unavailable.

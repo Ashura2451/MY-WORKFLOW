@@ -1,114 +1,60 @@
 ---
 name: audit
-description: "Use for repository inspection and context bootstrap when a project is greenfield, undocumented, or missing an area's guidance. Write tool-agnostic AGENTS.md context and optional requested pointers, add only what is missing, and never overwrite curated content."
+description: "Inspect a repository or project area, identify material context gaps and contradictions, and maintain concise optional agent context only when it adds durable value. Never confuse AGENTS.md context with canonical project truth."
 ---
 
+# Repository inspection and context audit
 
+Use when the Business Owner or Executor needs a repository map, project-context gap analysis, greenfield context setup, area inspection, or reconciliation of existing guidance. Do not run a whole-repository audit as a mandatory precondition to ordinary development.
+
+## Authority and truth
+
+The consumer project's canonical truth is its designated truth system, normally:
+- `.aios/vision.md`: approved product intent;
+- `.aios/architecture.md`: intended architecture and ratified decisions;
+- `.aios/repo_truth.md`: observed repository reality and validation.
+
+`AGENTS.md` is optional, concise project operating context. It is not canonical truth, does not replace manifests, executable scripts, specifications, or the files that own product decisions, and is not required in every repository. Provider-specific entrypoints may point to it when the selected host supports that behavior; do not duplicate context across files.
 
 ## What this skill does
 
-When selected by an Executor's Outcome Brief, this is repository inspection
-and context-bootstrap work. It returns bounded repository evidence; it does
-not replace the Executor's technical delivery, create a separate planning
-lifecycle, or act as an independent product-fitness review. Any later Planner
-review is optional and uses the returned Completion Report.
+- Inspects the requested repository or area and reports observed structure, commands, dependencies, conventions, and material unknowns.
+- Compares existing project context with the actual codebase and relevant canonical truth.
+- Identifies durable, non-obvious knowledge that future agents would otherwise repeatedly miss.
+- Creates or updates concise AGENTS.md context only when requested or when the evidence shows clear ongoing value.
+- Preserves curated instructions and reports contradictions rather than silently resolving ownership disputes.
 
-The context bootstrapper: writes the `AGENTS.md` files every later skill and AI tool reads.
+It does not own feature specs, product scope, canonical .aios truth, implementation, testing, deployment, or comprehensive cleanup. Use the appropriate existing skill for those responsibilities.
 
-- Greenfield (no code yet): ask for coding standards, seed root `AGENTS.md` from the answers plus the build approach (name and one line principle) from the scope header if `/scope` set one. Runs after the project is scaffolded with its chosen stack (`/scope` → `/architect` decides the stack → scaffold → `/audit`); earlier is premature.
-- Brownfield, undocumented (code, no `AGENTS.md`): scan the whole project, write root `AGENTS.md` and nested `<area>/AGENTS.md` files, judging what is global (root) vs area specific (nested).
-- Brownfield, partially documented: check existing root and nested docs against the whole codebase; add only what is missing (new global facts, nested docs for undocumented areas); never clobber curated content.
+## Proportionality rules
 
-Does not create specs (/architect owns those), maintain files after changes (/sync owns that), or write the feature scope (/scope owns `docs/scope/`).
+- Do not create AGENTS.md merely because it is absent. A repository with clear manifests, scripts, documentation, and conventional structure may need no additional context file.
+- Do not create one nested context file per workspace, module, or folder. Add one only where the area has meaningful local conventions, commands, integrations, hazards, or constraints that are not already discoverable.
+- Do not ask a greenfield owner to select architecture patterns, folder structures, linters, formatters, test frameworks, Git conventions, or CI before work can begin. Infer from the stack and established practice, then recommend defaults. Ask only for an owner-owned preference or policy that cannot be inferred and materially affects the project.
+- Agent Skills and MCP discovery is optional. Do not run broad registry searches or offer a mandatory discovery panel. Use connected tools when relevant; request the required owner action before installing or connecting anything.
+- Prefer a short evidence summary over a new document. If a context file is justified, capture only durable facts and links to their actual sources. Avoid copying entire policies or volatile implementation details.
 
-`audit` maps repository reality and context; it does not authorize deletion or
-perform comprehensive cleanup. An explicitly authorized repository-wide
-rationalization uses the `rationalize` skill after the relevant evidence is
-understood.
+## Phases
 
-## Context file convention (AGENTS.md is canonical)
+- **Greenfield:** inspect approved product context and actual manifests/scaffold. Infer the stack and ordinary conventions. Report recommended defaults and genuine owner decisions; create concise context only when requested or when it prevents repeated costly discovery.
+- **Established repository without root context:** map the relevant repository structure, entrypoints, manifests, test/deploy commands, and existing instructions. Recommend a root context file only if material non-obvious facts deserve a durable home.
+- **Area audit:** inspect the requested area, nearby consumers/tests/configuration, and applicable truth/context. Create or propose nested context only for genuinely distinct local knowledge.
+- **Gap-fill:** compare current context with repository reality. Fix only clear factual inaccuracies where authority allows; preserve curated prose and present contradictions for human resolution.
 
-Durable context lives in the tool agnostic `AGENTS.md` (root and nested); every compatible agent reads it. Provider-specific entrypoint files are optional pointers to `AGENTS.md`, created or maintained only when already present, explicitly requested, or required by a selected provider adapter. Content is never duplicated across `AGENTS.md` and a provider pointer.
+Resolve ambiguity with one direct question only when it materially changes the audit scope. Otherwise make a reasonable assumption and state it.
 
-- Write knowledge into `AGENTS.md`. Create it when missing. Never overwrite an existing `AGENTS.md` (it may be user or tool authored); gap fill conservatively, with permission.
-- Migrate legacy provider content: a provider-specific context file with content but no `AGENTS.md` → ask permission, move its content into a new `AGENTS.md`, replace the provider file with a pointer. Never silently discard curated content.
-- Root stays short and global; nested `AGENTS.md` only for meaningful areas with real conventions.
+## Writing and preservation
 
-## Scope
+Never overwrite existing AGENTS.md, provider instructions, .aios truth, or owner-authored specifications. Add only approved, evidence-backed facts. If a correction requires rewriting curated prose, show the exact conflict and let the responsible owner decide. Do not silently migrate provider instructions; preserve original content and request authorization where a move is necessary.
 
-An area path argument (e.g. `auth`, `src/payments`) triggers Phase 3. With no argument, the `Pre-flight` signals below route to Phase 0 (ambiguous: ask new vs existing), Phase 1 (greenfield: ask standards, seed root), Phase 2 (established, no root AGENTS.md: whole-repo scan), or Phase 4 (root AGENTS.md exists: gap-fill). A legacy provider context file with content but no `AGENTS.md` is migrated, then treated as Phase 4.
+When context is written, keep the root short and global. Nested context belongs alongside code only when its local knowledge is genuinely distinct. Link to real project sources for commands, token systems, deployment, and policies rather than duplicating them.
 
-## Acts vs asks
+## Report
 
-Phase 1 asks coding standards questions via MCQ before creating root AGENTS.md. Phase 2 acts immediately, no questions; it writes root and the nested docs it judges warranted. Phases 3 and 4 act to explore but ask permission before modifying an existing root AGENTS.md or migrating a legacy provider context file; Phase 4 reports nested doc creation for undocumented areas first, then applies on confirmation.
+State the scope inspected, repository facts actually observed, important context gaps or contradictions, files changed (if any), and unverified areas. Do not claim a full scan or live tool capability that was not exercised.
 
-## Artifact ownership
+## References
 
-The `AGENTS.md` files hold the content: create root if missing (Phase 1, 2) and `<area>/AGENTS.md` if missing and warranted, by judgment (Phase 2, 3, 4); when one exists, gap-fill or propose additions with permission; never overwrite. Provider-specific files are pointers only and are maintained only when already present, explicitly requested, or required by a selected provider adapter; a legacy provider file with content is migrated into `AGENTS.md` with permission. When creating a nested `AGENTS.md`, add exactly one pointer line to root `AGENTS.md` under `## Context files`: `- [<area>/AGENTS.md](<area>/AGENTS.md) (<one-line description>)`. Never one per subfolder, only where distinct conventions exist.
-
-## Portability (any OS, any agent)
-
-- Commands: `git` is the only required CLI, same on every OS. Other shell snippets (file counts, `find`, `[ -f ]`) are POSIX reference, not literal scripts; use your agent's cross platform file tools (search/glob, read, write) to list, count, and check existence.
-- Bundled files live in this skill's folder: `agent-prompt.md`, the phase mode files (`modes/*.md`), and the pattern presets (`patterns/*.md`). Resolve the folder to an absolute path. Read the matching phase mode file when routing, then `agent-prompt.md` plus the SELECTED pattern preset at write time. Its ALL_CAPS placeholders (PHASE, AREA, ADDITIONAL_STANDARDS, MONOREPO_OR_NO, INSTALLED_SKILLS, DECLINED_TOOLS, and so on) are the inputs you gathered in pre-flight and the question rounds; apply each as you read.
-- No interactive question support? Ask any multiple choice question as plain text with the same options.
-
-## Execution
-
-The main thread does the writing in every phase; it never hands `AGENTS.md` writing to a worker. For a large scan, use a read only scout worker if your agent supports one; otherwise read directly. A small scaffold or single area needs no scout. Right before writing, read `agent-prompt.md` (persona, per phase instructions, templates) plus, in Phase 1, the selected pattern preset; then write following it. Read `agent-prompt.md` only at write time, not during `pre-flight`.
-
-### `Pre-flight` (main thread does this before anything else)
-
-Gather several signals (a file count alone misleads: a scaffold inflates it, an unfamiliar language zeroes it):
-
-1. Context files: root AGENTS.md present → `ROOT_EXISTS`; a provider-specific context file with content only → `ROOT_LEGACY`; neither → `ROOT_MISSING`.
-2. Source count across common ecosystems (extensions like `.ts/.tsx/.js/.jsx/.py/.go/.rs/.java/.rb/.swift/.kt/.php/.cs/.dart/.ex/.exs/.scala/.c/.cpp/.h/.lua/.clj`), excluding vendored/generated dirs (`node_modules`, `.git`, `dist`, `build`) and config files (`*.config.*`).
-3. Established signals: `git log --oneline` for commit history depth; a real manifest (`package.json`, `pyproject.toml`, `go.mod`, `Cargo.toml`, `composer.json`, `*.csproj`, `pubspec.yaml`, `mix.exs`, `Gemfile`).
-4. Monorepo signal: workspace markers (`pnpm-workspace.yaml`, `turbo.json`, a `"workspaces"` field in `package.json`) or any `apps/*/package.json` / `packages/*/package.json` near the root.
-5. **Workflow setup signal (`WORKFLOW_SETUP`)**: root AGENTS.md is MISSING while the workflow has already decided the stack, i.e. a `docs/specs/` architecture spec exists (a `## Proposed stack` section), and/or `docs/scope/` has a "Stack and architecture" (or similar foundational scaffold) feature. This is the intended greenfield order (`/scope` → `/architect` decides the stack → `/develop` scaffolds it → `/audit`): freshly scaffolded, still needs coding standards captured. When it fires, the manifest and scaffold source that now exist are the scaffold, not a existing codebase.
-
-Pick the phase. The order of checks matters: the workflow setup signal outranks the raw code count, because a fresh scaffold has a manifest and source files yet is still greenfield.
-
-| Condition | Phase |
-|---|---|
-| Area path given as argument | Phase 3 |
-| `ROOT_EXISTS` (or `ROOT_LEGACY` after migration) | Phase 4 |
-| `ROOT_MISSING` and `WORKFLOW_SETUP` (stack spec and/or scope stack feature) | **Phase 1**, even though a manifest and scaffold source now exist. Ask the coding standards; seed root from the spec's stack. Never treat a just scaffolded workflow project as brownfield. |
-| `ROOT_MISSING`, no `WORKFLOW_SETUP`, no source files AND no manifest | Phase 1 |
-| `ROOT_MISSING`, no `WORKFLOW_SETUP`, has code (source ≥ 10 or a manifest), ≥ 2 commits and clearly real feature code (not just scaffold) | Phase 2, any language |
-| `ROOT_MISSING`, no `WORKFLOW_SETUP`, has code but it looks like untouched scaffold, or ≤ 1 commit, or you can't tell greenfield from brownfield | Phase 0, ask |
-
-Why this order: a fresh scaffold has a manifest and starter files but is still greenfield, so a raw code count alone would misread it as brownfield and skip the standards questions; the workflow setup signal catches that and routes to greenfield. Truly brownfield (Phase 2) means real feature code, real history, and no workflow setup in progress. Anything ambiguous falls to Phase 0; never default a maybe greenfield project to brownfield.
-
-Monorepo (`MONOREPO=yes`): root plus a light stub per workspace, deepen on demand. Each workspace (`apps/*`, `packages/*`) is a first class area; its primary doc lives at the workspace root (`packages/api/AGENTS.md`), never buried deeper. A whole-repo run does not deep scan every workspace; write the repo root `AGENTS.md` (monorepo wide tooling, shared conventions) plus a light stub per workspace from its manifest, no code scan, with root pointers. The full conventions/gotchas/key files scan happens when the engineer runs `/audit packages/api` (Phase 3) or first builds there. A spot inside a workspace that warrants its own doc (`packages/ui/src/mdx/`) gets one in addition to the workspace root doc, linked from it. A doc already buried in a workspace with no workspace root doc: ask: "`packages/ui` has a context file at `src/mdx/` but none at its root. Move it up to `packages/ui/AGENTS.md`, or keep it as a nested doc under a new `packages/ui/AGENTS.md`?" On move: relocate it to the workspace root. On keep nested: create the workspace root `AGENTS.md` AND keep the deep one, linked from root. Migrate legacy provider-file content per the convention above. Apply `MONOREPO=yes` plus the workspace list as you write.
-
-Legacy migration (any phase): on `ROOT_LEGACY`, before proceeding ask permission: "I found a provider-specific context file with project context but no `AGENTS.md`. I'll move its content into a new `AGENTS.md` (so all compatible tools read it) and replace the provider file with a pointer. Proceed?" On yes: copy the content verbatim into `AGENTS.md`, then replace the provider file with a pointer; `AGENTS.md` now exists, so continue as Phase 4 (gap-fill). On no: leave both untouched and continue without migrating. Same for any nested provider-specific context file.
-
-### Route to the selected phase
-
-Phase 0 (ambiguous) is handled inline below. For Phases 1 to 4, read only the matching mode file, then follow it:
-
-- Phase 1 (greenfield setup) → `modes/greenfield.md`
-- Phase 2 (whole-repo scan) → `modes/whole-repo.md`
-- Phase 3 (area scan) → `modes/area.md`
-- Phase 4 (gap-fill) → `modes/gapfill.md`
-
-Do not read the other mode files. The greenfield and whole-repo modes additionally read `modes/tool-skills.md` for the Agent Skills / MCP sweep (skip it for area and gap-fill runs).
-
-### Phase 0: Classify (only when `pre-flight` is ambiguous)
-
-Don't guess. Ask once via your agent's interactive option picker (`AskUserQuestion` on Claude Code), or plain text with the same options. Mark one option `(recommended)` by whichever signal is stronger (a scaffold like tree with a manifest but little history leans New; real feature code and deep history leans Existing), and the picker adds a free text custom slot last:
-- question: "I can't tell if this is a new project or an existing codebase (<state why: e.g. 'a manifest exists but I see no source in a language I recognise', or 'files look like untouched scaffolding'>). Which is it?"
-- header: "Project state"
-- options: 1. `New project`, "I'll ask for your coding standards and seed the context." → Phase 1 (read the manifest/scaffold for the stack; still ask standards). 2. `Existing codebase`, "I'll scan what's here and document it." → Phase 2.
-
-### After all phases
-
-If no `AGENTS.md` was written when it should have been (the file is missing/empty), report the failure and do it again; don't relay success it didn't produce. Otherwise relay the report: what was discovered (2 to 4 bullets), what was written (file paths), what was proposed or skipped (if existing files were found).
-
-## Pattern presets
-
-See `patterns/` for the four coding style presets used in Phase 1 (greenfield mode).
-
-## Writing guide
-
-See `agent-prompt.md` (the main thread reads it at write time; its per phase instructions and `AGENTS.md` templates).
+- `agent-prompt.md`: concise context-writing and reconciliation rules.
+- `modes/greenfield.md`, `modes/whole-repo.md`, `modes/area.md`, `modes/gapfill.md`: optional phase guidance.
+- `modes/tool-skills.md`: optional targeted discovery when it materially helps.

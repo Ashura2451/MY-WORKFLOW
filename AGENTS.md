@@ -9,14 +9,13 @@ their own `.aios/` directory.
 
 ## Engineering workflow
 
-Use the workflow in the order required by the objective:
-
-`idea -> scope -> audit -> architect -> design -> develop -> check verify -> test -> check review -> document -> sync`
-
-The workflow remains adaptive; not every task requires every step, but every
-task requires a proportionate research pass. Material UI work requires design
-research before implementation even when `DESIGN.md` exists; smaller UI
-corrections use focused research without full design ceremony.
+Select capabilities according to the authorized outcome and actual risk,
+not a fixed skill sequence. A clear, narrow correction may proceed directly
+through implementation and focused verification. Consequential product or
+architecture choices use the Planner; specialist skills are invoked only when
+useful. Research is proportional to uncertainty and decision impact, using
+current sources when facts may have changed. Meaningful UI work follows the
+approved design pathway; ordinary UI corrections reuse existing direction.
 
 ## Governing rules
 
@@ -53,4 +52,7 @@ governance docs, install/update guidance, compatibility pointers, templates,
 and Agent Skills under `skills/`. It does not maintain a consumer-style
 `.aios/`; consumer projects own their canonical truth files.
 
-- Design system: build all UI to `DESIGN.md` (art direction and the product build mandate); token values live in the project styling system.
+- UI authority: preserve applicable approved compositions and existing
+  product conventions. A project `DESIGN.md` is optional durable direction, not
+  a prerequisite or automatic replacement for a newer approved proposal.
+  Runtime styling/theme values belong in the consumer's actual platform system.

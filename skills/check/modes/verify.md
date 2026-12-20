@@ -27,11 +27,11 @@ Any Agent Skills client on macOS, Linux, or Windows. Run/launch snippets are ref
 ### Step 0: Pick the mode
 
 - Feature mode (default): the change adds or alters behavior. Confirm it does the new thing (Steps 1 to 5).
-- Refactor / regression mode: the change is behavior preserving (a refactor, a dedup, a rename; the task or spec says "behavior must not change"). "Works" means identical before and after: capture observable outputs before the change, capture them after, and diff. Automate it; this is the safety net for a project with no test runner.
+- Refactor / regression mode: the change is behavior preserving (a refactor, a dedup, a rename; the task or spec says "behavior must not change"). "Works" means preserving the specified observable contracts and user behavior. Compare relevant before/after evidence when it can be obtained safely; normalize known nondeterminism such as timestamps or generated identifiers. Use existing tests and contract evidence when a full dual-runtime comparison is disproportionate or unavailable.
 
-### Step 0a: Refactor mode: before/after diff (spawn a subagent)
+### Step 0a: Refactor mode: proportionate behavioral comparison
 
-Only in refactor mode. It drives the app twice and holds two output sets, so run it in a subagent to keep the main context clean:
+Only in refactor mode. Select representative affected behavior and compare before/after evidence when feasible. Use a separate helper only when it materially reduces complexity and is available:
 - Use an available helper with the capabilities required for the comparison;
   do not assume that a helper, model switch, browser, or HTTP tool exists. Give
   it a focused verification description and only the repository and runtime
@@ -44,8 +44,8 @@ Only in refactor mode. It drives the app twice and holds two output sets, so run
      host requires isolation; record the reason and remove only that temporary
      worktree afterward. Otherwise use the project's existing reversible
      before/after mechanism and preserve unrelated changes.
-  3. Capture AFTER: with the change applied, start the app, hit the same surfaces the same way, save the outputs.
-  4. Diff before vs after per surface. For a behavior preserving change they must be byte identical (modulo intentional, documented differences). Report any diff as a regression.
+  3. Capture AFTER: with the change applied, exercise the same relevant behaviors, using comparable inputs and environments where practical.
+  4. Compare before and after behavior against the relevant observable contracts. Normalize expected nondeterminism and distinguish permitted implementation/output differences from semantic regressions. Investigate material deviations; do not require byte-identical outputs when the contract permits variation.
 - Relay: surfaces diffed, identical vs differing, the exact diff for any that changed → run `/debug`. Then stop (skip the feature mode steps).
 
 ### Step 0b: Load the spec contract (if a governing spec exists)
@@ -95,14 +95,20 @@ In order:
    - Library → exercise the public API via a tiny scratch script or the REPL.
    - Background job / worker → trigger the job and watch it run to completion.
 
-Can't tell how to launch it? Ask the engineer for the start command before proceeding.
+First inspect the project's manifests, scripts, documented commands, existing
+runner and environment. Ask for a start command only if it remains genuinely
+unknowable and material to verification. Do not launch or install dependencies
+that require authorization; distinguish unavailable execution from a failed test.
 
 ### Step 3: Run and exercise
 
 Launch the app (prefer a background process so you can interact with it). Use a connected MCP where it makes the check real: a browser automation MCP to drive the UI (navigate, click, type, submit, screenshot); a database MCP to confirm the live schema for a data layer criterion (the migration applied check in Step 4b: proof the column really exists, not an assumption). For heavier interaction, spawn a subagent with the tools to drive the browser/CLI and capture evidence, keeping the main context clean. Per scoped behavior:
 - UI → navigate to the affected route, exercise the relevant journey
   (including its outcome and material error/empty/loading states), and inspect
-  the rendered result. A successful page response alone is not proof.
+  the rendered result. For material UI work, compare the actual implementation
+  with the baseline evidence and approved Design Proposal at comparable
+  affected routes, roles, states, and viewports; link the inspected captures to
+  their source revision. A successful page response alone is not proof.
 - Shared shell, router, document-level styling, or global theme change → in
   addition to direct route loading, exercise one representative in-app
   navigation into and out of the affected surface, including its return path;
@@ -176,13 +182,13 @@ Update the scope: if this feature is on the scope (`docs/scope/`) and the verdic
 
 On FAIL or BLOCKED, tick nothing and report the gaps. Advise `/clear` before moving to a new feature (the spec and `verify.md` hold the state, so a fresh session loses nothing and stays cheap).
 
-**Confirm the update as a closing gate** (don't skip it): state in the report exactly what you ticked in each file, e.g. "Scope: ticked `Verify it`. Spec: status → `Accepted`." No matching scope row → say so ("no scope row matched `<feature>`"), don't finish silently.
+**Status and truth maintenance:** Report what was actually verified. Do not automatically mark scope tasks complete or set a specification to `Accepted` merely because one verification mode ran. If the assigned Executor is authorized to maintain the relevant local record, update it only from adequate evidence and according to project rules; otherwise identify the required update without editing unrelated files.
 
 ```
-Lead with the verdict; list only what failed or is owed; point to verify.md for the rest (per `docs/conventions.md`). Template:
+Lead with the verdict; list only what failed or is owed; point to verify.md for the rest (using the consumer project's actual reporting conventions, if any). Template:
 
 ```
-## /check verify <feature> Â· <PASS | FAIL | BLOCKED>
+## /check verify <feature> · <PASS | FAIL | BLOCKED>
 
 **<PASS: all N behaviors met, every specced surface built · FAIL: M of N failed · BLOCKED: K couldn't be exercised>.**   (never PASS or ✅ if you did not actually run the app; say "not started")
 Next (this feature's next unticked box in the scope): PASS → `/test <feature>` if a `Test it` box remains, else the next feature · FAIL → `/debug <feature>` · missing surface → `/develop <feature>` · BLOCKED → what's needed to run it

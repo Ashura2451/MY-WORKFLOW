@@ -137,10 +137,10 @@ When `scope.md` outgrows a comfortable scan (roughly a dozen plus features acros
 
 ## Completion report block
 
-Lead with what the pass produced and the first step; the approach, tier, and full list are in the scope file itself (per `docs/conventions.md`). Template:
+Lead with what the pass produced and the first step; the approach, tier, and full list are in the scope file itself (using the consumer project's actual reporting conventions, if any). Template:
 
 ```
-## /scope <plan | replan | add> Â· <product, one line>
+## /scope <plan | replan | add> · <product, one line>
 
 **<N> features planned (<M> already on the scope, <K> deferred), build approach <name>, workflow <tier>.**
 Next: /clear, then <the first justified action, often `/develop <outcome>`; use `/architect` only when a consequential decision warrants it>

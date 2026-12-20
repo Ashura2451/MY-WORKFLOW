@@ -1,3 +1,17 @@
+## 2026-12-20: Independent whole-framework coherence refinement (local working archive)
+
+- Corrected a malformed bundled sync prompt containing an accidental provider-specific example and a broken relative Markdown link.
+- Removed fixed skill-routing and universal `DESIGN.md` assumptions from the always-loaded entrypoint.
+- Made UI font/media sourcing preserve approved compositions, legal asset use, and realistic project constraints rather than force arbitrary substitutions or owner placeholder menus.
+- Replaced rigid component, heading, token and responsive mandates with platform-aware guidance and evidence-based visual verification.
+- Let `/check` infer verification versus review from the task instead of forcing a routine mode-selection question; improved fallback when the working tree is clean.
+- Prevented testing scope from collapsing to the last commit or from ignoring behavior changes in configuration/migrations/styles.
+- Repaired inherited `docs/conventions.md` assumptions in skill report instructions; reporting now uses the consumer's actual conventions when present.
+- Reduced the capability catalog's per-task reporting overhead, corrected optional root-context mirroring, and improved release/schema-state distinction.
+- Kept release authority, canonical `.aios/` truth, local-only policy, existing Planner/Executor separation, and approved design review boundaries unchanged.
+- Fixed the governance section-check helper's negative self-test so that it actually evaluates the missing-principle case.
+- This entry reports source changes and local structural validation only. It does not claim live multi-agent trials.
+
 # SYSTEM_CHANGELOG
 
 > Operational evidence. This file is not canonical truth.
@@ -5,6 +19,80 @@
 Consumer-project canonical truth remains `.aios/vision.md`,
 `.aios/architecture.md`, and `.aios/repo_truth.md`; this framework checkout
 does not maintain those files.
+
+## 2026-12-19 — Whole-framework effectiveness audit remediation
+
+- Updated the full governance-contract assertion set to match the exact
+  current authority/context wording rather than requiring superseded phrases.
+
+
+- Reconciled remaining exact-text governance assertions with current Git, audit,
+  sync, test, and architecture guidance after a full 268-assertion source check.
+
+
+- Made section-scoped governance assertions tolerant of Markdown line wrapping while still bounded by the selected heading, with a negative fixture for cross-section matches.
+
+
+- Applied immutable source revision pinning to both initial installation
+  and updates; installation metadata advances only after a reconciled,
+  validated update.
+
+
+- Separated risk assurance from action authority. Risk level now scales
+  safeguards and evidence; authorization is required at specific reserved
+  action boundaries rather than for ordinary reversible engineering steps.
+- Simplified architecture decision support: removed staged interviews,
+  mandatory registry discovery, and absolute architecture prescriptions.
+  Consequential decisions retain evidence, owner authority, explicit rationale,
+  and optional durable records.
+- Made AGENTS.md optional operating context rather than canonical truth.
+  Audit and sync now prioritize .aios truth, repository-native evidence, and
+  durable context only where it materially helps future work.
+- Made test preferences optional, removed the fixed 15-file batching threshold,
+  inferred existing runners from repository evidence, and retained explicit
+  authorization before dependency/configuration installation.
+- Reconciled Git base/commit guidance with repository conventions and actual
+  upstream/default-branch evidence. Installation now records the requested ref
+  and resolves it to an immutable full commit SHA before copying.
+- Added source-level qualification for existing approved design directions.
+  Live Planner/Executor trials and local shell validation remain NOT VERIFIED.
+
+## 2026-12-19 — Align governance assertions with role guidance
+
+- Replaced stale full-sentence checks for small UI corrections and Executor
+  authority with section-scoped checks of the actual proportionality and role
+  responsibilities. The research guide and authority model already expressed
+  these rules; no redundant source wording was added.
+- Kept Business Owner approval scoped to consequential new visual direction,
+  and asserted that existing approvals and bounded delegation do not restart
+  the gate. Routine corrections remain autonomous.
+
+## 2026-12-19 — Planner-led design evidence and approval pathway
+
+- Connected the existing human-mediated Planner/Executor handoff for material
+  UI work: Executor baseline evidence, Planner research and original
+  compositions, Business Owner decision, autonomous Executor implementation,
+  and comparable final evidence. Kept the pathway proportional for routine
+  corrections and already-approved directions.
+- Added optional Design Evidence Packet, Design Proposal, Business Owner
+  decision, and implementation-evidence blocks to `HANDOFF.md`. Existing UI
+  captures use synthetic data, redaction, route/state/viewport mapping, and
+  source/environment provenance; greenfield work does not invent screenshots.
+- Clarified that task-specific approved compositions govern their identified
+  surfaces, while `DESIGN.md` remains a durable project contract only when
+  justified. Preserved non-conflicting design rules and existing token names.
+- Restored the distinction between standalone image assets/palettes and
+  inspectable interface compositions. An image/frame qualifies only when it
+  depicts the intended interface and exposes its structural relationships;
+  aligned the research, UI source guidance, and regression assertions.
+- Removed inherited fixed-token and automatic design-file assumptions from
+  the image route, made connected design tooling optional, reconciled
+  `DESIGN.md` validity with the actual template and compatibility formats,
+  and replaced stale `/test` / `docs/conventions.md` reporting assumptions.
+- Added six design/operations qualification scenarios as `NOT VERIFIED`,
+  plus focused governance assertions. Corrected the development decision gate
+  and clarified that read-only migration-status inspection does not trigger
+  migration or full data-integrity work. No live agent run is claimed.
 
 ## 2026-12-17 — Outcome fit, visual fidelity, and evidence integrity
 

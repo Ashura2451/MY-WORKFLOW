@@ -125,8 +125,13 @@ In the consumer repository:
    repository.
    Record any paths that the local-only policy below covers if they are
    already tracked by Git before changing files.
-2. Obtain the source repository at the requested release, tag, or commit. If
-   none is supplied, record the current `main` commit before copying.
+2. Obtain the source repository at the requested release, tag, or commit.
+   Resolve the requested ref to a full immutable commit SHA before copying. If
+   none is supplied, identify the repository's actual default branch from
+   hosting metadata or a locally verified default-branch reference, then
+   resolve it to a full commit SHA. Do not assume `main` or `master`. Record
+   both the requested ref and resolved SHA; if no ref can be verified, stop and
+   obtain an explicit source revision rather than recording a floating branch.
 3. Review these canonical source files from that checkout:
 
    ```text
@@ -175,8 +180,9 @@ In the consumer repository:
      files, into the one native skill directory for the chosen profile. Do
      not create duplicate provider skill directories.
    - Create `.orchestra/ORCHESTRA-SOURCE.md` if absent, recording the
-     canonical URL, source commit or tag, installation date, selected
-     profile, native skill directory, and copied paths. Preserve existing
+     canonical URL, requested ref (tag, branch, or commit), resolved full
+     source commit SHA, installation date, selected profile, native skill
+     directory, and copied paths. Preserve existing
      metadata; reconcile it explicitly when it describes another install.
      This is installation metadata, not project truth.
 
@@ -350,12 +356,17 @@ separate project setup procedure.
    above. Preserve an explicit prohibition or legacy marker; an absent setting
    remains absent and does not disable ordinary local Git behavior or require a
    new owner activation choice.
-3. Obtain the requested newer source commit and perform a three-way comparison
-   of prior source, local installation, and target source for every managed
-   file before replacement. Use `git diff --no-index` or the IDE's file
-   comparison; do not copy over local changes blindly. When prior source is
-   unavailable, use installed metadata and path/reference evidence, preserve
-   unknown provenance, and report the limitation.
+3. Resolve the requested update ref (tag, branch, or commit) to a full
+   immutable source commit SHA before comparing or copying. Record both the
+   requested ref and resolved SHA. Do not follow a floating branch during the
+   update. Use this exact commit for a three-way comparison of prior source,
+   local installation, and target source for every managed file before
+   replacement. Use `git diff --no-index` or the IDE's file comparison; do
+   not copy over local changes blindly. When prior source is unavailable, use
+   installed metadata and path/reference evidence, preserve unknown provenance,
+   and report the limitation. Advance `.orchestra/ORCHESTRA-SOURCE.md` to the
+   new requested ref and resolved SHA only after the complete update is
+   reconciled and validated; preserve the previous metadata if conflicts remain.
 4. Classify each managed path:
 
    - unchanged locally: safe to update after review;

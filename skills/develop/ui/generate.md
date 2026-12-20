@@ -25,13 +25,20 @@ visual language before choosing a direction.
   different approaches, and recommend a product-fit direction. Ask the owner
   only when a consequential brand or product preference cannot be inferred.
 
-For a material redesign or composition-heavy screen, establish an inspectable
-visual target before production implementation. Use an approved reference,
-annotated layout, lightweight prototype, or wireframe. It should show the
-defining hierarchy, major regions, image/copy relationships, density, spacing,
-and responsive changes. Abstract adjectives and a token palette alone do not
-define composition. Small corrections and isolated components do not need a
-separate prototype.
+For meaningful greenfield UI or material redesign, follow the design pathway
+in `HANDOFF.md`. The Planner develops the task-specific creative proposal unless
+the Business Owner explicitly delegates that decision. A consequential new
+visual direction requires approval of its identified proposal revision before
+substantial production implementation, unless already approved or delegated.
+For a material redesign or composition-heavy screen, the inspectable target
+may be an approved frame depicting the intended interface, annotated layout,
+lightweight prototype, or wireframe. It should show the defining hierarchy,
+major regions, image/copy relationships, density, spacing, primary action,
+and responsive changes. A standalone image asset, mood board, or palette is a
+visual reference, not a composition target; use it within an inspectable
+interface composition. Abstract adjectives or a generic `DESIGN.md` alone do
+not define composition. Small corrections and isolated components do not need
+a separate prototype.
 
 ## B2: Derive a coherent system, not a stock recipe
 

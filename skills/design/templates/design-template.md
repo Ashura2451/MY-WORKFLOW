@@ -70,6 +70,8 @@ List concrete design rules that implementation must follow.
 
 ## Implementation notes
 
+- Authoritative token source path(s): identify the actual project styling/theme files
+- This durable design contract does not replace task-specific approved compositions or Business Owner decisions
 - Keep token values in the project styling system
 - Use semantic tokens instead of hard-coded color decisions
 - Review runtime UI against this document before declaring completion

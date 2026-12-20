@@ -1,19 +1,12 @@
-# Audit Mode: area scan (Phase 3)
+# Audit mode: area inspection
 
-Trigger: a path or area name was given (e.g. `/audit src/auth`).
+Trigger: a specific repository path or area was supplied.
 
-Pre-flight additionally:
-1. Check the area path exists. If not: stop immediately, tell the engineer "Path `<area>` not found. Check the path and try again.", and do nothing further.
-2. Root `AGENTS.md` (the canonical file): missing, with no legacy provider context file to migrate → run the whole-repo scan (`modes/whole-repo.md`) fully first (write root AGENTS.md plus any optional provider pointer that is already present, requested, or adapter-required), then continue with the area scan. Only a legacy provider context file exists → run the legacy migration first. Exists → proceed directly.
-3. Check if `<area>/AGENTS.md` exists; note present or missing.
+1. Check that the path exists. If not, report the exact missing path and stop.
+2. Read the nearest project context, relevant .aios truth, applicable specs, the area's key source files, tests, local configuration, and relevant consumers.
+3. Report the area's responsibility, commands, conventions, integrations, risks, and material gaps. Compare these with root context where present.
+4. Do not create a root AGENTS.md merely because it is absent. Do not create a nested AGENTS.md unless distinct, durable area knowledge would materially help future work.
+5. Preserve curated files. For a new file, write only when requested or authorized. For an existing curated file, propose changes rather than overwriting it.
+6. If a fact belongs in root context, provide the exact suggested line and rationale. Do not ask the owner to decide ordinary technical conventions.
 
-The main thread writes the area's `AGENTS.md` itself, following the AREA phase in `agent-prompt.md`. Reading the area is the expensive part: for a large area, offload it to a read-only helper using an efficient model supported by the current executor, without inheriting the session model, and require a compact map before writing from it. For a small area, read it directly. Read `agent-prompt.md` at write time. The inputs to apply: `PHASE=area`, `AREA=<path>`, root AGENTS.md path, area AGENTS.md path or MISSING. Add the nested pointer line to root `AGENTS.md` via the available edit capability; do not create root again. The AREA phase produces its `Root gaps flagged` output for you to handle below.
-
-After writing, handle the `Root gaps flagged` section:
-- `ROOT_GAPS: none` → relay the full report, done.
-- Gaps exist → ask (one option marked recommended, the picker adds a free text custom slot last): Question: "I found things in `<area>` not reflected in root AGENTS.md. What should I do?" Option 1: `Add them now (recommended)`, description: "I'll apply the additions immediately". Option 2: `Show me the diff`, description: "Print exactly what would change; I'll apply it manually". Option 3: `Skip for now`, description: "Leave root AGENTS.md as is".
-- On `Add them now`: locate the `ROOT_GAPS:` block and extract each line starting with `- ` (each holds the exact markdown to insert and the target section, `target section: ## <section>`). Apply one Edit call per gap into root `AGENTS.md`. Do not paraphrase.
-- On `Show me the diff`: print each addition as a fenced markdown block with the target section labelled. Do not write.
-- On `Skip for now`: do nothing.
-
-Relay the full report after the choice is applied.
+Report observed evidence, assumptions, changes/proposals, and what could not be inspected.

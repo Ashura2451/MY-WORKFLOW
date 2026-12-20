@@ -20,6 +20,8 @@ reject_text() {
 }
 
 require_text "$install" '## Single installation procedure'
+require_text "$install" 'Resolve the requested ref to a full immutable commit SHA'
+require_text "$install" 'resolved full'
 require_text "$install" 'no second setup procedure is needed'
 require_text "$install" '## Truth backup and interrupted installation recovery'
 require_text "$install" '## Git capability and migration'

@@ -34,12 +34,17 @@ material is absent, compatibility and protected data remain intact, and normal
 build/test/runtime workflows do not recreate retired artifacts. A passing test
 suite or clean Git status is not sufficient by itself.
 
-`/check` is the gate before merge. Two modes, separate jobs, usually both, verify first:
+`/check` supplies verification and review evidence at the relevant acceptance
+boundary. These are distinct activities, not an obligatory pair on every
+change:
 
-- **`verify`** (runtime proof): run the real app and watch the change behave. Proves it works and conforms to the spec (every acceptance criterion met, every specced surface built), which green tests never reveal. Read only on code, no durable files, main thread. Typically after `/develop`.
-- **`review`** (fresh model code review): a senior read of the diff on a **different model than wrote the code** (a model reviewing its own output shares its blind spots). Writes findings ranked by severity to `docs/reviews/`. Read only. Typically before a PR.
+- **`verify`** (runtime proof): run the real app and watch the change behave. Observes the changed runtime behavior and checks applicable acceptance criteria that static tests cannot establish; report any criterion not exercised. Read only on code, no durable files, main thread. Typically after `/develop`.
+- **`review`** (critical diff review): challenge implementation, compatibility,
+  security, and maintainability, ideally using a genuinely distinct reviewer.
+  Record actionable findings with provenance; a `docs/reviews/` file is optional
+  unless project policy requires it. Typically used for material changes.
 
-For substantial UI work, `verify` and `review` must also check the actual runtime appearance against `DESIGN.md` and the project's design direction. A green test suite is not enough for material visual work.
+For substantial UI work, verification checks the actual runtime appearance against the applicable approved Design Proposal and current product direction, including `DESIGN.md` only when present and relevant. A green test suite is not enough for material visual work.
 
 Neither mode edits code. `verify` points failures at `/debug` or `/develop`; `review` reports findings to fix.
 
@@ -52,32 +57,31 @@ independence gate passed. Review and verify records must identify the source
 revision/working-tree state; if affected files change after validation, rerun
 the affected checks before relying on them.
 
-## Pick the mode (route before doing anything else)
+## Select verification and review from the actual outcome
 
-First step, before reading any mode file or touching the repo. Look at what followed `/check`:
+Honor an explicitly requested `verify`, `review`, or `both` mode. Otherwise,
+infer the needed activity from the authorized task and its acceptance boundary:
 
-- **Starts with `verify` (or `run`)** → read `modes/verify.md`, follow it fully. Pass remaining arguments (feature name, scope) through.
-- **Starts with `review`** → read `modes/review.md`, follow it fully. Pass the steering through unchanged (e.g. `/check review with opus`, `/check review uncommitted`).
-- **No mode word, or ambiguous** (bare `/check`, or a feature name with no mode like `/check auth`) → do NOT guess, do NOT default. Show the two options as a plain text panel and **stop and wait** for the engineer's choice.
+- Verify when the request is to demonstrate that a change works in the actual
+  runtime or to confirm observable acceptance criteria after implementation.
+- Review when the request is to critique a diff, pull request, implementation
+  quality, or readiness for merge.
+- Do both when the material outcome genuinely needs runtime evidence and an
+  independent implementation challenge, using existing valid evidence where
+  possible rather than automatically repeating it.
 
-**How to present the choice (plain text, works on every agent, no interactive modal):**
+For a bare `/check` or `/check <feature>`, use the available assignment,
+Completion Report, risk and repository state to make a reasonable choice and
+state which activity is being performed. If the distinction would materially
+change the work and cannot be established from context, ask one focused
+question. Do not present a mandatory menu for an otherwise clear assignment.
 
-Print exactly this, then stop and wait. Do not assume `verify` until they answer. Route on their typed word (`verify` / `review` / `both`).
-
-```
-Which check do you want to run? Type one:
-  • verify  run the real app and prove the change works against its spec (usually right after /develop)
-  • review  a fresh model senior read of the diff, ranked findings (usually right before a PR)
-  • both    verify first, then review
-```
-
-No interactive picker or modal is required: a typed choice shown inline works
-across environments. Native argument hints are optional; the inline panel is
-the portable path.
-
-If a feature name came with no mode (`/check auth`), carry it as the target once they pick; still ask the mode.
-
-Do not mix modes in one run. On **both**, do `verify` first, then offer `review` next.
+Read only the selected guide (`modes/verify.md` or `modes/review.md`). If both
+are relevant, perform verification first when practical, then review. The
+activities remain distinct and must report their own evidence; performing one
+never establishes that the other passed. Do not manufacture an independent
+reviewer or rerun adequate, revision-matched verification solely to complete
+a fixed sequence.
 
 ## Portability (any OS, any agent)
 

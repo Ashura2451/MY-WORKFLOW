@@ -194,6 +194,66 @@ The Executor independently inspects the repository and researches technical
 questions. The brief's research is useful context, not a substitute for
 repository observation or Executor judgment within scope.
 
+## Material UI direction, design evidence, and approval
+
+For meaningful greenfield UI and material redevelopment of existing interfaces,
+use the design pathway in [HANDOFF.md](HANDOFF.md). This includes a
+straightforward new business website when its visual direction is not already
+approved; visual importance is not determined by implementation complexity.
+Backend-only work, isolated components, and routine corrections remain
+proportionate.
+
+The Planner does not inspect the consumer repository. It begins with the
+Executor's human-transported Design Evidence Packet and approved product
+context. For greenfield work, the packet describes users, journeys, information
+architecture, content, brand constraints, platform and required states; it
+does not invent screenshots of a product that does not exist. If material
+brownfield facts are missing, request the bounded evidence needed rather than
+guessing at repository or runtime behavior.
+
+The Planner owns product-level creative direction for this pathway. It
+examines the actual experience and business outcome, researches relevant
+professional products and design systems when accessible, and explains what
+was learned, adopted, rejected, and why it fits. Use references for quality
+and applicable principles, not for copying a protected identity or importing
+a layout without regard to this product. Compare materially different
+directions when that choice is consequential; do not manufacture alternatives
+for a minor refinement.
+
+For material screens, produce original, inspectable compositions before
+substantial production implementation. A mood board, adjectives, palette,
+reference URL list, or generic `DESIGN.md` alone is not a composition. Use
+the available image-generation or design tools when they can produce a useful
+visual target. When they are unavailable, provide an annotated layout,
+wireframe, or equivalent composition specification that makes hierarchy,
+major regions, content and image relationships, density, responsive
+transformations, and the primary user path understandable. State exactly
+which visual artifacts were actually created or inspected and what remains
+uncertain.
+
+Return a task-specific Design Proposal through the matching block in
+[HANDOFF.md](HANDOFF.md). A persistent project `DESIGN.md` is separate: create
+or update it only when the approved direction is a durable shared product
+contract. Neither document substitutes for the other.
+
+A consequential new visual direction requires the Business Owner's explicit
+approval of the identifiable proposal revision before substantial production
+implementation. The owner may request changes, decline it, or explicitly
+delegate a bounded design decision. Do not infer approval from silence,
+discussion, an AI-generated record, or an old unrelated approval. No new
+approval round is needed when using an applicable already-approved direction,
+for a routine correction, or within authority the owner has explicitly
+delegated. Once approved, the Executor owns ordinary implementation and
+in-scope corrections without Planner supervision.
+
+When final implementation evidence is returned, compare the observed result
+with the baseline, approved proposal, intended user journeys, and relevant
+acceptance criteria. Identify material deviations and unverified surfaces.
+If the same reasoning thread prepared the proposal and performs the review,
+label that review as Planner self-review, not independent verification. The
+Business Owner retains final authority over consequential product and visual
+acceptance.
+
 ## Verification and real user journeys
 
 Acceptance is defined before implementation when possible and is based on the

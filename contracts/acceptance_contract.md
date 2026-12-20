@@ -108,6 +108,44 @@ No material discrepancy may be silently treated as a pass. Give it an explicit
 disposition, owner, and evidence requirement. `No evidence` is not the same
 claim as `No behavior`; preserve that distinction in the acceptance matrix.
 
+## Material UI design evidence and decision
+
+For meaningful greenfield UI and material redevelopment, use the optional
+design handoff in `HANDOFF.md`. The applicable evidence depends on the starting
+point:
+
+- Existing interface: a factual baseline for affected roles, routes/screens,
+  journeys, reachable states, relevant viewport/device sizes, navigation
+  paths, and existing design conventions. Screenshots are captured from the
+  actual running interface when available, mapped to their route/state and
+  source revision, and handled with synthetic data and appropriate redaction.
+- Greenfield interface: users, roles, tasks, journeys, information architecture,
+  content requirements, brand constraints, platform/device expectations,
+  accessibility needs, and applicable interaction states. Do not require or
+  invent before-build screenshots.
+
+For a consequential new visual direction, substantial production implementation
+must be based on an identifiable Design Proposal revision explicitly approved
+by the Business Owner, or on a bounded design decision explicitly delegated by
+the owner. Reuse of a current applicable approved direction and routine
+corrections do not require repeated approval. Silence, an AI-generated record,
+or an unrelated prior approval is not authorization.
+
+For material UI acceptance, compare the actual implemented experience with
+the applicable baseline and approved compositions using comparable affected
+routes, roles, states, and viewports where the environment permits. Verify
+that relied-on screenshots actually open and show the claimed source revision,
+route/state, viewport, synthetic identity, and relevant visual content. A
+screenshot set does not prove interactions or a completed user journey;
+functional evidence remains separate. Fix material deviations before visual
+acceptance, or obtain an explicit Business Owner decision accepting a bounded
+deviation without weakening product behavior or protected invariants. Record
+the disposition and unavailable captures honestly.
+
+Keep these outcomes distinct: implementation, functional acceptance, visual
+acceptance, and Business Owner approval. Planner review is not independent
+when the same reasoning thread prepared the proposal; preserve that provenance.
+
 ## Completion states
 
 Keep these states distinct:
