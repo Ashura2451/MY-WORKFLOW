@@ -71,6 +71,13 @@ integration="$root/skills/integration-contracts/SKILL.md"
 reliability="$root/skills/reliability-operations/SKILL.md"
 ai_systems="$root/skills/ai-systems/SKILL.md"
 
+# Core cross-role systemic resolution: protect the principle rather than exact prose.
+require_section_text "$planner" '## Problem framing for reported defects' 'violated user/business invariant'
+require_section_text "$executor" '## Systemic problem resolution' 'smallest **sufficient** systemic repair'
+require_section_text "$root/skills/debug/SKILL.md" '## Artifact ownership' 'confirmed defect class'
+require_section_text "$acceptance" '## Systemic defect-resolution acceptance' 'representative affected consumers'
+require_section_text "$verify" '## Systemic defect acceptance' 'original reproduction'
+
 require_text "$planner" 'Every planning task receives a proportionate research pass.'
 require_text "$planner" '## Proactive product-gap discovery'
 require_text "$planner" 'Explicit requirement'

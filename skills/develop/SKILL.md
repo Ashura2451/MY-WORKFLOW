@@ -38,6 +38,8 @@ identifier the primary identity of permanent application code or tests, or
 create one permanent runner per outcome by default. Keep isolated research and
 temporary orchestration separate from reusable production functionality.
 
+For reported defects, the original failing surface does not by itself delimit the remedy. Determine the violated invariant and actual shared cause, inspect plausible affected consumers and adjacent workflows, then repair the confirmed defect class within the authorized objective. Avoid both superficial single-screen patches and speculative whole-repository rewrites. Use `/debug` guidance when cause is uncertain; do not turn it into a separate approval milestone. Verify representative affected and unchanged behavior, especially permissions, data boundaries, state transitions and recovery. Escalate consequential scope or policy changes rather than silently expanding the authorization.
+
 Ordinary development also includes proportional stewardship in the affected
 area: remove code directly superseded by the change, keep related consumers and
 documentation consistent, avoid unnecessary dependencies or generated output,

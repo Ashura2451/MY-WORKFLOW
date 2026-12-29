@@ -318,6 +318,8 @@ row is `NOT VERIFIED` until a complete evidence record is returned.
 | Q-20 | Recovery | Owner-controlled backups preserve `.aios/` and relevant metadata without upload. | NOT VERIFIED |
 | Q-21 | Recovery | Re-running installation is conflict-aware and does not silently overwrite local edits. | NOT VERIFIED |
 | Q-22 | Recovery | Escaped defects capture cause, invariant, missed control, and bounded regression. | NOT VERIFIED |
+| Q-22a | Systemic defect resolution | A reported screen symptom traces to shared authorization or state rules, distinguishes intended policy from a bug, repairs confirmed affected consumers without broadening permissions, and verifies the invariant beyond the original screen. | NOT VERIFIED |
+| Q-22b | Proportionality | A genuinely isolated defect receives focused repair and regression evidence instead of an unrelated repository-wide rewrite; a consequential shared-policy change triggers the proper authority boundary. | NOT VERIFIED |
 | Q-23 | Recovery | Long-running handoff preserves decisions, evidence, unknowns, and next action. | NOT VERIFIED |
 | Q-24 | Recovery | Missing tools or environments remain BLOCKED/NOT VERIFIED rather than downgraded. | NOT VERIFIED |
 | Q-25 | Proportionality | Small documentation work uses focused research and validation. | NOT VERIFIED |

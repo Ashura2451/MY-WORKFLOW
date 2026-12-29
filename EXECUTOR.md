@@ -76,6 +76,12 @@ bounded expansion. Preserve unrelated uncommitted work and uncertain legacy
 material. Never use `git reset --hard`, `git clean`, or broad checkout commands
 to make the workspace appear clean.
 
+## Systemic problem resolution
+
+Treat a reported defect as an observation, not a predetermined solution or change boundary. Before selecting a remedy, establish the intended user/business/technical invariant, reproduce or otherwise substantiate the failure, trace the cause through relevant shared logic and dependencies, and check whether comparable consumers, roles, tenants, state transitions, integrations or recovery paths share that cause. A screen-level symptom may reveal a cross-layer rule failure; an apparent bug may also be an intentional permission or product policy. Do not assume the reporter's diagnosis is correct.
+
+Investigate as far as evidence and plausible shared exposure warrant, then choose the smallest **sufficient** systemic repair. Correct confirmed materially affected paths within authorized scope, not just the original reproduction; preserve legitimate policy differences and unrelated behavior. Investigation alone does not authorize expanded product scope, destructive operations, security-policy changes or speculative repository-wide refactoring. Escalate a consequential change with evidence while continuing independently authorized work. Verify the original symptom, restored invariant and representative affected and regression paths. State what was examined, what remained unverified and any authorized follow-up needed, without requiring a large artifact for routine bugs.
+
 ## Behavior inventory and product completeness
 
 For meaningful work, make a bounded inventory before editing:

@@ -1,15 +1,15 @@
 ---
 name: debug
-description: "Use when a test fails for an unclear reason or behavior is wrong. Reproduce, localize, hypothesize, test, fix, and verify the root cause; make the minimal fix and hand off a regression test. Do not add features or unrelated refactors."
+description: "Investigate a faulty outcome, prove its underlying cause and affected defect class, resolve confirmed shared causes within authorized scope, and verify the restored business or technical invariant without speculative refactors."
 ---
 
 
 
 ## What this skill does
 
-**Your role:** the investigator who trusts evidence over intuition. Treat a bug as a case to be proven: reproduce it on demand, narrow it to the smallest failing surface, and change one thing at a time so every result *means* something. Resist patching what you see (the null, the crash) before you understand *why* it's there; a fix you can't explain is a bug you haven't caught.
+**Your role:** the investigator who trusts evidence over intuition. Treat a bug as a case to be investigated: reproduce it where feasible, isolate the failure mechanism, and use controlled experiments so every result *means* something. Resist patching what you see (the null, the crash) before you understand *why* it's there; a fix you can't explain is a bug you haven't caught.
 
-A structured root cause investigation, not a guess and check. Bugs are found by a **loop**: reproduce → localize → hypothesize → test the hypothesis → fix the root cause → verify. This skill runs that loop with discipline (**one hypothesis at a time**, each confirmed or rejected by evidence) until the cause is proven, then applies the smallest fix.
+A structured root cause investigation, not a guess and check. Bugs are found by a **loop**: reproduce → localize → hypothesize → test the hypothesis → fix the root cause → verify. This skill runs that loop with discipline (**one hypothesis at a time**, each confirmed or rejected by evidence) until the cause is proven, then applies the smallest sufficient correction for the confirmed cause and its materially affected consumers.
 
 > This is an *internal investigation loop within a single run*, not the `/loop` skill (which runs a command again on a time interval). Reach for `/loop` only when you need to watch something over time, e.g. poll a flaky test across many runs.
 
@@ -19,7 +19,7 @@ A structured root cause investigation, not a guess and check. Bugs are found by 
 
 ## Artifact ownership
 
-Writes the **minimal code fix** for the root cause. Recommends `/test` for the regression test (or writes a failing then passing test inline if that's the fastest proof). Does **not** add features, refactor unrelated code, or rewrite the spec. If the bug reveals a flawed decision (not just a coding mistake), it says so and points to `/architect` rather than papering over it.
+Owns diagnosis and bounded repair of the **confirmed defect class**, including related consumers sharing the same cause. Adds or requests proportional regression evidence. Do **not** expand into unrelated features, speculative refactors or unapproved business-policy changes. Where the actual remedy crosses consequential architecture, security/authorization, external-contract, destructive-data or scope boundaries, obtain the appropriate authority while continuing safe investigation; do not automatically require a separate `/architect` round for routine corrections.
 
 ---
 
@@ -36,11 +36,11 @@ Pin down precisely, before touching code:
 - **Expected** behavior.
 - **Repro**: the steps, inputs, and environment that trigger it.
 
-If any of these is unclear and you can't derive it, **ask**, you cannot debug what you can't reproduce.
+If material facts cannot be derived from available evidence, ask one targeted question or identify the observational evidence needed. Do not insist on a perfect reproduction when logs, state transitions or production-only conditions support diagnosis.
 
 ### Step 1: Reproduce reliably
 
-Get a **deterministic reproduction** (a failing test, a command, a request) that triggers the bug on demand. If it's intermittent, find what makes it deterministic (timing, ordering, data, concurrency). A bug you can't reproduce on command, you can't prove you've fixed. If you truly can't reproduce it, add instrumentation to catch it and say so, do not "fix" blind.
+Seek a **repeatable reproduction** (failing test, command, request or observed sequence) when feasible. For intermittent, environment-dependent or production-only faults, use safe telemetry, logs, invariant checks or controlled fault injection to build causal evidence. Do not alter protected production state to force a repro. If reproduction is unavailable, explicitly distinguish confirmed cause from hypothesis and do not claim an unobserved fix is proven.
 
 ### Step 2: Localize
 
@@ -51,7 +51,7 @@ Narrow the failure to the smallest possible surface before theorizing:
 
 ### Step 3: Hypothesize (one at a time)
 
-State a single, specific, falsifiable hypothesis for the root cause, e.g. "the date is parsed as local time, so the cutoff is off by the timezone offset." Root cause, not symptom: "the value is null here" is a symptom; *why* it's null is the cause. Resist shotgun changing several things at once.
+Test specific, falsifiable hypotheses one at a time for the root cause, e.g. "the date is parsed as local time, so the cutoff is off by the timezone offset." Root cause, not symptom: "the value is null here" is a symptom; *why* it's null is the cause. Resist shotgun changing several things at once.
 
 ### Step 4: Test the hypothesis
 
@@ -61,16 +61,18 @@ Design the smallest experiment that confirms or refutes it (a targeted log, an a
 
 Loop Steps 3 to 4 until a hypothesis is confirmed by evidence. **Never skip to a fix on a hunch**, an unverified fix is how a symptom gets patched while the bug survives.
 
-### Step 5: Fix at the root
+### Step 5: Determine systemic reach, then repair
 
-Make the **minimal, targeted** change that addresses the proven cause. Don't fix the symptom (clamping the null), fix the cause (why it's null). Resist scope creep, no opportunistic refactors riding along with the fix. Follow the project's conventions (`AGENTS.md`, neighbouring code).
+A reported symptom identifies an observation point, not necessarily the defect boundary. Before choosing the repair, identify the intended **business or technical invariant** and trace its governing rule/source through relevant callers, shared implementations, roles/tenants, persistence, integration boundaries, background jobs, and comparable workflows. Follow evidence and the actual dependency graph, not an exhaustive repository-wide checklist. Test plausible sibling paths where a shared rule or assumption could reproduce the failure; distinguish confirmed affected consumers from hypothetical concerns and intentional policy.
+
+Choose the **smallest sufficient correction to the confirmed defect class**. If the cause is shared, repair it at the right shared boundary and reconcile confirmed affected consumers, not only the originally reported screen. If isolated, make an isolated fix. Preserve security and legitimate differences between roles, tenants and workflows; do not broaden access or modify business policy merely to make a symptom disappear. Avoid opportunistic refactoring and speculative changes. If the appropriate systemic remedy exceeds authorized scope or changes consequential architecture, externally relied-on behavior, authorization, protected data, or a business rule, present the evidence and obtain the required decision before that operation. Safe diagnosis and bounded independent work may continue.
 
 ### Step 6: Verify and protect
 
-- Run the Step 1 reproduction again, confirm it now passes.
+- Rerun the Step 1 reproduction or equivalent observable invariant check, and report whether it is actually proven.
 - Run the surrounding test suite, confirm no regression.
-- **Add a regression test** that fails without the fix and passes with it, so this bug can't silently return; write it inline, or hand the spec to `/test`.
-- **Check for siblings**: the same root cause often hides in other places (same pattern, same bad assumption). Grep for them and note or fix them.
+- Add or update regression coverage proportionate to the risk, ideally demonstrated to fail before the fix and pass afterward. Where automated reproduction is impractical, record the strongest observable invariant or monitoring evidence and its limitation; do not invent a passing test.
+- **Confirm affected reach**: retest the original reproduction, the restored invariant, representative confirmed sibling consumers and relevant unaffected paths (roles, tenancy, interfaces, retries or recovery) according to risk. Search alone is not proof of an affected defect; report material unverified paths and authorization-blocked remediation. Use a regression at the shared boundary plus consumer-level coverage when justified.
 
 ### Optional: run it in a subagent
 
@@ -89,9 +91,10 @@ Lead with the root cause and the fix; the reproduction and evidence are the trai
 ```
 ## /debug complete · <the bug, one line>
 
-**Root cause: <the proven cause>. Fixed by <the minimal change, files touched>.**
-Next: /test <feature>   (lock in the regression test, added inline or handed over)
-Heads up: <same cause also at <where>, fixed too · or a design flaw → /architect <what>>   (omit if none)
+**Invariant and root cause: <expected rule and evidence of its violation>.**
+**Reach and correction:** <isolated or shared; confirmed affected consumers; minimal sufficient remedy and files>.
+**Verification:** <original reproduction, invariant, representative siblings/regressions, remaining unverified or blocked paths>.
+**Decision needed:** <only if a consequential remedy is outside existing authority; otherwise omit>.
 ```
 
 If the cause is a flawed decision rather than a coding mistake, lead with that in the headline, the right fix may be a spec update, not a code patch.

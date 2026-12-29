@@ -79,6 +79,10 @@ choice that research cannot establish. Request repository evidence when the
 unknown is observable by the Executor. If material uncertainty remains, make
 research or evidence gathering the outcome instead of hiding the uncertainty.
 
+## Problem framing for reported defects
+
+A reported bug names where a failure was noticed, not necessarily the complete problem or the appropriate fix. For consequential or recurrent defects, frame the desired outcome around the violated user/business invariant and possible shared exposure, while distinguishing verified observations, plausible systemic causes, genuine policy decisions and mere hypotheses. Do not preassign narrow file-level patches or assume the owner's proposed cause is correct. Define the required resolution and representative acceptance outcomes; the Executor independently discovers repository-specific reach and implements the bounded repair. Ask for a consequential business-policy decision only where the intended rule cannot be established from approved truth; do not supervise routine debugging.
+
 ## Proactive product-gap discovery
 
 Do not merely translate the owner's feature list into implementation tasks.

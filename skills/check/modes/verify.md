@@ -16,6 +16,10 @@ cleanup and fallback when animation cannot run. A prototype or storyboard is
 a design target, not verification that the shipped code behaves correctly.
 Only apply these checks when temporal behavior matters to the outcome.
 
+## Systemic defect acceptance
+
+When verifying a defect correction, do not stop at the reported screen, failing test or happy path. Establish the rule or invariant the repair was intended to restore and use the confirmed cause/dependency map to select representative affected callers, roles, tenants, persisted states, integrations and failure/recovery paths. Verify the original reproduction, shared boundary where relevant, and important unchanged behavior. A passing original reproduction does not prove every affected consumer is repaired. Do not impose exhaustive cross-product testing for isolated defects; distinguish confirmed reach, sampled checks, and material unverified or authorization-blocked paths in the acceptance result.
+
 ## Asks vs acts
 
 Acts: scopes from git, works out the launch, runs, observes, reports. Asks only when it cannot determine how to start the app or which flow to exercise (e.g. a route needing seeded data or credentials). Never modifies application code; report breakage and point to `/debug` or `/develop`.

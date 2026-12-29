@@ -6,6 +6,13 @@ Consumer-project canonical truth remains `.aios/vision.md`,
 `.aios/architecture.md`, and `.aios/repo_truth.md`; this framework checkout
 does not maintain those files.
 
+## 2026-12-29: Systemic problem resolution (local source refinement)
+
+- Clarified that a reported symptom is an observation, not automatically the root cause or the remediation boundary. Planner frames intended invariants; Executor traces actual shared causes and materially affected consumers.
+- Updated debugging, development, verification, acceptance and escaped-defect learning to distinguish isolated issues, confirmed defect classes, hypothetical exposure and consequential policy changes.
+- Replaced absolute deterministic-reproduction and blanket regression-test claims with honest evidence requirements for intermittent and production-only failures.
+- Added unverified systemic-resolution evaluation cases; no live-agent trial or remote repository verification is claimed.
+
 ## 2026-12-20: Capability-first discovery and execution coherence (offline source review)
 
 - Introduced a proportional independent professional opportunity scan that is not constrained by the owner's examples or ORCHESTRA's named skills, without making an exhaustive per-task checklist mandatory.
