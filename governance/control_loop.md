@@ -101,10 +101,13 @@ When a defect escapes planned checks or acceptance, run a narrow follow-up:
 2. identify whether the miss was a requirement gap, omitted discovered
    behavior, inadequate or unexecuted check, misleading evidence, or authority
    failure;
-3. inspect related states, roles, consumers, and failure paths only as far as
-   evidence indicates exposure;
-4. add the smallest useful regression, criterion, product-gap note, or skill
-   correction and rerun the affected checks;
+3. establish whether the cause is isolated or shared; trace the violated rule and
+   plausible affected consumers, roles, states, integrations, and recovery paths
+   as far as evidence indicates exposure, separating confirmed reach from hypotheses;
+4. correct the confirmed defect class within authorized scope and add the
+   smallest useful regression, criterion, product-gap note, or skill correction;
+   verify the original symptom, governing invariant, representative affected
+   consumers, and important regressions;
 5. synchronize canonical truth or guidance only when the evidence warrants it.
 
 The learning record is evidence for a future outcome, not a new mandatory

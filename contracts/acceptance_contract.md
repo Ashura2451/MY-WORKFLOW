@@ -56,6 +56,10 @@ migration/rollback safety, and recovery. State why a material dimension is not
 applicable. A successful HTTP status, mock, build, unit-test count, or test
 count alone does not demonstrate that a business operation succeeded.
 
+## Systemic defect-resolution acceptance
+
+For a reported defect, the observed symptom alone is not the full acceptance boundary when evidence establishes a shared cause. Derive criteria from the violated business/technical invariant, the confirmed affected defect class and necessary adjacent behavior. Evidence should cover the original reproduction, restoration at the governing boundary when applicable, representative affected consumers and high-consequence regressions. Separate proven reach from plausible but unverified exposure. Do not claim systemic resolution if a materially affected consumer remains broken, blocked or unverified; do not require exhaustive unrelated regression coverage for an isolated correction. Escalate consequential policy, contract, access or data changes through the existing authority model rather than silently changing acceptance expectations.
+
 ## Criterion evidence
 
 Each required criterion has a stable `criterion_id` such as
